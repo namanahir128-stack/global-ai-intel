@@ -94,16 +94,23 @@ jobs:
           path: output/
           retention-days: 14
 
-      - name: "Persist Rolling 14-Day Deduplication State"
-        if: ${{ inputs.dry_run != true }}
+      - name: "Persist Deduplication & Source Health State"
+        if: ${{ success() && inputs.dry_run != true }}
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add state/seen_history.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add state/seen_history.json state/source_health.json
           if git diff --staged --quiet; then
-            echo "No deduplication state changes to commit."
+            echo "No deduplication or source-health state changes to commit."
           else
-            git commit -m "chore(state): update rolling 14-day seen_history [skip ci]"
-            git pull --rebase origin main || true
-            git push
+            git commit -m "chore(state): update rolling seen_history and source_health [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push origin main; then
+                exit 0
+              fi
+              sleep 3
+            done
+            echo "ERROR: Failed to push state updates after rebase retries."
+            exit 1
           fi

@@ -824,7 +824,15 @@ def test_markdown_free_overview_and_github_trending_word_boundary() -> None:
 
 def test_zero_pii_or_secrets_in_repository() -> None:
     scan_dirs = ["src", "config", "scripts", ".github", "tests"]
-    root_files = ["README.md", ".env.example", ".gitignore", "requirements.txt", "LICENSE", "state/seen_history.json"]
+    root_files = [
+        "README.md",
+        ".env.example",
+        ".gitignore",
+        "requirements.txt",
+        "LICENSE",
+        "state/seen_history.json",
+        "state/source_health.json",
+    ]
     personal_user_path_re = re.compile(r"[A-Za-z]:[/\\]{1,2}Users[/\\]", re.I)
     gmail_addr_re = re.compile(r"[A-Za-z0-9._%+-]+@(?:gmail|googlemail|yahoo|outlook|hotmail)\.", re.I)
     secret_token_re = re.compile(r"(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,})")

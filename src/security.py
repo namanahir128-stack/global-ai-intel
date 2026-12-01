@@ -436,13 +436,14 @@ _MD_STYLE_RE = re.compile(r"(\*\*|__|\*|~~|`+)")
 
 
 def strip_markdown_formatting(text: str) -> str:
-    """Remove Markdown tokens (#, **, `, links, blockquotes) cleanly into plain prose."""
+    """Remove Markdown tokens (#, **, __, `, links, rules, list prefixes) cleanly into plain prose."""
     if not text:
         return ""
     cleaned = _MD_LINK_RE.sub(r"\1", text)
-    cleaned = re.sub(r"(?m)^\s*#{1,6}\s+", "", cleaned)
+    cleaned = re.sub(r"(?m)^\s*[-=*_]{3,}\s*$", " ", cleaned)
+    cleaned = re.sub(r"(?m)^\s*#{1,6}\s*", "", cleaned)
     cleaned = _MD_HEADING_RE.sub(" ", cleaned)
-    cleaned = re.sub(r"(?m)^\s*[>*+-]\s+", "", cleaned)
+    cleaned = re.sub(r"(?m)^\s*(?:[>*+-]|\d+\.)\s+", "", cleaned)
     cleaned = _MD_STYLE_RE.sub("", cleaned)
     return " ".join(cleaned.split()).strip()
 

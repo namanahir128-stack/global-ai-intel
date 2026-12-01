@@ -7,7 +7,7 @@ settings:
   retention_days: 14
   request_timeout_seconds: 22
   max_concurrency: 6
-  extract_full_text_limit: 10
+  extract_full_text_limit: 20
   bucket_caps:
     GLOBAL_LABS: 26
     INDIA_AI: 15

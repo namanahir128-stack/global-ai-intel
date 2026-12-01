@@ -72,45 +72,64 @@ NIGHTLY_TAG_RE = re.compile(
     re.I,
 )
 TRIVIAL_PR_PREFIX_RE = re.compile(
-    r"^(?:\[?(?:docs?|typo|ci|chore|style|lint|tests?|unit\s*tests?|build)\]?(?:\([^)]*\))?(?::|\s)|"
+    r"^(?:\[?(?:docs?|typo|ci|chore|style|lint|tests?|unit\s*tests?|build|revert)\]?(?:\([^)]*\))?(?::|\s)|"
     r"(?:fix|add|update|refactor)\s+(?:typo|unit\s+tests?|flaky\s+tests?|tests?\b))",
     re.I,
 )
+TRIVIAL_PR_CONTAINS_RE = re.compile(
+    r"(?:\[(?:test|tests|ci|chore|docs)\]|\bunit\s+tests?\b|\bflak(?:e|y)\b|^revert\b|\brevert:)",
+    re.I,
+)
 SPONSORED_RE = re.compile(
-    r"\b(?:sponsored\s+by|advertisement|partner\s+content|promoted\s+post|sponsored\s+post)\b",
+    r"\b(?:sponsored\s+by|advertisement|partner\s+content|paid\s+post|promoted\s+post|sponsored\s+post)\b",
+    re.I,
+)
+PROMOTED_TAG_RE = re.compile(
+    r"(?:^\[?promoted\]?[:\s-]|\(promoted\)$|\bpromoted\b(?=\s*(?:$|post|content|partner|link)))",
     re.I,
 )
 
 
 def is_sponsored_item(title: str, author: str = "", body: str = "") -> bool:
-    """Detect sponsored, advertisement, or partner-content posts cleanly."""
+    """Detect sponsored, advertisement, paid-post, or partner-content items cleanly."""
     combined = f"{title}\n{author}\n{(body or '')[:400]}"
-    return bool(SPONSORED_RE.search(combined))
+    if SPONSORED_RE.search(combined):
+        return True
+    if PROMOTED_TAG_RE.search(title or ""):
+        return True
+    if re.search(r"\bpromoted\b", author or "", re.I):
+        return True
+    return False
 
 
 def is_trivial_pr(title: str, labels: Optional[Iterable[str]] = None) -> bool:
-    """Exclude docs/chore/CI/test-only GitHub PRs while preserving substantive RFCs/features."""
+    """Exclude docs/chore/CI/test/flake/revert GitHub PRs while preserving substantive RFCs."""
     clean = (title or "").strip()
-    if not clean or TRIVIAL_PR_PREFIX_RE.match(clean):
-        return True
-    if re.search(r"^(?:\[test\]|\[ci\]|\bunit\s+tests?\b)", clean, re.I):
+    if not clean or TRIVIAL_PR_PREFIX_RE.match(clean) or TRIVIAL_PR_CONTAINS_RE.search(clean):
         return True
     label_set = {str(lbl).strip().lower() for lbl in (labels or []) if lbl}
-    if label_set & {"documentation", "docs", "chore", "dependencies", "ci", "test", "tests"}:
+    if label_set & {"documentation", "docs", "chore", "dependencies", "ci", "test", "tests", "revert"}:
         return True
     return False
 
 
 def is_sparse_or_title_only_item(item: NewsItem) -> bool:
-    """Return True if an item's content is missing or simply repeats its headline (e.g. HF Blog)."""
-    body = re.sub(r"[^a-z0-9]+", " ", (item.full_content or "").lower()).strip()
-    title = re.sub(r"[^a-z0-9]+", " ", (item.title or "").lower()).strip()
-    if not body:
+    """Return True when item body is empty, <60 chars, or >=0.85 overlap with its title."""
+    raw_content = (item.full_content or "").strip()
+    if len(raw_content) < 60:
         return True
-    if body == title:
+    body = re.sub(r"[^a-z0-9]+", " ", raw_content.lower()).strip()
+    title = re.sub(r"[^a-z0-9]+", " ", (item.title or "").lower()).strip()
+    if not body or body == title:
         return True
     if body.startswith(title) and len(body) <= len(title) + 30:
         return True
+    body_tokens = {t for t in body.split() if len(t) > 1 or t.isdigit()}
+    title_tokens = {t for t in title.split() if len(t) > 1 or t.isdigit()}
+    if body_tokens and title_tokens:
+        overlap = len(body_tokens & title_tokens) / len(body_tokens | title_tokens)
+        if overlap >= 0.85:
+            return True
     return False
 
 
@@ -130,12 +149,66 @@ class FetchTelemetry:
     sources_succeeded: int = 0
     sources_failed: List[SourceFailure] = field(default_factory=list)
     sources_soft_warned: List[SourceFailure] = field(default_factory=list)
+    source_statuses: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     raw_candidates: int = 0
     admitted_count: int = 0
     filtered_old: int = 0
     filtered_relevance: int = 0
     filtered_trivial_patch: int = 0
     bucket_counts: Dict[str, int] = field(default_factory=dict)
+
+
+def _record_source_ok(
+    telemetry: FetchTelemetry,
+    *,
+    name: str,
+    url: str,
+    category: str,
+    optional_best_effort: bool = False,
+) -> None:
+    telemetry.sources_succeeded += 1
+    telemetry.source_statuses[name] = {
+        "name": name,
+        "url": url,
+        "category": category,
+        "ok": True,
+        "optional_best_effort": optional_best_effort,
+        "status_code": 200,
+        "error": "",
+    }
+
+
+def _record_source_failure(
+    telemetry: FetchTelemetry,
+    *,
+    name: str,
+    url: str,
+    category: str,
+    status_code: Optional[int],
+    reason: str,
+    optional_best_effort: bool = False,
+) -> None:
+    failure = SourceFailure(
+        name=name,
+        url=url,
+        category=category,
+        status_code=status_code,
+        reason=reason,
+        soft_warning=optional_best_effort,
+    )
+    if optional_best_effort:
+        telemetry.sources_soft_warned.append(failure)
+    else:
+        telemetry.sources_failed.append(failure)
+    telemetry.source_statuses[name] = {
+        "name": name,
+        "url": url,
+        "category": category,
+        "ok": False,
+        "optional_best_effort": optional_best_effort,
+        "status_code": status_code,
+        "error": reason,
+    }
 
 
 def parse_published_at(raw_value: Any, struct_time_val: Any = None) -> Optional[datetime]:
@@ -467,21 +540,36 @@ async def extract_web_article_text(client: httpx.AsyncClient, url: str) -> str:
     if not html_text:
         return ""
 
+    soup = BeautifulSoup(html_text, "lxml")
+    for noise in soup(["nav", "header", "footer", "aside", "script", "style", "noscript", "form", "button"]):
+        noise.decompose()
+
+    target = soup.find("article") or soup.find("main") or soup.body or soup
+    if "huggingface.co/blog/" in url or "Back to Articles" in html_text[:4000]:
+        prose_paras: List[str] = []
+        for p_el in target.find_all("p"):
+            p_txt = clean_text(p_el.get_text(" ", strip=True))
+            if not p_txt or len(p_txt) < 45:
+                continue
+            if p_txt.startswith(("Back to Articles", "Published ", "Upvote", "Follow ")):
+                continue
+            if p_txt.count("|") >= 2 and len(p_txt) < 120:
+                continue
+            prose_paras.append(p_txt)
+        joined_prose = "\n\n".join(prose_paras).strip()
+        if len(joined_prose) >= 120:
+            return sanitize_untrusted_text(joined_prose)
+
     if ReadabilityDocument is not None:
         try:
             doc = ReadabilityDocument(html_text)
             summary_html = doc.summary(html_partial=True)
             cleaned = clean_html(summary_html)
-            if len(cleaned) >= 180:
+            if len(cleaned) >= 180 and not cleaned.startswith("Back to Articles"):
                 return cleaned
         except Exception:
             pass
 
-    soup = BeautifulSoup(html_text, "lxml")
-    for noise in soup(["nav", "header", "footer", "aside", "script", "style", "noscript", "form"]):
-        noise.decompose()
-
-    target = soup.find("article") or soup.find("main") or soup.body or soup
     return clean_html(str(target))
 
 
@@ -497,9 +585,10 @@ async def _enrich_item_full_text(
             return
         enriched = ""
         title_only = is_sparse_or_title_only_item(item)
-        host = urlparse(target_url).netloc.lower()
-        is_allowed_web_host = (host not in AGGREGATOR_DOMAINS) or target_url.startswith(
-            "https://huggingface.co/blog/"
+        parsed_target = urlparse(target_url)
+        host = parsed_target.netloc.lower()
+        is_allowed_web_host = (host not in AGGREGATOR_DOMAINS) or (
+            host == "huggingface.co" and parsed_target.path.startswith("/blog/")
         )
 
         if ARXIV_ID_RE.search(target_url):
@@ -512,7 +601,9 @@ async def _enrich_item_full_text(
                 enriched = readme
         elif (title_only or len(item.full_content) < 350) and is_allowed_web_host:
             web_text = await extract_web_article_text(client, target_url)
-            if web_text and (title_only or len(web_text) > len(item.full_content) + 80):
+            if web_text and len(web_text) >= 80 and (
+                title_only or len(web_text) > len(item.full_content) + 80
+            ):
                 enriched = web_text
 
         if enriched:
@@ -550,36 +641,55 @@ async def collect_rss_feed(
     tier = int(feed_cfg.get("tier", 2))
     limit = int(feed_cfg.get("limit", 10))
     require_ai_filter = bool(feed_cfg.get("require_ai_filter", False))
+    optional_mode = bool(feed_cfg.get("optional_best_effort", False))
 
     telemetry.sources_attempted += 1
     async with sem:
         try:
             raw_xml, _ = await safe_fetch_text(client, url, max_bytes=5_000_000)
         except HttpFetchError as exc:
-            telemetry.sources_failed.append(
-                SourceFailure(name=name, url=url, category=category, status_code=exc.status_code, reason=str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name=name,
+                url=url,
+                category=category,
+                status_code=exc.status_code,
+                reason=str(exc) or type(exc).__name__,
+                optional_best_effort=optional_mode,
             )
             return []
         except (SecurityError, httpx.HTTPError, ValueError) as exc:
-            telemetry.sources_failed.append(
-                SourceFailure(name=name, url=url, category=category, status_code=None, reason=str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name=name,
+                url=url,
+                category=category,
+                status_code=None,
+                reason=str(exc) or type(exc).__name__,
+                optional_best_effort=optional_mode,
             )
             return []
 
     parsed = await asyncio.to_thread(feedparser.parse, raw_xml)
     if getattr(parsed, "bozo", False) and not getattr(parsed, "entries", None):
-        telemetry.sources_failed.append(
-            SourceFailure(
-                name=name,
-                url=url,
-                category=category,
-                status_code=None,
-                reason=f"Feed parse error: {getattr(parsed, 'bozo_exception', 'malformed XML')}",
-            )
+        _record_source_failure(
+            telemetry,
+            name=name,
+            url=url,
+            category=category,
+            status_code=None,
+            reason=f"Feed parse error: {getattr(parsed, 'bozo_exception', 'malformed XML')}",
+            optional_best_effort=optional_mode,
         )
         return []
 
-    telemetry.sources_succeeded += 1
+    _record_source_ok(
+        telemetry,
+        name=name,
+        url=url,
+        category=category,
+        optional_best_effort=optional_mode,
+    )
     items: List[NewsItem] = []
     kws = _select_filter_keywords(category, filters_cfg)
 
@@ -697,18 +807,28 @@ async def collect_youtube_channels(
             try:
                 raw_xml, _ = await safe_fetch_text(client, url, max_bytes=2_000_000)
             except HttpFetchError as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(f"YouTube ({ch_name})", url, default_category, exc.status_code, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=f"YouTube ({ch_name})",
+                    url=url,
+                    category=default_category,
+                    status_code=exc.status_code,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
             except (SecurityError, httpx.HTTPError, ValueError) as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(f"YouTube ({ch_name})", url, default_category, None, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=f"YouTube ({ch_name})",
+                    url=url,
+                    category=default_category,
+                    status_code=None,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
 
         parsed = await asyncio.to_thread(feedparser.parse, raw_xml)
-        telemetry.sources_succeeded += 1
+        _record_source_ok(telemetry, name=f"YouTube ({ch_name})", url=url, category=default_category)
 
         ch_count = 0
         for entry in (parsed.entries or [])[:10]:
@@ -777,23 +897,38 @@ async def collect_hf_daily_papers(
         try:
             payload = await safe_fetch_json(client, url)
         except HttpFetchError as exc:
-            telemetry.sources_failed.append(
-                SourceFailure("Hugging Face Daily Papers", url, category, exc.status_code, str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name="Hugging Face Daily Papers",
+                url=url,
+                category=category,
+                status_code=exc.status_code,
+                reason=str(exc) or type(exc).__name__,
             )
             return []
         except (SecurityError, httpx.HTTPError, ValueError) as exc:
-            telemetry.sources_failed.append(
-                SourceFailure("Hugging Face Daily Papers", url, category, None, str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name="Hugging Face Daily Papers",
+                url=url,
+                category=category,
+                status_code=None,
+                reason=str(exc) or type(exc).__name__,
             )
             return []
 
     if not isinstance(payload, list):
-        telemetry.sources_failed.append(
-            SourceFailure("Hugging Face Daily Papers", url, category, None, "Unexpected JSON structure")
+        _record_source_failure(
+            telemetry,
+            name="Hugging Face Daily Papers",
+            url=url,
+            category=category,
+            status_code=None,
+            reason="Unexpected JSON structure",
         )
         return []
 
-    telemetry.sources_succeeded += 1
+    _record_source_ok(telemetry, name="Hugging Face Daily Papers", url=url, category=category)
     items: List[NewsItem] = []
 
     for row in payload:
@@ -875,17 +1010,27 @@ async def collect_github_trending(
             try:
                 html_text, _ = await safe_fetch_text(client, url, headers={"Accept": "text/html"})
             except HttpFetchError as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(label, url, category, exc.status_code, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=label,
+                    url=url,
+                    category=category,
+                    status_code=exc.status_code,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
             except (SecurityError, httpx.HTTPError, ValueError) as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(label, url, category, None, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=label,
+                    url=url,
+                    category=category,
+                    status_code=None,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
 
-        telemetry.sources_succeeded += 1
+        _record_source_ok(telemetry, name=label, url=url, category=category)
         soup = BeautifulSoup(html_text, "lxml")
         for row in soup.select("article.Box-row")[:15]:
             telemetry.raw_candidates += 1
@@ -963,7 +1108,12 @@ async def _fetch_single_repo_releases(
                         "X-GitHub-Api-Version": "2022-11-28",
                     },
                 )
-                telemetry.sources_succeeded += 1
+                _record_source_ok(
+                    telemetry,
+                    name=f"GitHub Releases ({repo})",
+                    url=api_url,
+                    category=category,
+                )
                 if isinstance(data, list):
                     for rel in data:
                         telemetry.raw_candidates += 1
@@ -1005,18 +1155,28 @@ async def _fetch_single_repo_releases(
         try:
             atom_xml, _ = await safe_fetch_text(client, atom_url, max_bytes=5_000_000)
         except HttpFetchError as exc:
-            telemetry.sources_failed.append(
-                SourceFailure(f"GitHub Releases ({repo})", atom_url, category, exc.status_code, str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name=f"GitHub Releases ({repo})",
+                url=atom_url,
+                category=category,
+                status_code=exc.status_code,
+                reason=str(exc) or type(exc).__name__,
             )
             return []
         except (SecurityError, httpx.HTTPError, ValueError) as exc:
-            telemetry.sources_failed.append(
-                SourceFailure(f"GitHub Releases ({repo})", atom_url, category, None, str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name=f"GitHub Releases ({repo})",
+                url=atom_url,
+                category=category,
+                status_code=None,
+                reason=str(exc) or type(exc).__name__,
             )
             return []
 
     parsed = await asyncio.to_thread(feedparser.parse, atom_xml)
-    telemetry.sources_succeeded += 1
+    _record_source_ok(telemetry, name=f"GitHub Releases ({repo})", url=atom_url, category=category)
 
     for entry in (parsed.entries or [])[:5]:
         telemetry.raw_candidates += 1
@@ -1098,32 +1258,39 @@ async def collect_github_merged_prs(
             except HttpFetchError as exc:
                 # Without token GitHub API may return 403 rate-limit; treat softly if unauthenticated
                 is_soft = exc.status_code in {403, 429} and not github_token
-                failure = SourceFailure(
-                    f"GitHub PRs ({repo})",
-                    url,
-                    category,
-                    exc.status_code,
-                    str(exc) or type(exc).__name__,
-                    soft_warning=is_soft,
+                _record_source_failure(
+                    telemetry,
+                    name=f"GitHub PRs ({repo})",
+                    url=url,
+                    category=category,
+                    status_code=exc.status_code,
+                    reason=str(exc) or type(exc).__name__,
+                    optional_best_effort=is_soft,
                 )
-                if is_soft:
-                    telemetry.sources_soft_warned.append(failure)
-                else:
-                    telemetry.sources_failed.append(failure)
                 continue
             except (SecurityError, httpx.HTTPError, ValueError) as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(f"GitHub PRs ({repo})", url, category, None, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=f"GitHub PRs ({repo})",
+                    url=url,
+                    category=category,
+                    status_code=None,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
 
         if not isinstance(pulls, list):
-            telemetry.sources_failed.append(
-                SourceFailure(f"GitHub PRs ({repo})", url, category, None, "Unexpected PR JSON payload")
+            _record_source_failure(
+                telemetry,
+                name=f"GitHub PRs ({repo})",
+                url=url,
+                category=category,
+                status_code=None,
+                reason="Unexpected PR JSON payload",
             )
             continue
 
-        telemetry.sources_succeeded += 1
+        _record_source_ok(telemetry, name=f"GitHub PRs ({repo})", url=url, category=category)
         repo_count = 0
         for pr in pulls:
             telemetry.raw_candidates += 1
@@ -1200,17 +1367,27 @@ async def collect_hacker_news(
             try:
                 data = await safe_fetch_json(client, url)
             except HttpFetchError as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(label, url, category, exc.status_code, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=label,
+                    url=url,
+                    category=category,
+                    status_code=exc.status_code,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
             except (SecurityError, httpx.HTTPError, ValueError) as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(label, url, category, None, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=label,
+                    url=url,
+                    category=category,
+                    status_code=None,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
 
-        telemetry.sources_succeeded += 1
+        _record_source_ok(telemetry, name=label, url=url, category=category)
         for hit in data.get("hits") or []:
             telemetry.raw_candidates += 1
             title = clean_text(str(hit.get("title") or ""))
@@ -1289,23 +1466,38 @@ async def collect_lobsters(
             try:
                 rows = await safe_fetch_json(client, url)
             except HttpFetchError as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(name, url, category, exc.status_code, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=name,
+                    url=url,
+                    category=category,
+                    status_code=exc.status_code,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
             except (SecurityError, httpx.HTTPError, ValueError) as exc:
-                telemetry.sources_failed.append(
-                    SourceFailure(name, url, category, None, str(exc) or type(exc).__name__)
+                _record_source_failure(
+                    telemetry,
+                    name=name,
+                    url=url,
+                    category=category,
+                    status_code=None,
+                    reason=str(exc) or type(exc).__name__,
                 )
                 continue
 
         if not isinstance(rows, list):
-            telemetry.sources_failed.append(
-                SourceFailure(name, url, category, None, "Unexpected Lobsters JSON")
+            _record_source_failure(
+                telemetry,
+                name=name,
+                url=url,
+                category=category,
+                status_code=None,
+                reason="Unexpected Lobsters JSON",
             )
             continue
 
-        telemetry.sources_succeeded += 1
+        _record_source_ok(telemetry, name=name, url=url, category=category)
         for row in rows[:25]:
             telemetry.raw_candidates += 1
             score = int(row.get("score") or 0)
@@ -1387,25 +1579,35 @@ async def collect_reddit_best_effort(
                     headers={"User-Agent": "GlobalAIIntel/1.0 (Linux; x86_64)"}
                 )
             except HttpFetchError as exc:
-                failure = SourceFailure(
-                    label, url, category, exc.status_code, str(exc) or type(exc).__name__, soft_warning=soft_mode
+                _record_source_failure(
+                    telemetry,
+                    name=label,
+                    url=url,
+                    category=category,
+                    status_code=exc.status_code,
+                    reason=str(exc) or type(exc).__name__,
+                    optional_best_effort=soft_mode,
                 )
-                if soft_mode:
-                    telemetry.sources_soft_warned.append(failure)
-                else:
-                    telemetry.sources_failed.append(failure)
                 continue
             except (SecurityError, httpx.HTTPError, ValueError) as exc:
-                failure = SourceFailure(
-                    label, url, category, None, str(exc) or type(exc).__name__, soft_warning=soft_mode
+                _record_source_failure(
+                    telemetry,
+                    name=label,
+                    url=url,
+                    category=category,
+                    status_code=None,
+                    reason=str(exc) or type(exc).__name__,
+                    optional_best_effort=soft_mode,
                 )
-                if soft_mode:
-                    telemetry.sources_soft_warned.append(failure)
-                else:
-                    telemetry.sources_failed.append(failure)
                 continue
 
-        telemetry.sources_succeeded += 1
+        _record_source_ok(
+            telemetry,
+            name=label,
+            url=url,
+            category=category,
+            optional_best_effort=soft_mode,
+        )
         children = (data.get("data") or {}).get("children") or []
         for child in children:
             post = child.get("data") if isinstance(child, dict) else None
@@ -1426,6 +1628,10 @@ async def collect_reddit_best_effort(
             ext_url = str(post.get("url") or "").strip()
             link = ext_url if ext_url.startswith("http") else permalink
             selftext = clean_text(str(post.get("selftext") or ""))
+            red_author = str(post.get("author") or "")
+            if is_sponsored_item(title, red_author, selftext):
+                telemetry.filtered_relevance += 1
+                continue
             full_text = selftext or f"{title} ({score} upvotes on r/{sub})."
 
             items.append(
@@ -1470,24 +1676,39 @@ async def collect_openrouter_models(
         try:
             payload = await safe_fetch_json(client, url)
         except HttpFetchError as exc:
-            telemetry.sources_failed.append(
-                SourceFailure("OpenRouter Models", url, category, exc.status_code, str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name="OpenRouter Models",
+                url=url,
+                category=category,
+                status_code=exc.status_code,
+                reason=str(exc) or type(exc).__name__,
             )
             return []
         except (SecurityError, httpx.HTTPError, ValueError) as exc:
-            telemetry.sources_failed.append(
-                SourceFailure("OpenRouter Models", url, category, None, str(exc) or type(exc).__name__)
+            _record_source_failure(
+                telemetry,
+                name="OpenRouter Models",
+                url=url,
+                category=category,
+                status_code=None,
+                reason=str(exc) or type(exc).__name__,
             )
             return []
 
     models = payload.get("data") if isinstance(payload, dict) else None
     if not isinstance(models, list):
-        telemetry.sources_failed.append(
-            SourceFailure("OpenRouter Models", url, category, None, "Missing data array")
+        _record_source_failure(
+            telemetry,
+            name="OpenRouter Models",
+            url=url,
+            category=category,
+            status_code=None,
+            reason="Missing data array",
         )
         return []
 
-    telemetry.sources_succeeded += 1
+    _record_source_ok(telemetry, name="OpenRouter Models", url=url, category=category)
     items: List[NewsItem] = []
 
     recent_models = []
@@ -1817,7 +2038,9 @@ async def fetch_all_sources(
                     or len(item.full_content) < 350
                 )
             ]
-            candidates = (title_only_first + other_enrich)[: max(extract_limit, 16)]
+            # Always backfill ALL sparse/title-only RSS items (capped safely) plus regular enrichments
+            max_candidates = max(extract_limit, 24, len(title_only_first))
+            candidates = (title_only_first + other_enrich)[:max_candidates]
             if candidates:
                 enrich_sem = asyncio.Semaphore(5)
                 await asyncio.gather(

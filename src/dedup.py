@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
+import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -13,6 +16,10 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from dateutil import parser as date_parser
 
 from src.models import NewsItem, attach_corroborating_source
+
+logger = logging.getLogger(__name__)
+
+MAX_HISTORY_RECORDS = 2500
 
 TRACKING_PARAMS = {
     "utm_source",
@@ -133,12 +140,17 @@ def extract_canonical_id(url: Optional[str], source_id: str = "") -> str:
     return f"url:{norm}" if norm else ""
 
 
+_PUBLISHER_SUFFIX_RE = re.compile(
+    r"(?:\s+\|\s+[^|]{2,45}|\s+-\s+[A-Z0-9][A-Za-z0-9.&' ]{1,40}(?:\.[a-z]{2,4})?)$"
+)
+
+
 def normalize_title(title: str) -> str:
     """Normalize title text, company aliases, and monetary units into clean tokens."""
     if not title:
         return ""
-    lowered = title.lower()
-    # Strip Google News style trailing publisher suffix ' - Outlet Name' when matching
+    stripped = _PUBLISHER_SUFFIX_RE.sub("", title.strip()).strip() or title.strip()
+    lowered = stripped.lower()
     lowered = re.sub(r"\s+-\s+[a-z0-9 .]+\.[a-z]{2,4}$", "", lowered)
     cleaned = NON_ALNUM_RE.sub(" ", lowered)
     # Normalize common AI company compound forms & monetary shorthands (27m / 27 mn -> 27 million)
@@ -152,9 +164,7 @@ def normalize_title(title: str) -> str:
 
 def get_content_tokens(title: str) -> Set[str]:
     """Return meaningful non-stopword content tokens from normalized title."""
-    # Strip trailing Google News style publisher suffixes like ' - Business Standard' or ' - BW Disrupt'
-    clean_raw = re.sub(r"\s+-\s+[A-Za-z0-9.& ]{2,35}$", "", title or "").strip()
-    norm = normalize_title(clean_raw or title)
+    norm = normalize_title(title)
     if not norm:
         return set()
     return {
@@ -165,11 +175,8 @@ def get_content_tokens(title: str) -> Set[str]:
 
 
 def is_intra_run_cluster_match(item_a: NewsItem, item_b: NewsItem, threshold: float = 0.80) -> bool:
-    """Detect deterministic intra-run duplicates via shingle match or >=0.48 entity-token overlap."""
-    if are_titles_similar(item_a.title, item_b.title, threshold=threshold):
-        return True
-
-    # Guard release/model collectors against collapsing distinct versions of the same repo
+    """Detect deterministic intra-run duplicates via 2-shingle or entity-token overlap."""
+    # Guard release/model collectors FIRST against collapsing distinct versions of the same repo
     coll_a = str(item_a.metadata.get("collector", ""))
     coll_b = str(item_b.metadata.get("collector", ""))
     if (
@@ -186,13 +193,48 @@ def is_intra_run_cluster_match(item_a: NewsItem, item_b: NewsItem, threshold: fl
     if abs((item_a.published_at - item_b.published_at).total_seconds()) > 48 * 3600:
         return False
 
+    if are_titles_similar(item_a.title, item_b.title, threshold=threshold):
+        return True
+
     toks_a = get_content_tokens(item_a.title)
     toks_b = get_content_tokens(item_b.title)
     shared = toks_a & toks_b
-    if len(shared) < 3 or not toks_a or not toks_b:
+    if not toks_a or not toks_b:
         return False
 
-    return (len(shared) / len(toks_a | toks_b)) >= 0.48
+    token_sim = len(shared) / len(toks_a | toks_b)
+    shingle_sim = jaccard_similarity(get_shingles(item_a.title, k=2), get_shingles(item_b.title, k=2))
+    has_key_cue = len(shared) >= 2 and (any(t.isdigit() for t in shared) or any(len(t) >= 4 for t in shared))
+
+    if shingle_sim >= 0.65 and has_key_cue:
+        return True
+    if token_sim >= 0.48 and (len(shared) >= 3 or (len(shared) >= 2 and any(t.isdigit() for t in shared))):
+        return True
+
+    overlap_coeff = len(shared) / min(len(toks_a), len(toks_b))
+    specific_non_num = [
+        t
+        for t in shared
+        if not t.isdigit()
+        and len(t) >= 4
+        and t not in {"million", "billion", "model", "models", "india", "open", "tech", "company", "startup"}
+    ]
+    if (
+        (
+            len(shared) >= 4
+            and overlap_coeff >= 0.55
+            and any(t.isdigit() for t in shared)
+            and specific_non_num
+        )
+        or (
+            len(shared) >= 5
+            and overlap_coeff >= 0.45
+            and any(t.isdigit() for t in shared)
+            and specific_non_num
+        )
+    ):
+        return True
+    return False
 
 
 def get_shingles(title: str, k: int = 2) -> Set[str]:
@@ -242,7 +284,7 @@ def _parse_seen_timestamp(ts_val: Any) -> Optional[datetime]:
 
 
 def load_seen_history(path: Path) -> Dict[str, Any]:
-    """Load rolling deduplication history JSON file safely."""
+    """Load rolling deduplication history JSON safely with auto-recovery on corruption."""
     default_state: Dict[str, Any] = {
         "version": 1,
         "retention_days": 14,
@@ -258,9 +300,11 @@ def load_seen_history(path: Path) -> Dict[str, Any]:
             return default_state
         data = json.loads(raw)
         if not isinstance(data, dict):
+            logger.warning("Corrupted seen_history structure at %s (expected dict); resetting cleanly.", path)
             return default_state
         items = data.get("items")
         if not isinstance(items, list):
+            logger.warning("Invalid 'items' field in seen_history at %s; resetting cleanly.", path)
             items = []
         return {
             "version": int(data.get("version", 1)),
@@ -268,7 +312,8 @@ def load_seen_history(path: Path) -> Dict[str, Any]:
             "last_updated": data.get("last_updated"),
             "items": items,
         }
-    except (OSError, json.JSONDecodeError, ValueError):
+    except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
+        logger.warning("Corrupted or unreadable seen_history at %s (%s); resetting cleanly.", path, exc)
         return default_state
 
 
@@ -277,10 +322,11 @@ def prune_seen_history(
     *,
     now: datetime,
     retention_days: int = 14,
+    max_entries: int = MAX_HISTORY_RECORDS,
 ) -> Tuple[List[Dict[str, Any]], int]:
-    """Keep only history records whose seen_at timestamp is within retention_days."""
+    """Keep only records within retention_days and cap oldest entries at max_entries."""
     cutoff = now - timedelta(days=retention_days)
-    kept: List[Dict[str, Any]] = []
+    kept_pairs: List[Tuple[datetime, Dict[str, Any]]] = []
     pruned = 0
 
     for entry in entries:
@@ -291,15 +337,35 @@ def prune_seen_history(
         if seen_dt is None or seen_dt < cutoff:
             pruned += 1
             continue
-        kept.append(entry)
+        kept_pairs.append((seen_dt, entry))
 
-    return kept, pruned
+    if max_entries > 0 and len(kept_pairs) > max_entries:
+        kept_pairs.sort(key=lambda pair: pair[0], reverse=True)
+        pruned += len(kept_pairs) - max_entries
+        kept_pairs = kept_pairs[:max_entries]
+        kept_pairs.reverse()
+
+    return [pair[1] for pair in kept_pairs], pruned
 
 
 def save_seen_history(path: Path, state: Dict[str, Any]) -> None:
-    """Persist rolling deduplication state deterministically in UTF-8."""
+    """Atomically persist rolling deduplication state in UTF-8 via temp-file replace."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    payload = json.dumps(state, indent=2, ensure_ascii=False) + "\n"
+    fd, tmp_name = tempfile.mkstemp(prefix=".seen_history_", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
 
 
 def _item_keys(item: NewsItem) -> Tuple[Set[str], Set[str]]:
@@ -339,12 +405,13 @@ def deduplicate_items(
     now: Optional[datetime] = None,
     retention_days: int = 14,
     similarity_threshold: float = 0.80,
+    max_entries: int = MAX_HISTORY_RECORDS,
 ) -> Tuple[List[NewsItem], Dict[str, Any], DedupStats]:
     """Deduplicate candidates against 14-day rolling history and cluster intra-run duplicates."""
     ref_now = now or datetime.now(timezone.utc)
     raw_entries = list(history_state.get("items") or [])
     active_entries, pruned_count = prune_seen_history(
-        raw_entries, now=ref_now, retention_days=retention_days
+        raw_entries, now=ref_now, retention_days=retention_days, max_entries=max_entries
     )
 
     seen_ids: Set[str] = set()
@@ -461,18 +528,21 @@ def build_updated_history_state(
     *,
     now: Optional[datetime] = None,
     retention_days: int = 14,
+    max_entries: int = MAX_HISTORY_RECORDS,
 ) -> Dict[str, Any]:
-    """Build updated rolling 14-day JSON state from final post-gate admitted items."""
+    """Build updated rolling 14-day JSON state from final post-gate admitted items (capped at max_entries)."""
     ref_now = now or datetime.now(timezone.utc)
+    new_entries = [build_history_entry(item, seen_at=ref_now) for item in admitted_items]
+    combined = list(history_state.get("items") or []) + new_entries
     active_entries, _ = prune_seen_history(
-        list(history_state.get("items") or []),
+        combined,
         now=ref_now,
         retention_days=retention_days,
+        max_entries=max_entries,
     )
-    new_entries = [build_history_entry(item, seen_at=ref_now) for item in admitted_items]
     return {
         "version": int(history_state.get("version", 1)),
         "retention_days": retention_days,
         "last_updated": ref_now.isoformat(),
-        "items": active_entries + new_entries,
+        "items": active_entries,
     }

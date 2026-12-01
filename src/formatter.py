@@ -20,6 +20,7 @@ from src.models import (
     STREAM_NEWS_RESEARCH,
     STREAM_TOOLS_WORKFLOWS,
     NewsItem,
+    format_cluster_source_line,
 )
 from src.security import strip_markdown_formatting, truncate_on_word_boundary
 
@@ -124,6 +125,7 @@ def _render_html_shell(
     overview_limit: int,
     truncated_notice: Optional[str],
     editorial_notices: Optional[List[str]] = None,
+    health_alerts: Optional[List[str]] = None,
 ) -> str:
     """Render light-only table-based Gmail-safe HTML editorial sheet."""
     meta = STREAM_METADATA[stream_key]
@@ -156,15 +158,7 @@ def _render_html_shell(
             is_last = idx == len(bucket_items) - 1
             border_style = "border-bottom:1px solid #E4E4E7;" if not is_last else ""
             safe_title = html.escape(item.title)
-            if item.corroborating_sources:
-                all_sources = [item.source] + [
-                    str(cs.get("source") or "")
-                    for cs in item.corroborating_sources
-                    if cs.get("source")
-                ]
-                source_line = f"Sources: {' + '.join(all_sources)}"
-            else:
-                source_line = item.source
+            source_line = format_cluster_source_line(item.source, item.corroborating_sources)
             safe_source = html.escape(source_line)
             safe_time = html.escape(_format_ist_timestamp(item.published_at))
             label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
@@ -252,6 +246,13 @@ def _render_html_shell(
     safe_date_line = html.escape(f"{slot_title} Edition — {date_str} ({total_count} Updates)")
     safe_id = html.escape(briefing_id)
 
+    clean_health_alerts = [a.strip() for a in (health_alerts or []) if a and a.strip()]
+    health_footer_html = "".join(
+        f'<p style="margin: 6px 0 0 0; font-size: 11px; line-height: 1.45; color: #71717A; text-align: left;">'
+        f"{html.escape(alert)}</p>"
+        for alert in clean_health_alerts
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -312,7 +313,7 @@ Full untruncated articles, abstracts, and machine-readable metadata are attached
 </p>
 <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #52525B; text-align: left;">
 Global AI Intel &bull; Zero-LLM Factual Edition &bull; Ref: {safe_id}
-</p>
+</p>{health_footer_html}
 </td>
 </tr>
 </table>
@@ -329,7 +330,7 @@ def select_round_robin_subset(
     bucket_order: List[str],
     target_count: int,
 ) -> List[NewsItem]:
-    """Select target_count items fairly round-robin across every active bucket."""
+    """Select target_count items by trimming 1 from the largest bucket so no active bucket vanishes."""
     if target_count >= len(items):
         return list(items)
     if target_count <= 0:
@@ -340,22 +341,23 @@ def select_round_robin_subset(
         grouped.setdefault(it.category, []).append(it)
 
     all_buckets = list(bucket_order) + [b for b in grouped if b not in bucket_order]
-    selected: List[NewsItem] = []
-    round_idx = 0
+    keep_counts: Dict[str, int] = {b: len(grouped.get(b) or []) for b in all_buckets if grouped.get(b)}
+    total = sum(keep_counts.values())
 
-    while len(selected) < target_count:
-        added_any = False
-        for bucket in all_buckets:
-            grp = grouped.get(bucket) or []
-            if round_idx < len(grp):
-                selected.append(grp[round_idx])
-                added_any = True
-                if len(selected) >= target_count:
-                    break
-        if not added_any:
+    # Trim one item at a time from whichever bucket currently has the most inline slots
+    while total > target_count:
+        non_zero = [b for b in all_buckets if keep_counts.get(b, 0) > 0]
+        if not non_zero:
             break
-        round_idx += 1
+        largest_bucket = max(non_zero, key=lambda b: keep_counts[b])
+        keep_counts[largest_bucket] -= 1
+        total -= 1
 
+    selected: List[NewsItem] = []
+    for bucket in all_buckets:
+        take = keep_counts.get(bucket, 0)
+        if take > 0:
+            selected.extend(grouped[bucket][:take])
     return selected
 
 
@@ -368,6 +370,7 @@ def _render_html_within_budget(
     items: List[NewsItem],
     bucket_counts: Dict[str, int],
     notices: Optional[List[str]] = None,
+    health_alerts: Optional[List[str]] = None,
 ) -> str:
     """Guarantee HTML output stays strictly under 62 KB with balanced per-bucket representation."""
     for overview_limit in (220, 140, 90):
@@ -382,12 +385,15 @@ def _render_html_within_budget(
             overview_limit=overview_limit,
             truncated_notice=None,
             editorial_notices=notices,
+            health_alerts=health_alerts,
         )
         if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
             return candidate
 
     bucket_order: List[str] = STREAM_METADATA[stream_key]["bucket_order"]
-    low, high = 1, len(items)
+    active_buckets = max(1, len({it.category for it in items}))
+    min_floor = min(len(items), active_buckets)
+    low, high = min_floor, len(items)
     best_html = ""
     while low <= high:
         mid = (low + high) // 2
@@ -407,6 +413,7 @@ def _render_html_within_budget(
             overview_limit=140,
             truncated_notice=notice,
             editorial_notices=notices,
+            health_alerts=health_alerts,
         )
         if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
             best_html = candidate
@@ -422,12 +429,13 @@ def _render_html_within_budget(
         briefing_id=briefing_id,
         slot_title=slot_title,
         date_str=date_str,
-        items_to_render=select_round_robin_subset(items, bucket_order, 1),
+        items_to_render=select_round_robin_subset(items, bucket_order, min_floor),
         total_count=len(items),
         bucket_counts=bucket_counts,
         overview_limit=80,
         truncated_notice="See attached .md and .json files for full untruncated briefing.",
         editorial_notices=notices,
+        health_alerts=health_alerts,
     )
 
 
@@ -498,12 +506,8 @@ def _render_markdown(
             lines.append(f"#### {item.title}")
             lines.append("")
             if item.corroborating_sources:
-                src_names = [item.source] + [
-                    str(cs.get("source") or "")
-                    for cs in item.corroborating_sources
-                    if cs.get("source")
-                ]
-                lines.append(f"- **Sources:** {' + '.join(src_names)}")
+                src_line = format_cluster_source_line(item.source, item.corroborating_sources)
+                lines.append(f"- **Sources:** {src_line.removeprefix('Sources: ')}")
             else:
                 lines.append(f"- **Source:** {item.source} (Tier {item.tier})")
             lines.append(f"- **Verification Label:** {truth_label}")
@@ -569,6 +573,7 @@ def format_dual_streams(
     output_dir: Path,
     now: Optional[datetime] = None,
     notices: Optional[List[str]] = None,
+    health_alerts: Optional[List[str]] = None,
 ) -> Dict[str, StreamBundle]:
     """Partition admitted items into Dual Streams and write HTML, MD, and JSON files."""
     ref_now = now or datetime.now(timezone.utc)
@@ -611,6 +616,7 @@ def format_dual_streams(
             items=stream_items,
             bucket_counts=bucket_counts,
             notices=notices,
+            health_alerts=health_alerts,
         )
         md_content = _render_markdown(
             stream_key=stream_key,

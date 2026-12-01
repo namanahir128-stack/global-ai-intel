@@ -1,0 +1,186 @@
+"""Pre-delivery strict invariant verification for generated dual-stream briefings."""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Mapping, Optional
+
+from bs4 import BeautifulSoup
+
+from src.dedup import normalize_url
+from src.fetcher import is_sponsored_item, is_trivial_pr
+from src.formatter import StreamBundle
+from src.models import BUCKET_LABELS, NewsItem
+
+logger = logging.getLogger(__name__)
+
+MAX_INLINE_HTML_BYTES = 63_488  # Strictly < 62 KB (safe headroom below Gmail clipping)
+
+_RAW_MD_HEADING_RE = re.compile(r"(?:^|\s)#{1,6}\s+")
+_RAW_MD_BOLD_RE = re.compile(r"\*\*")
+_TEST_PR_TAG_RE = re.compile(r"\[test\]", re.I)
+_SPONSORED_BY_RE = re.compile(r"\bsponsored\s+by\b", re.I)
+
+
+class QualityGuardError(RuntimeError):
+    """Raised when generated HTML/MD/JSON output violates pre-delivery quality invariants."""
+
+    def __init__(self, failures: List[str]) -> None:
+        self.failures = list(failures)
+        summary = "; ".join(failures[:6])
+        if len(failures) > 6:
+            summary = f"{summary} (+{len(failures) - 6} more)"
+        super().__init__(f"Pre-delivery Quality Guard failed: {summary}")
+
+
+@dataclass
+class QualityReport:
+    passed: bool
+    streams_checked: List[str] = field(default_factory=list)
+    failures: List[str] = field(default_factory=list)
+
+
+def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
+    """Validate HTML size ceiling, non-empty bucket rendering, labels, and Markdown cleanliness."""
+    html_bytes = len(bundle.html_content.encode("utf-8"))
+    if html_bytes >= MAX_INLINE_HTML_BYTES:
+        failures.append(
+            f"[{bundle.stream_key}] Inline HTML size {html_bytes} bytes >= {MAX_INLINE_HTML_BYTES} byte limit"
+        )
+
+    soup = BeautifulSoup(bundle.html_content, "lxml")
+
+    # Verify every active bucket has at least 1 inline story card rendered
+    heading_texts = [h2.get_text(" ", strip=True) for h2 in soup.find_all("h2")]
+    for bucket, count in bundle.bucket_counts.items():
+        if count <= 0:
+            continue
+        expected_label = BUCKET_LABELS.get(bucket, bucket)
+        matched_heading = any(
+            h.startswith(expected_label) or expected_label in h for h in heading_texts
+        )
+        if not matched_heading:
+            failures.append(
+                f"[{bundle.stream_key}] Active bucket {bucket} ({count} items) missing from inline HTML"
+            )
+
+    # Check inline card overview <p> tags inside leaf card cells (ignoring container layout tables)
+    story_paragraphs = []
+    for td in soup.find_all("td"):
+        if td.find("h3") and not td.find("table"):
+            story_paragraphs.extend(td.find_all("p"))
+    if not story_paragraphs:
+        story_paragraphs = [
+            p for p in soup.find_all("p")
+            if "story" in (p.get("class") or []) or not p.find_parent("footer")
+        ]
+
+    for p_tag in story_paragraphs:
+        text = p_tag.get_text(" ", strip=True)
+        if _RAW_MD_HEADING_RE.search(text) or _RAW_MD_BOLD_RE.search(text):
+            failures.append(
+                f"[{bundle.stream_key}] Raw Markdown token leaked into HTML <p>: {text[:100]!r}"
+            )
+            break
+
+    # Verify ZERO 'UNCONFIRMED' in badge spans
+    for span in soup.find_all("span"):
+        span_text = span.get_text(" ", strip=True)
+        if "unconfirmed" in span_text.lower():
+            failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' HTML label: {span_text!r}")
+
+    # Verify headline titles inside <h3> contain no sponsored-by or [Test] leaks
+    for h3 in soup.find_all("h3"):
+        h3_text = h3.get_text(" ", strip=True)
+        if _SPONSORED_BY_RE.search(h3_text) or _TEST_PR_TAG_RE.search(h3_text):
+            failures.append(
+                f"[{bundle.stream_key}] Forbidden sponsored/[Test] headline leaked in HTML: {h3_text!r}"
+            )
+
+
+def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
+    """Validate Markdown labels, JSON labels, URL uniqueness, and item-level noise guards."""
+    for line in bundle.markdown_content.splitlines():
+        if line.startswith("- **Verification Label:**") and "unconfirmed" in line.lower():
+            failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' Markdown label: {line!r}")
+
+    try:
+        payload = json.loads(bundle.json_content)
+    except (ValueError, json.JSONDecodeError) as exc:
+        failures.append(f"[{bundle.stream_key}] Malformed JSON payload: {exc}")
+        return
+
+    items = payload.get("items") if isinstance(payload, dict) else None
+    if not isinstance(items, list):
+        failures.append(f"[{bundle.stream_key}] JSON payload missing items list")
+        return
+
+    seen_urls: Dict[str, str] = {}
+    for row in items:
+        if not isinstance(row, dict):
+            continue
+        title = str(row.get("title") or "")
+        author = str(row.get("author") or "")
+        source = str(row.get("source") or "")
+        label = str(row.get("verification_label") or "")
+        raw_url = str(row.get("url") or "")
+        meta = row.get("metadata") if isinstance(row.get("metadata"), dict) else {}
+        collector = str(meta.get("collector") or "")
+
+        if "unconfirmed" in label.lower():
+            failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' JSON label on {title!r}")
+
+        norm_u = normalize_url(raw_url)
+        if norm_u:
+            if norm_u in seen_urls:
+                failures.append(
+                    f"[{bundle.stream_key}] Duplicate canonical URL {norm_u!r} "
+                    f"({seen_urls[norm_u]!r} vs {title!r})"
+                )
+            else:
+                seen_urls[norm_u] = title
+
+        if is_sponsored_item(title, author):
+            failures.append(
+                f"[{bundle.stream_key}] Sponsored item leaked into stream: {title!r} (author={author!r})"
+            )
+
+        is_pr = collector == "github_prs" or source.startswith("GitHub Merged PR (")
+        if _TEST_PR_TAG_RE.search(title) or (is_pr and is_trivial_pr(title.split(": ", 1)[-1])):
+            failures.append(f"[{bundle.stream_key}] Trivial/[Test] PR leaked into stream: {title!r}")
+
+
+def validate_stream_bundle(bundle: StreamBundle) -> List[str]:
+    """Validate one non-empty StreamBundle and return list of invariant violation descriptions."""
+    if bundle.item_count <= 0:
+        return []
+    failures: List[str] = []
+    _check_html_structure(bundle, failures)
+    _check_markdown_and_json(bundle, failures)
+    return failures
+
+
+def validate_all_bundles(
+    bundles: Mapping[str, StreamBundle],
+    admitted_items: Optional[List[NewsItem]] = None,
+) -> QualityReport:
+    """Validate all non-empty stream bundles strictly before delivery; raise QualityGuardError on fail."""
+    del admitted_items  # Stream JSON/HTML bundles carry complete rendered stream state
+    all_failures: List[str] = []
+    checked: List[str] = []
+
+    for stream_key, bundle in bundles.items():
+        if bundle.item_count <= 0:
+            continue
+        checked.append(stream_key)
+        all_failures.extend(validate_stream_bundle(bundle))
+
+    if all_failures:
+        for err in all_failures:
+            logger.error("QualityGuard violation: %s", err)
+        raise QualityGuardError(all_failures)
+
+    return QualityReport(passed=True, streams_checked=checked, failures=[])

@@ -28,7 +28,15 @@ from src.dedup import (
 from src.deliver import DeliveryError, deliver_streams
 from src.fetcher import FetchTelemetry, fetch_all_sources
 from src.formatter import StreamBundle, format_dual_streams
+from src.health import (
+    format_health_footer_line,
+    load_source_health,
+    save_source_health,
+    update_source_health,
+    write_github_step_summary,
+)
 from src.models import BUCKET_LABELS, NewsItem
+from src.quality_guard import QualityGuardError, QualityReport, validate_all_bundles
 
 
 def load_env_file(env_path: Path) -> None:
@@ -87,6 +95,8 @@ def _print_telemetry(
     gate_telemetry: GateTelemetry,
     admitted: List[NewsItem],
     bundles: Dict[str, StreamBundle],
+    failing_sources: List[Dict[str, Any]] | None = None,
+    quality_report: QualityReport | None = None,
 ) -> None:
     """Print structured execution metrics and diagnostics."""
     print("=" * 72)
@@ -163,6 +173,20 @@ def _print_telemetry(
             f"Subject={bundle.subject}"
         )
 
+    if failing_sources:
+        print("Source Health Watch (>= 3 consecutive failures, non-optional):")
+        for rec in failing_sources:
+            print(
+                f"  - {rec.get('name')}: {rec.get('consecutive_failures')} consecutive fails "
+                f"({rec.get('last_error')})"
+            )
+
+    if quality_report is not None:
+        status_str = "PASSED" if quality_report.passed else "FAILED"
+        print(
+            f"Quality Guard: {status_str} (checked={','.join(quality_report.streams_checked) or 'none'})"
+        )
+
 
 async def run_pipeline(args: argparse.Namespace) -> int:
     """Execute end-to-end Global AI Intel pipeline."""
@@ -177,6 +201,10 @@ async def run_pipeline(args: argparse.Namespace) -> int:
     state_path = Path(args.state)
     if not state_path.is_absolute():
         state_path = REPO_ROOT / state_path
+
+    health_path = Path(args.health_state)
+    if not health_path.is_absolute():
+        health_path = REPO_ROOT / health_path
 
     output_dir = Path(args.output_dir)
     if not output_dir.is_absolute():
@@ -193,6 +221,15 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         github_token=github_token,
         enrich_full_text=not args.skip_enrich,
     )
+
+    health_state = load_source_health(health_path)
+    updated_health, failing_sources = update_source_health(
+        health_state,
+        telemetry.source_statuses,
+        now=now,
+    )
+    health_footer = format_health_footer_line(failing_sources)
+    health_alerts = [health_footer] if health_footer else None
 
     history_state = load_seen_history(state_path)
     active_entries, _ = prune_seen_history(
@@ -227,7 +264,38 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         output_dir=output_dir,
         now=now,
         notices=gate_telemetry.notices,
+        health_alerts=health_alerts,
     )
+
+    quality_report: QualityReport
+    try:
+        quality_report = validate_all_bundles(bundles, admitted)
+    except QualityGuardError as exc:
+        failed_report = QualityReport(passed=False, failures=exc.failures)
+        _print_telemetry(
+            slot=slot,
+            dry_run=args.dry_run,
+            telemetry=telemetry,
+            dedup_stats=dedup_stats,
+            gate_telemetry=gate_telemetry,
+            admitted=admitted,
+            bundles=bundles,
+            failing_sources=failing_sources,
+            quality_report=failed_report,
+        )
+        write_github_step_summary(
+            slot=slot,
+            dry_run=args.dry_run,
+            mode=gate_telemetry.mode,
+            fallback_active=gate_telemetry.fallback_active,
+            api_calls=gate_telemetry.api_calls,
+            admitted=admitted,
+            bundles=bundles,
+            quality_passed=False,
+            failing_sources=failing_sources,
+        )
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
 
     _print_telemetry(
         slot=slot,
@@ -237,6 +305,8 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         gate_telemetry=gate_telemetry,
         admitted=admitted,
         bundles=bundles,
+        failing_sources=failing_sources,
+        quality_report=quality_report,
     )
 
     try:
@@ -245,18 +315,31 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
+    write_github_step_summary(
+        slot=slot,
+        dry_run=args.dry_run,
+        mode=gate_telemetry.mode,
+        fallback_active=gate_telemetry.fallback_active,
+        api_calls=gate_telemetry.api_calls,
+        admitted=admitted,
+        bundles=bundles,
+        quality_passed=True,
+        failing_sources=failing_sources,
+    )
+
     if args.dry_run:
         print(
             f"[DRY RUN] Bypassed SMTP send ({len(report.dry_run_streams)} non-empty streams). "
-            f"State file preserved unchanged: {state_path}"
+            f"State files preserved unchanged: {state_path}, {health_path}"
         )
     else:
         save_seen_history(state_path, updated_state)
+        save_source_health(health_path, updated_health)
         print(
             f"Delivery complete: sent={report.sent_streams}, "
             f"skipped_empty={report.skipped_empty_streams}, "
             f"to={report.to_count}, bcc={report.bcc_count}. "
-            f"Updated state saved to {state_path}"
+            f"Updated state saved to {state_path} & {health_path}"
         )
 
     return 0
@@ -284,6 +367,11 @@ def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
         "--state",
         default="state/seen_history.json",
         help="Path to rolling 14-day deduplication JSON state.",
+    )
+    parser.add_argument(
+        "--health-state",
+        default="state/source_health.json",
+        help="Path to persistent per-source health tracking JSON state.",
     )
     parser.add_argument(
         "--output-dir",

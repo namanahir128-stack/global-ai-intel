@@ -30,19 +30,58 @@ var MONTH_NAMES = [
 ];
 
 /**
- * Install an idempotent hourly time-driven trigger for archiveDualStreams().
+ * Install idempotent time-driven triggers:
+ *   - archiveDualStreams(): every 15 minutes
+ *   - checkStaleUnarchivedEmails(): every 2 hours (emails [ALERT] if any email sits unarchived > 2h)
  */
 function setupArchiveTrigger() {
   var triggers = ScriptApp.getProjectTriggers();
   for (var i = 0; i < triggers.length; i++) {
-    if (triggers[i].getHandlerFunction() === "archiveDualStreams") {
+    var fn = triggers[i].getHandlerFunction();
+    if (fn === "archiveDualStreams" || fn === "checkStaleUnarchivedEmails") {
       ScriptApp.deleteTrigger(triggers[i]);
     }
   }
   ScriptApp.newTrigger("archiveDualStreams")
     .timeBased()
-    .everyHours(1)
+    .everyMinutes(15)
     .create();
+  ScriptApp.newTrigger("checkStaleUnarchivedEmails")
+    .timeBased()
+    .everyHours(2)
+    .create();
+}
+
+/**
+ * Health monitor preventing silent Drive archival rot:
+ * Emails an [ALERT] if any [Global AI Intel] email older than 2 hours still lacks GlobalIntel-Archived.
+ */
+function checkStaleUnarchivedEmails() {
+  var threads = GmailApp.search(GMAIL_QUERY, 0, 30);
+  if (!threads || threads.length === 0) {
+    return;
+  }
+
+  var twoHoursMs = 2 * 60 * 60 * 1000;
+  var nowMs = new Date().getTime();
+  var stale = [];
+
+  for (var i = 0; i < threads.length; i++) {
+    var thread = threads[i];
+    var lastDate = thread.getLastMessageDate();
+    if (lastDate && (nowMs - lastDate.getTime()) > twoHoursMs) {
+      stale.push(
+        thread.getFirstMessageSubject() + " (received " + lastDate.toISOString() + ")"
+      );
+    }
+  }
+
+  if (stale.length > 0) {
+    sendFailureAlert_(
+      stale,
+      "[ALERT] Global AI Intel Drive Archival Stale (>2h unarchived)"
+    );
+  }
 }
 
 /**
@@ -196,7 +235,7 @@ function getOrCreateLabel_(name) {
   return label ? label : GmailApp.createLabel(name);
 }
 
-function sendFailureAlert_(failures) {
+function sendFailureAlert_(failures, customSubject) {
   var props = PropertiesService.getScriptProperties();
   var recipient = (props.getProperty("ALERT_EMAIL") || "").trim();
   if (!recipient) {
@@ -206,12 +245,12 @@ function sendFailureAlert_(failures) {
     return;
   }
   var body =
-    "Global AI Intel Drive Archiver encountered errors:\n\n" +
+    "Global AI Intel Drive Archiver encountered an issue:\n\n" +
     failures.join("\n") +
-    "\n\nAffected Gmail threads were NOT labeled GlobalIntel-Archived and will retry next run.";
+    "\n\nAffected Gmail threads still lack GlobalIntel-Archived and require attention.";
   MailApp.sendEmail({
     to: recipient,
-    subject: "[ALERT] Global AI Intel Drive Archival Failed",
+    subject: customSubject || "[ALERT] Global AI Intel Drive Archival Failed",
     body: body
   });
 }

@@ -2,7 +2,8 @@
 
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+import re
+from typing import Any, Dict, List, Mapping, Optional, Sequence
 from urllib.parse import urlparse
 
 STREAM_NEWS_RESEARCH = "news_research"
@@ -111,6 +112,43 @@ def attach_corroborating_source(
         }
     )
     return True
+
+
+def format_cluster_source_line(
+    primary_source: str,
+    corroborating_sources: Sequence[Mapping[str, Any]],
+) -> str:
+    """Format multi-outlet Sources line without repeating shared feed prefixes (e.g. IndiaAI Updates)."""
+    if not corroborating_sources:
+        return primary_source
+
+    prefix_match = re.match(r"^(.+?)\s+\(([^)]+)\)$", primary_source.strip())
+    shared_feed_prefix = f"{prefix_match.group(1)} (" if prefix_match else ""
+
+    labels: List[str] = [primary_source.strip()]
+    seen_lower = {primary_source.strip().lower()}
+
+    for entry in corroborating_sources:
+        raw_src = str(entry.get("source") or "").strip()
+        if not raw_src:
+            continue
+        display_src = raw_src
+        if (
+            shared_feed_prefix
+            and raw_src.startswith(shared_feed_prefix)
+            and raw_src.endswith(")")
+        ):
+            inner = raw_src[len(shared_feed_prefix) : -1].strip()
+            if inner:
+                display_src = inner
+        key = display_src.lower()
+        if key not in seen_lower:
+            seen_lower.add(key)
+            labels.append(display_src)
+
+    if len(labels) <= 1:
+        return primary_source
+    return f"Sources: {' + '.join(labels)}"
 
 
 @dataclass
