@@ -1,0 +1,109 @@
+name: "Global AI Intel — Dual-Stream Pipeline"
+
+on:
+  schedule:
+    # Twice-daily IST runs: 02:13 UTC (~07:43 AM IST) & 13:13 UTC (~06:43 PM IST)
+    - cron: "13 2 * * *"
+    - cron: "13 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Collect, deduplicate, and format without sending emails or mutating state"
+        required: false
+        default: false
+        type: boolean
+      slot:
+        description: "Edition slot override"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - morning
+          - evening
+
+concurrency:
+  group: global-ai-intel-scheduled-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-intel:
+    name: "Collect, Deduplicate & Dispatch Dual-Stream Briefings"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: "Checkout Repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: "Set up Python 3.11"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: "Install Dependencies"
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: "Run Offline Unit Test Gate"
+        run: pytest tests/
+
+      - name: "Resolve Edition Slot (Asia/Kolkata)"
+        id: resolve_slot
+        run: |
+          SLOT="${{ inputs.slot }}"
+          if [ -z "$SLOT" ] || [ "$SLOT" = "auto" ]; then
+            IST_HOUR=$(TZ="Asia/Kolkata" date +%H)
+            if [ "$((10#$IST_HOUR))" -lt 12 ]; then
+              SLOT="morning"
+            else
+              SLOT="evening"
+            fi
+          fi
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+
+      - name: "Execute Global AI Intel Pipeline"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_RECIPIENT: ${{ secrets.GMAIL_RECIPIENT }}
+          BCC_RECIPIENTS: ${{ secrets.BCC_RECIPIENTS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APP_TIMEZONE: "Asia/Kolkata"
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python src/main.py --dry-run --slot "${{ steps.resolve_slot.outputs.slot }}"
+          else
+            python src/main.py --slot "${{ steps.resolve_slot.outputs.slot }}"
+          fi
+
+      - name: "Upload Generated Briefings Artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-ai-intel-briefings
+          path: output/
+          retention-days: 14
+
+      - name: "Persist Rolling 14-Day Deduplication State"
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add state/seen_history.json
+          if git diff --staged --quiet; then
+            echo "No deduplication state changes to commit."
+          else
+            git commit -m "chore(state): update rolling 14-day seen_history [skip ci]"
+            git pull --rebase origin main || true
+            git push
+          fi

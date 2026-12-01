@@ -1,0 +1,32 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+credentials/
+*.pem
+*.key
+*.p12
+*secret*
+*token*
+config.local.*
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Generated runtime artifacts
+output/
+*.log
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

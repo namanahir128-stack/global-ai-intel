@@ -1,0 +1,737 @@
+# Global AI Intel — V13 Curated Source Configuration ($0/month Free Tier)
+# Stream A (news_research): GLOBAL_LABS, INDIA_AI, SECURITY_POLICY, RESEARCH_PAPERS
+# Stream B (tools_workflows): TOOLS_WORKFLOWS
+
+settings:
+  lookback_hours: 48
+  retention_days: 14
+  request_timeout_seconds: 22
+  max_concurrency: 6
+  extract_full_text_limit: 10
+  bucket_caps:
+    GLOBAL_LABS: 26
+    INDIA_AI: 15
+    SECURITY_POLICY: 15
+    RESEARCH_PAPERS: 22
+    TOOLS_WORKFLOWS: 32
+  arxiv_per_category_cap: 2
+  arxiv_total_cap: 10
+  hf_papers_cap: 6
+  github_trending_cap: 6
+  github_prs_cap: 6
+  hacker_news_cap: 6
+  lobsters_cap: 6
+  reddit_cap: 5
+  openrouter_cap: 6
+
+filters:
+  ai_general_keywords:
+    - "ai"
+    - "artificial intelligence"
+    - "machine learning"
+    - "deep learning"
+    - "llm"
+    - "generative ai"
+    - "genai"
+    - "foundation model"
+    - "openai"
+    - "anthropic"
+    - "claude"
+    - "gemini"
+    - "deepmind"
+    - "mistral"
+    - "deepseek"
+    - "qwen"
+    - "xai"
+    - "grok"
+    - "llama"
+    - "nvidia"
+    - "gpu"
+    - "agent"
+    - "agentic"
+    - "neural"
+    - "transformer"
+    - "inference"
+    - "robotics"
+    - "semiconductor"
+    - "model"
+  india_ai_keywords:
+    - "ai"
+    - "artificial intelligence"
+    - "machine learning"
+    - "deep learning"
+    - "deep-tech"
+    - "deeptech"
+    - "llm"
+    - "generative ai"
+    - "genai"
+    - "foundation model"
+    - "indiaai"
+    - "india ai"
+    - "bhashini"
+    - "krutrim"
+    - "sarvam"
+    - "gpu"
+    - "data center"
+    - "datacentre"
+    - "semiconductor"
+    - "chip"
+    - "robotics"
+    - "autonomous"
+    - "agentic"
+    - "neural"
+    - "openai"
+    - "anthropic"
+    - "nvidia"
+    - "gemini"
+    - "compute"
+    - "quantum"
+  security_policy_keywords:
+    - "ai"
+    - "llm"
+    - "prompt injection"
+    - "model"
+    - "deepfake"
+    - "policy"
+    - "regulation"
+    - "governance"
+    - "executive order"
+    - "nist"
+    - "eu ai act"
+    - "safety"
+    - "alignment"
+    - "cybersecurity"
+    - "vulnerability"
+    - "cve-"
+    - "zero-day"
+    - "ransomware"
+    - "breach"
+    - "agentic"
+  tools_ai_keywords:
+    - "ai"
+    - "llm"
+    - "agent"
+    - "agents"
+    - "agentic"
+    - "mcp"
+    - "model context protocol"
+    - "rag"
+    - "inference"
+    - "coding"
+    - "developer"
+    - "devtool"
+    - "sdk"
+    - "cli"
+    - "workflow"
+    - "automation"
+    - "copilot"
+    - "claude"
+    - "gpt"
+    - "gemini"
+    - "llama"
+    - "qwen"
+    - "deepseek"
+    - "mistral"
+    - "transformer"
+    - "fine-tun"
+    - "benchmark"
+    - "eval"
+    - "open source"
+    - "open-source"
+    - "python"
+    - "typescript"
+    - "rust"
+    - "cuda"
+    - "gpu"
+    - "vllm"
+    - "ollama"
+    - "embedding"
+    - "vector"
+    - "prompt"
+  trivial_patch_keywords:
+    - "typo"
+    - "typos"
+    - "spelling"
+    - "whitespace"
+    - "formatting"
+    - "lint"
+    - "error code"
+    - "error message"
+    - "docstring"
+    - "comment only"
+    - "bump version"
+    - "changelog"
+    - "chore(deps)"
+
+streams:
+  news_research:
+    display_name: "News & Research"
+    subject_tag: "Global AI Intel — News & Research"
+    id_prefix: "GAI-NEWS"
+    accent_color: "#1D4ED8"
+    buckets:
+      - GLOBAL_LABS
+      - INDIA_AI
+      - SECURITY_POLICY
+      - RESEARCH_PAPERS
+  tools_workflows:
+    display_name: "Tools & Workflows"
+    subject_tag: "Global AI Intel — Tools & Workflows"
+    id_prefix: "GAI-TOOLS"
+    accent_color: "#0F766E"
+    buckets:
+      - TOOLS_WORKFLOWS
+
+rss_feeds:
+  # ---------------------------------------------------------------------------
+  # Stream A — GLOBAL_LABS: Official Frontier Labs (Tier 1)
+  # ---------------------------------------------------------------------------
+  - name: "OpenAI News"
+    url: "https://openai.com/news/rss.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Google DeepMind Blog"
+    url: "https://deepmind.google/blog/rss.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Google AI Blog"
+    url: "https://blog.google/innovation-and-ai/technology/ai/rss/"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Google Research Blog"
+    url: "https://research.google/blog/rss/"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 8
+    require_ai_filter: false
+
+  - name: "NVIDIA Blog"
+    url: "https://blogs.nvidia.com/feed/"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "NVIDIA Newsroom"
+    url: "https://nvidianews.nvidia.com/releases.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 6
+    require_ai_filter: true
+
+  - name: "Meta Engineering ML"
+    url: "https://engineering.fb.com/category/ml-applications/feed/"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  # Verified active Olshansk RSS mirrors (paused feed_xainews & feed_the_batch excluded)
+  - name: "Anthropic News"
+    url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Claude Blog"
+    url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Mistral AI News"
+    url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Ollama Blog"
+    url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_ollama.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  # ---------------------------------------------------------------------------
+  # Stream A — GLOBAL_LABS: Free X/Twitter AI Leaders & Real-Time Breaking Radar
+  # ---------------------------------------------------------------------------
+  - name: "AINews by smol.ai"
+    url: "https://news.smol.ai/rss.xml"
+    category: "GLOBAL_LABS"
+    tier: 1
+    limit: 4
+    require_ai_filter: false
+
+  - name: "Techmeme"
+    url: "https://www.techmeme.com/feed.xml"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 12
+    require_ai_filter: true
+
+  - name: "Frontier Labs Radar (Google News)"
+    url: "https://news.google.com/rss/search?q=(Anthropic+OR+Mistral+OR+xAI+OR+DeepSeek+OR+Qwen+AI)+when:2d&hl=en-US&gl=US&ceid=US:en"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 8
+    require_ai_filter: false
+
+  - name: "AI Leaders Radar (Google News)"
+    url: "https://news.google.com/rss/search?q=(%22Sam+Altman%22+OR+%22Andrej+Karpathy%22+OR+%22Dario+Amodei%22+OR+%22Demis+Hassabis%22+OR+%22Elon+Musk%22+OR+%22Jensen+Huang%22)+AI+when:2d&hl=en-US&gl=US&ceid=US:en"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 8
+    require_ai_filter: false
+
+  # ---------------------------------------------------------------------------
+  # Stream A — GLOBAL_LABS: AI-Only Tier-1 Tech Media
+  # ---------------------------------------------------------------------------
+  - name: "TechCrunch AI"
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 8
+    require_ai_filter: false
+
+  - name: "The Verge AI"
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Ars Technica AI"
+    url: "https://arstechnica.com/ai/feed/"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Wired AI"
+    url: "https://www.wired.com/feed/tag/ai/latest/rss"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 8
+    require_ai_filter: false
+
+  - name: "MIT Technology Review AI"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 8
+    require_ai_filter: false
+
+  # ---------------------------------------------------------------------------
+  # Stream A — GLOBAL_LABS: Curated AI Newsletters (Gate 3 routes tool-only issues)
+  # ---------------------------------------------------------------------------
+  - name: "Import AI"
+    url: "https://jack-clark.net/feed/"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 4
+    require_ai_filter: false
+
+  # Note: Direct https://www.deeplearning.ai/the-batch/feed/ probed HTTP 404; using live Google News site feed cleanly.
+  - name: "The Batch (DeepLearning.AI)"
+    url: "https://news.google.com/rss/search?q=site:deeplearning.ai/the-batch+when:2d&hl=en-US&gl=US&ceid=US:en"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 4
+    require_ai_filter: false
+
+  - name: "TLDR AI"
+    url: "https://tldr.tech/api/rss/ai"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 6
+    require_ai_filter: false
+
+  - name: "AlphaSignal"
+    url: "https://alphasignal.ai/feed.xml"
+    category: "GLOBAL_LABS"
+    tier: 2
+    limit: 6
+    require_ai_filter: false
+
+  # ---------------------------------------------------------------------------
+  # Stream A — INDIA_AI (IndiaAI Tier 1 + Filtered Indian Deep-Tech Media)
+  # ---------------------------------------------------------------------------
+  - name: "IndiaAI Updates"
+    url: "https://news.google.com/rss/search?q=(IndiaAI+OR+%22India+AI+Mission%22+OR+%22AI+startup+India%22)+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+    category: "INDIA_AI"
+    tier: 1
+    limit: 10
+    require_ai_filter: true
+
+  - name: "Inc42"
+    url: "https://inc42.com/feed/"
+    category: "INDIA_AI"
+    tier: 2
+    limit: 12
+    require_ai_filter: true
+
+  - name: "Entrackr"
+    url: "https://entrackr.com/rss"
+    category: "INDIA_AI"
+    tier: 2
+    limit: 12
+    require_ai_filter: true
+
+  - name: "Medianama"
+    url: "https://www.medianama.com/feed/"
+    category: "INDIA_AI"
+    tier: 2
+    limit: 10
+    require_ai_filter: true
+
+  - name: "YourStory"
+    url: "https://yourstory.com/feed"
+    category: "INDIA_AI"
+    tier: 2
+    limit: 12
+    require_ai_filter: true
+
+  # ---------------------------------------------------------------------------
+  # Stream A — SECURITY_POLICY (Filtered to Security & AI Policy)
+  # ---------------------------------------------------------------------------
+  - name: "BleepingComputer"
+    url: "https://www.bleepingcomputer.com/feed/"
+    category: "SECURITY_POLICY"
+    tier: 2
+    limit: 8
+    require_ai_filter: true
+
+  - name: "CyberScoop"
+    url: "https://www.cyberscoop.com/feed/"
+    category: "SECURITY_POLICY"
+    tier: 2
+    limit: 8
+    require_ai_filter: true
+
+  - name: "The Hacker News"
+    url: "https://feeds.feedburner.com/TheHackersNews"
+    category: "SECURITY_POLICY"
+    tier: 2
+    limit: 8
+    require_ai_filter: true
+
+  - name: "Krebs on Security"
+    url: "https://krebsonsecurity.com/feed/"
+    category: "SECURITY_POLICY"
+    tier: 2
+    limit: 6
+    require_ai_filter: true
+
+  - name: "Dark Reading"
+    url: "https://www.darkreading.com/rss.xml"
+    category: "SECURITY_POLICY"
+    tier: 2
+    limit: 6
+    require_ai_filter: true
+
+  - name: "Schneier on Security"
+    url: "https://www.schneier.com/feed/atom/"
+    category: "SECURITY_POLICY"
+    tier: 2
+    limit: 6
+    require_ai_filter: true
+
+  - name: "AI Security & Policy Advisories"
+    url: "https://news.google.com/rss/search?q=(%22AI+security%22+OR+%22AI+policy%22+OR+%22prompt+injection%22+OR+%22frontier+AI+safety%22)+when:2d&hl=en-US&gl=US&ceid=US:en"
+    category: "SECURITY_POLICY"
+    tier: 2
+    limit: 10
+    require_ai_filter: false
+
+  # ---------------------------------------------------------------------------
+  # Stream A — RESEARCH_PAPERS (7 arXiv Categories + Elite Deep Research Blogs)
+  # ---------------------------------------------------------------------------
+  - name: "arXiv cs.AI"
+    url: "https://rss.arxiv.org/rss/cs.AI"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 5
+    require_ai_filter: false
+
+  - name: "arXiv cs.CL"
+    url: "https://rss.arxiv.org/rss/cs.CL"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 5
+    require_ai_filter: false
+
+  - name: "arXiv cs.LG"
+    url: "https://rss.arxiv.org/rss/cs.LG"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 5
+    require_ai_filter: false
+
+  - name: "arXiv cs.CR"
+    url: "https://rss.arxiv.org/rss/cs.CR"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 5
+    require_ai_filter: false
+
+  - name: "arXiv cs.CV"
+    url: "https://rss.arxiv.org/rss/cs.CV"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 5
+    require_ai_filter: false
+
+  - name: "arXiv cs.RO"
+    url: "https://rss.arxiv.org/rss/cs.RO"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 5
+    require_ai_filter: false
+
+  - name: "arXiv cs.SE"
+    url: "https://rss.arxiv.org/rss/cs.SE"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 5
+    require_ai_filter: false
+
+  - name: "Ahead of AI (Sebastian Raschka)"
+    url: "https://magazine.sebastianraschka.com/feed"
+    category: "RESEARCH_PAPERS"
+    tier: 1
+    limit: 4
+    require_ai_filter: false
+
+  - name: "Lil'Log (Lilian Weng)"
+    url: "https://lilianweng.github.io/index.xml"
+    category: "RESEARCH_PAPERS"
+    tier: 1
+    limit: 4
+    require_ai_filter: false
+
+  - name: "BAIR Blog"
+    url: "https://bair.berkeley.edu/blog/feed.xml"
+    category: "RESEARCH_PAPERS"
+    tier: 1
+    limit: 4
+    require_ai_filter: false
+
+  - name: "Microsoft Research"
+    url: "https://www.microsoft.com/en-us/research/feed/"
+    category: "RESEARCH_PAPERS"
+    tier: 2
+    limit: 6
+    require_ai_filter: true
+
+  - name: "One Useful Thing (Ethan Mollick)"
+    url: "https://www.oneusefulthing.org/feed"
+    category: "RESEARCH_PAPERS"
+    tier: 1
+    limit: 4
+    require_ai_filter: false
+
+  # ---------------------------------------------------------------------------
+  # Stream B — TOOLS_WORKFLOWS (Elite Practitioners & Curated AI Product Feeds)
+  # ---------------------------------------------------------------------------
+  - name: "Simon Willison"
+    url: "https://simonwillison.net/atom/everything/"
+    category: "TOOLS_WORKFLOWS"
+    tier: 1
+    limit: 8
+    require_ai_filter: false
+
+  - name: "Phil Schmid"
+    url: "https://www.philschmid.de/rss"
+    category: "TOOLS_WORKFLOWS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Hamel Husain"
+    url: "https://hamel.dev/index.xml"
+    category: "TOOLS_WORKFLOWS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Eugene Yan"
+    url: "https://eugeneyan.com/rss/"
+    category: "TOOLS_WORKFLOWS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Chip Huyen"
+    url: "https://huyenchip.com/feed.xml"
+    category: "TOOLS_WORKFLOWS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Interconnects.ai"
+    url: "https://www.interconnects.ai/feed"
+    category: "TOOLS_WORKFLOWS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Latent Space"
+    url: "https://www.latent.space/feed"
+    category: "TOOLS_WORKFLOWS"
+    tier: 1
+    limit: 6
+    require_ai_filter: false
+
+  - name: "Product Hunt"
+    url: "https://www.producthunt.com/feed"
+    category: "TOOLS_WORKFLOWS"
+    tier: 2
+    limit: 16
+    require_ai_filter: true
+
+# -----------------------------------------------------------------------------
+# API & Specialized Collectors
+# -----------------------------------------------------------------------------
+huggingface_daily_papers:
+  enabled: true
+  url: "https://huggingface.co/api/daily_papers"
+  category: "RESEARCH_PAPERS"
+  tier: 1
+  limit: 10
+
+youtube_channels:
+  enabled: true
+  category: "RESEARCH_PAPERS"
+  max_per_channel: 3
+  channels:
+    - name: "Andrej Karpathy"
+      channel_id: "UCXUPKJO5MZQN11PqgIvyuvQ"
+      tier: 1
+    - name: "AI Explained"
+      channel_id: "UCNJ1Ymd5yFuUPtn21xtRbbw"
+      tier: 2
+    - name: "Yannic Kilcher"
+      channel_id: "UCZHmQk67mSJgfCCTn7xBfew"
+      tier: 1
+    - name: "Two Minute Papers"
+      channel_id: "UCbfYPyITQ-7l4upoX8nvctg"
+      tier: 2
+
+github_trending:
+  enabled: true
+  category: "TOOLS_WORKFLOWS"
+  tier: 2
+  languages:
+    - ""
+    - "python"
+    - "typescript"
+    - "rust"
+  since: "daily"
+  require_ai_filter: true
+
+tracked_github_repos:
+  enabled: true
+  category: "TOOLS_WORKFLOWS"
+  tier: 1
+  repos:
+    - "pytorch/pytorch"
+    - "langchain-ai/langchain"
+    - "vllm-project/vllm"
+    - "ollama/ollama"
+    - "run-llama/llama_index"
+    - "fastapi/fastapi"
+    - "huggingface/transformers"
+    - "anthropics/anthropic-sdk-python"
+    - "openai/openai-python"
+    - "ggml-org/llama.cpp"
+    - "sgl-project/sglang"
+    - "pydantic/pydantic-ai"
+    - "modelcontextprotocol/servers"
+    - "langgenius/dify"
+    - "open-webui/open-webui"
+    - "cline/cline"
+    - "anomalyco/opencode"
+    - "microsoft/autogen"
+    - "crewAIInc/crewAI"
+    - "browser-use/browser-use"
+    - "All-Hands-AI/OpenHands"
+    - "mistralai/mistral-inference"
+
+github_merged_prs:
+  enabled: true
+  category: "TOOLS_WORKFLOWS"
+  tier: 2
+  max_per_repo: 5
+  repos:
+    - "vllm-project/vllm"
+    - "ggml-org/llama.cpp"
+
+hacker_news:
+  enabled: true
+  category: "TOOLS_WORKFLOWS"
+  tier: 2
+  queries:
+    - tag: "show_hn"
+      min_points: 15
+      hits_per_page: 20
+      require_ai_filter: true
+    - tag: "story"
+      min_points: 75
+      hits_per_page: 25
+      require_ai_filter: true
+
+lobsters:
+  enabled: true
+  category: "TOOLS_WORKFLOWS"
+  tier: 2
+  min_score: 3
+  feeds:
+    - name: "Lobsters AI"
+      url: "https://lobste.rs/t/ai.json"
+      require_ai_filter: false
+    - name: "Lobsters ML"
+      url: "https://lobste.rs/t/ml.json"
+      require_ai_filter: false
+    - name: "Lobsters Hottest"
+      url: "https://lobste.rs/hottest.json"
+      require_ai_filter: true
+
+reddit:
+  enabled: true
+  optional_best_effort: true
+  category: "TOOLS_WORKFLOWS"
+  tier: 2
+  min_score: 10
+  limit_per_sub: 12
+  subreddits:
+    - "MachineLearning"
+    - "LocalLLaMA"
+    - "ArtificialIntelligence"
+    - "OpenAI"
+    - "ClaudeAI"
+
+openrouter_models:
+  enabled: true
+  url: "https://openrouter.ai/api/v1/models"
+  category: "TOOLS_WORKFLOWS"
+  tier: 1
+  limit: 8
