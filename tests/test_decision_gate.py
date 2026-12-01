@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 import httpx
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -17,6 +18,8 @@ if str(REPO_ROOT) not in sys.path:
 
 from src.decision_gate import (
     DECISIONS_MODEL,
+    DEFAULT_429_DELAYS,
+    DEFAULT_PACING_SECONDS,
     GeminiDecisionClient,
     assign_verification_label,
     format_item_context,
@@ -509,3 +512,49 @@ def test_gate4_history_drop_and_editorial_truth_labels(tmp_path: Path) -> None:
     assert "UNCONFIRMED" not in news_b.html_content.upper()
     assert "UNCONFIRMED" not in news_b.markdown_content.upper()
     assert "UNCONFIRMED" not in news_b.json_content.upper()
+
+
+def test_live_pacing_and_429_backoff_cross_minute_window(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert DEFAULT_PACING_SECONDS == 15.0
+    assert DEFAULT_429_DELAYS == (20.0, 45.0, 65.0)
+
+    recorded_sleeps: List[float] = []
+
+    async def fake_sleep(secs: float) -> None:
+        recorded_sleeps.append(secs)
+
+    monkeypatch.setattr(asyncio, "sleep", fake_sleep)
+
+    attempts = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        if attempts <= 3:
+            return httpx.Response(429, json={"error": {"message": "Quota"}})
+        body = json.loads(request.content.decode("utf-8"))
+        answers = {qid: {"confidence": 0.91, "noul": 0.91, "type": "noul"} for qid in body["questions"]}
+        return httpx.Response(200, json={"model": DECISIONS_MODEL, "answers": answers})
+
+    async def _run():
+        transport = httpx.MockTransport(handler)
+        async with httpx.AsyncClient(transport=transport) as http_client:
+            client = GeminiDecisionClient(
+                api_key="dummy-key",
+                http_client=http_client,
+                max_retries=3,
+                pacing_seconds=DEFAULT_PACING_SECONDS,
+                retry_delays_429=DEFAULT_429_DELAYS,
+            )
+            return await client.evaluate_batch(
+                "Title: Test item",
+                [
+                    {"id": "q0", "type": "noul", "instructions": "Admit?"},
+                    {"id": "q1", "type": "noul", "instructions": "Fresh?"},
+                ],
+            )
+
+    res = asyncio.run(_run())
+    assert attempts == 4
+    assert res["q0"]["noul"] == 0.91
+    assert recorded_sleeps == [20.0, 45.0, 65.0]

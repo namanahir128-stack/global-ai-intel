@@ -41,6 +41,13 @@ GH_REPO_RE = re.compile(r"^/([^/]+/[^/]+)/?$", re.I)
 HF_PAPER_RE = re.compile(r"^/papers/([0-9]{4}\.[0-9]{4,5})(?:v\d+)?$", re.I)
 NON_ALNUM_RE = re.compile(r"[^a-z0-9\s]+")
 
+CLUSTER_STOPWORDS = {
+    "the", "a", "an", "to", "for", "of", "in", "on", "with", "and", "or",
+    "is", "are", "was", "were", "by", "from", "as", "at", "s", "its", "this",
+    "that", "via", "after", "into", "over", "under", "usd", "rs", "inr",
+    "news", "report", "update",
+}
+
 
 @dataclass
 class DedupStats:
@@ -127,12 +134,65 @@ def extract_canonical_id(url: Optional[str], source_id: str = "") -> str:
 
 
 def normalize_title(title: str) -> str:
-    """Normalize title into lowercase alphanumeric space-separated tokens."""
+    """Normalize title text, company aliases, and monetary units into clean tokens."""
     if not title:
         return ""
     lowered = title.lower()
+    # Strip Google News style trailing publisher suffix ' - Outlet Name' when matching
+    lowered = re.sub(r"\s+-\s+[a-z0-9 .]+\.[a-z]{2,4}$", "", lowered)
     cleaned = NON_ALNUM_RE.sub(" ", lowered)
+    # Normalize common AI company compound forms & monetary shorthands (27m / 27 mn -> 27 million)
+    cleaned = re.sub(r"\bsoketai\b", "soket ai", cleaned)
+    cleaned = re.sub(r"\bindiaai\b", "india ai", cleaned)
+    cleaned = re.sub(r"\bsarvamai\b", "sarvam ai", cleaned)
+    cleaned = re.sub(r"\b(\d+(?:\.\d+)?)\s*(?:mn|m)\b", r"\1 million", cleaned)
+    cleaned = re.sub(r"\b(\d+(?:\.\d+)?)\s*(?:bn|b)\b", r"\1 billion", cleaned)
     return " ".join(cleaned.split())
+
+
+def get_content_tokens(title: str) -> Set[str]:
+    """Return meaningful non-stopword content tokens from normalized title."""
+    # Strip trailing Google News style publisher suffixes like ' - Business Standard' or ' - BW Disrupt'
+    clean_raw = re.sub(r"\s+-\s+[A-Za-z0-9.& ]{2,35}$", "", title or "").strip()
+    norm = normalize_title(clean_raw or title)
+    if not norm:
+        return set()
+    return {
+        tok
+        for tok in norm.split()
+        if tok not in CLUSTER_STOPWORDS and (len(tok) > 1 or tok.isdigit())
+    }
+
+
+def is_intra_run_cluster_match(item_a: NewsItem, item_b: NewsItem, threshold: float = 0.80) -> bool:
+    """Detect deterministic intra-run duplicates via shingle match or >=0.48 entity-token overlap."""
+    if are_titles_similar(item_a.title, item_b.title, threshold=threshold):
+        return True
+
+    # Guard release/model collectors against collapsing distinct versions of the same repo
+    coll_a = str(item_a.metadata.get("collector", ""))
+    coll_b = str(item_b.metadata.get("collector", ""))
+    if (
+        coll_a in {"github_releases", "github_releases_atom", "github_prs", "openrouter"}
+        or coll_b in {"github_releases", "github_releases_atom", "github_prs", "openrouter"}
+        or item_a.source.startswith(("GitHub Release (", "GitHub Merged PR ("))
+        or item_b.source.startswith(("GitHub Release (", "GitHub Merged PR ("))
+        or item_a.source == "OpenRouter Models"
+        or item_b.source == "OpenRouter Models"
+    ):
+        return False
+
+    # Require items to fall inside the same 48h window
+    if abs((item_a.published_at - item_b.published_at).total_seconds()) > 48 * 3600:
+        return False
+
+    toks_a = get_content_tokens(item_a.title)
+    toks_b = get_content_tokens(item_b.title)
+    shared = toks_a & toks_b
+    if len(shared) < 3 or not toks_a or not toks_b:
+        return False
+
+    return (len(shared) / len(toks_a | toks_b)) >= 0.48
 
 
 def get_shingles(title: str, k: int = 2) -> Set[str]:
@@ -348,7 +408,7 @@ def deduplicate_items(
                     break
         if matched_winner is None:
             for prev_item, _, _ in accepted_records:
-                if are_titles_similar(item.title, prev_item.title, threshold=similarity_threshold):
+                if is_intra_run_cluster_match(item, prev_item, threshold=similarity_threshold):
                     matched_winner = prev_item
                     break
 

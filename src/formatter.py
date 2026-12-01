@@ -21,7 +21,7 @@ from src.models import (
     STREAM_TOOLS_WORKFLOWS,
     NewsItem,
 )
-from src.security import truncate_on_word_boundary
+from src.security import strip_markdown_formatting, truncate_on_word_boundary
 
 MAX_HTML_BYTES = 61_500  # Strict safety headroom below 62 KB (63,488 bytes) and Gmail clip limit
 
@@ -169,11 +169,22 @@ def _render_html_shell(
             safe_time = html.escape(_format_ist_timestamp(item.published_at))
             label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
             safe_label = html.escape(label_text)
-            overview_text = truncate_on_word_boundary(
-                item.short_overview or item.full_content, overview_limit
-            )
+            overview_clean = strip_markdown_formatting(item.short_overview or item.full_content)
+            overview_text = truncate_on_word_boundary(overview_clean, overview_limit)
             safe_overview = html.escape(overview_text)
             href_source = _safe_href(item.url)
+
+            if len(item.url) > 140:
+                headline_html = (
+                    f'<h3 style="margin:0 0 6px 0;font-size:18px;line-height:1.35;'
+                    f'font-weight:700;color:#111111;text-align:left;">{safe_title}</h3>'
+                )
+            else:
+                headline_html = (
+                    f'<h3 style="margin:0 0 6px 0;font-size:18px;line-height:1.35;'
+                    f'font-weight:700;color:#111111;text-align:left;">'
+                    f'<a href="{href_source}" style="color:#111111;text-decoration:none;">{safe_title}</a></h3>'
+                )
 
             links_parts = [
                 f'<a href="{href_source}" style="color:{accent};text-decoration:underline;font-weight:600;">Read Source</a>'
@@ -197,8 +208,7 @@ def _render_html_shell(
                 f'<tr><td style="padding:14px 0;{border_style}text-align:left;vertical-align:top;">'
                 f'<div style="font-size:12px;line-height:1.4;color:#52525B;margin:0 0 6px 0;text-align:left;">'
                 f'{safe_source} &bull; {safe_time} {badge_html}</div>'
-                f'<h3 style="margin:0 0 6px 0;font-size:18px;line-height:1.35;font-weight:700;color:#111111;text-align:left;">'
-                f'<a href="{href_source}" style="color:#111111;text-decoration:none;">{safe_title}</a></h3>'
+                f'{headline_html}'
                 f'<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55;color:#18181B;text-align:left;">{safe_overview}</p>'
                 f'<div style="margin:0;font-size:14px;line-height:1.4;text-align:left;">{links_row}</div>'
                 f'</td></tr>'
@@ -314,6 +324,41 @@ Global AI Intel &bull; Zero-LLM Factual Edition &bull; Ref: {safe_id}
 """
 
 
+def select_round_robin_subset(
+    items: List[NewsItem],
+    bucket_order: List[str],
+    target_count: int,
+) -> List[NewsItem]:
+    """Select target_count items fairly round-robin across every active bucket."""
+    if target_count >= len(items):
+        return list(items)
+    if target_count <= 0:
+        return []
+
+    grouped: Dict[str, List[NewsItem]] = {b: [] for b in bucket_order}
+    for it in items:
+        grouped.setdefault(it.category, []).append(it)
+
+    all_buckets = list(bucket_order) + [b for b in grouped if b not in bucket_order]
+    selected: List[NewsItem] = []
+    round_idx = 0
+
+    while len(selected) < target_count:
+        added_any = False
+        for bucket in all_buckets:
+            grp = grouped.get(bucket) or []
+            if round_idx < len(grp):
+                selected.append(grp[round_idx])
+                added_any = True
+                if len(selected) >= target_count:
+                    break
+        if not added_any:
+            break
+        round_idx += 1
+
+    return selected
+
+
 def _render_html_within_budget(
     *,
     stream_key: str,
@@ -324,7 +369,7 @@ def _render_html_within_budget(
     bucket_counts: Dict[str, int],
     notices: Optional[List[str]] = None,
 ) -> str:
-    """Guarantee HTML output stays strictly under 62 KB by gracefully adjusting inline density."""
+    """Guarantee HTML output stays strictly under 62 KB with balanced per-bucket representation."""
     for overview_limit in (220, 140, 90):
         candidate = _render_html_shell(
             stream_key=stream_key,
@@ -341,14 +386,15 @@ def _render_html_within_budget(
         if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
             return candidate
 
+    bucket_order: List[str] = STREAM_METADATA[stream_key]["bucket_order"]
     low, high = 1, len(items)
     best_html = ""
     while low <= high:
         mid = (low + high) // 2
-        subset = items[:mid]
+        subset = select_round_robin_subset(items, bucket_order, mid)
         notice = (
-            f"Showing {mid} of {len(items)} updates inline to remain safely below the 62 KB email budget. "
-            "All untruncated updates are attached in the .md and .json files."
+            f"Showing {mid} of {len(items)} updates inline (balanced across all active sections) "
+            "to remain safely below the 62 KB email budget. All untruncated updates are attached in the .md and .json files."
         )
         candidate = _render_html_shell(
             stream_key=stream_key,
@@ -376,7 +422,7 @@ def _render_html_within_budget(
         briefing_id=briefing_id,
         slot_title=slot_title,
         date_str=date_str,
-        items_to_render=items[:1],
+        items_to_render=select_round_robin_subset(items, bucket_order, 1),
         total_count=len(items),
         bucket_counts=bucket_counts,
         overview_limit=80,

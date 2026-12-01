@@ -34,8 +34,8 @@ DECISIONS_API_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 DECISIONS_MODEL = "gemini-decision-1"
 MAX_QUESTIONS_PER_BATCH = 250
 MIN_QUESTIONS_PER_BATCH = 2
-DEFAULT_PACING_SECONDS = 3.0
-DEFAULT_429_DELAYS = (10.0, 20.0)
+DEFAULT_PACING_SECONDS = 15.0
+DEFAULT_429_DELAYS = (20.0, 45.0, 65.0)
 
 VALID_BUCKETS = (
     BUCKET_GLOBAL_LABS,
@@ -321,7 +321,7 @@ def _parse_retry_after(header_value: Optional[str]) -> Optional[float]:
     raw = str(header_value).strip()
     try:
         secs = float(raw)
-        return max(0.0, min(60.0, secs))
+        return max(0.0, min(90.0, secs))
     except ValueError:
         return None
 
@@ -336,7 +336,7 @@ class GeminiDecisionClient:
         endpoint_url: str = DECISIONS_API_URL,
         model: str = DECISIONS_MODEL,
         timeout_seconds: float = 30.0,
-        max_retries: int = 2,
+        max_retries: int = 3,
         pacing_seconds: float = DEFAULT_PACING_SECONDS,
         retry_delays_429: Sequence[float] = DEFAULT_429_DELAYS,
         http_client: Optional[httpx.AsyncClient] = None,

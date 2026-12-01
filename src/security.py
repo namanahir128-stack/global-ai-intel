@@ -430,14 +430,33 @@ def truncate_on_word_boundary(text: str, max_chars: int) -> str:
     return f"{candidate}..."
 
 
+_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+_MD_HEADING_RE = re.compile(r"(?:^|\s)#{1,6}\s+")
+_MD_STYLE_RE = re.compile(r"(\*\*|__|\*|~~|`+)")
+
+
+def strip_markdown_formatting(text: str) -> str:
+    """Remove Markdown tokens (#, **, `, links, blockquotes) cleanly into plain prose."""
+    if not text:
+        return ""
+    cleaned = _MD_LINK_RE.sub(r"\1", text)
+    cleaned = re.sub(r"(?m)^\s*#{1,6}\s+", "", cleaned)
+    cleaned = _MD_HEADING_RE.sub(" ", cleaned)
+    cleaned = re.sub(r"(?m)^\s*[>*+-]\s+", "", cleaned)
+    cleaned = _MD_STYLE_RE.sub("", cleaned)
+    return " ".join(cleaned.split()).strip()
+
+
 def extract_clean_overview(full_content: str, fallback: str = "", max_chars: int = 240) -> str:
-    """Create a concise factual 1-2 sentence overview with zero mid-word truncation."""
+    """Create a concise Markdown-free factual overview with zero mid-word truncation."""
     source_text = sanitize_untrusted_text(full_content or fallback or "")
     if not source_text:
         return ""
 
-    flat = " ".join(source_text.split())
-    # Try taking first 2 complete sentences if they fit nicely
+    flat = strip_markdown_formatting(source_text)
+    if not flat:
+        return ""
+
     sentences = re.split(r"(?<=[.!?])\s+", flat)
     selected: list[str] = []
     for sentence in sentences:

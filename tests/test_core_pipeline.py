@@ -19,7 +19,10 @@ if str(REPO_ROOT) not in sys.path:
 from src.dedup import deduplicate_items, extract_canonical_id, normalize_url
 from src.deliver import DeliveryError, build_email_message, deliver_streams
 from src.fetcher import (
+    is_sparse_or_title_only_item,
+    is_sponsored_item,
     is_trivial_patch_release,
+    is_trivial_pr,
     is_within_48h,
     matches_keywords,
     matches_lead_relevance,
@@ -44,6 +47,7 @@ from src.security import (
     is_ip_private_or_reserved,
     is_safe_url,
     sanitize_untrusted_text,
+    strip_markdown_formatting,
     truncate_on_word_boundary,
 )
 
@@ -658,6 +662,164 @@ def test_deterministic_cluster_merge_caps_3_distinct_domains(tmp_path: Path) -> 
     assert "#### Additional Context From Other Sources" in b.markdown_content
     assert LABEL_CORROBORATED in b.html_content
     assert "UNCONFIRMED" not in b.html_content.upper()
+
+
+def test_sponsored_and_test_pr_rejection_and_sparse_detection() -> None:
+    assert is_sponsored_item("AI Workflow Tools (Sponsored by Acme Cloud)") is True
+    assert is_sponsored_item("Normal Launch", author="Partner Content Team") is True
+    assert is_sponsored_item("Open Source Inference Benchmark", body="Advertisement: Sign up now") is True
+    assert is_sponsored_item("OpenAI Releases Reasoning Benchmarks", author="OpenAI Team") is False
+
+    assert is_trivial_pr("[Test] Fix flaky CI runner timeout") is True
+    assert is_trivial_pr("[CI] Update GitHub Actions matrix") is True
+    assert is_trivial_pr("Add unit test suite for tokenizer") is True
+    assert is_trivial_pr("[RFC] Implement FlashAttention-3 fused KV cache") is False
+
+    now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+    hf_title_only = _make_item(
+        title="Granite Docling V2: Compact Vision-Language Models",
+        full_content="Granite Docling V2: Compact Vision-Language Models",
+        now=now,
+    )
+    rich_post = _make_item(
+        title="Granite Docling V2: Compact Vision-Language Models",
+        full_content="Full technical deep-dive explaining encoder weights, OCR pipeline, and latency gains.",
+        now=now,
+    )
+    assert is_sparse_or_title_only_item(hf_title_only) is True
+    assert is_sparse_or_title_only_item(rich_post) is False
+
+
+def test_deterministic_soket_ai_cluster_merge_under_fallback(tmp_path: Path) -> None:
+    now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+    a = _make_item(
+        title="IndiaAI Mission leads Soket AI raises 27 million seed round - Economic Times",
+        source="IndiaAI Updates (Economic Times)",
+        category=BUCKET_INDIA_AI,
+        tier=1,
+        url="https://news.google.com/rss/articles/soket-1",
+        full_content="IndiaAI Mission supports domestic foundation models from Soket AI.",
+        now=now,
+    )
+    b = _make_item(
+        title="Bengaluru's Soket AI Raises 27 Mn In Seed Round Led By IndiaAI",
+        source="Inc42",
+        category=BUCKET_INDIA_AI,
+        tier=2,
+        url="https://inc42.com/buzz/soket-ai-27mn",
+        full_content="Bengaluru startup Soket AI raised $27M in seed financing.",
+        now=now,
+    )
+    c = _make_item(
+        title="SoketAI lands 27M seed round for IndiaAI foundation models",
+        source="Entrackr",
+        category=BUCKET_INDIA_AI,
+        tier=2,
+        url="https://entrackr.com/news/soketai-27m",
+        full_content="Entrackr confirms the $27 million seed financing round.",
+        now=now,
+    )
+    # Unrelated story must NOT collide
+    unrelated = _make_item(
+        title="IndiaAI opens semiconductor cluster procurement tender",
+        source="Medianama",
+        category=BUCKET_INDIA_AI,
+        tier=2,
+        url="https://medianama.com/indiaai-semiconductor-tender",
+        now=now,
+    )
+
+    admitted, _, stats = deduplicate_items([b, a, c, unrelated], {"items": []}, now=now)
+    assert len(admitted) == 2
+    assert stats.merged_corroborations == 2
+    soket_winner = [it for it in admitted if "Soket" in it.title][0]
+    assert len(soket_winner.corroborating_sources) == 2
+
+    bundles = format_dual_streams(admitted, slot="evening", output_dir=tmp_path, now=now)
+    html_doc = bundles[STREAM_NEWS_RESEARCH].html_content
+    assert LABEL_CORROBORATED in html_doc
+    assert "Inc42" in html_doc and "Entrackr" in html_doc
+
+
+def test_balanced_round_robin_preserves_all_buckets_and_dedups_long_urls(tmp_path: Path) -> None:
+    now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+    long_url_prefix = "https://news.google.com/rss/articles/" + ("A" * 450)
+    burst_items = (
+        [
+            _make_item(
+                title=f"Global Lab Breakthrough Item {i}",
+                category=BUCKET_GLOBAL_LABS,
+                url=f"https://openai.com/news/item-{i}",
+                short_overview="Detailed technical summary explaining architecture improvements. " * 4,
+                now=now,
+            )
+            for i in range(55)
+        ]
+        + [
+            _make_item(
+                title=f"India AI Policy Funding Story {i}",
+                category=BUCKET_INDIA_AI,
+                tier=2,
+                url=f"{long_url_prefix}-{i}",
+                short_overview="IndiaAI sovereign compute milestone and startup deployment summary. " * 3,
+                now=now,
+            )
+            for i in range(20)
+        ]
+        + [
+            _make_item(
+                title=f"AI Security Advisory Vulnerability {i}",
+                category=BUCKET_SECURITY_POLICY,
+                tier=2,
+                url=f"https://cyberscoop.com/advisory-{i}",
+                short_overview="AI security policy and prompt injection mitigation update. " * 3,
+                now=now,
+            )
+            for i in range(20)
+        ]
+        + [
+            _make_item(
+                title=f"Research Paper Scaling Laws {i}",
+                category=BUCKET_RESEARCH_PAPERS,
+                tier=2,
+                url=f"https://arxiv.org/abs/2612.{10000 + i}",
+                short_overview="Empirical study on sparse attention efficiency across long contexts. " * 3,
+                now=now,
+            )
+            for i in range(20)
+        ]
+    )
+
+    bundles = format_dual_streams(burst_items, slot="morning", output_dir=tmp_path, now=now)
+    news_b = bundles[STREAM_NEWS_RESEARCH]
+    assert news_b.html_bytes < 62 * 1024
+    # Every active bucket MUST keep fair inline representation (SECURITY_POLICY never dropped to 0!)
+    for heading in (
+        "Global AI Labs (55)",
+        "India AI &amp; Deep-Tech (20)",
+        "AI Security &amp; Policy (20)",
+        "Research Papers (20)",
+    ):
+        assert heading in news_b.html_content, f"Missing active section {heading} in balanced HTML"
+    # Long (>140 chars) URL must appear ONLY ONCE per card (not duplicated on headline + Read Source)
+    sample_long_url = f"{long_url_prefix}-0"
+    assert news_b.html_content.count(sample_long_url) == 1
+
+
+def test_markdown_free_overview_and_github_trending_word_boundary() -> None:
+    md_body = "## Executive Summary\n**GPT-5** supports `streaming` tool calls via [API Docs](https://example.org/docs) cleanly."
+    overview = extract_clean_overview(md_body, max_chars=200)
+    assert "##" not in overview
+    assert "**" not in overview
+    assert "`" not in overview
+    assert "Executive Summary GPT-5 supports streaming tool calls via API Docs cleanly." == overview
+    assert strip_markdown_formatting("### Title **Bold** Item") == "Title Bold Item"
+
+    desc = "High performance distributed agent orchestration framework built in Python today"
+    trimmed = truncate_on_word_boundary(desc, 55)
+    assert trimmed.endswith("...")
+    words_out = trimmed.removesuffix("...").split()
+    assert words_out == desc.split()[: len(words_out)]
 
 
 def test_zero_pii_or_secrets_in_repository() -> None:

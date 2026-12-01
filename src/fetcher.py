@@ -35,6 +35,7 @@ from src.security import (
     safe_fetch_json,
     safe_fetch_text,
     sanitize_untrusted_text,
+    truncate_on_word_boundary,
 )
 
 try:
@@ -71,9 +72,46 @@ NIGHTLY_TAG_RE = re.compile(
     re.I,
 )
 TRIVIAL_PR_PREFIX_RE = re.compile(
-    r"^(?:\[?(?:docs?|typo|ci|chore|style|lint|test|build)\]?(?:\([^)]*\))?:|\s*fix\s+typo)",
+    r"^(?:\[?(?:docs?|typo|ci|chore|style|lint|tests?|unit\s*tests?|build)\]?(?:\([^)]*\))?(?::|\s)|"
+    r"(?:fix|add|update|refactor)\s+(?:typo|unit\s+tests?|flaky\s+tests?|tests?\b))",
     re.I,
 )
+SPONSORED_RE = re.compile(
+    r"\b(?:sponsored\s+by|advertisement|partner\s+content|promoted\s+post|sponsored\s+post)\b",
+    re.I,
+)
+
+
+def is_sponsored_item(title: str, author: str = "", body: str = "") -> bool:
+    """Detect sponsored, advertisement, or partner-content posts cleanly."""
+    combined = f"{title}\n{author}\n{(body or '')[:400]}"
+    return bool(SPONSORED_RE.search(combined))
+
+
+def is_trivial_pr(title: str, labels: Optional[Iterable[str]] = None) -> bool:
+    """Exclude docs/chore/CI/test-only GitHub PRs while preserving substantive RFCs/features."""
+    clean = (title or "").strip()
+    if not clean or TRIVIAL_PR_PREFIX_RE.match(clean):
+        return True
+    if re.search(r"^(?:\[test\]|\[ci\]|\bunit\s+tests?\b)", clean, re.I):
+        return True
+    label_set = {str(lbl).strip().lower() for lbl in (labels or []) if lbl}
+    if label_set & {"documentation", "docs", "chore", "dependencies", "ci", "test", "tests"}:
+        return True
+    return False
+
+
+def is_sparse_or_title_only_item(item: NewsItem) -> bool:
+    """Return True if an item's content is missing or simply repeats its headline (e.g. HF Blog)."""
+    body = re.sub(r"[^a-z0-9]+", " ", (item.full_content or "").lower()).strip()
+    title = re.sub(r"[^a-z0-9]+", " ", (item.title or "").lower()).strip()
+    if not body:
+        return True
+    if body == title:
+        return True
+    if body.startswith(title) and len(body) <= len(title) + 30:
+        return True
+    return False
 
 
 @dataclass
@@ -452,28 +490,33 @@ async def _enrich_item_full_text(
     item: NewsItem,
     sem: asyncio.Semaphore,
 ) -> None:
-    """Populate richer untruncated full_content when RSS/API snippet is sparse."""
+    """Populate richer untruncated full_content when RSS/API snippet is sparse or title-only."""
     async with sem:
         target_url = item.primary_research_url or item.url
         if "youtube.com" in target_url or "youtu.be" in target_url:
             return
         enriched = ""
+        title_only = is_sparse_or_title_only_item(item)
+        host = urlparse(target_url).netloc.lower()
+        is_allowed_web_host = (host not in AGGREGATOR_DOMAINS) or target_url.startswith(
+            "https://huggingface.co/blog/"
+        )
 
         if ARXIV_ID_RE.search(target_url):
             pdf_text = await extract_arxiv_pdf_text(client, target_url, max_pages=2)
             if len(pdf_text) > len(item.full_content):
                 enriched = pdf_text
-        elif GITHUB_REPO_RE.search(target_url) and len(item.full_content) < 400:
+        elif GITHUB_REPO_RE.search(target_url) and (title_only or len(item.full_content) < 400):
             readme = await extract_github_readme(client, target_url)
             if len(readme) > len(item.full_content):
                 enriched = readme
-        elif len(item.full_content) < 350 and urlparse(target_url).netloc.lower() not in AGGREGATOR_DOMAINS:
+        elif (title_only or len(item.full_content) < 350) and is_allowed_web_host:
             web_text = await extract_web_article_text(client, target_url)
-            if len(web_text) > len(item.full_content) + 100:
+            if web_text and (title_only or len(web_text) > len(item.full_content) + 80):
                 enriched = web_text
 
         if enriched:
-            if item.full_content and item.full_content not in enriched:
+            if item.full_content and not title_only and item.full_content not in enriched:
                 item.full_content = sanitize_untrusted_text(f"{item.full_content}\n\n{enriched}")
             else:
                 item.full_content = sanitize_untrusted_text(enriched)
@@ -557,6 +600,11 @@ async def collect_rss_feed(
 
         raw_html = _extract_entry_html(entry)
         cleaned_body = clean_text(raw_html) or title
+        author = clean_text(str(entry.get("author") or ""))
+
+        if is_sponsored_item(title, author, cleaned_body):
+            telemetry.filtered_relevance += 1
+            continue
 
         if require_ai_filter:
             matched = (
@@ -868,7 +916,7 @@ async def collect_github_trending(
 
             items.append(
                 NewsItem(
-                    title=f"{repo_slug} — {description[:80]}" if description else repo_slug,
+                    title=f"{repo_slug} — {truncate_on_word_boundary(description, 80)}" if description else repo_slug,
                     url=repo_url,
                     primary_research_url=repo_url,
                     published_at=now,
@@ -1084,12 +1132,8 @@ async def collect_github_merged_prs(
                 continue
 
             pr_title = clean_text(str(pr.get("title") or ""))
-            if not pr_title or TRIVIAL_PR_PREFIX_RE.match(pr_title):
-                telemetry.filtered_trivial_patch += 1
-                continue
-
             labels = [str(lbl.get("name", "")).lower() for lbl in (pr.get("labels") or []) if isinstance(lbl, dict)]
-            if any(lbl in {"documentation", "docs", "chore", "dependencies", "ci"} for lbl in labels):
+            if is_trivial_pr(pr_title, labels):
                 telemetry.filtered_trivial_patch += 1
                 continue
 
@@ -1183,6 +1227,10 @@ async def collect_hacker_news(
                 continue
 
             story_text = clean_text(str(hit.get("story_text") or ""))
+            hn_author = str(hit.get("author") or "")
+            if is_sponsored_item(title, hn_author, story_text):
+                telemetry.filtered_relevance += 1
+                continue
             if require_ai and not matches_keywords(f"{title} {story_text} {story_url}", tools_keywords):
                 telemetry.filtered_relevance += 1
                 continue
@@ -1278,6 +1326,10 @@ async def collect_lobsters(
 
             tags = " ".join(str(t) for t in (row.get("tags") or []))
             desc = clean_text(str(row.get("description") or ""))
+            submitter = str(row.get("submitter_user") or "")
+            if is_sponsored_item(title, submitter, desc):
+                telemetry.filtered_relevance += 1
+                continue
             if require_ai and not matches_keywords(f"{title} {tags} {desc}", tools_keywords):
                 telemetry.filtered_relevance += 1
                 continue
@@ -1754,15 +1806,18 @@ async def fetch_all_sources(
         balanced = _apply_bucket_balancing(collected, config)
 
         if enrich_full_text and balanced:
-            candidates = [
+            title_only_first = [item for item in balanced if is_sparse_or_title_only_item(item)]
+            other_enrich = [
                 item
                 for item in balanced
-                if (
+                if item not in title_only_first
+                and (
                     ARXIV_ID_RE.search(item.primary_research_url or item.url)
                     or GITHUB_REPO_RE.search(item.primary_research_url or item.url)
                     or len(item.full_content) < 350
                 )
-            ][:extract_limit]
+            ]
+            candidates = (title_only_first + other_enrich)[: max(extract_limit, 16)]
             if candidates:
                 enrich_sem = asyncio.Semaphore(5)
                 await asyncio.gather(
