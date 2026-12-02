@@ -1,4 +1,4 @@
-"""Whole-edition fast non-thinking Gemini synthesizer (1 call per stream) with clean fallback."""
+"""Whole-edition fast non-thinking Gemini synthesizer with chunking and sticky failover."""
 
 from __future__ import annotations
 
@@ -29,9 +29,12 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_PRIMARY_MODEL = "gemini-4-hydrogen"
 DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
-DEFAULT_PACING_SECONDS = 15.0
-DEFAULT_RETRY_DELAY_SECONDS = 15.0
+DEFAULT_PACING_SECONDS = 4.0
+DEFAULT_RETRY_DELAY_SECONDS = 4.0
+MAX_PRIMARY_RETRY_SECONDS = 5.0
 DEFAULT_TIMEOUT_SECONDS = 45.0
+DEFAULT_BATCH_SIZE = 30
+MIN_MAX_OUTPUT_TOKENS = 8192
 MAX_ITEM_CONTEXT_CHARS = 900
 GENERATE_CONTENT_URL_TMPL = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -240,32 +243,45 @@ def _build_stream_prompt(stream_key: str, items: List[NewsItem]) -> str:
 
     joined_items = "\n\n".join(entries)
     return (
-        f"You are a strictly neutral, accurate AI briefing editor preparing the '{stream_label}' edition.\n"
+        f"You are a neutral, sharp human AI briefing editor preparing the '{stream_label}' edition.\n"
         "For EVERY item ID (`it_0` .. `it_{n-1}`), output a JSON object keyed strictly by item ID:\n"
         "{\n"
         '  "it_0": {\n'
-        '    "what_happened": "1-2 complete plain-English sentences. Translate technical jargon into clear everyday meaning. Lead with the concrete change, number, or finding. Never use filler like Company X announced today, never cut mid-sentence with ..., and never include @username or GitHub PR URL clutter.",\n'
-        '    "why_it_matters": "1 sharp concrete sentence explaining why a human reader or builder should care, grounded strictly in the provided facts.",\n'
-        '    "key_points": ["Factual bullet 1", "Factual bullet 2"]\n'
+        '    "what_happened": "1-2 crisp, complete sentences in plain everyday English that a smart non-coder grasps in 10 seconds.",\n'
+        '    "why_it_matters": "1 clear, conversational sentence explaining why readers or builders should care, strictly grounded in the facts.",\n'
+        '    "key_points": ["Plain-English fact 1.", "Plain-English fact 2."]\n'
         "  }\n"
         "}\n\n"
-        "STRICT RULES:\n"
-        "1. STRICTLY GROUNDED: Never invent numbers, benchmarks, dates, or claims absent from Title/Text. If source text is thin, state only verified facts concisely.\n"
-        "2. NEUTRAL & NON-BIASED: Never take sides on companies, models, politics, or policy. Attribute claims cleanly (e.g., OpenAI says, Researchers report, Release notes state).\n"
-        "3. ZERO SLOP & ZERO EMOJIS: Never use hype words (revolutionary, game-changer, mind-blowing, shocking) or any emojis.\n"
-        "4. COMPLETE JSON ONLY matching exact item IDs.\n\n"
+        "STRICT EDITORIAL RULES:\n"
+        "1. PLAIN EVERYDAY ENGLISH & JARGON TRANSLATION: Never copy dense PhD math terms (like Gumbel-max sampling, PRF keys, Gaussian-copula mixing, probability-binned weighting) or internal code symbols/class/function names (like for_run, BubblewrappedWorkspace, raw function signatures). Always translate them into clear real-world meaning (e.g., 'a hidden digital watermark inside AI text that keeps answer quality unchanged', 'a bug fix ensuring workspaces attach properly before a run starts'). Keep only widely known product/model names and real benchmark numbers.\n"
+        "2. SLIGHTLY CONVERSATIONAL & HUMAN (NEVER SLOPPY): Write with a natural, crisp human cadence that feels pleasant to read—never robotic PR phrasing like 'Company X announced today...'. Never distort facts and never add jokes, fluff, clickbait, emojis, mid-sentence '...' cutoffs, @usernames, PR URLs, or hype words (revolutionary, game-changer, mind-blowing, shocking, huge).\n"
+        "3. ZERO BIAS & 100% GROUNDING: Stay strictly neutral on companies, models, and policies. Attribute claims cleanly from the provided text only (e.g., 'Mistral says...', 'Researchers report...', 'The release notes state...'). Never invent benchmarks, dates, or claims.\n"
+        "4. COMPLETE JSON ONLY matching every exact item ID.\n\n"
         f"ITEMS ({len(items)} total):\n\n{joined_items}"
     )
 
 
+_ITEM_KEY_RE = re.compile(r"^(?:\[\s*ID\s*:\s*)?(?:it|id|item)?[-_\s]*(\d+)\s*\]?$", re.I)
+
+
+def _normalize_item_key(raw_key: Any) -> str:
+    txt = str(raw_key or "").strip()
+    m = _ITEM_KEY_RE.match(txt)
+    return f"it_{int(m.group(1))}" if m else txt
+
+
 def _extract_json_map(response_data: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
-    """Extract keyed item_id -> entry dict from Gemini generateContent JSON payload."""
+    """Extract keyed it_<idx> -> entry dict from Gemini generateContent JSON payload."""
     candidates = response_data.get("candidates")
     if not isinstance(candidates, list) or not candidates:
         raise SynthesisApiError(200, "No candidates in Gemini response")
 
     parts = ((candidates[0].get("content") or {}).get("parts")) or []
-    raw_text = "".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
+    raw_text = "".join(
+        str(p.get("text") or "")
+        for p in parts
+        if isinstance(p, dict) and not p.get("thought")
+    ).strip()
     if not raw_text:
         raise SynthesisApiError(200, "Empty text payload from Gemini response")
 
@@ -274,30 +290,53 @@ def _extract_json_map(response_data: Dict[str, Any]) -> Dict[str, Dict[str, Any]
         raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.I | re.S).strip()
 
     try:
-        parsed = json.loads(raw_text)
+        parsed: Any = json.loads(raw_text)
     except (ValueError, json.JSONDecodeError) as exc:
         raise SynthesisApiError(200, f"Malformed synthesis JSON: {exc}") from exc
 
+    # Unwrap common wrapper containers (e.g., {"items": {"it_0": ...}} or {"Tools & Workflows": ...})
+    for _ in range(2):
+        if not isinstance(parsed, dict):
+            break
+        has_direct_item = any(
+            _ITEM_KEY_RE.match(str(k or "").strip()) and isinstance(v, dict)
+            for k, v in parsed.items()
+        )
+        if has_direct_item:
+            break
+        unwrapped = None
+        for wrap_key in ("items", "briefs", "results", "entries", "data"):
+            if isinstance(parsed.get(wrap_key), (dict, list)):
+                unwrapped = parsed[wrap_key]
+                break
+        if unwrapped is None and len(parsed) == 1:
+            only_val = next(iter(parsed.values()))
+            if isinstance(only_val, (dict, list)):
+                unwrapped = only_val
+        if unwrapped is None:
+            break
+        parsed = unwrapped
+
+    mapped: Dict[str, Dict[str, Any]] = {}
     if isinstance(parsed, dict):
-        if isinstance(parsed.get("items"), list):
-            parsed = parsed["items"]
-        else:
-            return {
-                str(k): v
-                for k, v in parsed.items()
-                if isinstance(v, dict)
-            }
-
-    if isinstance(parsed, list):
-        mapped: Dict[str, Dict[str, Any]] = {}
-        for row in parsed:
+        for k, v in parsed.items():
+            if isinstance(v, dict):
+                norm_k = _normalize_item_key(k)
+                if norm_k.startswith("it_"):
+                    mapped[norm_k] = v
+    elif isinstance(parsed, list):
+        for idx, row in enumerate(parsed):
             if isinstance(row, dict):
-                rid = str(row.get("item_id") or row.get("id") or "").strip()
-                if rid:
-                    mapped[rid] = row
-        return mapped
+                raw_id = row.get("item_id") or row.get("id") or f"it_{idx}"
+                norm_k = _normalize_item_key(raw_id)
+                if norm_k.startswith("it_"):
+                    mapped[norm_k] = row
+    else:
+        raise SynthesisApiError(200, "Unexpected JSON top-level type in synthesis response")
 
-    raise SynthesisApiError(200, "Unexpected JSON top-level type in synthesis response")
+    if not mapped:
+        raise SynthesisApiError(200, "Synthesis JSON contained zero matching item entries")
+    return mapped
 
 
 async def _call_gemini_json(
@@ -310,10 +349,11 @@ async def _call_gemini_json(
     timeout_seconds: float,
     retry_delay_seconds: float,
     telemetry: SynthesisTelemetry,
+    has_fallback_model: bool = False,
 ) -> Dict[str, Dict[str, Any]]:
     url = GENERATE_CONTENT_URL_TMPL.format(model=model_id)
     headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
-    max_tokens = min(65536, max(2048, item_count * 260))
+    max_tokens = min(65536, max(MIN_MAX_OUTPUT_TOKENS, item_count * 350))
 
     thinking_variants = _thinking_config_candidates(model_id)
     t_idx = 0
@@ -338,13 +378,26 @@ async def _call_gemini_json(
             resp = await client.post(url, headers=headers, json=body, timeout=timeout_seconds)
         except (httpx.TimeoutException, httpx.HTTPError) as exc:
             if attempt == 0:
-                if retry_delay_seconds > 0:
-                    await asyncio.sleep(min(10.0, retry_delay_seconds))
+                delay = (
+                    min(MAX_PRIMARY_RETRY_SECONDS, max(0.0, retry_delay_seconds))
+                    if has_fallback_model
+                    else min(10.0, max(0.0, retry_delay_seconds))
+                )
+                if delay > 0:
+                    await asyncio.sleep(delay)
                 continue
             raise SynthesisApiError(None, f"{model_id} network error: {type(exc).__name__}") from exc
 
         if resp.status_code == 200:
-            return _extract_json_map(resp.json())
+            try:
+                return _extract_json_map(resp.json())
+            except SynthesisApiError as exc:
+                if attempt == 0:
+                    logger.warning("Synthesis response retry (%s): %s", model_id, exc)
+                    if retry_delay_seconds > 0:
+                        await asyncio.sleep(min(2.0, retry_delay_seconds))
+                    continue
+                raise
 
         if resp.status_code == 400 and t_idx + 1 < len(thinking_variants):
             t_idx += 1
@@ -352,7 +405,12 @@ async def _call_gemini_json(
 
         retry_after = _parse_retry_after(resp.headers.get("Retry-After"))
         if resp.status_code in {429, 503, 500, 502, 504} and attempt == 0:
-            delay = retry_after if retry_after is not None else retry_delay_seconds
+            base_delay = retry_after if retry_after is not None else retry_delay_seconds
+            delay = (
+                min(MAX_PRIMARY_RETRY_SECONDS, max(0.0, base_delay))
+                if has_fallback_model
+                else max(0.0, base_delay)
+            )
             if delay > 0:
                 await asyncio.sleep(delay)
             continue
@@ -415,8 +473,9 @@ async def synthesize_stream_briefs(
     pacing_seconds: float = DEFAULT_PACING_SECONDS,
     retry_delay_seconds: float = DEFAULT_RETRY_DELAY_SECONDS,
     timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS,
+    batch_size: int = DEFAULT_BATCH_SIZE,
 ) -> SynthesisTelemetry:
-    """Synthesize clear, neutral plain-English briefs in 1 call per active stream (max 2 calls)."""
+    """Synthesize clear, neutral plain-English briefs in <=30-item chunks with sticky failover."""
     t0 = time.monotonic()
     environ = env if env is not None else os.environ
     api_key = (environ.get("GEMINI_API_KEY") or environ.get("GOOGLE_API_KEY") or "").strip()
@@ -435,46 +494,56 @@ async def synthesize_stream_briefs(
         telemetry.elapsed_s = round(time.monotonic() - t0, 2)
         return telemetry
 
-    stream_groups: List[Tuple[str, List[NewsItem]]] = [
-        (
-            sk,
-            [it for it in all_items if it.stream == sk],
-        )
-        for sk in (STREAM_NEWS_RESEARCH, STREAM_TOOLS_WORKFLOWS)
-    ]
-    active_streams = [(sk, grp) for sk, grp in stream_groups if grp]
+    safe_batch = max(1, int(batch_size))
+    chunks: List[Tuple[str, List[NewsItem]]] = []
+    for sk in (STREAM_NEWS_RESEARCH, STREAM_TOOLS_WORKFLOWS):
+        grp = [it for it in all_items if it.stream == sk]
+        for start in range(0, len(grp), safe_batch):
+            chunks.append((sk, grp[start : start + safe_batch]))
 
     async def _run_with_client(client: httpx.AsyncClient) -> None:
         successful_models: List[str] = []
+        unavailable_models: set[str] = set()
         any_fallback = False
 
-        for s_idx, (stream_key, grp) in enumerate(active_streams):
-            if s_idx > 0 and telemetry.api_calls > 0 and pacing_seconds > 0:
+        for c_idx, (stream_key, chunk) in enumerate(chunks):
+            if c_idx > 0 and telemetry.api_calls > 0 and pacing_seconds > 0:
                 await asyncio.sleep(pacing_seconds)
 
-            prompt = _build_stream_prompt(stream_key, grp)
+            prompt = _build_stream_prompt(stream_key, chunk)
             parsed_map: Optional[Dict[str, Dict[str, Any]]] = None
             last_err = ""
 
-            for model_id in model_chain:
+            for m_idx, model_id in enumerate(model_chain):
+                if model_id in unavailable_models:
+                    continue
                 if model_id not in telemetry.models_attempted:
                     telemetry.models_attempted.append(model_id)
+                has_fallback_model = any(
+                    cand not in unavailable_models for cand in model_chain[m_idx + 1 :]
+                )
                 try:
                     parsed_map = await _call_gemini_json(
                         client,
                         api_key=api_key,
                         model_id=model_id,
                         prompt=prompt,
-                        item_count=len(grp),
+                        item_count=len(chunk),
                         timeout_seconds=timeout_seconds,
                         retry_delay_seconds=retry_delay_seconds,
                         telemetry=telemetry,
+                        has_fallback_model=has_fallback_model,
                     )
                     successful_models.append(model_id)
                     break
                 except SynthesisApiError as exc:
                     last_err = str(exc)
                     logger.warning("Synthesis attempt failed (%s): %s", model_id, last_err)
+                    if has_fallback_model and exc.status_code in {404, 429, 503}:
+                        unavailable_models.add(model_id)
+                        telemetry.notices.append(
+                            f"Sticky failover: skipped {model_id} for remaining chunks after HTTP {exc.status_code}."
+                        )
                     continue
 
             if parsed_map is None:
@@ -483,7 +552,7 @@ async def synthesize_stream_briefs(
                 telemetry.notices.append(
                     f"Synthesis deterministic fallback used for {stream_key} ({telemetry.fallback_reason})."
                 )
-            _apply_synthesized_payload(grp, parsed_map, telemetry)
+            _apply_synthesized_payload(chunk, parsed_map, telemetry)
 
         if successful_models and not any_fallback:
             telemetry.mode = "live"

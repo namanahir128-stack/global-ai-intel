@@ -37,8 +37,12 @@ from src.models import (
 )
 from src.quality_guard import QualityGuardError, validate_all_bundles
 from src.synthesizer import (
+    DEFAULT_BATCH_SIZE,
     DEFAULT_FALLBACK_MODEL,
+    DEFAULT_PACING_SECONDS,
     DEFAULT_PRIMARY_MODEL,
+    MIN_MAX_OUTPUT_TOKENS,
+    _build_stream_prompt,
     clean_source_snippet,
     deterministic_synthesize_item,
     synthesize_stream_briefs,
@@ -385,3 +389,200 @@ def test_editorial_ui_cards_jump_chips_reader_view_pruning_and_budget(tmp_path: 
     )
     assert "Full Brief" not in bundles_no_pages[STREAM_TOOLS_WORKFLOWS].html_content
     assert "Release Notes &#8599;" in bundles_no_pages[STREAM_TOOLS_WORKFLOWS].html_content
+
+
+def test_synthesizer_sticky_per_run_failover_and_30_item_batching(monkeypatch: pytest.MonkeyPatch) -> None:
+    """503 on batch 1 triggers <=5s retry then sticky failover so batches 2 & 3 skip primary."""
+    assert DEFAULT_BATCH_SIZE == 30
+    assert DEFAULT_PACING_SECONDS == 4.0
+    assert MIN_MAX_OUTPUT_TOKENS >= 8192
+
+    sleeps: List[float] = []
+
+    async def fake_sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+
+    monkeypatch.setattr("src.synthesizer.asyncio.sleep", fake_sleep)
+
+    news_items = [
+        _sample_item(
+            title=f"Global Lab Story {i}",
+            url=f"https://openai.com/news/story-{i}",
+            source="OpenAI News",
+            category=BUCKET_GLOBAL_LABS,
+            body=f"Measured latency dropped 22% on benchmark {i}.",
+        )
+        for i in range(54)
+    ]
+    tools_items = [
+        _sample_item(
+            title=f"Tool Release v1.{i}.0",
+            url=f"https://github.com/org/repo-{i}/releases/tag/v1.{i}.0",
+            source=f"GitHub Release (org/repo-{i})",
+            category=BUCKET_TOOLS_WORKFLOWS,
+            body=f"Added schema validation option {i}.",
+        )
+        for i in range(25)
+    ]
+    all_items = news_items + tools_items
+
+    def _ok_payload_for_prompt(prompt_text: str) -> Dict[str, Dict[str, Any]]:
+        ids = []
+        for line in prompt_text.splitlines():
+            if line.startswith("[ID: it_"):
+                ids.append(line.split("[ID: ", 1)[1].split("]", 1)[0])
+        return {
+            item_id: {
+                "what_happened": f"Plain-English summary for {item_id}.",
+                "why_it_matters": f"Clear practical takeaway for {item_id}.",
+                "key_points": ["Measured 22% improvement.", "No raw jargon exposed."],
+            }
+            for item_id in ids
+        }
+
+    # Case A: healthy primary -> exactly 3 chunks (30 + 24 News, 25 Tools)
+    healthy_urls: List[str] = []
+
+    def healthy_handler(request: httpx.Request) -> httpx.Response:
+        healthy_urls.append(str(request.url))
+        body = json.loads(request.content.decode("utf-8"))
+        assert body["generationConfig"]["maxOutputTokens"] >= 8192
+        prompt_text = body["contents"][0]["parts"][0]["text"]
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": json.dumps(_ok_payload_for_prompt(prompt_text))}]}}]},
+        )
+
+    async def _run_healthy():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(healthy_handler)) as client:
+            return await synthesize_stream_briefs(all_items, env={"GEMINI_API_KEY": "k"}, http_client=client)
+
+    tel_ok = asyncio.run(_run_healthy())
+    assert tel_ok.mode == "live"
+    assert tel_ok.model_used == DEFAULT_PRIMARY_MODEL
+    assert tel_ok.api_calls == 3
+    assert tel_ok.synthesized_count == 79
+    assert tel_ok.fallback_count == 0
+    assert len(healthy_urls) == 3
+    assert sleeps == [4.0, 4.0]
+
+    # Case B: primary returns 503 on batch 1 -> <=5s backoff, sticky failover for batches 2 & 3
+    sleeps.clear()
+    failover_calls: List[str] = []
+
+    def sticky_503_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        failover_calls.append(url)
+        body = json.loads(request.content.decode("utf-8"))
+        assert body["generationConfig"]["maxOutputTokens"] >= 8192
+        if DEFAULT_PRIMARY_MODEL in url:
+            return httpx.Response(503, text="high demand")
+        prompt_text = body["contents"][0]["parts"][0]["text"]
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": json.dumps(_ok_payload_for_prompt(prompt_text))}]}}]},
+        )
+
+    async def _run_sticky():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(sticky_503_handler)) as client:
+            return await synthesize_stream_briefs(
+                all_items,
+                env={"GEMINI_API_KEY": "k"},
+                http_client=client,
+                retry_delay_seconds=12.0,  # verify primary short backoff clamps <= 5s
+            )
+
+    tel_sticky = asyncio.run(_run_sticky())
+    assert tel_sticky.mode == "live"
+    assert tel_sticky.model_used == DEFAULT_FALLBACK_MODEL
+    assert tel_sticky.synthesized_count == 79
+    assert tel_sticky.fallback_count == 0
+    primary_hits = [u for u in failover_calls if DEFAULT_PRIMARY_MODEL in u]
+    fallback_hits = [u for u in failover_calls if DEFAULT_FALLBACK_MODEL in u]
+    # Primary hit ONLY for chunk 1 (1 initial + 1 short retry), NEVER re-hit on chunks 2 or 3
+    assert len(primary_hits) == 2
+    assert len(fallback_hits) == 3
+    assert tel_sticky.api_calls == 5
+    # Verify short primary backoff <= 5.0s plus 4.0s inter-batch pacing
+    assert sleeps[0] <= 5.0
+    assert sleeps[1:] == [4.0, 4.0]
+    assert any("Sticky failover" in n for n in tel_sticky.notices)
+
+
+def test_synthesizer_prompt_jargon_translation_tone_and_zero_bias() -> None:
+    sample = [
+        _sample_item(
+            title="Keyrings watermarking paper",
+            url="https://mistral.ai/news/keyrings",
+            source="Mistral AI News",
+            category=BUCKET_GLOBAL_LABS,
+            body="Uses Gumbel-max sampling, Gaussian-copula mixing, and PRF keys.",
+        ),
+        _sample_item(
+            title="pydantic-ai v2.78.0",
+            body="Updates for_run workspace attachment and BubblewrappedWorkspace error handling.",
+        ),
+    ]
+    prompt = _build_stream_prompt(STREAM_NEWS_RESEARCH, sample)
+    low = prompt.lower()
+    # Jargon translation & plain English enforcement
+    assert "plain everyday english" in low
+    assert "translate" in low and "jargon" in low
+    assert "gumbel-max" in low and "for_run" in low and "bubblewrappedworkspace" in low
+    # Conversational but crisp cadence, zero slop/hype/bias
+    assert "slightly conversational" in low
+    assert "company x announced today" in low
+    assert "huge" in low and "revolutionary" in low and "game-changer" in low
+    assert "strictly neutral" in low
+    assert "mistral says" in low and "researchers report" in low and "release notes state" in low
+
+    # Also verify wrapped/normalized JSON keys and empty-map 1-retry recovery
+    wrapped_calls = 0
+    same_chunk = [
+        sample[0],
+        _sample_item(
+            title="pydantic-ai v2.78.0",
+            source="OpenAI News",
+            url="https://openai.com/news/workspace",
+            category=BUCKET_GLOBAL_LABS,
+            body="Updates for_run workspace attachment and BubblewrappedWorkspace error handling.",
+        ),
+    ]
+
+    def wrapped_handler(request: httpx.Request) -> httpx.Response:
+        nonlocal wrapped_calls
+        wrapped_calls += 1
+        if wrapped_calls == 1:
+            return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})
+        payload = {
+            "Tools & Workflows": {
+                "[ID: it_0]": {
+                    "what_happened": "Mistral AI added a subtle watermark that keeps output quality intact.",
+                    "why_it_matters": "Platforms can trace AI text without degrading answers.",
+                    "key_points": ["Hidden watermark avoids quality loss."],
+                },
+                "1": {
+                    "what_happened": "Pydantic-AI v2.78.0 fixed workspace loading before tasks run.",
+                    "why_it_matters": "Builders get predictable runs without silent sandbox errors.",
+                    "key_points": ["Workspace attaches reliably at startup."],
+                },
+            }
+        }
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(payload)}]}}]})
+
+    async def _run_wrapped():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(wrapped_handler)) as client:
+            return await synthesize_stream_briefs(
+                same_chunk,
+                env={"GEMINI_API_KEY": "k"},
+                http_client=client,
+                pacing_seconds=0.0,
+                retry_delay_seconds=0.0,
+            )
+
+    tel_wrap = asyncio.run(_run_wrapped())
+    assert wrapped_calls == 2
+    assert tel_wrap.synthesized_count == 2
+    assert tel_wrap.fallback_count == 0
+    assert "watermark" in same_chunk[0].short_overview
+    assert "Pydantic-AI" in same_chunk[1].short_overview
