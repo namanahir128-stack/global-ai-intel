@@ -1,5 +1,1016 @@
 {
-  "version": 1,
-  "last_updated": null,
-  "sources": {}
+  "last_updated": "2026-12-02T15:23:58.667178+00:00",
+  "sources": {
+    "AI Leaders Radar (Google News)": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "AI Leaders Radar (Google News)",
+      "optional_best_effort": false,
+      "url": "https://news.google.com/rss/search?q=(%22Sam+Altman%22+OR+%22Andrej+Karpathy%22+OR+%22Dario+Amodei%22+OR+%22Demis+Hassabis%22+OR+%22Elon+Musk%22+OR+%22Jensen+Huang%22)+AI+when:2d&hl=en-US&gl=US&ceid=US:en"
+    },
+    "AI Security & Policy Advisories": {
+      "category": "SECURITY_POLICY",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "AI Security & Policy Advisories",
+      "optional_best_effort": false,
+      "url": "https://news.google.com/rss/search?q=(%22AI+security%22+OR+%22AI+policy%22+OR+%22prompt+injection%22+OR+%22frontier+AI+safety%22)+when:2d&hl=en-US&gl=US&ceid=US:en"
+    },
+    "AINews by smol.ai": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "AINews by smol.ai",
+      "optional_best_effort": false,
+      "url": "https://news.smol.ai/rss.xml"
+    },
+    "Ahead of AI (Sebastian Raschka)": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Ahead of AI (Sebastian Raschka)",
+      "optional_best_effort": false,
+      "url": "https://magazine.sebastianraschka.com/feed"
+    },
+    "AlphaSignal": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "AlphaSignal",
+      "optional_best_effort": false,
+      "url": "https://alphasignal.ai/feed.xml"
+    },
+    "Anthropic News": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Anthropic News",
+      "optional_best_effort": false,
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"
+    },
+    "Ars Technica AI": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Ars Technica AI",
+      "optional_best_effort": false,
+      "url": "https://arstechnica.com/ai/feed/"
+    },
+    "BAIR Blog": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "BAIR Blog",
+      "optional_best_effort": false,
+      "url": "https://bair.berkeley.edu/blog/feed.xml"
+    },
+    "BleepingComputer": {
+      "category": "SECURITY_POLICY",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "BleepingComputer",
+      "optional_best_effort": false,
+      "url": "https://www.bleepingcomputer.com/feed/"
+    },
+    "Chip Huyen": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Chip Huyen",
+      "optional_best_effort": false,
+      "url": "https://huyenchip.com/feed.xml"
+    },
+    "Claude Blog": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Claude Blog",
+      "optional_best_effort": false,
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml"
+    },
+    "CyberScoop": {
+      "category": "SECURITY_POLICY",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "CyberScoop",
+      "optional_best_effort": false,
+      "url": "https://www.cyberscoop.com/feed/"
+    },
+    "Dark Reading": {
+      "category": "SECURITY_POLICY",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Dark Reading",
+      "optional_best_effort": false,
+      "url": "https://www.darkreading.com/rss.xml"
+    },
+    "Entrackr": {
+      "category": "INDIA_AI",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Entrackr",
+      "optional_best_effort": false,
+      "url": "https://entrackr.com/rss"
+    },
+    "Eugene Yan": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Eugene Yan",
+      "optional_best_effort": false,
+      "url": "https://eugeneyan.com/rss/"
+    },
+    "Frontier Labs Radar (Google News)": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Frontier Labs Radar (Google News)",
+      "optional_best_effort": false,
+      "url": "https://news.google.com/rss/search?q=(Anthropic+OR+Mistral+OR+xAI+OR+DeepSeek+OR+Qwen+AI)+when:2d&hl=en-US&gl=US&ceid=US:en"
+    },
+    "GitHub PRs (ggml-org/llama.cpp)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub PRs (ggml-org/llama.cpp)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/pulls?state=closed&sort=updated&direction=desc&per_page=20"
+    },
+    "GitHub PRs (vllm-project/vllm)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub PRs (vllm-project/vllm)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/vllm-project/vllm/pulls?state=closed&sort=updated&direction=desc&per_page=20"
+    },
+    "GitHub Releases (All-Hands-AI/OpenHands)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (All-Hands-AI/OpenHands)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=5"
+    },
+    "GitHub Releases (anomalyco/opencode)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (anomalyco/opencode)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/anomalyco/opencode/releases?per_page=5"
+    },
+    "GitHub Releases (anthropics/anthropic-sdk-python)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (anthropics/anthropic-sdk-python)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=5"
+    },
+    "GitHub Releases (browser-use/browser-use)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (browser-use/browser-use)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/browser-use/browser-use/releases?per_page=5"
+    },
+    "GitHub Releases (cline/cline)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (cline/cline)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/cline/cline/releases?per_page=5"
+    },
+    "GitHub Releases (crewAIInc/crewAI)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (crewAIInc/crewAI)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/crewAIInc/crewAI/releases?per_page=5"
+    },
+    "GitHub Releases (fastapi/fastapi)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (fastapi/fastapi)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/fastapi/fastapi/releases?per_page=5"
+    },
+    "GitHub Releases (ggml-org/llama.cpp)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (ggml-org/llama.cpp)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5"
+    },
+    "GitHub Releases (huggingface/transformers)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (huggingface/transformers)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/huggingface/transformers/releases?per_page=5"
+    },
+    "GitHub Releases (langchain-ai/langchain)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (langchain-ai/langchain)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/langchain-ai/langchain/releases?per_page=5"
+    },
+    "GitHub Releases (langgenius/dify)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (langgenius/dify)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/langgenius/dify/releases?per_page=5"
+    },
+    "GitHub Releases (microsoft/autogen)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (microsoft/autogen)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/microsoft/autogen/releases?per_page=5"
+    },
+    "GitHub Releases (mistralai/mistral-inference)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (mistralai/mistral-inference)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/mistralai/mistral-inference/releases?per_page=5"
+    },
+    "GitHub Releases (modelcontextprotocol/servers)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (modelcontextprotocol/servers)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/modelcontextprotocol/servers/releases?per_page=5"
+    },
+    "GitHub Releases (ollama/ollama)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (ollama/ollama)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/ollama/ollama/releases?per_page=5"
+    },
+    "GitHub Releases (open-webui/open-webui)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (open-webui/open-webui)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/open-webui/open-webui/releases?per_page=5"
+    },
+    "GitHub Releases (openai/openai-python)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (openai/openai-python)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/openai/openai-python/releases?per_page=5"
+    },
+    "GitHub Releases (pydantic/pydantic-ai)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (pydantic/pydantic-ai)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/pydantic/pydantic-ai/releases?per_page=5"
+    },
+    "GitHub Releases (pytorch/pytorch)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (pytorch/pytorch)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/pytorch/pytorch/releases?per_page=5"
+    },
+    "GitHub Releases (run-llama/llama_index)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (run-llama/llama_index)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/run-llama/llama_index/releases?per_page=5"
+    },
+    "GitHub Releases (sgl-project/sglang)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (sgl-project/sglang)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/sgl-project/sglang/releases?per_page=5"
+    },
+    "GitHub Releases (vllm-project/vllm)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Releases (vllm-project/vllm)",
+      "optional_best_effort": false,
+      "url": "https://api.github.com/repos/vllm-project/vllm/releases?per_page=5"
+    },
+    "GitHub Trending (all)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Trending (all)",
+      "optional_best_effort": false,
+      "url": "https://github.com/trending?since=daily"
+    },
+    "GitHub Trending (python)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Trending (python)",
+      "optional_best_effort": false,
+      "url": "https://github.com/trending/python?since=daily"
+    },
+    "GitHub Trending (rust)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Trending (rust)",
+      "optional_best_effort": false,
+      "url": "https://github.com/trending/rust?since=daily"
+    },
+    "GitHub Trending (typescript)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "GitHub Trending (typescript)",
+      "optional_best_effort": false,
+      "url": "https://github.com/trending/typescript?since=daily"
+    },
+    "Google AI Blog": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Google AI Blog",
+      "optional_best_effort": false,
+      "url": "https://blog.google/innovation-and-ai/technology/ai/rss/"
+    },
+    "Google DeepMind Blog": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Google DeepMind Blog",
+      "optional_best_effort": false,
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    "Google Research Blog": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Google Research Blog",
+      "optional_best_effort": false,
+      "url": "https://research.google/blog/rss/"
+    },
+    "Hacker News (show_hn)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Hacker News (show_hn)",
+      "optional_best_effort": false,
+      "url": "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&numericFilters=points%3E%3D15,created_at_i%3E%3D1796052238&hitsPerPage=20"
+    },
+    "Hacker News (story)": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Hacker News (story)",
+      "optional_best_effort": false,
+      "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E%3D75,created_at_i%3E%3D1796052238&hitsPerPage=25"
+    },
+    "Hamel Husain": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Hamel Husain",
+      "optional_best_effort": false,
+      "url": "https://hamel.dev/index.xml"
+    },
+    "Hugging Face Blog": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Hugging Face Blog",
+      "optional_best_effort": false,
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    "Hugging Face Daily Papers": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Hugging Face Daily Papers",
+      "optional_best_effort": false,
+      "url": "https://huggingface.co/api/daily_papers"
+    },
+    "Import AI": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Import AI",
+      "optional_best_effort": false,
+      "url": "https://jack-clark.net/feed/"
+    },
+    "Inc42": {
+      "category": "INDIA_AI",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Inc42",
+      "optional_best_effort": false,
+      "url": "https://inc42.com/feed/"
+    },
+    "IndiaAI Updates": {
+      "category": "INDIA_AI",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "IndiaAI Updates",
+      "optional_best_effort": false,
+      "url": "https://news.google.com/rss/search?q=(IndiaAI+OR+%22India+AI+Mission%22+OR+%22AI+startup+India%22)+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    "Interconnects.ai": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Interconnects.ai",
+      "optional_best_effort": false,
+      "url": "https://www.interconnects.ai/feed"
+    },
+    "Krebs on Security": {
+      "category": "SECURITY_POLICY",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Krebs on Security",
+      "optional_best_effort": false,
+      "url": "https://krebsonsecurity.com/feed/"
+    },
+    "Latent Space": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Latent Space",
+      "optional_best_effort": false,
+      "url": "https://www.latent.space/feed"
+    },
+    "Lil'Log (Lilian Weng)": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Lil'Log (Lilian Weng)",
+      "optional_best_effort": false,
+      "url": "https://lilianweng.github.io/index.xml"
+    },
+    "Lobsters AI": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Lobsters AI",
+      "optional_best_effort": false,
+      "url": "https://lobste.rs/t/ai.json"
+    },
+    "Lobsters Hottest": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Lobsters Hottest",
+      "optional_best_effort": false,
+      "url": "https://lobste.rs/hottest.json"
+    },
+    "Lobsters ML": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Lobsters ML",
+      "optional_best_effort": false,
+      "url": "https://lobste.rs/t/ml.json"
+    },
+    "MIT Technology Review AI": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "MIT Technology Review AI",
+      "optional_best_effort": false,
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    },
+    "Medianama": {
+      "category": "INDIA_AI",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Medianama",
+      "optional_best_effort": false,
+      "url": "https://www.medianama.com/feed/"
+    },
+    "Meta Engineering ML": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Meta Engineering ML",
+      "optional_best_effort": false,
+      "url": "https://engineering.fb.com/category/ml-applications/feed/"
+    },
+    "Microsoft Research": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Microsoft Research",
+      "optional_best_effort": false,
+      "url": "https://www.microsoft.com/en-us/research/feed/"
+    },
+    "Mistral AI News": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Mistral AI News",
+      "optional_best_effort": false,
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml"
+    },
+    "NVIDIA Blog": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "NVIDIA Blog",
+      "optional_best_effort": false,
+      "url": "https://blogs.nvidia.com/feed/"
+    },
+    "NVIDIA Newsroom": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "NVIDIA Newsroom",
+      "optional_best_effort": false,
+      "url": "https://nvidianews.nvidia.com/releases.xml"
+    },
+    "Ollama Blog": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Ollama Blog",
+      "optional_best_effort": false,
+      "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_ollama.xml"
+    },
+    "One Useful Thing (Ethan Mollick)": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "One Useful Thing (Ethan Mollick)",
+      "optional_best_effort": false,
+      "url": "https://www.oneusefulthing.org/feed"
+    },
+    "OpenAI News": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "OpenAI News",
+      "optional_best_effort": false,
+      "url": "https://openai.com/news/rss.xml"
+    },
+    "OpenRouter Models": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "OpenRouter Models",
+      "optional_best_effort": false,
+      "url": "https://openrouter.ai/api/v1/models"
+    },
+    "Phil Schmid": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Phil Schmid",
+      "optional_best_effort": false,
+      "url": "https://www.philschmid.de/rss"
+    },
+    "Product Hunt": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Product Hunt",
+      "optional_best_effort": false,
+      "url": "https://www.producthunt.com/feed"
+    },
+    "Reddit r/ArtificialIntelligence": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 1,
+      "last_error": "HTTP 403 for https://www.reddit.com/r/ArtificialIntelligence/hot.json?limit=12",
+      "last_failed_at": "2026-12-02T15:23:58.667178+00:00",
+      "last_ok_at": null,
+      "name": "Reddit r/ArtificialIntelligence",
+      "optional_best_effort": true,
+      "url": "https://www.reddit.com/r/ArtificialIntelligence/hot.json?limit=12"
+    },
+    "Reddit r/ClaudeAI": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 1,
+      "last_error": "HTTP 403 for https://www.reddit.com/r/ClaudeAI/hot.json?limit=12",
+      "last_failed_at": "2026-12-02T15:23:58.667178+00:00",
+      "last_ok_at": null,
+      "name": "Reddit r/ClaudeAI",
+      "optional_best_effort": true,
+      "url": "https://www.reddit.com/r/ClaudeAI/hot.json?limit=12"
+    },
+    "Reddit r/LocalLLaMA": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 1,
+      "last_error": "HTTP 403 for https://www.reddit.com/r/LocalLLaMA/hot.json?limit=12",
+      "last_failed_at": "2026-12-02T15:23:58.667178+00:00",
+      "last_ok_at": null,
+      "name": "Reddit r/LocalLLaMA",
+      "optional_best_effort": true,
+      "url": "https://www.reddit.com/r/LocalLLaMA/hot.json?limit=12"
+    },
+    "Reddit r/MachineLearning": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 1,
+      "last_error": "HTTP 403 for https://www.reddit.com/r/MachineLearning/hot.json?limit=12",
+      "last_failed_at": "2026-12-02T15:23:58.667178+00:00",
+      "last_ok_at": null,
+      "name": "Reddit r/MachineLearning",
+      "optional_best_effort": true,
+      "url": "https://www.reddit.com/r/MachineLearning/hot.json?limit=12"
+    },
+    "Reddit r/OpenAI": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 1,
+      "last_error": "HTTP 403 for https://www.reddit.com/r/OpenAI/hot.json?limit=12",
+      "last_failed_at": "2026-12-02T15:23:58.667178+00:00",
+      "last_ok_at": null,
+      "name": "Reddit r/OpenAI",
+      "optional_best_effort": true,
+      "url": "https://www.reddit.com/r/OpenAI/hot.json?limit=12"
+    },
+    "Schneier on Security": {
+      "category": "SECURITY_POLICY",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Schneier on Security",
+      "optional_best_effort": false,
+      "url": "https://www.schneier.com/feed/atom/"
+    },
+    "Simon Willison": {
+      "category": "TOOLS_WORKFLOWS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Simon Willison",
+      "optional_best_effort": false,
+      "url": "https://simonwillison.net/atom/everything/"
+    },
+    "TLDR AI": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "TLDR AI",
+      "optional_best_effort": false,
+      "url": "https://tldr.tech/api/rss/ai"
+    },
+    "TechCrunch AI": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "TechCrunch AI",
+      "optional_best_effort": false,
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    "Techmeme": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Techmeme",
+      "optional_best_effort": false,
+      "url": "https://www.techmeme.com/feed.xml"
+    },
+    "The Batch (DeepLearning.AI)": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "The Batch (DeepLearning.AI)",
+      "optional_best_effort": false,
+      "url": "https://news.google.com/rss/search?q=site:deeplearning.ai/the-batch+when:2d&hl=en-US&gl=US&ceid=US:en"
+    },
+    "The Hacker News": {
+      "category": "SECURITY_POLICY",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "The Hacker News",
+      "optional_best_effort": false,
+      "url": "https://feeds.feedburner.com/TheHackersNews"
+    },
+    "The Verge AI": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "The Verge AI",
+      "optional_best_effort": false,
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    },
+    "Wired AI": {
+      "category": "GLOBAL_LABS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "Wired AI",
+      "optional_best_effort": false,
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss"
+    },
+    "YouTube (AI Explained)": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "YouTube (AI Explained)",
+      "optional_best_effort": false,
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw"
+    },
+    "YouTube (Andrej Karpathy)": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "YouTube (Andrej Karpathy)",
+      "optional_best_effort": false,
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ"
+    },
+    "YouTube (Two Minute Papers)": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "YouTube (Two Minute Papers)",
+      "optional_best_effort": false,
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
+    },
+    "YouTube (Yannic Kilcher)": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "YouTube (Yannic Kilcher)",
+      "optional_best_effort": false,
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew"
+    },
+    "YourStory": {
+      "category": "INDIA_AI",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "YourStory",
+      "optional_best_effort": false,
+      "url": "https://yourstory.com/feed"
+    },
+    "arXiv cs.AI": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "arXiv cs.AI",
+      "optional_best_effort": false,
+      "url": "https://rss.arxiv.org/rss/cs.AI"
+    },
+    "arXiv cs.CL": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "arXiv cs.CL",
+      "optional_best_effort": false,
+      "url": "https://rss.arxiv.org/rss/cs.CL"
+    },
+    "arXiv cs.CR": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "arXiv cs.CR",
+      "optional_best_effort": false,
+      "url": "https://rss.arxiv.org/rss/cs.CR"
+    },
+    "arXiv cs.CV": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "arXiv cs.CV",
+      "optional_best_effort": false,
+      "url": "https://rss.arxiv.org/rss/cs.CV"
+    },
+    "arXiv cs.LG": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "arXiv cs.LG",
+      "optional_best_effort": false,
+      "url": "https://rss.arxiv.org/rss/cs.LG"
+    },
+    "arXiv cs.RO": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "arXiv cs.RO",
+      "optional_best_effort": false,
+      "url": "https://rss.arxiv.org/rss/cs.RO"
+    },
+    "arXiv cs.SE": {
+      "category": "RESEARCH_PAPERS",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "last_failed_at": null,
+      "last_ok_at": "2026-12-02T15:23:58.667178+00:00",
+      "name": "arXiv cs.SE",
+      "optional_best_effort": false,
+      "url": "https://rss.arxiv.org/rss/cs.SE"
+    }
+  },
+  "version": 1
 }
