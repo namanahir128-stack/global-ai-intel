@@ -80,6 +80,7 @@ jobs:
           BCC_RECIPIENTS: ${{ secrets.BCC_RECIPIENTS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           APP_TIMEZONE: "Asia/Kolkata"
+          ENABLE_READER_VIEW: "true"
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             CMD=(python src/main.py --dry-run --slot "${{ steps.resolve_slot.outputs.slot }}")
