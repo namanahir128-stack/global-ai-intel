@@ -157,6 +157,8 @@ def write_github_step_summary(
     quality_passed: bool,
     failing_sources: List[Dict[str, Any]],
     summary_path: Optional[Path] = None,
+    synthesis_summary: Optional[str] = None,
+    google_news_decoded: Optional[int] = None,
 ) -> bool:
     """Append concise Markdown run telemetry table to $GITHUB_STEP_SUMMARY when configured."""
     target = summary_path
@@ -177,6 +179,12 @@ def write_github_step_summary(
         "|:---|:---|",
         f"| Slot | `{slot}` (`dry_run={dry_run}`) |",
         f"| Decision Engine | `{mode}` (`fallback_active={fallback_active}`, `api_calls={api_calls}`) |",
+    ]
+    if synthesis_summary:
+        lines.append(f"| Synthesis Engine | {synthesis_summary} |")
+    if google_news_decoded is not None:
+        lines.append(f"| Google News Decoded URLs | `{google_news_decoded}` |")
+    lines.extend([
         f"| Quality Guard | `{'PASSED' if quality_passed else 'FAILED'}` |",
         f"| Total Admitted | `{len(admitted)}` |",
         "",
@@ -184,7 +192,7 @@ def write_github_step_summary(
         "",
         "| Bucket | Admitted |",
         "|:---|---:|",
-    ]
+    ])
     for bucket, label in BUCKET_LABELS.items():
         lines.append(f"| {label} (`{bucket}`) | {bucket_counts.get(bucket, 0)} |")
 

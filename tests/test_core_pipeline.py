@@ -320,7 +320,7 @@ def test_dual_stream_split_artifacts_and_strict_light_mode(tmp_path: Path) -> No
     assert news_bundle.item_count == 4
     assert tools_bundle.item_count == 1
     assert news_bundle.subject == "[Global AI Intel — News & Research] Evening (2026-12-01) — 4 Updates [ID: GAI-NEWS-2026-12-01-evening]"
-    assert tools_bundle.subject == "[Global AI Intel — Tools & Workflows] Evening (2026-12-01) — 1 Updates [ID: GAI-TOOLS-2026-12-01-evening]"
+    assert tools_bundle.subject == "[Global AI Intel — Tools & Workflows] Evening (2026-12-01) — 1 Update [ID: GAI-TOOLS-2026-12-01-evening]"
 
     assert news_bundle.html_path.exists()
     assert news_bundle.markdown_path.exists()
@@ -328,7 +328,7 @@ def test_dual_stream_split_artifacts_and_strict_light_mode(tmp_path: Path) -> No
     assert tools_bundle.html_path.exists()
 
     for bundle, expected_accent in (
-        (news_bundle, "#1D4ED8"),
+        (news_bundle, "#1E3A8A"),
         (tools_bundle, "#0F766E"),
     ):
         html_doc = bundle.html_content
@@ -336,7 +336,7 @@ def test_dual_stream_split_artifacts_and_strict_light_mode(tmp_path: Path) -> No
         assert bundle.html_path.stat().st_size < 62 * 1024
         assert '<meta name="color-scheme" content="light only">' in html_doc
         assert '<meta name="supported-color-schemes" content="light only">' in html_doc
-        assert "#F8F9FA" in html_doc
+        assert "#F3F2EE" in html_doc
         assert "#FFFFFF" in html_doc
         assert "#111111" in html_doc
         assert "#18181B" in html_doc
@@ -660,7 +660,8 @@ def test_deterministic_cluster_merge_caps_3_distinct_domains(tmp_path: Path) -> 
     for s in merged_sources:
         assert s in b.html_content
     assert "#### Additional Context From Other Sources" in b.markdown_content
-    assert LABEL_CORROBORATED in b.html_content
+    assert "2+ SOURCES" in b.html_content
+    assert LABEL_CORROBORATED in b.markdown_content
     assert "UNCONFIRMED" not in b.html_content.upper()
 
 
@@ -736,8 +737,10 @@ def test_deterministic_soket_ai_cluster_merge_under_fallback(tmp_path: Path) -> 
     assert len(soket_winner.corroborating_sources) == 2
 
     bundles = format_dual_streams(admitted, slot="evening", output_dir=tmp_path, now=now)
-    html_doc = bundles[STREAM_NEWS_RESEARCH].html_content
-    assert LABEL_CORROBORATED in html_doc
+    news_b = bundles[STREAM_NEWS_RESEARCH]
+    html_doc = news_b.html_content
+    assert "2+ SOURCES" in html_doc
+    assert LABEL_CORROBORATED in news_b.markdown_content
     assert "Inc42" in html_doc and "Entrackr" in html_doc
 
 
@@ -794,13 +797,15 @@ def test_balanced_round_robin_preserves_all_buckets_and_dedups_long_urls(tmp_pat
     news_b = bundles[STREAM_NEWS_RESEARCH]
     assert news_b.html_bytes < 62 * 1024
     # Every active bucket MUST keep fair inline representation (SECURITY_POLICY never dropped to 0!)
-    for heading in (
-        "Global AI Labs (55)",
-        "India AI &amp; Deep-Tech (20)",
-        "AI Security &amp; Policy (20)",
-        "Research Papers (20)",
+    for heading_part in (
+        "Global AI Labs",
+        "55 stories",
+        "India AI &amp; Deep-Tech",
+        "20 stories",
+        "AI Security &amp; Policy",
+        "Research Papers",
     ):
-        assert heading in news_b.html_content, f"Missing active section {heading} in balanced HTML"
+        assert heading_part in news_b.html_content, f"Missing active section part {heading_part} in balanced HTML"
     # Long (>140 chars) URL must appear ONLY ONCE per card (not duplicated on headline + Read Source)
     sample_long_url = f"{long_url_prefix}-0"
     assert news_b.html_content.count(sample_long_url) == 1
@@ -823,7 +828,7 @@ def test_markdown_free_overview_and_github_trending_word_boundary() -> None:
 
 
 def test_zero_pii_or_secrets_in_repository() -> None:
-    scan_dirs = ["src", "config", "scripts", ".github", "tests"]
+    scan_dirs = ["src", "config", "scripts", ".github", "tests", "docs"]
     root_files = [
         "README.md",
         ".env.example",

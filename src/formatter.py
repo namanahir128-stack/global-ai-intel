@@ -1,14 +1,15 @@
-"""Dual-stream strict light-mode editorial HTML (<65KB), Markdown, and JSON formatter."""
+"""Dual-stream mobile-first light editorial Gmail HTML (<62 KB), Reader View, MD & JSON formatter."""
 
 from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from src.decision_gate import assign_verification_label
 from src.models import (
@@ -18,6 +19,11 @@ from src.models import (
     BUCKET_RESEARCH_PAPERS,
     BUCKET_SECURITY_POLICY,
     BUCKET_TOOLS_WORKFLOWS,
+    LABEL_CORROBORATED,
+    LABEL_EARLY_REPORT,
+    LABEL_OFFICIAL_PRIMARY,
+    LABEL_RESEARCH_PREPRINT,
+    LABEL_RUMOR_SPECULATION,
     STREAM_NEWS_RESEARCH,
     STREAM_TOOLS_WORKFLOWS,
     NewsItem,
@@ -26,13 +32,33 @@ from src.models import (
 from src.security import strip_markdown_formatting, truncate_on_word_boundary
 
 MAX_HTML_BYTES = 61_500  # Strict safety headroom below 62 KB (63,488 bytes) and Gmail clip limit
+DEFAULT_READER_BASE_URL = "https://namanahir128-stack.github.io/global-ai-intel"
+
+BUCKET_SLUGS: Dict[str, str] = {
+    BUCKET_GLOBAL_LABS: "global-labs",
+    BUCKET_INDIA_AI: "india-ai",
+    BUCKET_SECURITY_POLICY: "security-policy",
+    BUCKET_RESEARCH_PAPERS: "research-papers",
+    BUCKET_TOOLS_WORKFLOWS: "tools-workflows",
+}
+
+TRUTH_PILL_META: Dict[str, Tuple[str, str, str, str]] = {
+    # Canonical label -> (Compact UI Text, bg_hex, border_hex, text_hex)
+    LABEL_OFFICIAL_PRIMARY: ("OFFICIAL", "#EFF6FF", "#BFDBFE", "#1E40AF"),
+    LABEL_CORROBORATED: ("2+ SOURCES", "#ECFDF5", "#A7F3D0", "#065F46"),
+    LABEL_RESEARCH_PREPRINT: ("RESEARCH", "#F1F5F9", "#CBD5E1", "#334155"),
+    LABEL_EARLY_REPORT: ("EARLY REPORT", "#FFFBEB", "#FDE68A", "#92400E"),
+    LABEL_RUMOR_SPECULATION: ("SPECULATION", "#FEF2F2", "#FECACA", "#991B1B"),
+}
 
 STREAM_METADATA: Dict[str, Dict[str, Any]] = {
     STREAM_NEWS_RESEARCH: {
         "display_name": "News & Research",
         "file_slug": "news",
         "id_prefix": "GAI-NEWS",
-        "accent_color": "#1D4ED8",
+        "accent_color": "#1E3A8A",
+        "masthead_bg": "#FAF9F6",
+        "chapter_bg": "#F6F5F1",
         "bucket_order": [
             BUCKET_GLOBAL_LABS,
             BUCKET_INDIA_AI,
@@ -45,11 +71,21 @@ STREAM_METADATA: Dict[str, Dict[str, Any]] = {
         "file_slug": "tools",
         "id_prefix": "GAI-TOOLS",
         "accent_color": "#0F766E",
+        "masthead_bg": "#F3FAF8",
+        "chapter_bg": "#EFF7F6",
         "bucket_order": [
             BUCKET_TOOLS_WORKFLOWS,
         ],
     },
 }
+
+_WRAPPER_FEED_PREFIXES = (
+    "AI Security & Policy Advisories",
+    "Frontier Labs Radar",
+    "AI Leaders Radar",
+    "IndiaAI Updates",
+    "The Batch",
+)
 
 
 @dataclass
@@ -66,6 +102,8 @@ class StreamBundle:
     html_path: Path
     markdown_path: Path
     json_path: Path
+    reader_path: Optional[Path] = None
+    reader_url: Optional[str] = None
 
     @property
     def html_bytes(self) -> int:
@@ -74,6 +112,12 @@ class StreamBundle:
     @property
     def markdown_bytes(self) -> int:
         return len(self.markdown_content.encode("utf-8"))
+
+
+def is_reader_view_enabled() -> bool:
+    """Return True only when ENABLE_READER_VIEW explicitly opts into live GitHub Pages links."""
+    val = (os.environ.get("ENABLE_READER_VIEW") or "").strip().lower()
+    return val in {"1", "true", "yes"}
 
 
 def _safe_href(url: Optional[str]) -> str:
@@ -86,9 +130,79 @@ def _safe_href(url: Optional[str]) -> str:
     return "#"
 
 
-def _build_preheader(display_name: str, slot_title: str, date_str: str, items: List[NewsItem], bucket_counts: Dict[str, int]) -> str:
-    """Create a 50-100 character hidden Gmail preheader summarizing counts."""
+def clean_publisher_label(source: str) -> str:
+    """Strip noisy feed-wrapper prefixes while keeping canonical publisher or repo names intact."""
+    raw = (source or "").strip()
+    if not raw:
+        return "AI Source"
+
+    if raw.startswith("GitHub Release (") and raw.endswith(")"):
+        return raw[len("GitHub Release (") : -1].strip() or raw
+    if raw.startswith("GitHub Merged PR (") and raw.endswith(")"):
+        repo = raw[len("GitHub Merged PR (") : -1].strip()
+        return f"{repo} PR" if repo else raw
+    if raw.startswith("YouTube (") and raw.endswith(")"):
+        ch = raw[len("YouTube (") : -1].strip()
+        return f"{ch} (YouTube)" if ch else raw
+
+    for prefix in _WRAPPER_FEED_PREFIXES:
+        if raw.startswith(prefix) and "(" in raw and raw.endswith(")"):
+            inner_m = re.search(r"\(([^()]+)\)$", raw)
+            if inner_m:
+                pub = inner_m.group(1).strip()
+                if pub and pub.lower() not in {"google news", "deeplearning.ai"}:
+                    return pub
+    return raw
+
+
+def _format_clean_card_source_line(item: NewsItem) -> str:
+    """Build clean card source string, preserving multi-source prefixes cleanly."""
+    if not item.corroborating_sources:
+        return clean_publisher_label(item.source)
+
+    primary_clean = clean_publisher_label(item.source)
+    if primary_clean != item.source:
+        labels: List[str] = [primary_clean]
+        seen = {primary_clean.lower()}
+        for cs in item.corroborating_sources:
+            sec = clean_publisher_label(str(cs.get("source") or ""))
+            if sec and sec.lower() not in seen:
+                seen.add(sec.lower())
+                labels.append(sec)
+        if len(labels) > 1:
+            return f"Sources: {' + '.join(labels)}"
+        return primary_clean
+
+    return format_cluster_source_line(item.source, item.corroborating_sources)
+
+
+def _context_source_label(item: NewsItem) -> str:
+    """Return crisp action CTA label matching source type."""
+    src_low = (item.source or "").lower()
+    url_low = (item.url or "").lower()
+    if src_low.startswith("github release (") or "/releases/tag/" in url_low:
+        return "Release Notes"
+    if src_low.startswith("github merged pr (") or "/pull/" in url_low:
+        return "View PR"
+    if "arxiv.org" in url_low or "huggingface.co/papers" in url_low or item.category == BUCKET_RESEARCH_PAPERS:
+        return "Read Paper"
+    if "youtube.com" in url_low or "youtu.be" in url_low or src_low.startswith("youtube ("):
+        return "Watch Video"
+    if "github.com/" in url_low:
+        return "GitHub Repo"
+    return "Read Article"
+
+
+def _build_preheader(
+    display_name: str,
+    slot_title: str,
+    date_str: str,
+    items: List[NewsItem],
+    bucket_counts: Dict[str, int],
+) -> str:
+    """Create a 50-100 character hidden Gmail preheader with proper singular/plural phrasing."""
     count = len(items)
+    upd_word = "update" if count == 1 else "updates"
     if display_name == "News & Research":
         parts = [
             f"{BUCKET_LABELS.get(b, b).split(' ')[0]} {bucket_counts[b]}"
@@ -96,9 +210,10 @@ def _build_preheader(display_name: str, slot_title: str, date_str: str, items: L
             if bucket_counts.get(b, 0) > 0
         ]
         summary = ", ".join(parts) if parts else "Verified updates"
-        text = f"{slot_title} briefing ({date_str}): {count} updates ({summary})."
+        text = f"{slot_title} briefing ({date_str}): {count} {upd_word} ({summary})."
     else:
-        text = f"{slot_title} Tools briefing ({date_str}): {count} releases, repos & workflows."
+        noun = "release, repo & workflow" if count == 1 else "releases, repos & workflows"
+        text = f"{slot_title} Tools briefing ({date_str}): {count} {noun}."
 
     if len(text) < 50:
         text = f"{text} Full untruncated digest attached inside."
@@ -158,34 +273,55 @@ def _is_title_repeat_overview(title: str, overview: str) -> bool:
     )
 
 
+def _truth_pill_html(canonical_label: str) -> str:
+    clean_canon = canonical_label.replace("UNCONFIRMED", "").strip()
+    pill_text, bg, border, fg = TRUTH_PILL_META.get(
+        clean_canon, (clean_canon or "EARLY REPORT", "#F4F4F5", "#E4E4E7", "#3F3F46")
+    )
+    return (
+        f'<span style="display:inline-block;margin-left:6px;padding:1px 6px;'
+        f'background-color:{bg};border:1px solid {border};border-radius:4px;'
+        f'font-size:10.5px;line-height:1.35;font-weight:700;letter-spacing:0.04em;'
+        f'text-transform:uppercase;color:{fg};">{html.escape(pill_text)}</span>'
+    )
+
+
 def _render_html_shell(
     *,
     stream_key: str,
     briefing_id: str,
     slot_title: str,
     date_str: str,
+    dateline_str: str,
     items_to_render: List[NewsItem],
+    item_anchor_map: Dict[int, int],
     total_count: int,
     bucket_counts: Dict[str, int],
     overview_limit: int,
     truncated_notice: Optional[str],
     editorial_notices: Optional[List[str]] = None,
     health_alerts: Optional[List[str]] = None,
+    reader_edition_url: Optional[str] = None,
 ) -> str:
-    """Render light-only table-based Gmail-safe HTML editorial sheet."""
+    """Render mobile-first table-based light-only editorial HTML safe for Gmail (<62 KB)."""
     meta = STREAM_METADATA[stream_key]
     display_name = meta["display_name"]
     accent = meta["accent_color"]
+    masthead_bg = meta["masthead_bg"]
+    chapter_bg = meta["chapter_bg"]
     bucket_order: List[str] = meta["bucket_order"]
     preheader = _build_preheader(display_name, slot_title, date_str, items_to_render, bucket_counts)
 
-    # Group visible items by bucket preserving order
     grouped: Dict[str, List[NewsItem]] = {b: [] for b in bucket_order}
     for item in items_to_render:
         grouped.setdefault(item.category, []).append(item)
 
-    bucket_pills = " &middot; ".join(
-        f"{html.escape(BUCKET_LABELS.get(b, b))}: {bucket_counts.get(b, 0)}"
+    jump_chips_html = " ".join(
+        f'<a href="#sec-{BUCKET_SLUGS.get(b, b.lower())}" class="jchip" '
+        f'style="display:inline-block;margin:6px 4px 0 0;padding:5px 10px;'
+        f'background-color:#FFFFFF;border:1px solid #E2E0D8;border-radius:6px;'
+        f'font-size:12px;line-height:1.3;font-weight:600;color:#1E293B;text-decoration:none;">'
+        f'{html.escape(BUCKET_LABELS.get(b, b))} &middot; {bucket_counts.get(b, 0)}</a>'
         for b in bucket_order
         if bucket_counts.get(b, 0) > 0
     )
@@ -195,19 +331,22 @@ def _render_html_shell(
         bucket_items = grouped.get(bucket) or []
         if not bucket_items:
             continue
+        bucket_slug = BUCKET_SLUGS.get(bucket, bucket.lower())
         bucket_label = html.escape(BUCKET_LABELS.get(bucket, bucket))
         bucket_total = bucket_counts.get(bucket, len(bucket_items))
+        story_noun = "story" if bucket_total == 1 else "stories"
 
         rows_html: List[str] = []
         for idx, item in enumerate(bucket_items):
             is_last = idx == len(bucket_items) - 1
-            border_style = "border-bottom:1px solid #E4E4E7;" if not is_last else ""
+            border_style = "border-bottom:1px solid #ECEAE4;" if not is_last else ""
             safe_title = html.escape(item.title)
-            source_line = format_cluster_source_line(item.source, item.corroborating_sources)
+            source_line = _format_clean_card_source_line(item)
             safe_source = html.escape(source_line)
             safe_time = html.escape(_format_ist_timestamp(item.published_at))
             label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
-            safe_label = html.escape(label_text)
+            badge_html = _truth_pill_html(label_text)
+
             overview_clean = strip_markdown_formatting(item.short_overview or item.full_content)
             overview_text = truncate_on_word_boundary(overview_clean, overview_limit)
             omit_overview = (
@@ -220,68 +359,83 @@ def _render_html_shell(
             overview_html = (
                 ""
                 if omit_overview
-                else (
-                    '<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55;color:#18181B;text-align:left;">'
-                    f"{html.escape(overview_text)}</p>"
-                )
+                else f'<p class="pw" style="margin:0 0 8px 0;">{html.escape(overview_text)}</p>'
             )
-            href_source = _safe_href(item.url)
 
+            why_clean = strip_markdown_formatting(item.why_it_matters or "")
+            why_html = (
+                f'<p class="py" style="margin:0 0 10px 0;padding-left:10px;border-left:2px solid #E5E2DC;">'
+                f'<strong>Why it matters:</strong> {html.escape(why_clean)}</p>'
+                if why_clean
+                else ""
+            )
+
+            href_source = _safe_href(item.url)
             if len(item.url) > 140:
-                headline_html = (
-                    f'<h3 style="margin:0 0 6px 0;font-size:18px;line-height:1.35;'
-                    f'font-weight:700;color:#111111;text-align:left;">{safe_title}</h3>'
-                )
+                headline_html = f'<h3 class="h3s" style="margin:0 0 8px 0;">{safe_title}</h3>'
             else:
                 headline_html = (
-                    f'<h3 style="margin:0 0 6px 0;font-size:18px;line-height:1.35;'
-                    f'font-weight:700;color:#111111;text-align:left;">'
+                    f'<h3 class="h3s" style="margin:0 0 8px 0;">'
                     f'<a href="{href_source}" style="color:#111111;text-decoration:none;">{safe_title}</a></h3>'
                 )
 
-            links_parts = [
-                f'<a href="{href_source}" style="color:{accent};text-decoration:underline;font-weight:600;">Read Source</a>'
-            ]
-            if item.primary_research_url and item.primary_research_url != item.url:
-                href_primary = _safe_href(item.primary_research_url)
-                prim_label = "Paper" if "arxiv.org" in item.primary_research_url else "Paper / Repo"
-                links_parts.append(
-                    f'<a href="{href_primary}" style="color:{accent};text-decoration:underline;font-weight:600;">{prim_label}</a>'
+            anchor_num = item_anchor_map.get(id(item))
+            cta_label = html.escape(_context_source_label(item))
+            btn_parts: List[str] = []
+            if reader_edition_url and anchor_num is not None:
+                reader_href = _safe_href(f"{reader_edition_url}#item-{anchor_num}")
+                btn_parts.append(
+                    f'<a href="{reader_href}" class="btn-p" '
+                    f'style="background-color:{accent};border:1px solid {accent};color:#FFFFFF;">'
+                    f'Full Brief &#8599;</a>'
                 )
+                src_cls = "btn"
+                src_inline = "background-color:#FAF9F6;border:1px solid #DFDDD5;color:#18181B;"
+            else:
+                src_cls = "btn"
+                src_inline = f"background-color:#FFFFFF;border:1px solid {accent};color:{accent};"
 
-            links_row = " &bull; ".join(links_parts)
-            badge_html = (
-                f'<span style="display:inline-block;margin-left:6px;padding:1px 5px;'
-                f'background-color:#F4F4F5;border:1px solid #E4E4E7;border-radius:3px;'
-                f'font-size:11px;line-height:1.3;font-weight:600;letter-spacing:0.04em;'
-                f'text-transform:uppercase;color:#3F3F46;">{safe_label}</span>'
+            btn_parts.append(
+                f'<a href="{href_source}" class="{src_cls}" style="{src_inline}">{cta_label} &#8599;</a>'
             )
 
+            if (
+                item.primary_research_url
+                and item.primary_research_url != item.url
+                and len(item.primary_research_url) <= 180
+            ):
+                href_primary = _safe_href(item.primary_research_url)
+                prim_label = "arXiv Paper" if "arxiv.org" in item.primary_research_url.lower() else "Repo / Paper"
+                btn_parts.append(
+                    f'<a href="{href_primary}" class="btn" '
+                    f'style="background-color:#FAF9F6;border:1px solid #DFDDD5;color:#3F3F46;">'
+                    f'{prim_label} &#8599;</a>'
+                )
+
+            actions_row = " &nbsp;".join(btn_parts)
             rows_html.append(
-                f'<tr><td style="padding:14px 0;{border_style}text-align:left;vertical-align:top;">'
-                f'<div style="font-size:12px;line-height:1.4;color:#52525B;margin:0 0 6px 0;text-align:left;">'
-                f'{safe_source} &bull; {safe_time} {badge_html}</div>'
+                f'<tr><td class="card" style="padding:15px 0;{border_style}">'
+                f'<div class="meta" style="margin:0 0 6px 0;">{safe_source} &bull; {safe_time} {badge_html}</div>'
                 f'{headline_html}'
                 f'{overview_html}'
-                f'<div style="margin:0;font-size:14px;line-height:1.4;text-align:left;">{links_row}</div>'
+                f'{why_html}'
+                f'<div class="acts">{actions_row}</div>'
                 f'</td></tr>'
             )
 
         sections_html.append(
-            f"""<tr>
-<td style="padding: 24px 32px 8px 32px; background-color: #FFFFFF; text-align: left;" class="mobile-pad">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-<tr>
-<td style="padding: 0 0 8px 0; border-bottom: 2px solid #E4E4E7; text-align: left;">
-<h2 style="margin: 0; font-size: 13px; line-height: 1.4; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #52525B; text-align: left;">
-{bucket_label} ({bucket_total})
-</h2>
-</td>
-</tr>
-{''.join(rows_html)}
-</table>
-</td>
-</tr>"""
+            f'<tr><td class="sec-wrap" style="padding:18px 28px 6px 28px;background-color:#FFFFFF;">'
+            f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">'
+            f'<tr><td style="background-color:{chapter_bg};border-left:3px solid {accent};padding:8px 12px;">'
+            f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>'
+            f'<td align="left" style="text-align:left;">'
+            f'<h2 id="sec-{bucket_slug}" style="margin:0;font-size:13px;line-height:1.35;font-weight:700;'
+            f'letter-spacing:0.05em;text-transform:uppercase;color:#111111;">{bucket_label}</h2>'
+            f'</td><td align="right" style="text-align:right;font-size:12px;color:#52525B;font-weight:600;white-space:nowrap;">'
+            f'{bucket_total} {story_noun}</td>'
+            f'</tr></table></td></tr>'
+            f'{"".join(rows_html)}'
+            f'</table></td></tr>'
         )
 
     combined_notices: List[str] = [n for n in (editorial_notices or []) if n and n.strip()]
@@ -291,26 +445,28 @@ def _render_html_shell(
     notice_html = ""
     if combined_notices:
         notice_blocks = "".join(
-            f'<p style="margin: 0 0 8px 0; padding: 12px 16px; background-color: #F8F9FA; border-left: 3px solid {accent}; font-size: 14px; line-height: 1.5; color: #18181B; text-align: left;">'
-            f"{html.escape(note)}</p>"
+            f'<p style="margin:0 0 8px 0;padding:10px 14px;background-color:#FAF9F6;'
+            f'border-left:3px solid {accent};font-size:13.5px;line-height:1.5;color:#18181B;text-align:left;">'
+            f'{html.escape(note)}</p>'
             for note in combined_notices
         )
-        notice_html = f"""<tr>
-<td style="padding: 12px 32px 0 32px; background-color: #FFFFFF; text-align: left;" class="mobile-pad">
-{notice_blocks}
-</td>
-</tr>"""
-
-    safe_subject_title = html.escape(f"{display_name} Briefing")
-    safe_date_line = html.escape(f"{slot_title} Edition — {date_str} ({total_count} Updates)")
-    safe_id = html.escape(briefing_id)
+        notice_html = (
+            f'<tr><td class="mobile-pad" style="padding:14px 28px 0 28px;background-color:#FFFFFF;">'
+            f'{notice_blocks}</td></tr>'
+        )
 
     clean_health_alerts = [a.strip() for a in (health_alerts or []) if a and a.strip()]
     health_footer_html = "".join(
-        f'<p style="margin: 6px 0 0 0; font-size: 11px; line-height: 1.45; color: #71717A; text-align: left;">'
-        f"{html.escape(alert)}</p>"
+        f'<p style="margin:6px 0 0 0;font-size:11px;line-height:1.45;color:#71717A;text-align:left;">'
+        f'{html.escape(alert)}</p>'
         for alert in clean_health_alerts
     )
+
+    update_word = "Update" if total_count == 1 else "Updates"
+    safe_subject_title = html.escape(f"{display_name} Briefing")
+    safe_date_line = html.escape(f"{slot_title} Edition — {date_str} ({total_count} {update_word})")
+    safe_dateline = html.escape(dateline_str)
+    safe_id = html.escape(briefing_id)
 
     return f"""<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
@@ -321,67 +477,54 @@ def _render_html_shell(
 <meta name="supported-color-schemes" content="light only">
 <title>{safe_subject_title} — {html.escape(date_str)}</title>
 <style>
-:root {{
-  color-scheme: light only;
-  supported-color-schemes: light only;
-}}
-body, table, td {{
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}}
+:root {{ color-scheme: light only; supported-color-schemes: light only; }}
+body, table, td {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }}
+.card {{ text-align:left; vertical-align:top; }}
+.meta {{ font-size:12px; line-height:1.4; color:#52525B; text-align:left; }}
+.h3s {{ font-family: Georgia, 'Times New Roman', serif; font-size:19px; line-height:1.32; font-weight:700; color:#111111; text-align:left; }}
+.pw {{ font-size:15.5px; line-height:1.56; color:#27272A; text-align:left; }}
+.py {{ font-size:14px; line-height:1.48; color:#18181B; text-align:left; }}
+.acts {{ margin:0; font-size:13px; line-height:1.4; text-align:left; }}
+.btn, .btn-p {{ display:inline-block; padding:5px 11px; border-radius:5px; font-size:12.5px; line-height:1.3; font-weight:600; text-decoration:none; margin-top:4px; }}
 @media only screen and (max-width: 640px) {{
-  .email-container {{
-    width: 100% !important;
-  }}
-  .mobile-pad {{
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-  }}
+  .outer-pad {{ padding: 8px 6px !important; }}
+  .email-container {{ width: 100% !important; border-radius: 8px !important; }}
+  .mobile-pad, .sec-wrap {{ padding-left: 16px !important; padding-right: 16px !important; }}
+  .hero-h1 {{ font-size: 22px !important; }}
+  .h3s {{ font-size: 18px !important; }}
+  .pw {{ font-size: 16px !important; line-height: 1.56 !important; }}
 }}
 </style>
 </head>
-<body bgcolor="#F8F9FA" style="margin: 0; padding: 0; background-color: #F8F9FA; color: #18181B; -webkit-text-size-adjust: 100%;">
-<div style="display: none; max-height: 0; overflow: hidden; opacity: 0; mso-hide: all; font-size: 1px; line-height: 1px; color: #F8F9FA;">
+<body bgcolor="#F3F2EE" style="margin:0;padding:0;background-color:#F3F2EE;color:#18181B;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#F3F2EE;">
 {html.escape(preheader)}
 </div>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#F8F9FA" style="background-color: #F8F9FA;">
-<tr>
-<td align="center" style="padding: 24px 12px;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" class="email-container" bgcolor="#FFFFFF" style="width: 100%; max-width: 620px; background-color: #FFFFFF; border-top: 3px solid {accent};">
-<tr>
-<td style="padding: 28px 32px 16px 32px; background-color: #FFFFFF; border-bottom: 1px solid #E4E4E7; text-align: left;" class="mobile-pad">
-<div style="font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #52525B; margin: 0 0 8px 0; text-align: left;">
-GLOBAL AI INTEL &nbsp;&bull;&nbsp; {safe_id}
-</div>
-<h1 style="margin: 0 0 8px 0; font-size: 24px; line-height: 1.25; font-weight: 700; color: #111111; text-align: left;">
-{safe_subject_title}
-</h1>
-<p style="margin: 0 0 10px 0; font-size: 15px; line-height: 1.5; color: #18181B; text-align: left;">
-{safe_date_line}
-</p>
-<div style="font-size: 13px; line-height: 1.5; color: #52525B; text-align: left;">
-{bucket_pills}
-</div>
-</td>
-</tr>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#F3F2EE" style="background-color:#F3F2EE;">
+<tr><td align="center" class="outer-pad" style="padding:20px 10px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="620" class="email-container" bgcolor="#FFFFFF" style="width:100%;max-width:620px;background-color:#FFFFFF;border:1px solid #E5E2DC;border-top:4px solid {accent};border-radius:10px;overflow:hidden;">
+<tr><td class="mobile-pad" style="padding:22px 28px 18px 28px;background-color:{masthead_bg};border-bottom:1px solid #E5E2DC;text-align:left;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+<td align="left" style="font-size:11px;line-height:1.4;font-weight:700;letter-spacing:0.08em;color:#52525B;text-transform:uppercase;">GLOBAL AI INTEL</td>
+<td align="right" style="font-size:11px;line-height:1.4;font-weight:600;letter-spacing:0.05em;color:#52525B;text-transform:uppercase;">{safe_dateline}</td>
+</tr></table>
+<h1 class="hero-h1" style="margin:10px 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.22;font-weight:700;color:#111111;text-align:left;">{safe_subject_title}</h1>
+<p style="margin:0 0 8px 0;font-size:14.5px;line-height:1.45;color:#3F3F46;text-align:left;">{safe_date_line}</p>
+<div style="text-align:left;">{jump_chips_html}</div>
+</td></tr>
 {notice_html}
-{''.join(sections_html)}
-<tr>
-<td style="padding: 24px 32px 28px 32px; background-color: #F8F9FA; border-top: 1px solid #E4E4E7; text-align: left;" class="mobile-pad">
-<p style="margin: 0 0 6px 0; font-size: 13px; line-height: 1.5; color: #52525B; text-align: left;">
-Full untruncated articles, abstracts, and machine-readable metadata are attached as Markdown (.md) and JSON (.json).
-</p>
-<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #52525B; text-align: left;">
-Global AI Intel &bull; Zero-LLM Factual Edition &bull; Ref: {safe_id}
-</p>{health_footer_html}
-</td>
-</tr>
+{"".join(sections_html)}
+<tr><td class="mobile-pad" style="padding:18px 28px 22px 28px;background-color:#FAF9F6;border-top:1px solid #E5E2DC;text-align:left;">
+<p style="margin:0 0 4px 0;font-size:12.5px;line-height:1.5;color:#52525B;text-align:left;">
+Complete untruncated Markdown (.md) and machine-readable JSON (.json) briefings are attached for AI agents and Drive archival.</p>
+<p style="margin:0;font-size:11.5px;line-height:1.45;color:#71717A;text-align:left;">
+Global AI Intel &bull; Grounded Zero-Bias Briefing &bull; Ref: {safe_id}</p>{health_footer_html}
+</td></tr>
 </table>
-</td>
-</tr>
+</td></tr>
 </table>
 </body>
-</html>
-"""
+</html>"""
 
 
 def select_round_robin_subset(
@@ -403,7 +546,6 @@ def select_round_robin_subset(
     keep_counts: Dict[str, int] = {b: len(grouped.get(b) or []) for b in all_buckets if grouped.get(b)}
     total = sum(keep_counts.values())
 
-    # Trim one item at a time from whichever bucket currently has the most inline slots
     while total > target_count:
         non_zero = [b for b in all_buckets if keep_counts.get(b, 0) > 0]
         if not non_zero:
@@ -426,25 +568,31 @@ def _render_html_within_budget(
     briefing_id: str,
     slot_title: str,
     date_str: str,
+    dateline_str: str,
     items: List[NewsItem],
+    item_anchor_map: Dict[int, int],
     bucket_counts: Dict[str, int],
     notices: Optional[List[str]] = None,
     health_alerts: Optional[List[str]] = None,
+    reader_edition_url: Optional[str] = None,
 ) -> str:
     """Guarantee HTML output stays strictly under 62 KB with balanced per-bucket representation."""
-    for overview_limit in (220, 140, 90):
+    for overview_limit in (260, 180, 110):
         candidate = _render_html_shell(
             stream_key=stream_key,
             briefing_id=briefing_id,
             slot_title=slot_title,
             date_str=date_str,
+            dateline_str=dateline_str,
             items_to_render=items,
+            item_anchor_map=item_anchor_map,
             total_count=len(items),
             bucket_counts=bucket_counts,
             overview_limit=overview_limit,
             truncated_notice=None,
             editorial_notices=notices,
             health_alerts=health_alerts,
+            reader_edition_url=reader_edition_url,
         )
         if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
             return candidate
@@ -466,13 +614,16 @@ def _render_html_within_budget(
             briefing_id=briefing_id,
             slot_title=slot_title,
             date_str=date_str,
+            dateline_str=dateline_str,
             items_to_render=subset,
+            item_anchor_map=item_anchor_map,
             total_count=len(items),
             bucket_counts=bucket_counts,
-            overview_limit=140,
+            overview_limit=160,
             truncated_notice=notice,
             editorial_notices=notices,
             health_alerts=health_alerts,
+            reader_edition_url=reader_edition_url,
         )
         if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
             best_html = candidate
@@ -488,14 +639,255 @@ def _render_html_within_budget(
         briefing_id=briefing_id,
         slot_title=slot_title,
         date_str=date_str,
+        dateline_str=dateline_str,
         items_to_render=select_round_robin_subset(items, bucket_order, min_floor),
+        item_anchor_map=item_anchor_map,
         total_count=len(items),
         bucket_counts=bucket_counts,
-        overview_limit=80,
+        overview_limit=90,
         truncated_notice="See attached .md and .json files for full untruncated briefing.",
         editorial_notices=notices,
         health_alerts=health_alerts,
+        reader_edition_url=reader_edition_url,
     )
+
+
+def _render_reader_view_html(
+    *,
+    stream_key: str,
+    briefing_id: str,
+    slot_title: str,
+    date_str: str,
+    dateline_str: str,
+    ordered_items: List[NewsItem],
+    bucket_counts: Dict[str, int],
+) -> str:
+    """Render a clean mobile-first light-only Reader View HTML page for GitHub Pages / local preview."""
+    meta = STREAM_METADATA[stream_key]
+    display_name = meta["display_name"]
+    accent = meta["accent_color"]
+    masthead_bg = meta["masthead_bg"]
+    bucket_order: List[str] = meta["bucket_order"]
+    upd_word = "Update" if len(ordered_items) == 1 else "Updates"
+
+    nav_chips = " ".join(
+        f'<a class="chip" href="#sec-{BUCKET_SLUGS.get(b, b.lower())}">'
+        f'{html.escape(BUCKET_LABELS.get(b, b))} ({bucket_counts.get(b, 0)})</a>'
+        for b in bucket_order
+        if bucket_counts.get(b, 0) > 0
+    )
+
+    sections_out: List[str] = []
+    item_idx = 0
+    for bucket in bucket_order:
+        b_items = [it for it in ordered_items if it.category == bucket]
+        if not b_items:
+            continue
+        b_slug = BUCKET_SLUGS.get(bucket, bucket.lower())
+        b_label = html.escape(BUCKET_LABELS.get(bucket, bucket))
+        b_cnt = len(b_items)
+        cards: List[str] = []
+
+        for item in b_items:
+            item_idx += 1
+            safe_title = html.escape(item.title)
+            safe_src = html.escape(_format_clean_card_source_line(item))
+            safe_time = html.escape(_format_ist_timestamp(item.published_at))
+            label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
+            pill_html = _truth_pill_html(label_text)
+
+            what_clean = strip_markdown_formatting(item.short_overview or item.full_content)
+            why_clean = strip_markdown_formatting(item.why_it_matters or "")
+            kp_items = [strip_markdown_formatting(str(pt)) for pt in (item.key_points or []) if str(pt).strip()]
+            kp_html = ""
+            if kp_items:
+                li_tags = "".join(f"<li>{html.escape(pt)}</li>" for pt in kp_items[:3])
+                kp_html = f'<div class="kp-title">Key Points</div><ul class="kp">{li_tags}</ul>'
+
+            corr_html = ""
+            if item.corroborating_sources:
+                outlets = "".join(
+                    f'<li><strong>{html.escape(clean_publisher_label(str(cs.get("source") or "")))}:</strong> '
+                    f'{html.escape(strip_markdown_formatting(str(cs.get("excerpt") or cs.get("title") or "")))}</li>'
+                    for cs in item.corroborating_sources[:3]
+                )
+                corr_html = f'<div class="corr"><div class="kp-title">Corroborating Coverage</div><ul class="kp">{outlets}</ul></div>'
+
+            src_cta = html.escape(_context_source_label(item))
+            href_source = _safe_href(item.url)
+            links_extra = ""
+            if item.primary_research_url and item.primary_research_url != item.url:
+                prim_href = _safe_href(item.primary_research_url)
+                prim_lbl = "arXiv Paper" if "arxiv.org" in item.primary_research_url.lower() else "Repo / Paper"
+                links_extra = f'<a class="src-btn sec" href="{prim_href}" target="_blank" rel="noopener">{prim_lbl} &#8599;</a>'
+
+            why_block = (
+                f'<div class="why-box"><strong>Why it matters:</strong> {html.escape(why_clean)}</div>'
+                if why_clean
+                else ""
+            )
+
+            cards.append(
+                f'<article class="story" id="item-{item_idx}">'
+                f'<div class="story-meta">{safe_src} &bull; {safe_time} {pill_html}</div>'
+                f'<h3>{safe_title}</h3>'
+                f'<p class="what">{html.escape(what_clean)}</p>'
+                f'{why_block}{kp_html}{corr_html}'
+                f'<div class="story-actions">'
+                f'<a class="src-btn" href="{href_source}" target="_blank" rel="noopener">{src_cta} &#8599;</a>'
+                f'{links_extra}'
+                f'</div></article>'
+            )
+
+        sections_out.append(
+            f'<section class="chapter" id="sec-{b_slug}">'
+            f'<div class="chapter-bar"><h2>{b_label}</h2><span>{b_cnt} {"story" if b_cnt == 1 else "stories"}</span></div>'
+            f'{"".join(cards)}</section>'
+        )
+
+    safe_title = html.escape(f"{display_name} — Mobile Reader Edition")
+    safe_date = html.escape(date_str)
+    safe_slot = html.escape(slot_title)
+    safe_id = html.escape(briefing_id)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>{safe_title} ({safe_date})</title>
+<style>
+:root {{ color-scheme: light only; }}
+* {{ box-sizing: border-box; }}
+body {{ margin:0; padding:0; background:#F3F2EE; color:#18181B; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }}
+.wrap {{ max-width:740px; margin:0 auto; padding:20px 14px 48px; }}
+.masthead {{ background:{masthead_bg}; border:1px solid #E5E2DC; border-top:4px solid {accent}; border-radius:12px; padding:22px 22px 18px; margin-bottom:20px; }}
+.kicker-row {{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:11px; font-weight:700; letter-spacing:0.08em; color:#52525B; text-transform:uppercase; }}
+h1 {{ margin:10px 0 6px; font-family:Georgia,'Times New Roman',serif; font-size:28px; line-height:1.2; color:#111111; }}
+.sub {{ margin:0 0 12px; font-size:15px; color:#3F3F46; }}
+.chips {{ display:flex; flex-wrap:wrap; gap:8px; }}
+.chip {{ display:inline-block; padding:5px 11px; background:#FFFFFF; border:1px solid #E2E0D8; border-radius:6px; font-size:12.5px; font-weight:600; color:#1E293B; text-decoration:none; }}
+.chapter {{ margin-bottom:24px; }}
+.chapter-bar {{ display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #E5E2DC; border-left:4px solid {accent}; border-radius:8px; padding:10px 14px; margin-bottom:12px; }}
+.chapter-bar h2 {{ margin:0; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#111111; }}
+.chapter-bar span {{ font-size:12px; color:#52525B; font-weight:600; }}
+.story {{ background:#FFFFFF; border:1px solid #E5E2DC; border-radius:10px; padding:18px 20px; margin-bottom:12px; }}
+.story-meta {{ font-size:12px; color:#52525B; margin-bottom:8px; }}
+.story h3 {{ margin:0 0 10px; font-family:Georgia,'Times New Roman',serif; font-size:20px; line-height:1.3; color:#111111; }}
+.what {{ margin:0 0 12px; font-size:16px; line-height:1.6; color:#27272A; }}
+.why-box {{ margin:0 0 12px; padding:10px 12px; background:#FAF9F6; border-left:3px solid {accent}; border-radius:4px; font-size:14.5px; line-height:1.5; color:#18181B; }}
+.kp-title {{ font-size:11.5px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#52525B; margin:8px 0 4px; }}
+.kp {{ margin:0 0 12px 18px; padding:0; font-size:14.5px; color:#27272A; }}
+.kp li {{ margin-bottom:5px; }}
+.story-actions {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }}
+.src-btn {{ display:inline-block; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; background:{accent}; color:#FFFFFF; border:1px solid {accent}; }}
+.src-btn.sec {{ background:#FAF9F6; color:#18181B; border-color:#DFDDD5; }}
+.foot {{ text-align:center; font-size:12px; color:#71717A; margin-top:28px; }}
+.foot a {{ color:{accent}; text-decoration:none; font-weight:600; }}
+@media (max-width:600px) {{
+  .wrap {{ padding:10px 8px 36px; }}
+  .masthead {{ padding:16px; }}
+  h1 {{ font-size:23px; }}
+  .story {{ padding:15px 14px; }}
+  .story h3 {{ font-size:18.5px; }}
+}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker-row"><span>GLOBAL AI INTEL &bull; READER VIEW</span><span>{html.escape(dateline_str)}</span></div>
+<h1>{html.escape(display_name)} Briefing</h1>
+<p class="sub">{safe_slot} Edition &mdash; {safe_date} ({len(ordered_items)} {upd_word})</p>
+<nav class="chips">{nav_chips}</nav>
+</header>
+{"".join(sections_out)}
+<footer class="foot">
+<p><a href="../index.html">&larr; All Editions</a> &bull; Ref: {safe_id} &bull; Light Editorial Edition</p>
+</footer>
+</div>
+</body>
+</html>"""
+
+
+def _prune_and_build_reader_index(
+    reader_root: Path,
+    *,
+    prune_days: int = 14,
+    ref_now: Optional[datetime] = None,
+) -> None:
+    """Prune old reader editions beyond prune_days (if >0) and rebuild clean index.html."""
+    editions_dir = reader_root / "editions"
+    editions_dir.mkdir(parents=True, exist_ok=True)
+    (reader_root / ".nojekyll").write_text("", encoding="utf-8")
+
+    today = (ref_now or datetime.now(timezone.utc)).date()
+    entries: List[Tuple[str, str, str, str]] = []
+
+    for html_file in sorted(editions_dir.glob("*.html"), reverse=True):
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})-(morning|evening)-(news|tools)\.html$", html_file.name)
+        if not m:
+            continue
+        f_date_str, f_slot, f_slug = m.groups()
+        if prune_days > 0:
+            try:
+                f_date = date.fromisoformat(f_date_str)
+                if (today - f_date).days > prune_days:
+                    html_file.unlink(missing_ok=True)
+                    continue
+            except ValueError:
+                pass
+        stream_name = "News & Research" if f_slug == "news" else "Tools & Workflows"
+        slot_order = "1" if f_slot == "evening" else "0"
+        entries.append((f"{f_date_str}-{slot_order}", f_date_str, f_slot.capitalize(), f"{stream_name}|{html_file.name}"))
+
+    entries.sort(key=lambda r: (r[0], r[3]), reverse=True)
+    items_html = []
+    for _, d_str, s_lbl, rest in entries[:40]:
+        stream_name, fname = rest.split("|", 1)
+        accent = "#1E3A8A" if "News" in stream_name else "#0F766E"
+        items_html.append(
+            f'<a class="ed-card" href="editions/{html.escape(fname)}" style="border-left:4px solid {accent};">'
+            f'<span class="ed-date">{html.escape(d_str)} &bull; {html.escape(s_lbl)}</span>'
+            f'<strong class="ed-title">{html.escape(stream_name)}</strong>'
+            f'</a>'
+        )
+
+    empty_msg = '<p class="empty">No archived editions generated yet.</p>' if not items_html else ""
+    index_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Global AI Intel — Archive Index</title>
+<style>
+:root {{ color-scheme: light only; }}
+body {{ margin:0; background:#F3F2EE; color:#18181B; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }}
+.wrap {{ max-width:680px; margin:0 auto; padding:28px 16px 48px; }}
+.head {{ background:#FAF9F6; border:1px solid #E5E2DC; border-top:4px solid #1E3A8A; border-radius:12px; padding:22px; margin-bottom:20px; }}
+.kicker {{ font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#52525B; }}
+h1 {{ margin:8px 0 6px; font-family:Georgia,'Times New Roman',serif; font-size:26px; color:#111111; }}
+.sub {{ margin:0; font-size:14.5px; color:#3F3F46; }}
+.ed-card {{ display:block; background:#FFFFFF; border:1px solid #E5E2DC; border-radius:8px; padding:14px 16px; margin-bottom:10px; text-decoration:none; color:#111111; }}
+.ed-date {{ display:block; font-size:12px; color:#52525B; margin-bottom:3px; }}
+.ed-title {{ font-family:Georgia,'Times New Roman',serif; font-size:18px; color:#111111; }}
+.empty {{ color:#52525B; font-size:14px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+<div class="kicker">GLOBAL AI INTEL &bull; MOBILE READER ARCHIVE</div>
+<h1>Recent Editions</h1>
+<p class="sub">Neutral, plain-English briefings across Frontier Labs, India AI, Security, Papers & Builder Tools.</p>
+</header>
+{"".join(items_html)}{empty_msg}
+</div>
+</body>
+</html>"""
+    (reader_root / "index.html").write_text(index_html, encoding="utf-8")
 
 
 def _esc_md_cell(text: str) -> str:
@@ -576,6 +968,12 @@ def _render_markdown(
             lines.append(f"- **URL:** {item.url}")
             if item.primary_research_url and item.primary_research_url != item.url:
                 lines.append(f"- **Primary Research / Repo:** {item.primary_research_url}")
+            if item.why_it_matters:
+                lines.append(f"- **Why it matters:** {item.why_it_matters}")
+            if item.key_points:
+                lines.append("- **Key Points:**")
+                for kp in item.key_points:
+                    lines.append(f"  - {kp}")
             lines.append("")
             lines.append("<details>")
             lines.append("<summary>Full Untruncated Text</summary>")
@@ -633,8 +1031,12 @@ def format_dual_streams(
     now: Optional[datetime] = None,
     notices: Optional[List[str]] = None,
     health_alerts: Optional[List[str]] = None,
+    reader_dir: Optional[Path] = None,
+    reader_base_url: str = DEFAULT_READER_BASE_URL,
+    enable_reader_links: Optional[bool] = None,
+    prune_reader_days: int = 14,
 ) -> Dict[str, StreamBundle]:
-    """Partition admitted items into Dual Streams and write HTML, MD, and JSON files."""
+    """Partition admitted items into Dual Streams and write Gmail HTML, Reader View, MD & JSON."""
     ref_now = now or datetime.now(timezone.utc)
     ist_now = ref_now.astimezone(timezone(timedelta(hours=5, minutes=30)))
     date_str = ist_now.strftime("%Y-%m-%d")
@@ -642,8 +1044,15 @@ def format_dual_streams(
     if slot_clean not in {"morning", "evening"}:
         raise ValueError(f"Unsupported slot {slot!r}; expected 'morning' or 'evening'")
     slot_title = slot_clean.capitalize()
+    dateline_str = f"{ist_now.strftime('%b %d, %Y').upper()} \u00b7 {slot_title.upper()} EDITION"
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    effective_reader_root = reader_dir if reader_dir is not None else (output_dir / "reader")
+    editions_dir = effective_reader_root / "editions"
+    editions_dir.mkdir(parents=True, exist_ok=True)
+    emit_reader_urls = is_reader_view_enabled() if enable_reader_links is None else enable_reader_links
+    base_url = reader_base_url.rstrip("/")
+
     bundles: Dict[str, StreamBundle] = {}
 
     for stream_key, meta in STREAM_METADATA.items():
@@ -655,11 +1064,19 @@ def format_dual_streams(
         for item in stream_items:
             bucket_counts[item.category] = bucket_counts.get(item.category, 0) + 1
 
+        # Deterministic bucket ordering shared between HTML cards, Reader View #item-N, and MD
+        bucket_order: List[str] = meta["bucket_order"]
+        ordered_items: List[NewsItem] = []
+        for b in bucket_order:
+            ordered_items.extend(it for it in stream_items if it.category == b)
+        item_anchor_map = {id(it): idx for idx, it in enumerate(ordered_items, start=1)}
+
         briefing_id = f"{meta['id_prefix']}-{date_str}-{slot_clean}"
         display_name = meta["display_name"]
+        update_word = "Update" if len(ordered_items) == 1 else "Updates"
         subject = (
             f"[Global AI Intel — {display_name}] {slot_title} ({date_str}) "
-            f"— {len(stream_items)} Updates [ID: {briefing_id}]"
+            f"— {len(ordered_items)} {update_word} [ID: {briefing_id}]"
         )
 
         slug = meta["file_slug"]
@@ -667,22 +1084,31 @@ def format_dual_streams(
         md_path = output_dir / f"briefing_{slug}_{date_str}_{slot_clean}.md"
         json_path = output_dir / f"briefing_{slug}_{date_str}_{slot_clean}.json"
 
+        reader_filename = f"{date_str}-{slot_clean}-{slug}.html"
+        reader_file_path = editions_dir / reader_filename
+        reader_edition_url = (
+            f"{base_url}/editions/{reader_filename}" if emit_reader_urls else None
+        )
+
         html_content = _render_html_within_budget(
             stream_key=stream_key,
             briefing_id=briefing_id,
             slot_title=slot_title,
             date_str=date_str,
-            items=stream_items,
+            dateline_str=dateline_str,
+            items=ordered_items,
+            item_anchor_map=item_anchor_map,
             bucket_counts=bucket_counts,
             notices=notices,
             health_alerts=health_alerts,
+            reader_edition_url=reader_edition_url,
         )
         md_content = _render_markdown(
             stream_key=stream_key,
             briefing_id=briefing_id,
             slot_title=slot_title,
             date_str=date_str,
-            items=stream_items,
+            items=ordered_items,
             bucket_counts=bucket_counts,
         )
         json_content = _render_json(
@@ -690,22 +1116,34 @@ def format_dual_streams(
             briefing_id=briefing_id,
             slot=slot_clean,
             date_str=date_str,
-            items=stream_items,
+            items=ordered_items,
             bucket_counts=bucket_counts,
             now=ref_now,
         )
 
-        if stream_items:
+        written_reader_path: Optional[Path] = None
+        if ordered_items:
             html_path.write_bytes(html_content.encode("utf-8"))
             md_path.write_bytes(md_content.encode("utf-8"))
             json_path.write_bytes(json_content.encode("utf-8"))
+            reader_html = _render_reader_view_html(
+                stream_key=stream_key,
+                briefing_id=briefing_id,
+                slot_title=slot_title,
+                date_str=date_str,
+                dateline_str=dateline_str,
+                ordered_items=ordered_items,
+                bucket_counts=bucket_counts,
+            )
+            reader_file_path.write_bytes(reader_html.encode("utf-8"))
+            written_reader_path = reader_file_path
 
         bundles[stream_key] = StreamBundle(
             stream_key=stream_key,
             display_name=display_name,
             subject=subject,
             briefing_id=briefing_id,
-            item_count=len(stream_items),
+            item_count=len(ordered_items),
             bucket_counts=bucket_counts,
             html_content=html_content,
             markdown_content=md_content,
@@ -713,6 +1151,14 @@ def format_dual_streams(
             html_path=html_path,
             markdown_path=md_path,
             json_path=json_path,
+            reader_path=written_reader_path,
+            reader_url=reader_edition_url,
         )
+
+    _prune_and_build_reader_index(
+        effective_reader_root,
+        prune_days=prune_reader_days,
+        ref_now=ref_now,
+    )
 
     return bundles

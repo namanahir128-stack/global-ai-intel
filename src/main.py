@@ -17,7 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.decision_gate import GateTelemetry, run_decision_gates
+from src.decision_gate import GateTelemetry, assign_verification_labels, run_decision_gates
 from src.dedup import (
     build_updated_history_state,
     deduplicate_items,
@@ -37,6 +37,7 @@ from src.health import (
 )
 from src.models import BUCKET_LABELS, NewsItem
 from src.quality_guard import QualityGuardError, QualityReport, validate_all_bundles
+from src.synthesizer import SynthesisTelemetry, synthesize_stream_briefs
 
 
 def load_env_file(env_path: Path) -> None:
@@ -97,6 +98,7 @@ def _print_telemetry(
     bundles: Dict[str, StreamBundle],
     failing_sources: List[Dict[str, Any]] | None = None,
     quality_report: QualityReport | None = None,
+    synth_telemetry: SynthesisTelemetry | None = None,
 ) -> None:
     """Print structured execution metrics and diagnostics."""
     print("=" * 72)
@@ -123,7 +125,8 @@ def _print_telemetry(
         f"old_48h={telemetry.filtered_old}, "
         f"non_ai_filtered={telemetry.filtered_relevance}, "
         f"trivial_nightly_excluded={telemetry.filtered_trivial_patch}, "
-        f"balanced_candidates={telemetry.admitted_count}"
+        f"balanced_candidates={telemetry.admitted_count}, "
+        f"google_news_decoded={telemetry.google_news_decoded}"
     )
     print(
         f"Deterministic Dedup (14d): after_dedup={dedup_stats.admitted_count}, "
@@ -147,6 +150,15 @@ def _print_telemetry(
     )
     if gate_telemetry.fallback_active:
         print(f"Decision Fallback Notice: {gate_telemetry.fallback_reason}")
+    if synth_telemetry is not None:
+        print(
+            f"Synthesis Engine ({synth_telemetry.mode}): "
+            f"model_used={synth_telemetry.model_used}, "
+            f"api_calls={synth_telemetry.api_calls}, "
+            f"synthesized_count={synth_telemetry.synthesized_count}, "
+            f"fallback_count={synth_telemetry.fallback_count}, "
+            f"elapsed_s={synth_telemetry.elapsed_s}"
+        )
 
     print("Bucket Breakdown (Post-Gate Final Admitted):")
     bucket_counts: Dict[str, int] = {}
@@ -250,6 +262,13 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         active_entries,
         now=now,
     )
+    assign_verification_labels(admitted)
+    synth_telemetry = await synthesize_stream_briefs(admitted)
+    synth_summary_str = (
+        f"`{synth_telemetry.model_used}` (`mode={synth_telemetry.mode}`, "
+        f"`synthesized={synth_telemetry.synthesized_count}`, "
+        f"`fallback={synth_telemetry.fallback_count}`, `elapsed_s={synth_telemetry.elapsed_s}`)"
+    )
 
     updated_state = build_updated_history_state(
         admitted,
@@ -258,13 +277,18 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         retention_days=retention_days,
     )
 
+    reader_target_dir = (output_dir / "reader") if args.dry_run else (REPO_ROOT / "docs")
+    combined_notices = list(gate_telemetry.notices) + list(synth_telemetry.notices)
+
     bundles = format_dual_streams(
         admitted,
         slot=slot,
         output_dir=output_dir,
         now=now,
-        notices=gate_telemetry.notices,
+        notices=combined_notices,
         health_alerts=health_alerts,
+        reader_dir=reader_target_dir,
+        prune_reader_days=0 if args.dry_run else 14,
     )
 
     quality_report: QualityReport
@@ -282,6 +306,7 @@ async def run_pipeline(args: argparse.Namespace) -> int:
             bundles=bundles,
             failing_sources=failing_sources,
             quality_report=failed_report,
+            synth_telemetry=synth_telemetry,
         )
         write_github_step_summary(
             slot=slot,
@@ -293,6 +318,8 @@ async def run_pipeline(args: argparse.Namespace) -> int:
             bundles=bundles,
             quality_passed=False,
             failing_sources=failing_sources,
+            synthesis_summary=synth_summary_str,
+            google_news_decoded=telemetry.google_news_decoded,
         )
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
@@ -307,6 +334,7 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         bundles=bundles,
         failing_sources=failing_sources,
         quality_report=quality_report,
+        synth_telemetry=synth_telemetry,
     )
 
     try:
@@ -325,6 +353,8 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         bundles=bundles,
         quality_passed=True,
         failing_sources=failing_sources,
+        synthesis_summary=synth_summary_str,
+        google_news_decoded=telemetry.google_news_decoded,
     )
 
     if args.dry_run:

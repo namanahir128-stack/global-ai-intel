@@ -252,8 +252,8 @@ def test_four_outlet_soket_ai_merge_and_shortened_source_line(tmp_path: Path) ->
 
     bundles = format_dual_streams(admitted, slot="morning", output_dir=tmp_path, now=now)
     news = bundles["news_research"]
-    assert expected_src in news.html_content
-    assert LABEL_CORROBORATED in news.html_content
+    assert "Sources: CXOToday.com + Business Standard + BW Disrupt + BusinessLine" in news.html_content
+    assert "2+ SOURCES" in news.html_content
     assert "IndiaAI Updates (Business Standard)" not in news.html_content
     assert validate_stream_bundle(news) == []
 
@@ -371,6 +371,7 @@ def test_quality_guard_passes_valid_and_blocks_defects(tmp_path: Path, monkeypat
     import src.main as main_mod
     from src.decision_gate import GateTelemetry
     from src.fetcher import FetchTelemetry
+    from src.synthesizer import SynthesisTelemetry
 
     deliver_called = False
 
@@ -395,6 +396,9 @@ def test_quality_guard_passes_valid_and_blocks_defects(tmp_path: Path, monkeypat
             )
         ], GateTelemetry()
 
+    async def fake_synth(*args, **kwargs):
+        return SynthesisTelemetry(mode="deterministic", model_used="deterministic")
+
     def fake_deliver(*args, **kwargs):
         nonlocal deliver_called
         deliver_called = True
@@ -402,14 +406,16 @@ def test_quality_guard_passes_valid_and_blocks_defects(tmp_path: Path, monkeypat
 
     monkeypatch.setattr(main_mod, "fetch_all_sources", fake_fetch)
     monkeypatch.setattr(main_mod, "run_decision_gates", fake_gates)
+    monkeypatch.setattr(main_mod, "synthesize_stream_briefs", fake_synth)
     monkeypatch.setattr(main_mod, "deliver_streams", fake_deliver)
+    monkeypatch.setattr(main_mod, "REPO_ROOT", tmp_path)
 
     out_dir = tmp_path / "pipeline_out"
     hist_f = tmp_path / "seen.json"
     health_f = tmp_path / "health.json"
     args = parse_args([
         "--slot", "morning",
-        "--config", "config/sources.yaml",
+        "--config", str(REPO_ROOT / "config" / "sources.yaml"),
         "--state", str(hist_f),
         "--health-state", str(health_f),
         "--output-dir", str(out_dir),

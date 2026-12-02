@@ -82,9 +82,10 @@ def build_email_message(
     msg["X-Global-AI-Intel-ID"] = bundle.briefing_id
 
     alt_part = MIMEMultipart("alternative")
+    unit_word = "update" if bundle.item_count == 1 else "updates"
     plain_text = (
         f"{bundle.subject}\n\n"
-        f"Total updates: {bundle.item_count}\n"
+        f"Total {unit_word}: {bundle.item_count}\n"
         "Please view this email in an HTML-capable client, or open the attached "
         f"{bundle.markdown_path.name} and {bundle.json_path.name} files for the full untruncated briefing.\n"
     )

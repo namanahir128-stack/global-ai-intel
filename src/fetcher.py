@@ -31,6 +31,7 @@ from src.security import (
     clean_html,
     clean_text,
     extract_clean_overview,
+    is_safe_url,
     safe_fetch_bytes,
     safe_fetch_json,
     safe_fetch_text,
@@ -47,6 +48,11 @@ try:
     from readability import Document as ReadabilityDocument
 except ImportError:
     ReadabilityDocument = None  # type: ignore[assignment]
+
+try:
+    from googlenewsdecoder import gnews_decoder_async
+except ImportError:
+    gnews_decoder_async = None  # type: ignore[assignment]
 
 
 AGGREGATOR_DOMAINS = {
@@ -155,6 +161,7 @@ class FetchTelemetry:
     filtered_old: int = 0
     filtered_relevance: int = 0
     filtered_trivial_patch: int = 0
+    google_news_decoded: int = 0
     bucket_counts: Dict[str, int] = field(default_factory=dict)
 
 
@@ -528,6 +535,62 @@ async def extract_github_readme(client: httpx.AsyncClient, repo_url: str) -> str
         except (HttpFetchError, SecurityError, httpx.HTTPError):
             continue
     return ""
+
+
+async def decode_google_news_urls(
+    items: List[NewsItem],
+    *,
+    decoder_fn: Optional[Any] = None,
+    per_item_timeout: float = 6.0,
+    total_budget_seconds: float = 20.0,
+) -> int:
+    """Resolve Google News redirect links into canonical SSRF-checked publisher URLs cleanly."""
+    fn = decoder_fn or gnews_decoder_async
+    if fn is None or not items:
+        return 0
+
+    gn_items = [
+        item
+        for item in items
+        if "news.google.com/" in (item.url or "").lower()
+        and "/articles/" in (item.url or "").lower()
+    ]
+    if not gn_items:
+        return 0
+
+    raw_urls = [it.url for it in gn_items]
+    try:
+        results = await asyncio.wait_for(
+            fn(raw_urls, timeout=per_item_timeout, concurrency=6),
+            timeout=total_budget_seconds,
+        )
+    except Exception:
+        return 0
+
+    if isinstance(results, dict):
+        results = [results]
+    if not isinstance(results, list):
+        return 0
+
+    decoded_count = 0
+    for item, res in zip(gn_items, results):
+        if not isinstance(res, dict) or not res.get("success"):
+            continue
+        candidate = str(res.get("decoded_url") or "").strip()
+        if not candidate or not candidate.lower().startswith(("http://", "https://")):
+            continue
+        ok, _ = await is_safe_url(candidate)
+        if not ok:
+            continue
+        item.url = candidate
+        dom = extract_domain(candidate)
+        if dom:
+            item.metadata["publisher_domain"] = dom
+        if item.primary_research_url and "news.google.com/" in item.primary_research_url.lower():
+            item.primary_research_url = candidate
+        decoded_count += 1
+
+    return decoded_count
 
 
 async def extract_web_article_text(client: httpx.AsyncClient, url: str) -> str:
@@ -2025,6 +2088,9 @@ async def fetch_all_sources(
                 collected.extend(res)
 
         balanced = _apply_bucket_balancing(collected, config)
+
+        if balanced:
+            telemetry.google_news_decoded = await decode_google_news_urls(balanced)
 
         if enrich_full_text and balanced:
             title_only_first = [item for item in balanced if is_sparse_or_title_only_item(item)]

@@ -53,6 +53,24 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
 
     soup = BeautifulSoup(bundle.html_content, "lxml")
 
+    # Anti-slop & light-only Gmail CSS verification
+    low_html = bundle.html_content.lower()
+    for banned_css in (
+        "prefers-color-scheme: dark",
+        "linear-gradient",
+        "radial-gradient",
+        "box-shadow",
+        "backdrop-filter",
+        "var(--",
+    ):
+        if banned_css in low_html:
+            failures.append(f"[{bundle.stream_key}] Forbidden CSS construct in Gmail HTML: {banned_css!r}")
+    if re.search(r"display\s*:\s*(?:flex|grid)\b|(?<![a-z-])gap\s*:", low_html):
+        failures.append(f"[{bundle.stream_key}] Forbidden flex/grid/gap layout in Gmail HTML")
+    for emoji in ("🚀", "✨", "🔥", "🤖", "⚡"):
+        if emoji in bundle.html_content:
+            failures.append(f"[{bundle.stream_key}] Forbidden decorative emoji in Gmail HTML: {emoji!r}")
+
     # Verify every active bucket has at least 1 inline story card rendered
     heading_texts = [h2.get_text(" ", strip=True) for h2 in soup.find_all("h2")]
     for bucket, count in bundle.bucket_counts.items():

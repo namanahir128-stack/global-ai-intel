@@ -169,6 +169,8 @@ class NewsItem:
     metadata: Dict[str, Any] = field(default_factory=dict)
     corroborating_sources: List[Dict[str, str]] = field(default_factory=list)
     verification_label: str = ""
+    why_it_matters: str = ""
+    key_points: List[str] = field(default_factory=list)
 
     @property
     def stream(self) -> str:

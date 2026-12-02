@@ -121,16 +121,16 @@ jobs:
           path: output/
           retention-days: 14
 
-      - name: "Persist Deduplication & Source Health State"
+      - name: "Persist State & Reader View"
         if: ${{ success() && inputs.dry_run != true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add state/seen_history.json state/source_health.json
+          git add state/seen_history.json state/source_health.json docs/
           if git diff --staged --quiet; then
-            echo "No deduplication or source-health state changes to commit."
+            echo "No state or docs changes to commit."
           else
-            git commit -m "chore(state): update rolling seen_history and source_health [skip ci]"
+            git commit -m "chore(state): update rolling state and reader editions [skip ci]"
             for attempt in 1 2 3; do
               git pull --rebase --autostash origin main
               if git push origin main; then
