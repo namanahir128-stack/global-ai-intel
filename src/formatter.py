@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 from src.decision_gate import assign_verification_label
 from src.models import (
@@ -113,6 +114,50 @@ def _format_ist_timestamp(dt: datetime) -> str:
     return ist.strftime("%b %d, %H:%M IST")
 
 
+_PUB_SUFFIX_RE = re.compile(
+    r"(?:\s+\|\s+[^|]{2,45}|\s+-\s+[A-Z0-9][A-Za-z0-9.&' -]{1,40})$"
+)
+_REPEAT_STOPWORDS = {
+    "a", "an", "the", "to", "for", "of", "in", "on", "with", "and", "or", "is",
+    "are", "was", "were", "by", "from", "as", "at", "s", "its", "this", "that",
+}
+
+
+def _content_word_set(text: str) -> Set[str]:
+    cleaned = _PUB_SUFFIX_RE.sub("", (text or "").strip()).strip() or (text or "").strip()
+    tokens = re.findall(r"[a-z0-9]+", cleaned.lower())
+    return {t for t in tokens if t not in _REPEAT_STOPWORDS and (len(t) > 1 or t.isdigit())}
+
+
+def _is_title_repeat_overview(title: str, overview: str) -> bool:
+    """Return True if overview merely echoes headline (>=0.90 overlap, <5 new content words)."""
+    if not (overview or "").strip():
+        return True
+    pub_match = _PUB_SUFFIX_RE.search((title or "").strip())
+    ov_clean = overview.strip()
+    if pub_match:
+        pub_tail = re.sub(r"^[\s\-|]+", "", pub_match.group(0)).strip()
+        if pub_tail and ov_clean.lower().endswith(pub_tail.lower()):
+            ov_clean = ov_clean[: -len(pub_tail)].rstrip(" -|,:.")
+
+    title_words = _content_word_set(title)
+    overview_words = _content_word_set(ov_clean)
+    if not overview_words:
+        return True
+    if not title_words:
+        return False
+
+    shared = title_words & overview_words
+    if len(overview_words - title_words) >= 5:
+        return False
+
+    jaccard = len(shared) / len(title_words | overview_words)
+    overview_overlap = len(shared) / len(overview_words)
+    return (jaccard >= 0.90) or (
+        overview_overlap >= 0.90 and len(shared) >= min(3, len(title_words))
+    )
+
+
 def _render_html_shell(
     *,
     stream_key: str,
@@ -165,7 +210,21 @@ def _render_html_shell(
             safe_label = html.escape(label_text)
             overview_clean = strip_markdown_formatting(item.short_overview or item.full_content)
             overview_text = truncate_on_word_boundary(overview_clean, overview_limit)
-            safe_overview = html.escape(overview_text)
+            omit_overview = (
+                not overview_text.strip()
+                or (
+                    not item.source.startswith("YouTube (")
+                    and _is_title_repeat_overview(item.title, overview_text)
+                )
+            )
+            overview_html = (
+                ""
+                if omit_overview
+                else (
+                    '<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55;color:#18181B;text-align:left;">'
+                    f"{html.escape(overview_text)}</p>"
+                )
+            )
             href_source = _safe_href(item.url)
 
             if len(item.url) > 140:
@@ -203,7 +262,7 @@ def _render_html_shell(
                 f'<div style="font-size:12px;line-height:1.4;color:#52525B;margin:0 0 6px 0;text-align:left;">'
                 f'{safe_source} &bull; {safe_time} {badge_html}</div>'
                 f'{headline_html}'
-                f'<p style="margin:0 0 6px 0;font-size:16px;line-height:1.55;color:#18181B;text-align:left;">{safe_overview}</p>'
+                f'{overview_html}'
                 f'<div style="margin:0;font-size:14px;line-height:1.4;text-align:left;">{links_row}</div>'
                 f'</td></tr>'
             )

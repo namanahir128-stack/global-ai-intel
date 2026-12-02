@@ -67,6 +67,13 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
                 f"[{bundle.stream_key}] Active bucket {bucket} ({count} items) missing from inline HTML"
             )
 
+    # Verify zero empty <p></p> tags in rendered HTML
+    empty_p_count = sum(1 for p_el in soup.find_all("p") if not p_el.get_text(" ", strip=True))
+    if empty_p_count > 0:
+        failures.append(
+            f"[{bundle.stream_key}] Rendered HTML contains {empty_p_count} empty <p></p> tag(s)"
+        )
+
     # Check inline card overview <p> tags inside leaf card cells (ignoring container layout tables)
     story_paragraphs = []
     for td in soup.find_all("td"):
@@ -133,6 +140,16 @@ def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
         if "unconfirmed" in label.lower():
             failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' JSON label on {title!r}")
 
+        prim_url = str(row.get("primary_research_url") or "")
+        combined_urls = f"{raw_url} {prim_url}".lower()
+        if (
+            ("arxiv.org" in combined_urls or "huggingface.co/papers" in combined_urls)
+            and label.strip().upper() == "RUMOR / SPECULATION"
+        ):
+            failures.append(
+                f"[{bundle.stream_key}] Research paper mislabeled as RUMOR / SPECULATION: {title!r}"
+            )
+
         norm_u = normalize_url(raw_url)
         if norm_u:
             if norm_u in seen_urls:
@@ -168,9 +185,18 @@ def validate_all_bundles(
     admitted_items: Optional[List[NewsItem]] = None,
 ) -> QualityReport:
     """Validate all non-empty stream bundles strictly before delivery; raise QualityGuardError on fail."""
-    del admitted_items  # Stream JSON/HTML bundles carry complete rendered stream state
     all_failures: List[str] = []
     checked: List[str] = []
+
+    for item in admitted_items or []:
+        urls_low = f"{item.url} {item.primary_research_url or ''}".lower()
+        if (
+            ("arxiv.org" in urls_low or "huggingface.co/papers" in urls_low)
+            and (item.verification_label or "").strip().upper() == "RUMOR / SPECULATION"
+        ):
+            all_failures.append(
+                f"[admitted_items] Research paper mislabeled as RUMOR / SPECULATION: {item.title!r}"
+            )
 
     for stream_key, bundle in bundles.items():
         if bundle.item_count <= 0:

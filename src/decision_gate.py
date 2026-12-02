@@ -27,6 +27,7 @@ from src.models import (
     LABEL_RUMOR_SPECULATION,
     NewsItem,
     attach_corroborating_source,
+    extract_domain,
 )
 from src.security import truncate_on_word_boundary
 
@@ -52,9 +53,16 @@ LISTICLE_NOISE_RE = re.compile(
     re.I,
 )
 
+TECHNICAL_LEAK_RE = re.compile(
+    r"\b(?:(?:credential|credentials|data|memory|prompt|api\s*key|secret|secrets|token|tokens|key|keys)\s+leaks?|"
+    r"leak(?:s|ed|ing)?\s+(?:of\s+)?(?:credential|credentials|data|memory|prompt|api\s*key|secrets?|tokens?|keys?))\b",
+    re.I,
+)
+
 RUMOR_CUE_RE = re.compile(
-    r"\b(?:rumor|rumors|rumored|rumour|rumours|leak|leaked|leaks|"
-    r"reportedly|unnamed\s+sources?|anonymous\s+sources?|speculation|allegedly|unverified)\b",
+    r"\b(?:rumor|rumors|rumored|rumour|rumours|rumoured|"
+    r"reportedly|unnamed\s+sources?|anonymous\s+sources?|people\s+familiar\s+with|"
+    r"speculation|allegedly|leaked\s+memo|leaked\s+weights|leaked\s+benchmark|unconfirmed\s+report)\b",
     re.I,
 )
 
@@ -154,6 +162,15 @@ def _is_official_primary_source(item: NewsItem) -> bool:
     return False
 
 
+RESEARCH_BLOG_HOSTS = {
+    "arxiv.org",
+    "bair.berkeley.edu",
+    "lilianweng.github.io",
+    "magazine.sebastianraschka.com",
+    "oneusefulthing.org",
+}
+
+
 def _is_research_source(item: NewsItem) -> bool:
     if item.source in RESEARCH_PREPRINT_SOURCES or item.source.startswith("arXiv "):
         return True
@@ -161,21 +178,50 @@ def _is_research_source(item: NewsItem) -> bool:
         return True
     if item.source.startswith("YouTube (") and item.category != BUCKET_TOOLS_WORKFLOWS:
         return True
+    for raw_url in (item.url, item.primary_research_url):
+        if not raw_url:
+            continue
+        low = raw_url.lower()
+        host = extract_domain(low)
+        if host in RESEARCH_BLOG_HOSTS:
+            return True
+        if host == "huggingface.co" and "/papers" in low:
+            return True
+        if host.endswith("microsoft.com") and "/en-us/research" in low:
+            return True
     return False
 
 
+def _has_corroborating_domains(item: NewsItem) -> bool:
+    if not item.corroborating_sources:
+        return False
+    winner_dom = str(item.metadata.get("publisher_domain") or "").strip().lower() or extract_domain(item.url)
+    domains = {winner_dom} if winner_dom else set()
+    for cs in item.corroborating_sources:
+        sec_dom = (
+            str(cs.get("publisher_domain") or "").strip().lower()
+            or extract_domain(cs.get("url"))
+        )
+        if sec_dom:
+            domains.add(sec_dom)
+    return len(domains) >= 2
+
+
 def assign_verification_label(item: NewsItem) -> str:
-    """Assign exactly one deterministic editorial truth label (never uses UNCONFIRMED)."""
+    """Assign deterministic truth label: Official > Research > Corroborated > Rumor > Early Report."""
     if _is_official_primary_source(item):
         label = LABEL_OFFICIAL_PRIMARY
-    elif RUMOR_CUE_RE.search(f"{item.title} {item.short_overview}"):
-        label = LABEL_RUMOR_SPECULATION
-    elif len(item.corroborating_sources) >= 1:
-        label = LABEL_CORROBORATED
     elif _is_research_source(item):
         label = LABEL_RESEARCH_PREPRINT
+    elif _has_corroborating_domains(item):
+        label = LABEL_CORROBORATED
     else:
-        label = LABEL_EARLY_REPORT
+        lead_window = f"{item.title} {(item.short_overview or item.full_content or '')[:220]}"
+        sanitized_for_rumor = TECHNICAL_LEAK_RE.sub(" ", lead_window)
+        if RUMOR_CUE_RE.search(sanitized_for_rumor):
+            label = LABEL_RUMOR_SPECULATION
+        else:
+            label = LABEL_EARLY_REPORT
 
     item.verification_label = label
     return label

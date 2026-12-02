@@ -17,7 +17,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.decision_gate import DEFAULT_429_DELAYS, DEFAULT_PACING_SECONDS, GeminiDecisionClient
+from src.decision_gate import (
+    DEFAULT_429_DELAYS,
+    DEFAULT_PACING_SECONDS,
+    GeminiDecisionClient,
+    assign_verification_label,
+)
 from src.dedup import (
     MAX_HISTORY_RECORDS,
     build_updated_history_state,
@@ -49,6 +54,9 @@ from src.models import (
     BUCKET_SECURITY_POLICY,
     BUCKET_TOOLS_WORKFLOWS,
     LABEL_CORROBORATED,
+    LABEL_EARLY_REPORT,
+    LABEL_RESEARCH_PREPRINT,
+    LABEL_RUMOR_SPECULATION,
     NewsItem,
     format_cluster_source_line,
 )
@@ -502,3 +510,104 @@ def test_source_health_3_fail_alert_and_self_healing_state(tmp_path: Path, caplo
     saved_state = build_updated_history_state([_item(now=now)], recovered, now=now)
     save_seen_history(hist_path, saved_state)
     assert len(load_seen_history(hist_path)["items"]) == 1
+
+
+def test_arxiv_security_paper_gets_research_preprint_not_rumor() -> None:
+    now = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
+    arxiv_sec = _item(
+        title="Prompt Injection Attacks Can Leak Credentials in Multi-Tenant Agent Runtimes",
+        url="https://arxiv.org/abs/2612.01234",
+        source="arXiv cs.CR",
+        category=BUCKET_SECURITY_POLICY,  # Even if routed to SECURITY_POLICY, arXiv still wins RESEARCH / PREPRINT
+        tier=2,
+        short_overview="We show adversarial tool prompts leak credentials and reportedly bypass sandboxes.",
+        now=now,
+    )
+    assert assign_verification_label(arxiv_sec) == LABEL_RESEARCH_PREPRINT
+
+
+def test_security_credential_leak_vs_explicit_rumor_label() -> None:
+    now = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
+    sec_report = _item(
+        title="Cloud Audit Exposes Major Credential Leak Across Inference APIs",
+        url="https://cyberscoop.com/credential-leak-audit",
+        source="CyberScoop",
+        category=BUCKET_SECURITY_POLICY,
+        tier=2,
+        short_overview="Researchers documented an exposed database causing an enterprise API key leak.",
+        now=now,
+    )
+    rumor_report = _item(
+        title="OpenAI reportedly testing new model per unnamed sources",
+        url="https://example.com/rumor-next-model",
+        source="Techmeme",
+        category=BUCKET_GLOBAL_LABS,
+        tier=2,
+        short_overview="Sources familiar with internal evaluations noted unreleased checkpoint weights.",
+        now=now,
+    )
+    assert assign_verification_label(sec_report) == LABEL_EARLY_REPORT
+    assert assign_verification_label(rumor_report) == LABEL_RUMOR_SPECULATION
+
+
+def test_formatter_omits_title_repeat_paragraph_without_empty_p(tmp_path: Path) -> None:
+    from bs4 import BeautifulSoup
+
+    now = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
+    repeat_item = _item(
+        title="Nvidia CEO Testifies on AI Export Controls - WJR-AM",
+        url="https://news.google.com/rss/articles/nvidia-testifies",
+        source="AI Leaders Radar (Google News) (WJR-AM)",
+        category=BUCKET_SECURITY_POLICY,
+        tier=2,
+        short_overview="Nvidia CEO Testifies on AI Export Controls WJR-AM",
+        full_content="Nvidia CEO Testifies on AI Export Controls - WJR-AM",
+        now=now,
+    )
+    prose_item = _item(
+        title="Sarvam launches voice model",
+        url="https://inc42.com/sarvam-voice",
+        source="Inc42",
+        category=BUCKET_INDIA_AI,
+        tier=2,
+        short_overview="Sarvam launches voice model with 22 Indian languages and low-latency streaming support today.",
+        now=now,
+    )
+    bundles = format_dual_streams([repeat_item, prose_item], slot="evening", output_dir=tmp_path, now=now)
+    news_b = bundles["news_research"]
+    soup = BeautifulSoup(news_b.html_content, "lxml")
+
+    empty_ps = [p for p in soup.find_all("p") if not p.get_text(" ", strip=True)]
+    assert empty_ps == []
+
+    card_cells = [td for td in soup.find_all("td") if td.find("h3") and not td.find("table")]
+    assert len(card_cells) == 2
+    repeat_cell = [c for c in card_cells if "Nvidia CEO Testifies" in c.get_text()][0]
+    prose_cell = [c for c in card_cells if "Sarvam launches voice model" in c.get_text()][0]
+    assert repeat_cell.find("p") is None
+    assert prose_cell.find("p") is not None
+    assert "22 Indian languages" in prose_cell.find("p").get_text()
+    assert validate_stream_bundle(news_b) == []
+
+
+def test_quality_guard_rejects_arxiv_mislabeled_as_rumor(tmp_path: Path) -> None:
+    now = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
+    arxiv_item = _item(
+        title="Sparse Attention Scaling on Long Sequences",
+        url="https://arxiv.org/abs/2612.09999",
+        source="arXiv cs.LG",
+        category=BUCKET_RESEARCH_PAPERS,
+        tier=2,
+        now=now,
+    )
+    bundles = format_dual_streams([arxiv_item], slot="evening", output_dir=tmp_path, now=now)
+    forced_json = bundles["news_research"].json_content.replace(
+        LABEL_RESEARCH_PREPRINT, LABEL_RUMOR_SPECULATION
+    )
+    bad_bundle = dataclasses.replace(bundles["news_research"], json_content=forced_json)
+    with pytest.raises(QualityGuardError, match="RUMOR / SPECULATION"):
+        validate_all_bundles({"news_research": bad_bundle})
+
+    arxiv_item.verification_label = LABEL_RUMOR_SPECULATION
+    with pytest.raises(QualityGuardError, match="RUMOR / SPECULATION"):
+        validate_all_bundles(bundles, [arxiv_item])
