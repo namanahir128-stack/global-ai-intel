@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-02T15:23:58.667178+00:00",
+  "last_updated": "2026-12-02T17:18:51.488905+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -1781,6 +1781,194 @@
       "source": "AI Security & Policy Advisories (NPR)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-02T15:23:58.667178+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:pydantic/pydantic-ai",
+      "canonical_ids": [
+        "gh-rel:pydantic/pydantic-ai:v2.78.0"
+      ],
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0",
+      "urls": [
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0"
+      ],
+      "title": "pydantic/pydantic-ai v2.78.0 (2026-12-02)",
+      "source": "GitHub Release (pydantic/pydantic-ai)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.01514",
+      "canonical_ids": [
+        "arxiv:2612.01514",
+        "hf:2612.01514"
+      ],
+      "url": "https://huggingface.co/papers/2612.01514",
+      "urls": [
+        "https://arxiv.org/abs/2612.01514",
+        "https://huggingface.co/papers/2612.01514"
+      ],
+      "title": "Mighty Models, Terrible Teammates",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.00750",
+      "canonical_ids": [
+        "arxiv:2612.00750",
+        "hf:2612.00750"
+      ],
+      "url": "https://huggingface.co/papers/2612.00750",
+      "urls": [
+        "https://arxiv.org/abs/2612.00750",
+        "https://huggingface.co/papers/2612.00750"
+      ],
+      "title": "Agentic Group Evolution For Frontier Scientific Discovery",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.01964",
+      "canonical_ids": [
+        "arxiv:2612.01964",
+        "hf:2612.01964"
+      ],
+      "url": "https://huggingface.co/papers/2612.01964",
+      "urls": [
+        "https://arxiv.org/abs/2612.01964",
+        "https://huggingface.co/papers/2612.01964"
+      ],
+      "title": "MySAM: Inverting Any Object Identity into the Prompt Space of SAM3",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/allenai/molmoweb2",
+      "canonical_ids": [
+        "https://huggingface.co/blog/allenai/molmoweb2"
+      ],
+      "url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "urls": [
+        "https://huggingface.co/blog/allenai/molmoweb2"
+      ],
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "https://mistral.ai/news/glm-5-4/",
+      "canonical_ids": [
+        "https://mistral.ai/news/glm-5-4/"
+      ],
+      "url": "https://mistral.ai/news/glm-5-4",
+      "urls": [
+        "https://mistral.ai/news/glm-5-4"
+      ],
+      "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+      "source": "Mistral AI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "CBMi9wFBVV95cUxOWDNsajk5XzlTU3IzSGk0UWZGZmZQRkNsR1BxdHZIU2NRQV9KMDBYODl2WGJjZG84RHRaQXAtZlBvM2JPNGdBc1dnXzhkZ09rbGxaeVpDQmZ3aHVzX2ZjcWQwU2tSallmM2U3UExxdXZrZURyT2haa29IR3ZJaTFxdEtKZVd2YTBIQmNTNzNVT0JoM1ZPN0xZcE92eHNEVk5DWmhzbndSZVFYdDlIYlFZOGVfemdoWEZyQTlobHNuZHN1SWJDazBWWWdIQ3ZwMTRITGtPRGstaFQ5Q2xZcDdPalgwTHphMHBabnhobzdBZ19mVWRYaFFF0gH8AUFVX3lxTE1vTjA4X2hiZWRyWF9pVGZDSWo0aE9sZnk3bGI5QWR2OXZKNUtsWUVoZ0lvWTBLd1hHWXZtQUxka3daN2E1UWI0ckU5MXdzeVVZMlFmQUNFcWpNRFlpaGIydnZjekJIcmJGcWllUG5haWNycHVwUEpzOG9BSUstUV9SUG1jWFFrT1JLOHpvTkFLSFdHSnFYZGpVdnR6SXVZQ09XZFBWYUpHYUwwSVlVUnRnS3dIQWFENUdlUm95OGNTVGc1a3ZwWGhwSFpZVnlwc3h1ck9WTnBnSXZBd1FhTUFMUEpfRlRRVTVxcGhwcXNrWnZzVXViZlVQc0o4LQ",
+      "canonical_ids": [
+        "CBMi9wFBVV95cUxOWDNsajk5XzlTU3IzSGk0UWZGZmZQRkNsR1BxdHZIU2NRQV9KMDBYODl2WGJjZG84RHRaQXAtZlBvM2JPNGdBc1dnXzhkZ09rbGxaeVpDQmZ3aHVzX2ZjcWQwU2tSallmM2U3UExxdXZrZURyT2haa29IR3ZJaTFxdEtKZVd2YTBIQmNTNzNVT0JoM1ZPN0xZcE92eHNEVk5DWmhzbndSZVFYdDlIYlFZOGVfemdoWEZyQTlobHNuZHN1SWJDazBWWWdIQ3ZwMTRITGtPRGstaFQ5Q2xZcDdPalgwTHphMHBabnhobzdBZ19mVWRYaFFF0gH8AUFVX3lxTE1vTjA4X2hiZWRyWF9pVGZDSWo0aE9sZnk3bGI5QWR2OXZKNUtsWUVoZ0lvWTBLd1hHWXZtQUxka3daN2E1UWI0ckU5MXdzeVVZMlFmQUNFcWpNRFlpaGIydnZjekJIcmJGcWllUG5haWNycHVwUEpzOG9BSUstUV9SUG1jWFFrT1JLOHpvTkFLSFdHSnFYZGpVdnR6SXVZQ09XZFBWYUpHYUwwSVlVUnRnS3dIQWFENUdlUm95OGNTVGc1a3ZwWGhwSFpZVnlwc3h1ck9WTnBnSXZBd1FhTUFMUEpfRlRRVTVxcGhwcXNrWnZzVXViZlVQc0o4LQ"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOWDNsajk5XzlTU3IzSGk0UWZGZmZQRkNsR1BxdHZIU2NRQV9KMDBYODl2WGJjZG84RHRaQXAtZlBvM2JPNGdBc1dnXzhkZ09rbGxaeVpDQmZ3aHVzX2ZjcWQwU2tSallmM2U3UExxdXZrZURyT2haa29IR3ZJaTFxdEtKZVd2YTBIQmNTNzNVT0JoM1ZPN0xZcE92eHNEVk5DWmhzbndSZVFYdDlIYlFZOGVfemdoWEZyQTlobHNuZHN1SWJDazBWWWdIQ3ZwMTRITGtPRGstaFQ5Q2xZcDdPalgwTHphMHBabnhobzdBZ19mVWRYaFFF0gH8AUFVX3lxTE1vTjA4X2hiZWRyWF9pVGZDSWo0aE9sZnk3bGI5QWR2OXZKNUtsWUVoZ0lvWTBLd1hHWXZtQUxka3daN2E1UWI0ckU5MXdzeVVZMlFmQUNFcWpNRFlpaGIydnZjekJIcmJGcWllUG5haWNycHVwUEpzOG9BSUstUV9SUG1jWFFrT1JLOHpvTkFLSFdHSnFYZGpVdnR6SXVZQ09XZFBWYUpHYUwwSVlVUnRnS3dIQWFENUdlUm95OGNTVGc1a3ZwWGhwSFpZVnlwc3h1ck9WTnBnSXZBd1FhTUFMUEpfRlRRVTVxcGhwcXNrWnZzVXViZlVQc0o4LQ?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOWDNsajk5XzlTU3IzSGk0UWZGZmZQRkNsR1BxdHZIU2NRQV9KMDBYODl2WGJjZG84RHRaQXAtZlBvM2JPNGdBc1dnXzhkZ09rbGxaeVpDQmZ3aHVzX2ZjcWQwU2tSallmM2U3UExxdXZrZURyT2haa29IR3ZJaTFxdEtKZVd2YTBIQmNTNzNVT0JoM1ZPN0xZcE92eHNEVk5DWmhzbndSZVFYdDlIYlFZOGVfemdoWEZyQTlobHNuZHN1SWJDazBWWWdIQ3ZwMTRITGtPRGstaFQ5Q2xZcDdPalgwTHphMHBabnhobzdBZ19mVWRYaFFF0gH8AUFVX3lxTE1vTjA4X2hiZWRyWF9pVGZDSWo0aE9sZnk3bGI5QWR2OXZKNUtsWUVoZ0lvWTBLd1hHWXZtQUxka3daN2E1UWI0ckU5MXdzeVVZMlFmQUNFcWpNRFlpaGIydnZjekJIcmJGcWllUG5haWNycHVwUEpzOG9BSUstUV9SUG1jWFFrT1JLOHpvTkFLSFdHSnFYZGpVdnR6SXVZQ09XZFBWYUpHYUwwSVlVUnRnS3dIQWFENUdlUm95OGNTVGc1a3ZwWGhwSFpZVnlwc3h1ck9WTnBnSXZBd1FhTUFMUEpfRlRRVTVxcGhwcXNrWnZzVXViZlVQc0o4LQ?oc=5"
+      ],
+      "title": "IndiaAI Mission invites proposals for AI-based cancer care solutions, offers pilot grants of up to ₹50 lakh - Livemint",
+      "source": "IndiaAI Updates (Livemint)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=583150",
+      "canonical_ids": [
+        "https://inc42.com/?p=583150"
+      ],
+      "url": "https://inc42.com/buzz/eternal-launches-enterprise-ai-platform-ether",
+      "urls": [
+        "https://inc42.com/buzz/eternal-launches-enterprise-ai-platform-ether"
+      ],
+      "title": "Eternal Launches Enterprise AI Platform Ether",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands",
+      "canonical_ids": [
+        "https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands"
+      ],
+      "url": "https://darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands",
+      "urls": [
+        "https://darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands"
+      ],
+      "title": "Artex Flaw Turns Websites into Platforms for Attacker Commands",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "CBMidkFVX3lxTE5JT015NnhUYmxjUlRJR3pvMlpNTzRfaHE0SW5VZElQazhsNTA4VVVTcmc3RXNmY2R3b3Y3WGdLVjlhekFVa0hJS2NqX3M4RzlFQXdfRXhVeVdRN0dicGg1NWxfUzBMMEU1YXFZVlVscTZmWFBSZFE",
+      "canonical_ids": [
+        "CBMidkFVX3lxTE5JT015NnhUYmxjUlRJR3pvMlpNTzRfaHE0SW5VZElQazhsNTA4VVVTcmc3RXNmY2R3b3Y3WGdLVjlhekFVa0hJS2NqX3M4RzlFQXdfRXhVeVdRN0dicGg1NWxfUzBMMEU1YXFZVlVscTZmWFBSZFE"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5JT015NnhUYmxjUlRJR3pvMlpNTzRfaHE0SW5VZElQazhsNTA4VVVTcmc3RXNmY2R3b3Y3WGdLVjlhekFVa0hJS2NqX3M4RzlFQXdfRXhVeVdRN0dicGg1NWxfUzBMMEU1YXFZVlVscTZmWFBSZFE?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMidkFVX3lxTE5JT015NnhUYmxjUlRJR3pvMlpNTzRfaHE0SW5VZElQazhsNTA4VVVTcmc3RXNmY2R3b3Y3WGdLVjlhekFVa0hJS2NqX3M4RzlFQXdfRXhVeVdRN0dicGg1NWxfUzBMMEU1YXFZVlVscTZmWFBSZFE?oc=5"
+      ],
+      "title": "Nvidia Joins Agentic SOC Alliance as AI Security Shifts From Add-On Feature to Architectural Foundation - BigGo Finance",
+      "source": "AI Security & Policy Advisories (BigGo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "CBMid0FVX3lxTE12Zk9HVkl5MFRrNm12ZXoyU1VBcl9JOUVjdHlOcS1ELVlqSGxmcWxQSnBBVUFtUXFPZ2dBNmNpTlNtLWlEVlgzZWdzZU5mRTJuSGhqZDBma0l6Y3RBWVdxSkw3azd6OEFxSUM2SFFrMnJDcGdjRjlJ",
+      "canonical_ids": [
+        "CBMid0FVX3lxTE12Zk9HVkl5MFRrNm12ZXoyU1VBcl9JOUVjdHlOcS1ELVlqSGxmcWxQSnBBVUFtUXFPZ2dBNmNpTlNtLWlEVlgzZWdzZU5mRTJuSGhqZDBma0l6Y3RBWVdxSkw3azd6OEFxSUM2SFFrMnJDcGdjRjlJ"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE12Zk9HVkl5MFRrNm12ZXoyU1VBcl9JOUVjdHlOcS1ELVlqSGxmcWxQSnBBVUFtUXFPZ2dBNmNpTlNtLWlEVlgzZWdzZU5mRTJuSGhqZDBma0l6Y3RBWVdxSkw3azd6OEFxSUM2SFFrMnJDcGdjRjlJ?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTE12Zk9HVkl5MFRrNm12ZXoyU1VBcl9JOUVjdHlOcS1ELVlqSGxmcWxQSnBBVUFtUXFPZ2dBNmNpTlNtLWlEVlgzZWdzZU5mRTJuSGhqZDBma0l6Y3RBWVdxSkw3azd6OEFxSUM2SFFrMnJDcGdjRjlJ?oc=5"
+      ],
+      "title": "10 Strategic Principles for the Safe and Responsible Adoption of AI in Mobile Networks - Ericsson",
+      "source": "AI Security & Policy Advisories (Ericsson)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "CBMilgFBVV95cUxQMXQ2T0J1NUllQzJTTk4wc193WEhkaFhBVFE1R09Za0x5di0zeW5SZm9XTTJGNTFOak9vNDZaNjI1bENHSXc3VE5TY2JNTzQ4c1V0M0ZPamtCNk41LWJiZUdlZ3RjSFhjenl2dVh2MkpFTHNwRDNxVXVBUGlsV3VkZjRDd3pWbDY2MDBmZE5NU1ZvYzV3NVE",
+      "canonical_ids": [
+        "CBMilgFBVV95cUxQMXQ2T0J1NUllQzJTTk4wc193WEhkaFhBVFE1R09Za0x5di0zeW5SZm9XTTJGNTFOak9vNDZaNjI1bENHSXc3VE5TY2JNTzQ4c1V0M0ZPamtCNk41LWJiZUdlZ3RjSFhjenl2dVh2MkpFTHNwRDNxVXVBUGlsV3VkZjRDd3pWbDY2MDBmZE5NU1ZvYzV3NVE"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMXQ2T0J1NUllQzJTTk4wc193WEhkaFhBVFE1R09Za0x5di0zeW5SZm9XTTJGNTFOak9vNDZaNjI1bENHSXc3VE5TY2JNTzQ4c1V0M0ZPamtCNk41LWJiZUdlZ3RjSFhjenl2dVh2MkpFTHNwRDNxVXVBUGlsV3VkZjRDd3pWbDY2MDBmZE5NU1ZvYzV3NVE?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMXQ2T0J1NUllQzJTTk4wc193WEhkaFhBVFE1R09Za0x5di0zeW5SZm9XTTJGNTFOak9vNDZaNjI1bENHSXc3VE5TY2JNTzQ4c1V0M0ZPamtCNk41LWJiZUdlZ3RjSFhjenl2dVh2MkpFTHNwRDNxVXVBUGlsV3VkZjRDd3pWbDY2MDBmZE5NU1ZvYzV3NVE?oc=5"
+      ],
+      "title": "New York lawmakers clash with NYSED over lack of statewide school AI policy - Yahoo",
+      "source": "AI Security & Policy Advisories (Yahoo)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "CBMiY0FVX3lxTE9Kak5JQWo0b3FlOTlxb0UzTVdDTjAza3dza3ptazlDOHZEMEhOcVh2bG1yLUQ5MkJZR3NyNnJRWVBENDl6WTBERWlOLWZleG5zM3ZFaGxYOWwtWEFOVGVTOEJMaw",
+      "canonical_ids": [
+        "CBMiY0FVX3lxTE9Kak5JQWo0b3FlOTlxb0UzTVdDTjAza3dza3ptazlDOHZEMEhOcVh2bG1yLUQ5MkJZR3NyNnJRWVBENDl6WTBERWlOLWZleG5zM3ZFaGxYOWwtWEFOVGVTOEJMaw"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Kak5JQWo0b3FlOTlxb0UzTVdDTjAza3dza3ptazlDOHZEMEhOcVh2bG1yLUQ5MkJZR3NyNnJRWVBENDl6WTBERWlOLWZleG5zM3ZFaGxYOWwtWEFOVGVTOEJMaw?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Kak5JQWo0b3FlOTlxb0UzTVdDTjAza3dza3ptazlDOHZEMEhOcVh2bG1yLUQ5MkJZR3NyNnJRWVBENDl6WTBERWlOLWZleG5zM3ZFaGxYOWwtWEFOVGVTOEJMaw?oc=5"
+      ],
+      "title": "Pitt HPS’s AI Policy - Daily Nous",
+      "source": "AI Security & Policy Advisories (Daily Nous)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-02T17:18:51.488905+00:00"
     }
   ]
 }
