@@ -12,17 +12,23 @@
  *
  * Configuration (ZERO hardcoded secrets, emails, or Drive IDs):
  *   Set optional Script Properties via Project Settings > Script Properties:
+ *     - GITHUB_PAT     (optional): GitHub fine-grained token (Actions: write) for IST workflow_dispatch scheduling.
  *     - ROOT_FOLDER_ID (optional): Parent Google Drive folder ID; defaults to My Drive root.
- *     - ALERT_EMAIL    (optional): Alert recipient; defaults to Session.getEffectiveUser().getEmail().
+ *     - ALERT_EMAIL    (optional): Archiver alert recipient; defaults to Session.getEffectiveUser().getEmail().
  *
  * Setup:
  *   1. Open https://script.google.com and create a project with this script.
- *   2. Run `setupArchiveTrigger()` once and grant Gmail + Drive permissions.
+ *   2. Add GITHUB_PAT in Script Properties (if using Apps Script IST cron scheduling).
+ *   3. Run `setupArchiveTrigger()` once and grant Gmail, Drive & external request permissions.
  */
 
 var ARCHIVE_LABEL_NAME = "GlobalIntel-Archived";
 var ROOT_FOLDER_NAME = "Global AI Intel";
 var GMAIL_QUERY = 'subject:"[Global AI Intel" -label:"' + ARCHIVE_LABEL_NAME + '" newer_than:14d';
+
+var GITHUB_OWNER = "namanahir128-stack";
+var GITHUB_REPO = "global-ai-intel";
+var GITHUB_WORKFLOW_FILE = "intel_schedule.yml";
 
 var MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
@@ -30,15 +36,22 @@ var MONTH_NAMES = [
 ];
 
 /**
- * Install idempotent time-driven triggers:
+ * Install idempotent time-driven triggers in Asia/Kolkata timezone:
  *   - archiveDualStreams(): every 15 minutes
- *   - checkStaleUnarchivedEmails(): every 2 hours (emails [ALERT] if any email sits unarchived > 2h)
+ *   - checkStaleUnarchivedEmails(): every 2 hours (alerts if any email sits unarchived > 2h)
+ *   - dispatchMorningRun(): daily at ~07:45 AM IST
+ *   - dispatchEveningRun(): daily at ~06:45 PM IST
  */
 function setupArchiveTrigger() {
+  var managed = {
+    archiveDualStreams: true,
+    checkStaleUnarchivedEmails: true,
+    dispatchMorningRun: true,
+    dispatchEveningRun: true
+  };
   var triggers = ScriptApp.getProjectTriggers();
   for (var i = 0; i < triggers.length; i++) {
-    var fn = triggers[i].getHandlerFunction();
-    if (fn === "archiveDualStreams" || fn === "checkStaleUnarchivedEmails") {
+    if (managed[triggers[i].getHandlerFunction()]) {
       ScriptApp.deleteTrigger(triggers[i]);
     }
   }
@@ -50,6 +63,121 @@ function setupArchiveTrigger() {
     .timeBased()
     .everyHours(2)
     .create();
+  ScriptApp.newTrigger("dispatchMorningRun")
+    .timeBased()
+    .everyDays(1)
+    .atHour(7)
+    .nearMinute(45)
+    .inTimezone("Asia/Kolkata")
+    .create();
+  ScriptApp.newTrigger("dispatchEveningRun")
+    .timeBased()
+    .everyDays(1)
+    .atHour(18)
+    .nearMinute(45)
+    .inTimezone("Asia/Kolkata")
+    .create();
+}
+
+/**
+ * Daily ~07:45 AM IST trigger entrypoint.
+ */
+function dispatchMorningRun() {
+  dispatchGitHubWorkflow_("morning");
+}
+
+/**
+ * Daily ~06:45 PM IST trigger entrypoint.
+ */
+function dispatchEveningRun() {
+  dispatchGitHubWorkflow_("evening");
+}
+
+/**
+ * Trigger GitHub Actions workflow_dispatch cleanly on IST schedule with per-day slot lock.
+ */
+function dispatchGitHubWorkflow_(slot) {
+  var props = PropertiesService.getScriptProperties();
+  var pat = (props.getProperty("GITHUB_PAT") || "").trim();
+  if (!pat) {
+    Logger.log("WARN: GITHUB_PAT missing in Script Properties; skipping dispatch for slot=" + slot);
+    return;
+  }
+
+  var dateIst = Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
+  var lockKey = "last_dispatch_" + dateIst + "_" + slot;
+  if (props.getProperty(lockKey)) {
+    Logger.log("Skipping duplicate workflow_dispatch; already dispatched today: " + lockKey);
+    return;
+  }
+
+  var url =
+    "https://api.github.com/repos/" +
+    GITHUB_OWNER +
+    "/" +
+    GITHUB_REPO +
+    "/actions/workflows/" +
+    GITHUB_WORKFLOW_FILE +
+    "/dispatches";
+
+  var options = {
+    method: "post",
+    contentType: "application/json",
+    headers: {
+      Authorization: "Bearer " + pat,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    },
+    payload: JSON.stringify({
+      ref: "main",
+      inputs: {
+        slot: slot,
+        dry_run: "false"
+      }
+    }),
+    muteHttpExceptions: true
+  };
+
+  var statusCode = 0;
+  var responseSnippet = "";
+  try {
+    var resp = UrlFetchApp.fetch(url, options);
+    statusCode = resp.getResponseCode();
+    responseSnippet = (resp.getContentText() || "").substring(0, 400);
+  } catch (err) {
+    responseSnippet = err && err.message ? err.message : String(err);
+  }
+
+  if (statusCode === 204) {
+    props.setProperty(lockKey, new Date().toISOString());
+    Logger.log("Dispatched GitHub Actions workflow_dispatch cleanly: " + lockKey);
+    return;
+  }
+
+  var ownerEmail = "";
+  try {
+    ownerEmail = (Session.getActiveUser().getEmail() || "").trim();
+  } catch (e) {
+    ownerEmail = "";
+  }
+  if (!ownerEmail) {
+    ownerEmail = (Session.getEffectiveUser().getEmail() || "").trim();
+  }
+  if (ownerEmail) {
+    MailApp.sendEmail({
+      to: ownerEmail,
+      subject: "[ALERT] Global AI Intel Dispatch Failed",
+      body:
+        "GitHub workflow_dispatch failed for slot '" +
+        slot +
+        "' (" +
+        dateIst +
+        " IST).\n\nHTTP Status: " +
+        statusCode +
+        "\nResponse: " +
+        responseSnippet
+    });
+  }
 }
 
 /**

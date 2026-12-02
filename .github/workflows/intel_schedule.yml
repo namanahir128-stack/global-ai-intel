@@ -1,10 +1,11 @@
 name: "Global AI Intel — Dual-Stream Pipeline"
 
 on:
-  schedule:
-    # Twice-daily IST runs: 02:13 UTC (~07:43 AM IST) & 13:13 UTC (~06:43 PM IST)
-    - cron: "13 2 * * *"
-    - cron: "13 13 * * *"
+  # Exact IST runs (07:45 & 18:45 IST) are triggered via workflow_dispatch by scripts/DriveArchiver.gs.
+  # Native GitHub schedule cron is commented out to avoid late/ghost runs; open-source users may uncomment below.
+  # schedule:
+  #   - cron: "13 2 * * *"
+  #   - cron: "13 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -23,7 +24,7 @@ on:
           - evening
 
 concurrency:
-  group: global-ai-intel-scheduled-run
+  group: global-ai-intel-run
   cancel-in-progress: false
 
 permissions:
@@ -81,9 +82,35 @@ jobs:
           APP_TIMEZONE: "Asia/Kolkata"
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python src/main.py --dry-run --slot "${{ steps.resolve_slot.outputs.slot }}"
+            CMD=(python src/main.py --dry-run --slot "${{ steps.resolve_slot.outputs.slot }}")
           else
-            python src/main.py --slot "${{ steps.resolve_slot.outputs.slot }}"
+            CMD=(python src/main.py --slot "${{ steps.resolve_slot.outputs.slot }}")
+          fi
+
+          LOG_FILE="/tmp/global_ai_intel_pipeline.log"
+          set +e
+          "${CMD[@]}" 2>&1 | tee "$LOG_FILE"
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+
+          if [ "$EXIT_CODE" -eq 0 ]; then
+            exit 0
+          fi
+
+          if grep -qE "QualityGuardError|Pre-delivery Quality Guard failed" "$LOG_FILE"; then
+            echo "ERROR: QualityGuardError detected; failing immediately without retry."
+            exit "$EXIT_CODE"
+          fi
+
+          echo "WARN: Transient pipeline failure (exit=$EXIT_CODE); sleeping 30s for single retry..."
+          sleep 30
+          set +e
+          "${CMD[@]}" 2>&1 | tee "$LOG_FILE"
+          RETRY_CODE=${PIPESTATUS[0]}
+          set -e
+          if [ "$RETRY_CODE" -ne 0 ]; then
+            echo "ERROR: Retry attempt failed (exit=$RETRY_CODE)."
+            exit "$RETRY_CODE"
           fi
 
       - name: "Upload Generated Briefings Artifact"
