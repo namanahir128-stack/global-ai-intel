@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-02T17:18:51.488905+00:00",
+  "last_updated": "2026-12-03T02:14:24.156722+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -1969,6 +1969,346 @@
       "source": "AI Security & Policy Advisories (Daily Nous)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-02T17:18:51.488905+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:v2.4.4"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.4"
+      ],
+      "title": "anomalyco/opencode v2.4.4",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:all-hands-ai/openhands",
+      "canonical_ids": [
+        "gh-rel:All-Hands-AI/OpenHands:v1.48.0",
+        "gh-rel:openhands/openhands:v1.48.0"
+      ],
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.48.0",
+      "urls": [
+        "https://github.com/OpenHands/OpenHands/releases/tag/v1.48.0"
+      ],
+      "title": "All-Hands-AI/OpenHands v1.48.0",
+      "source": "GitHub Release (All-Hands-AI/OpenHands)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:crewaiinc/crewai",
+      "canonical_ids": [
+        "gh-rel:crewAIInc/crewAI:1.15.48",
+        "gh-rel:crewaiinc/crewai:1.15.48"
+      ],
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48",
+      "urls": [
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48"
+      ],
+      "title": "crewAIInc/crewAI 1.15.48",
+      "source": "GitHub Release (crewAIInc/crewAI)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:huggingface/transformers",
+      "canonical_ids": [
+        "gh-rel:huggingface/transformers:v5.25.1"
+      ],
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+      "urls": [
+        "https://github.com/huggingface/transformers/releases/tag/v5.25.1"
+      ],
+      "title": "huggingface/transformers Patch release v5.25.1",
+      "source": "GitHub Release (huggingface/transformers)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "openrouter:recursive/flint-v1.1:free",
+      "canonical_ids": [
+        "openrouter:recursive/flint-v1.1:free",
+        "url:https://openrouter.ai/recursive/flint-v1.1:free"
+      ],
+      "url": "https://openrouter.ai/recursive/flint-v1.1:free",
+      "urls": [
+        "https://openrouter.ai/recursive/flint-v1.1:free"
+      ],
+      "title": "OpenRouter Model: Recursive: Flint 1.1 (free)",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "openrouter:~recursive/flint-latest:free",
+      "canonical_ids": [
+        "openrouter:~recursive/flint-latest:free",
+        "url:https://openrouter.ai/~recursive/flint-latest:free"
+      ],
+      "url": "https://openrouter.ai/~recursive/flint-latest:free",
+      "urls": [
+        "https://openrouter.ai/~recursive/flint-latest:free"
+      ],
+      "title": "OpenRouter Model: Recursive: Flint Latest (free)",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+      "canonical_ids": [
+        "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model"
+      ],
+      "url": "https://interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+      "urls": [
+        "https://interconnects.ai/p/podcast-21-amazons-ergo-open-model"
+      ],
+      "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
+      "source": "Interconnects.ai",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+      "canonical_ids": [
+        "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/"
+      ],
+      "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26",
+      "urls": [
+        "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26"
+      ],
+      "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
+      "source": "NVIDIA Newsroom",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "canonical_ids": [
+        "https://openai.com/index/the-demand-for-frontier-intelligence"
+      ],
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "urls": [
+        "https://openai.com/index/the-demand-for-frontier-intelligence"
+      ],
+      "title": "The demand for frontier intelligence",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/voice-code-bench",
+      "canonical_ids": [
+        "https://huggingface.co/blog/voice-code-bench"
+      ],
+      "url": "https://huggingface.co/blog/voice-code-bench",
+      "urls": [
+        "https://huggingface.co/blog/voice-code-bench"
+      ],
+      "title": "Voice Code Bench joins the Open ASR Leaderboard",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/2/datasette-charts/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/2/datasette-charts",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/2/datasette-charts"
+      ],
+      "title": "Datasette Charts: Datasette Advent Day 2",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/",
+      "canonical_ids": [
+        "https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/"
+      ],
+      "url": "https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc",
+      "urls": [
+        "https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc"
+      ],
+      "title": "Jensen Huang Joins Agent Safety Panel at GTC Washington, DC",
+      "source": "NVIDIA Newsroom",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/business/customer-stories/godaddy",
+      "canonical_ids": [
+        "https://openai.com/business/customer-stories/godaddy"
+      ],
+      "url": "https://openai.com/business/customer-stories/godaddy",
+      "urls": [
+        "https://openai.com/business/customer-stories/godaddy"
+      ],
+      "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/business/customer-stories/leave-a-nest",
+      "canonical_ids": [
+        "https://openai.com/business/customer-stories/leave-a-nest"
+      ],
+      "url": "https://openai.com/business/customer-stories/leave-a-nest",
+      "urls": [
+        "https://openai.com/business/customer-stories/leave-a-nest"
+      ],
+      "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "canonical_ids": [
+        "https://openai.com/index/expanding-our-salesforce-partnership"
+      ],
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "urls": [
+        "https://openai.com/index/expanding-our-salesforce-partnership"
+      ],
+      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/business/customer-stories/momentic",
+      "canonical_ids": [
+        "https://openai.com/business/customer-stories/momentic"
+      ],
+      "url": "https://openai.com/business/customer-stories/momentic",
+      "urls": [
+        "https://openai.com/business/customer-stories/momentic"
+      ],
+      "title": "Momentic builds software tests that adapt as products change",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "CBMitgFBVV95cUxPcUl0UC1nUnRTXzZrUTUycUx0Tk9TVmpOOEpuWE9PMDZGakZpNTNEZU96bkpRTjA5V01KcmNfeVN5WjZXelRhVGN0bXNfSzNGSDJSUElSOWQ4blhfMlhTT0RQNFRSM0hwVTl4UjFiVThsS081cnBCNFFXNjJVVWQxUjN4ODRGOFdUVlJ3aFotVy1SWXhNdTZubk1mRVpZZURFU19sdGpscGxlYWNOMTF0S0d3cmFnUQ",
+      "canonical_ids": [
+        "CBMitgFBVV95cUxPcUl0UC1nUnRTXzZrUTUycUx0Tk9TVmpOOEpuWE9PMDZGakZpNTNEZU96bkpRTjA5V01KcmNfeVN5WjZXelRhVGN0bXNfSzNGSDJSUElSOWQ4blhfMlhTT0RQNFRSM0hwVTl4UjFiVThsS081cnBCNFFXNjJVVWQxUjN4ODRGOFdUVlJ3aFotVy1SWXhNdTZubk1mRVpZZURFU19sdGpscGxlYWNOMTF0S0d3cmFnUQ"
+      ],
+      "url": "https://ddnews.gov.in/en/indiaai-mission-shortlists-12-teams-for-indigenous-ai-models-minister-updates-rajya-sabha",
+      "urls": [
+        "https://ddnews.gov.in/en/indiaai-mission-shortlists-12-teams-for-indigenous-ai-models-minister-updates-rajya-sabha"
+      ],
+      "title": "IndiaAI Mission Shortlists 12 Teams for Indigenous AI Models: Minister Updates Rajya Sabha - DD News",
+      "source": "IndiaAI Updates (DD News)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/data-infrastructure-is-second-child-of-ai-revolution-aws-agentic-ai-head",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/data-infrastructure-is-second-child-of-ai-revolution-aws-agentic-ai-head"
+      ],
+      "url": "https://yourstory.com/2026/12/data-infrastructure-is-second-child-of-ai-revolution-aws-agentic-ai-head",
+      "urls": [
+        "https://yourstory.com/2026/12/data-infrastructure-is-second-child-of-ai-revolution-aws-agentic-ai-head"
+      ],
+      "title": "Data infra is ‘second child’ of AI revolution: AWS agentic AI head",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=91803",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=91803"
+      ],
+      "url": "https://cyberscoop.com/house-democrats-ai-regulation-agentic-hacks-hearing",
+      "urls": [
+        "https://cyberscoop.com/house-democrats-ai-regulation-agentic-hacks-hearing"
+      ],
+      "title": "House Dems foreshadow an aggressive tone on AI, regulation",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "CBMiwAFBVV95cUxQWW5oMmNaZlA3N2IweWdlWEZOYjVlWVVvbE96UllpSkpzWUprWlgxTFJIMWxxbDNOZjZkYk9YQ0VJOHg2azVQSzhQa1BFYk5Yc29oRVdCdm9aSmlqa24tci1ISWlsd1A3NTUzRW1OTjczRWMyMkRJZ213ODc5X1FvUTd6cmRPNDVOQkxfbTRtVGdNMVRzcXdlSHV5dHk0N3NpZ0lLeFg5QVpMZ2RYdjRXWG1odDEwa05BcjdTR3ZfOVU",
+      "canonical_ids": [
+        "CBMiwAFBVV95cUxQWW5oMmNaZlA3N2IweWdlWEZOYjVlWVVvbE96UllpSkpzWUprWlgxTFJIMWxxbDNOZjZkYk9YQ0VJOHg2azVQSzhQa1BFYk5Yc29oRVdCdm9aSmlqa24tci1ISWlsd1A3NTUzRW1OTjczRWMyMkRJZ213ODc5X1FvUTd6cmRPNDVOQkxfbTRtVGdNMVRzcXdlSHV5dHk0N3NpZ0lLeFg5QVpMZ2RYdjRXWG1odDEwa05BcjdTR3ZfOVU"
+      ],
+      "url": "https://edtechinnovationhub.com/news/uk-ai-security-institute-warns-automated-ai-research-could-outpace-human-oversight",
+      "urls": [
+        "https://edtechinnovationhub.com/news/uk-ai-security-institute-warns-automated-ai-research-could-outpace-human-oversight"
+      ],
+      "title": "UK AI Security Institute on AI self-improvement and human oversight | ETIH EdTech News - EdTech Innovation Hub",
+      "source": "AI Security & Policy Advisories (EdTech Innovation Hub)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "CBMiZ0FVX3lxTE1GR1NYNG5CZGozSDZEV1Q5cnpQUTRtS1JpeUtEd2VJQTdHWUc0SjV1SElkZUJKRy1rMmdtbzE1ZU0xTnlFMGt1OVRucWJoUjU3a2d6Qm9XNUhxaU5oenJKbHVGRlJqeE0",
+      "canonical_ids": [
+        "CBMiZ0FVX3lxTE1GR1NYNG5CZGozSDZEV1Q5cnpQUTRtS1JpeUtEd2VJQTdHWUc0SjV1SElkZUJKRy1rMmdtbzE1ZU0xTnlFMGt1OVRucWJoUjU3a2d6Qm9XNUhxaU5oenJKbHVGRlJqeE0"
+      ],
+      "url": "https://thelec.net/news/articleView.html?idxno=16093",
+      "urls": [
+        "https://thelec.net/news/articleView.html?idxno=16093"
+      ],
+      "title": "S2W Extends Singapore Government AI Security Deal - THE ELEC, Korea Electronics Industry Media",
+      "source": "AI Security & Policy Advisories (THE ELEC, Korea Electronics Industry Media)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million"
+      ],
+      "title": "Foxconn confirms security breach after hackers demand 15 million",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials"
+      ],
+      "title": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data"
+      ],
+      "title": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T02:14:24.156722+00:00"
     }
   ]
 }
