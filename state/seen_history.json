@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-03T02:14:24.156722+00:00",
+  "last_updated": "2026-12-03T14:54:47.385409+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -2309,6 +2309,484 @@
       "source": "BleepingComputer",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-03T02:14:24.156722+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:nvidia/kumo-engine",
+      "canonical_ids": [
+        "gh-repo:nvidia/kumo-engine",
+        "urn:latent-space:post:post_3f6c7668-1aca-4b50-8a16-799264f3565c"
+      ],
+      "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n",
+      "urls": [
+        "https://github.com/NVIDIA/kumo-engine",
+        "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n"
+      ],
+      "title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
+      "source": "Latent Space",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:fastapi/fastapi",
+      "canonical_ids": [
+        "gh-rel:fastapi/fastapi:0.165.1"
+      ],
+      "url": "https://github.com/fastapi/fastapi/releases/tag/0.165.1",
+      "urls": [
+        "https://github.com/fastapi/fastapi/releases/tag/0.165.1"
+      ],
+      "title": "fastapi/fastapi 0.165.1",
+      "source": "GitHub Release (fastapi/fastapi)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04177",
+      "canonical_ids": [
+        "arxiv:2612.04177",
+        "hf:2612.04177"
+      ],
+      "url": "https://huggingface.co/papers/2612.04177",
+      "urls": [
+        "https://arxiv.org/abs/2612.04177",
+        "https://huggingface.co/papers/2612.04177"
+      ],
+      "title": "JeVLM: System 1.5 Made Easy for VLMs",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "canonical_ids": [
+        "https://huggingface.co/blog/qvac/visionpsy2-blog"
+      ],
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "urls": [
+        "https://huggingface.co/blog/qvac/visionpsy2-blog"
+      ],
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "urn:latent-space:post:pod_ep_01a239ac-d265-7dba-9dc4-f3661d10ee19",
+      "canonical_ids": [
+        "urn:latent-space:post:pod_ep_01a239ac-d265-7dba-9dc4-f3661d10ee19"
+      ],
+      "url": "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant",
+      "urls": [
+        "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant"
+      ],
+      "title": "🔬 Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/3/matthew-prince/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/3/matthew-prince",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/3/matthew-prince"
+      ],
+      "title": "Quoting Matthew Prince",
+      "source": "Simon Willison",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "canonical_ids": [
+        "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ],
+      "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "urls": [
+        "https://anthropic.com/news/joint-statement-post-quantum-cryptography"
+      ],
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "source": "Anthropic News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/business/customer-stories/intuit",
+      "canonical_ids": [
+        "https://openai.com/business/customer-stories/intuit"
+      ],
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "urls": [
+        "https://openai.com/business/customer-stories/intuit"
+      ],
+      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "canonical_ids": [
+        "https://mistral.ai/news/mistral-crash-dynamics/"
+      ],
+      "url": "https://mistral.ai/news/mistral-crash-dynamics",
+      "urls": [
+        "https://mistral.ai/news/mistral-crash-dynamics"
+      ],
+      "title": "Introducing Mistral Crash Dynamics.",
+      "source": "Mistral AI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02469",
+      "canonical_ids": [
+        "arxiv:2612.02469",
+        "oai:arXiv.org:2612.02469v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02469",
+      "urls": [
+        "https://arxiv.org/abs/2612.02469"
+      ],
+      "title": "How would you like intelligence in your robots? Interdisciplinary perspectives on intelligent machines - Proceedings",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02523",
+      "canonical_ids": [
+        "arxiv:2612.02523",
+        "oai:arXiv.org:2612.02523v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02523",
+      "urls": [
+        "https://arxiv.org/abs/2612.02523"
+      ],
+      "title": "Fed-LgDb: Loss-guided and Distance-based Client Selection for Robust IoV Federated Learning",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02560",
+      "canonical_ids": [
+        "arxiv:2612.02560",
+        "oai:arXiv.org:2612.02560v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02560",
+      "urls": [
+        "https://arxiv.org/abs/2612.02560"
+      ],
+      "title": "Polysemanticity Persists Across Layers: Multi-Concept Feature Descriptions for Vision Models",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02466",
+      "canonical_ids": [
+        "arxiv:2612.02466",
+        "oai:arXiv.org:2612.02466v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02466",
+      "urls": [
+        "https://arxiv.org/abs/2612.02466"
+      ],
+      "title": "Dissociating word retrieval from semantic control in lesioned language models",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02513",
+      "canonical_ids": [
+        "arxiv:2612.02513",
+        "oai:arXiv.org:2612.02513v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02513",
+      "urls": [
+        "https://arxiv.org/abs/2612.02513"
+      ],
+      "title": "Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02458",
+      "canonical_ids": [
+        "arxiv:2612.02458",
+        "oai:arXiv.org:2612.02458v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02458",
+      "urls": [
+        "https://arxiv.org/abs/2612.02458"
+      ],
+      "title": "Bipartite Edge Recovery in Formalized Mathematics",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02471",
+      "canonical_ids": [
+        "arxiv:2612.02471",
+        "oai:arXiv.org:2612.02471v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02471",
+      "urls": [
+        "https://arxiv.org/abs/2612.02471"
+      ],
+      "title": "Language Models Under False Lean 4 Reports: Initial Decisions and Final Proofs",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02476",
+      "canonical_ids": [
+        "arxiv:2612.02476",
+        "oai:arXiv.org:2612.02476v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02476",
+      "urls": [
+        "https://arxiv.org/abs/2612.02476"
+      ],
+      "title": "Visualizing Probabilistic Model Checking: An Interactive Framework for CTMCs",
+      "source": "arXiv cs.SE",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02673",
+      "canonical_ids": [
+        "arxiv:2612.02673",
+        "oai:arXiv.org:2612.02673v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02673",
+      "urls": [
+        "https://arxiv.org/abs/2612.02673"
+      ],
+      "title": "DualBO: Diversity-Aware Candidate Generation and Semantics-Behavior Coupled Bayesian Optimization for Prompt Search",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.02533",
+      "canonical_ids": [
+        "arxiv:2612.02533",
+        "oai:arXiv.org:2612.02533v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.02533",
+      "urls": [
+        "https://arxiv.org/abs/2612.02533"
+      ],
+      "title": "A possible path towards intelligence",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anthropics/formal-math",
+      "canonical_ids": [
+        "gh-repo:anthropics/formal-math",
+        "yt:rQktQuQajV0"
+      ],
+      "url": "https://youtube.com/watch?v=rQktQuQajV0",
+      "urls": [
+        "https://github.com/anthropics/formal-math",
+        "https://youtube.com/watch?v=rQktQuQajV0"
+      ],
+      "title": "Claude's Cryptography AI: Things Got Out of Control (Two Minute Papers)",
+      "source": "YouTube (Two Minute Papers)",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "CBMiqgFBVV95cUxOQXFpM0NqMGlnMDFsRm1CN2x4VkNYVHNBdEZNTkI4UnFram1VSjFGM2Yxb0dZRERITUs5akFYcktPbEZrTENOTUx1UGVhTHVLSXc3OHBZNjAzcEFud3piZDVGY3B3cEdoOUpsNGVSclJGY3hCelJhV0k1UmY3YVhJYjZpTk1MVm5nTDJqcGNua0NBeEdLQkxwdFhBUGk0YWUzNnlDZjFjNy1rQQ",
+      "canonical_ids": [
+        "CBMiqgFBVV95cUxOQXFpM0NqMGlnMDFsRm1CN2x4VkNYVHNBdEZNTkI4UnFram1VSjFGM2Yxb0dZRERITUs5akFYcktPbEZrTENOTUx1UGVhTHVLSXc3OHBZNjAzcEFud3piZDVGY3B3cEdoOUpsNGVSclJGY3hCelJhV0k1UmY3YVhJYjZpTk1MVm5nTDJqcGNua0NBeEdLQkxwdFhBUGk0YWUzNnlDZjFjNy1rQQ"
+      ],
+      "url": "https://zacks.com/stock/news/3039281/will-crwds-expanded-nvidia-collaboration-drive-ai-security-growth",
+      "urls": [
+        "https://zacks.com/stock/news/3039281/will-crwds-expanded-nvidia-collaboration-drive-ai-security-growth"
+      ],
+      "title": "Will CRWD's Expanded NVIDIA Collaboration Drive AI Security Growth? - Zacks Investment Research",
+      "source": "AI Security & Policy Advisories (Zacks Investment Research)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=343333",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=343333"
+      ],
+      "url": "https://medianama.com/2026/12/223-meta-limit-unlabelled-ai-content-instagram-facebook",
+      "urls": [
+        "https://medianama.com/2026/12/223-meta-limit-unlabelled-ai-content-instagram-facebook"
+      ],
+      "title": "Meta to limit the reach of unlabelled AI-generated content on Instagram and Facebook",
+      "source": "Medianama",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "CBMingFBVV95cUxPR3RJQ2ZXZHN4MzdkdlF6dk1kTFR4ekxFUVotMDVIV2VXZ3JFZkdfMHYybFFtSTBwNXRHdzZDa2MwMzNBdTNEdHZ0WEFobHBGcG9rS0RCMmVQMEkzaE9vWHZ0RU5MdUIxLThWWlVnMlljQTlIRjBieEpIOEFaN1lqekhycVljc2NMX19vY0FrdDRoQzdDQVRwS095NmJDQQ",
+      "canonical_ids": [
+        "CBMingFBVV95cUxPR3RJQ2ZXZHN4MzdkdlF6dk1kTFR4ekxFUVotMDVIV2VXZ3JFZkdfMHYybFFtSTBwNXRHdzZDa2MwMzNBdTNEdHZ0WEFobHBGcG9rS0RCMmVQMEkzaE9vWHZ0RU5MdUIxLThWWlVnMlljQTlIRjBieEpIOEFaN1lqekhycVljc2NMX19vY0FrdDRoQzdDQVRwS095NmJDQQ"
+      ],
+      "url": "https://finance.yahoo.com/technology/ai/articles/netskope-ntsk-really-adding-cloud-131554402.html",
+      "urls": [
+        "https://finance.yahoo.com/technology/ai/articles/netskope-ntsk-really-adding-cloud-131554402.html"
+      ],
+      "title": "What Is Netskope (NTSK) Really Adding With Its New Cloud And AI Security Launch? - Yahoo Finance",
+      "source": "AI Security & Policy Advisories (Yahoo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=583317",
+      "canonical_ids": [
+        "https://inc42.com/?p=583317"
+      ],
+      "url": "https://inc42.com/buzz/anthropic-to-set-up-a-frontier-ai-lab-in-india-by-early-2027",
+      "urls": [
+        "https://inc42.com/buzz/anthropic-to-set-up-a-frontier-ai-lab-in-india-by-early-2027"
+      ],
+      "title": "Anthropic To Set Up A Frontier AI Lab In India By Early 2027",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "CBMiyAFBVV95cUxNNVgwTGQ2MXJucWNPSEZlYWtHQk9YQ3hNVnNJYVl0SVRPc1dXMjhtWnl1Y3pVSzZMaTFDTndlc1lJWjNlblN6VXRNbUhfU2ZiS3pONTRodE1aWk1wVUl1MXdLQ19JcWRxQ1R2QkpxMVR2a0p0Zl9TbmJpcXBHSXNBeEE5ZWZrNmVHUHJVNVR1TjF5c2RhVVZueXhXeGc4MlY0eFVQVTdsdW9SQUs0czJoRUZQWUZEZDB3S1JIMzlyUlY5VzRVMEZhMw",
+      "canonical_ids": [
+        "CBMiyAFBVV95cUxNNVgwTGQ2MXJucWNPSEZlYWtHQk9YQ3hNVnNJYVl0SVRPc1dXMjhtWnl1Y3pVSzZMaTFDTndlc1lJWjNlblN6VXRNbUhfU2ZiS3pONTRodE1aWk1wVUl1MXdLQ19JcWRxQ1R2QkpxMVR2a0p0Zl9TbmJpcXBHSXNBeEE5ZWZrNmVHUHJVNVR1TjF5c2RhVVZueXhXeGc4MlY0eFVQVTdsdW9SQUs0czJoRUZQWUZEZDB3S1JIMzlyUlY5VzRVMEZhMw"
+      ],
+      "url": "https://tradingview.com/news/cointelegraph:9aa8f5818094b:0-bitcoin-falls-to-28-month-low-of-52k-on-quantum-ai-security-fears",
+      "urls": [
+        "https://tradingview.com/news/cointelegraph:9aa8f5818094b:0-bitcoin-falls-to-28-month-low-of-52k-on-quantum-ai-security-fears"
+      ],
+      "title": "Bitcoin falls to 28-month low of 52K on quantum, AI security fears - TradingView",
+      "source": "AI Security & Policy Advisories (TradingView)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "CBMirAFBVV95cUxPUEtsdFhQX1RHZkFtNXR2SWtPa0N6UG8taHRnYjkxQUIzdHdBWUdWLWo2Szh0c0pMZ05JODNIUXpPOG1Qa0huZTYyeFJnY1BucURGaGVhNnlNRmNYYkF3TzlHS0daMmkwMG5wZHpsMlNBa2xJdTdKTWUxbUxQalplbnR0eWJhSWZsLWJGeTd0YlBPTy16LVZQOG1ONDg4RVZPZjVLWjN1TVlUQmVD",
+      "canonical_ids": [
+        "CBMirAFBVV95cUxPUEtsdFhQX1RHZkFtNXR2SWtPa0N6UG8taHRnYjkxQUIzdHdBWUdWLWo2Szh0c0pMZ05JODNIUXpPOG1Qa0huZTYyeFJnY1BucURGaGVhNnlNRmNYYkF3TzlHS0daMmkwMG5wZHpsMlNBa2xJdTdKTWUxbUxQalplbnR0eWJhSWZsLWJGeTd0YlBPTy16LVZQOG1ONDg4RVZPZjVLWjN1TVlUQmVD"
+      ],
+      "url": "https://telegraph.co.uk/business/2026/12/03/bitcoin-suffers-worst-sell-off-in-after-ai-security-warning",
+      "urls": [
+        "https://telegraph.co.uk/business/2026/12/03/bitcoin-suffers-worst-sell-off-in-after-ai-security-warning"
+      ],
+      "title": "Bitcoin suffers worst sell-off in four years after AI security warning - The Telegraph",
+      "source": "AI Security & Policy Advisories (The Telegraph)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"
+      ],
+      "title": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "CBMivAFBVV95cUxPdEQxS3VjMXF5ZlR0Ti1Fd2NxSDBTMkhyOTZKa3B2VVBwSjU2SDFrdVZBSTJScDVBbEdfeVpZVGh5MXQxMHl0b3RHR2pCT1VWSHNWM1NSWmZQN3RXM3g0TDNieXpfN1pudDhzN0VqcG1ySUJNTUVFVF9wOFMzZ2VEdlgtaFN1cXdxQmw5NHJsWGJJVFc5LWF2RjZnaXFsVXBXNlR3MVdEWTY4SGVHMHFRamtqVmFuTWN0Zk9xag",
+      "canonical_ids": [
+        "CBMivAFBVV95cUxPdEQxS3VjMXF5ZlR0Ti1Fd2NxSDBTMkhyOTZKa3B2VVBwSjU2SDFrdVZBSTJScDVBbEdfeVpZVGh5MXQxMHl0b3RHR2pCT1VWSHNWM1NSWmZQN3RXM3g0TDNieXpfN1pudDhzN0VqcG1ySUJNTUVFVF9wOFMzZ2VEdlgtaFN1cXdxQmw5NHJsWGJJVFc5LWF2RjZnaXFsVXBXNlR3MVdEWTY4SGVHMHFRamtqVmFuTWN0Zk9xag"
+      ],
+      "url": "https://seekingalpha.com/news/4679127-netskopes-deal-momentum-ai-security-opportunity-warrants-higher-valuation-analysts",
+      "urls": [
+        "https://seekingalpha.com/news/4679127-netskopes-deal-momentum-ai-security-opportunity-warrants-higher-valuation-analysts"
+      ],
+      "title": "Netskope's deal momentum, AI security opportunity warrants higher valuation: analysts - Seeking Alpha",
+      "source": "AI Security & Policy Advisories (Seeking Alpha)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs"
+      ],
+      "title": "UK announces ransomware payment ban for public sector orgs",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
+      "canonical_ids": [
+        "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms"
+      ],
+      "url": "https://darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
+      "urls": [
+        "https://darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms"
+      ],
+      "title": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms'",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info"
+      ],
+      "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "CBMiiAFBVV95cUxPUjExY1dpTE9ibDUydHVGbHBjVzJVOV9rMmw0Y1hBT2lyNnduQW9VZ2phWnVrZUtUc0laanBGTUdhMFJkaHRQaU5fd1dLUWppTGZ4MGdISDN2WWZidC1wNklDcGR6MFpWeDVfbUVVaGJkcThhLWl6OU5zUXNYY3NfYzZ3MTZPQ1RT",
+      "canonical_ids": [
+        "CBMiiAFBVV95cUxPUjExY1dpTE9ibDUydHVGbHBjVzJVOV9rMmw0Y1hBT2lyNnduQW9VZ2phWnVrZUtUc0laanBGTUdhMFJkaHRQaU5fd1dLUWppTGZ4MGdISDN2WWZidC1wNklDcGR6MFpWeDVfbUVVaGJkcThhLWl6OU5zUXNYY3NfYzZ3MTZPQ1RT"
+      ],
+      "url": "https://bloomberg.com/news/videos/2026-12-03/bloomberg-brief-12-03-2026-video",
+      "urls": [
+        "https://bloomberg.com/news/videos/2026-12-03/bloomberg-brief-12-03-2026-video"
+      ],
+      "title": "Watch Bitcoin Hits Two-Year Low on AI Security Fears; Huang Faces Public Senate Hearing - Bloomberg.com",
+      "source": "AI Security & Policy Advisories (Bloomberg.com)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "CBMi1AFBVV95cUxNYlhyNUd4RjNUUTZoemphWFl4aXAxV1lsc3ZUS010eTRIMldmSTZ4cXQyQ25Fd3JTeWdkUDRqd3Z4Y2EtazFuREptb3YtdmdPX3BldFg5MDktQUlzajhQWDNxS3Q3bVpoNUZmZFpvWjd1WFQwdGNVdnVYSTgzaTd6ZzJTZFlQU2tpWUE5T0ItWkZ6ZURLektxX2hyODdyVXRVQjlkYXNoYmEzdWYxWVJCOFhtVTBySy1UX1BYaExaWWxEOWYyMmJCLV9LeVh2NmwyVTNaag",
+      "canonical_ids": [
+        "CBMi1AFBVV95cUxNYlhyNUd4RjNUUTZoemphWFl4aXAxV1lsc3ZUS010eTRIMldmSTZ4cXQyQ25Fd3JTeWdkUDRqd3Z4Y2EtazFuREptb3YtdmdPX3BldFg5MDktQUlzajhQWDNxS3Q3bVpoNUZmZFpvWjd1WFQwdGNVdnVYSTgzaTd6ZzJTZFlQU2tpWUE5T0ItWkZ6ZURLektxX2hyODdyVXRVQjlkYXNoYmEzdWYxWVJCOFhtVTBySy1UX1BYaExaWWxEOWYyMmJCLV9LeVh2NmwyVTNaag"
+      ],
+      "url": "https://investing.com/news/stock-market-news/tsx-futures-dip-as-ai-security-warnings-spark-haven-flight-bank-earnings-in-focus-5064317",
+      "urls": [
+        "https://investing.com/news/stock-market-news/tsx-futures-dip-as-ai-security-warnings-spark-haven-flight-bank-earnings-in-focus-5064317"
+      ],
+      "title": "TSX futures dip as AI security warnings spark haven flight; bank earnings in focus - Investing.com",
+      "source": "AI Security & Policy Advisories (Investing.com)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-03T14:54:47.385409+00:00"
     }
   ]
 }
