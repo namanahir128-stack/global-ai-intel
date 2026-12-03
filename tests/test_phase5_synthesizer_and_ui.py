@@ -391,9 +391,9 @@ def test_editorial_ui_cards_jump_chips_reader_view_pruning_and_budget(tmp_path: 
     assert "Release Notes &#8599;" in bundles_no_pages[STREAM_TOOLS_WORKFLOWS].html_content
 
 
-def test_synthesizer_sticky_per_run_failover_and_30_item_batching(monkeypatch: pytest.MonkeyPatch) -> None:
-    """503 on batch 1 triggers <=5s retry then sticky failover so batches 2 & 3 skip primary."""
-    assert DEFAULT_BATCH_SIZE == 30
+def test_synthesizer_sticky_per_run_failover_and_15_item_batching(monkeypatch: pytest.MonkeyPatch) -> None:
+    """503 on batch 1 triggers <=5s retry then sticky failover across remaining <=15-item chunks."""
+    assert DEFAULT_BATCH_SIZE == 15
     assert DEFAULT_PACING_SECONDS == 4.0
     assert MIN_MAX_OUTPUT_TOKENS >= 8192
 
@@ -440,7 +440,7 @@ def test_synthesizer_sticky_per_run_failover_and_30_item_batching(monkeypatch: p
             for item_id in ids
         }
 
-    # Case A: healthy primary -> exactly 3 chunks (30 + 24 News, 25 Tools)
+    # Case A: healthy primary -> 6 chunks of <=15 items (15+15+15+9 News, 15+10 Tools)
     healthy_urls: List[str] = []
 
     def healthy_handler(request: httpx.Request) -> httpx.Response:
@@ -460,13 +460,13 @@ def test_synthesizer_sticky_per_run_failover_and_30_item_batching(monkeypatch: p
     tel_ok = asyncio.run(_run_healthy())
     assert tel_ok.mode == "live"
     assert tel_ok.model_used == DEFAULT_PRIMARY_MODEL
-    assert tel_ok.api_calls == 3
+    assert tel_ok.api_calls == 6
     assert tel_ok.synthesized_count == 79
     assert tel_ok.fallback_count == 0
-    assert len(healthy_urls) == 3
-    assert sleeps == [4.0, 4.0]
+    assert len(healthy_urls) == 6
+    assert sleeps == [4.0, 4.0, 4.0, 4.0, 4.0]
 
-    # Case B: primary returns 503 on batch 1 -> <=5s backoff, sticky failover for batches 2 & 3
+    # Case B: primary returns 503 on batch 1 -> <=5s backoff, sticky failover skips primary on chunks 2..6
     sleeps.clear()
     failover_calls: List[str] = []
 
@@ -499,13 +499,13 @@ def test_synthesizer_sticky_per_run_failover_and_30_item_batching(monkeypatch: p
     assert tel_sticky.fallback_count == 0
     primary_hits = [u for u in failover_calls if DEFAULT_PRIMARY_MODEL in u]
     fallback_hits = [u for u in failover_calls if DEFAULT_FALLBACK_MODEL in u]
-    # Primary hit ONLY for chunk 1 (1 initial + 1 short retry), NEVER re-hit on chunks 2 or 3
+    # Primary hit ONLY for chunk 1 (1 initial + 1 short retry), NEVER re-hit on chunks 2..6
     assert len(primary_hits) == 2
-    assert len(fallback_hits) == 3
-    assert tel_sticky.api_calls == 5
+    assert len(fallback_hits) == 6
+    assert tel_sticky.api_calls == 8
     # Verify short primary backoff <= 5.0s plus 4.0s inter-batch pacing
     assert sleeps[0] <= 5.0
-    assert sleeps[1:] == [4.0, 4.0]
+    assert sleeps[1:] == [4.0, 4.0, 4.0, 4.0, 4.0]
     assert any("Sticky failover" in n for n in tel_sticky.notices)
 
 

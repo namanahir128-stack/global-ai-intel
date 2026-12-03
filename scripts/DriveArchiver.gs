@@ -140,25 +140,72 @@ function dispatchGitHubWorkflow_(slot) {
 
   var statusCode = 0;
   var responseSnippet = "";
-  try {
-    var resp = UrlFetchApp.fetch(url, options);
-    statusCode = resp.getResponseCode();
-    responseSnippet = (resp.getContentText() || "").substring(0, 400);
-  } catch (err) {
-    responseSnippet = err && err.message ? err.message : String(err);
+  for (var attempt = 1; attempt <= 3; attempt++) {
+    statusCode = 0;
+    responseSnippet = "";
+    try {
+      var resp = UrlFetchApp.fetch(url, options);
+      statusCode = resp.getResponseCode();
+      responseSnippet = (resp.getContentText() || "").substring(0, 400);
+    } catch (err) {
+      responseSnippet = err && err.message ? err.message : String(err);
+    }
+
+    if (statusCode === 204) {
+      props.setProperty(lockKey, new Date().toISOString());
+      Logger.log(
+        "Dispatched GitHub Actions workflow_dispatch cleanly on attempt " +
+          attempt +
+          ": " +
+          lockKey
+      );
+      return;
+    }
+
+    // Stop retrying immediately on permanent client/auth errors
+    if (statusCode === 401 || statusCode === 403 || statusCode === 404 || statusCode === 422) {
+      Logger.log(
+        "Permanent HTTP " +
+          statusCode +
+          " on attempt " +
+          attempt +
+          " for " +
+          slot +
+          "; aborting retries."
+      );
+      break;
+    }
+
+    Logger.log(
+      "Transient dispatch failure on attempt " +
+        attempt +
+        " for " +
+        slot +
+        " (HTTP " +
+        statusCode +
+        "): " +
+        responseSnippet
+    );
+    if (attempt === 1) {
+      Utilities.sleep(10000);
+    } else if (attempt === 2) {
+      Utilities.sleep(20000);
+    }
   }
 
-  if (statusCode === 204) {
-    props.setProperty(lockKey, new Date().toISOString());
-    Logger.log("Dispatched GitHub Actions workflow_dispatch cleanly: " + lockKey);
+  var alertKey = "last_alert_" + dateIst + "_" + slot;
+  if (props.getProperty(alertKey)) {
+    Logger.log("Skipping duplicate [ALERT] email; already alerted today: " + alertKey);
     return;
   }
 
-  var ownerEmail = "";
-  try {
-    ownerEmail = (Session.getActiveUser().getEmail() || "").trim();
-  } catch (e) {
-    ownerEmail = "";
+  var ownerEmail = (props.getProperty("ALERT_EMAIL") || "").trim();
+  if (!ownerEmail) {
+    try {
+      ownerEmail = (Session.getActiveUser().getEmail() || "").trim();
+    } catch (e) {
+      ownerEmail = "";
+    }
   }
   if (!ownerEmail) {
     ownerEmail = (Session.getEffectiveUser().getEmail() || "").trim();
@@ -168,7 +215,7 @@ function dispatchGitHubWorkflow_(slot) {
       to: ownerEmail,
       subject: "[ALERT] Global AI Intel Dispatch Failed",
       body:
-        "GitHub workflow_dispatch failed for slot '" +
+        "GitHub workflow_dispatch failed after up to 3 attempts for slot '" +
         slot +
         "' (" +
         dateIst +
@@ -177,6 +224,35 @@ function dispatchGitHubWorkflow_(slot) {
         "\nResponse: " +
         responseSnippet
     });
+    props.setProperty(alertKey, new Date().toISOString());
+  }
+}
+
+/**
+ * Self-healing catch-up check called inside archiveDualStreams() every 15 minutes:
+ *   - Morning catch-up window: 08:05..09:30 IST
+ *   - Evening catch-up window: 19:05..20:30 IST
+ */
+function catchUpMissedDispatch_() {
+  var props = PropertiesService.getScriptProperties();
+  var now = new Date();
+  var dateIst = Utilities.formatDate(now, "Asia/Kolkata", "yyyy-MM-dd");
+  var hourIst = parseInt(Utilities.formatDate(now, "Asia/Kolkata", "H"), 10);
+  var minIst = parseInt(Utilities.formatDate(now, "Asia/Kolkata", "m"), 10);
+  var minutesOfDay = hourIst * 60 + minIst;
+
+  if (minutesOfDay >= 485 && minutesOfDay <= 570) {
+    if (!props.getProperty("last_dispatch_" + dateIst + "_morning")) {
+      Logger.log("Catch-up dispatching missed morning run (" + dateIst + " IST)");
+      dispatchGitHubWorkflow_("morning");
+    }
+  }
+
+  if (minutesOfDay >= 1145 && minutesOfDay <= 1230) {
+    if (!props.getProperty("last_dispatch_" + dateIst + "_evening")) {
+      Logger.log("Catch-up dispatching missed evening run (" + dateIst + " IST)");
+      dispatchGitHubWorkflow_("evening");
+    }
   }
 }
 
@@ -213,45 +289,55 @@ function checkStaleUnarchivedEmails() {
 }
 
 /**
- * Main archiver entrypoint: archives News & Research and Tools & Workflows threads cleanly.
+ * Main archiver entrypoint: archives News & Research and Tools & Workflows threads cleanly,
+ * then runs self-healing dispatch catch-up inside an isolated try/catch.
  */
 function archiveDualStreams() {
-  var label = getOrCreateLabel_(ARCHIVE_LABEL_NAME);
-  var threads = GmailApp.search(GMAIL_QUERY, 0, 30);
-  if (!threads || threads.length === 0) {
-    return;
-  }
-
   var failures = [];
-  var baseFolder = getOrCreateRootFolder_();
+  try {
+    var label = getOrCreateLabel_(ARCHIVE_LABEL_NAME);
+    var threads = GmailApp.search(GMAIL_QUERY, 0, 30);
+    if (threads && threads.length > 0) {
+      var baseFolder = getOrCreateRootFolder_();
 
-  for (var t = 0; t < threads.length; t++) {
-    var thread = threads[t];
-    try {
-      var messages = thread.getMessages();
-      var threadArchived = false;
+      for (var t = 0; t < threads.length; t++) {
+        var thread = threads[t];
+        try {
+          var messages = thread.getMessages();
+          var threadArchived = false;
 
-      for (var m = 0; m < messages.length; m++) {
-        var msg = messages[m];
-        var subject = msg.getSubject() || "";
-        if (subject.indexOf("[Global AI Intel") === -1) {
-          continue;
+          for (var m = 0; m < messages.length; m++) {
+            var msg = messages[m];
+            var subject = msg.getSubject() || "";
+            if (subject.indexOf("[Global AI Intel") === -1) {
+              continue;
+            }
+            archiveSingleMessage_(msg, baseFolder);
+            threadArchived = true;
+          }
+
+          if (threadArchived) {
+            thread.addLabel(label);
+          }
+        } catch (err) {
+          failures.push("Thread [" + thread.getFirstMessageSubject() + "]: " + err.message);
         }
-        archiveSingleMessage_(msg, baseFolder);
-        threadArchived = true;
       }
 
-      if (threadArchived) {
-        thread.addLabel(label);
+      if (failures.length > 0) {
+        sendFailureAlert_(failures);
+        throw new Error("Drive archival errors: " + failures.join(" | "));
       }
-    } catch (err) {
-      failures.push("Thread [" + thread.getFirstMessageSubject() + "]: " + err.message);
     }
-  }
-
-  if (failures.length > 0) {
-    sendFailureAlert_(failures);
-    throw new Error("Drive archival errors: " + failures.join(" | "));
+  } finally {
+    try {
+      catchUpMissedDispatch_();
+    } catch (catchErr) {
+      Logger.log(
+        "WARN: catchUpMissedDispatch_ failed: " +
+          (catchErr && catchErr.message ? catchErr.message : String(catchErr))
+      );
+    }
   }
 }
 

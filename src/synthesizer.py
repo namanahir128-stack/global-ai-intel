@@ -23,7 +23,12 @@ from src.models import (
     STREAM_NEWS_RESEARCH,
     STREAM_TOOLS_WORKFLOWS,
 )
-from src.security import sanitize_untrusted_text, strip_markdown_formatting
+from src.security import (
+    preserve_complete_sentences,
+    sanitize_untrusted_text,
+    split_sentences_safe,
+    strip_markdown_formatting,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -33,9 +38,10 @@ DEFAULT_PACING_SECONDS = 4.0
 DEFAULT_RETRY_DELAY_SECONDS = 4.0
 MAX_PRIMARY_RETRY_SECONDS = 5.0
 DEFAULT_TIMEOUT_SECONDS = 45.0
-DEFAULT_BATCH_SIZE = 30
+DEFAULT_BATCH_SIZE = 15
 MIN_MAX_OUTPUT_TOKENS = 8192
-MAX_ITEM_CONTEXT_CHARS = 900
+MAX_CONTEXT_CHARS = 3500
+MAX_ITEM_CONTEXT_CHARS = MAX_CONTEXT_CHARS
 GENERATE_CONTENT_URL_TMPL = (
     "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 )
@@ -85,54 +91,135 @@ def _strip_emojis_and_hype(text: str) -> str:
     return " ".join(cleaned.split()).strip()
 
 
-def clean_source_snippet(text: str, max_chars: int = MAX_ITEM_CONTEXT_CHARS) -> str:
-    """Clean raw body/changelog text and trim to <= max_chars on sentence/word boundary."""
+_QUANT_CURRENCY_RE = re.compile(r"(?:\$\s*\d|₹\s*\d|\b\d+(?:\.\d+)?\s*(?:billion|million|trillion|bn|mn|usd|inr)\b)", re.I)
+_QUANT_PCT_RE = re.compile(r"\b\d+(?:\.\d+)?\s*(?:%|percent)\b", re.I)
+_QUANT_MULT_RE = re.compile(r"\b\d+(?:\.\d+)?\s*x\b|\b(?:faster|speedup|throughput|latency|tok/s|tokens/sec)\b", re.I)
+_QUANT_BENCH_RE = re.compile(
+    r"\b(?:score[sd]?|benchmark|sota|accuracy|f1|mmlu|swe-bench|humaneval|gpqa|outperforms?|beats?)\b|\bv?\d+\.\d+(?:\.\d+)?\b",
+    re.I,
+)
+_RELEASE_BULLET_RE = re.compile(r"^(?:[-*]|\d+\.)\s+|\b(?:what'?s\s+new|highlights?|key\s+results?|release\s+notes?)\b", re.I)
+
+
+def _trim_segment_to_budget(text: str, budget: int) -> str:
+    if len(text) <= budget:
+        return text
+    if budget <= 12:
+        return text[:budget].strip()
+    cut = text.rfind(". ", 0, budget)
+    if cut >= int(budget * 0.45):
+        return text[: cut + 1].strip()
+    cut_ws = text.rfind(" ", 0, budget)
+    return (text[:cut_ws] if cut_ws > 0 else text[:budget]).rstrip(" ,;:-") + "."
+
+
+def _score_fact_density(seg: str) -> int:
+    score = 0
+    if _QUANT_CURRENCY_RE.search(seg):
+        score += 6
+    if _QUANT_PCT_RE.search(seg):
+        score += 5
+    if _QUANT_MULT_RE.search(seg):
+        score += 4
+    if _QUANT_BENCH_RE.search(seg):
+        score += 3
+    if _RELEASE_BULLET_RE.search(seg):
+        score += 2
+    if re.search(r"\d", seg):
+        score += 1
+    return score
+
+
+def pack_rich_context(text: str, max_chars: int = MAX_CONTEXT_CHARS) -> str:
+    """Keep opening prose plus highest fact/number-dense later paragraphs within max_chars."""
     raw = sanitize_untrusted_text(text or "")
-    if not raw:
+    if not raw or max_chars <= 0:
         return ""
     raw = _PR_NOISE_RE.sub(" ", raw)
-    lines: List[str] = []
-    for ln in raw.splitlines():
-        clean_ln = strip_markdown_formatting(ln)
-        if not clean_ln or _BOILERPLATE_HEADING_RE.match(clean_ln):
+
+    # Extract clean segments preserving paragraph boundaries and splitting giant blocks into sentences
+    segments: List[str] = []
+    for para in re.split(r"\n+", raw):
+        clean_para = strip_markdown_formatting(para)
+        if not clean_para or _BOILERPLATE_HEADING_RE.match(clean_para):
             continue
-        lines.append(clean_ln)
-    joined = _strip_emojis_and_hype(" ".join(lines))
-    if len(joined) <= max_chars:
-        return joined
-    cut = joined.rfind(". ", 0, max_chars)
-    if cut >= int(max_chars * 0.45):
-        return joined[: cut + 1].strip()
-    cut_ws = joined.rfind(" ", 0, max_chars)
-    return (joined[:cut_ws] if cut_ws > 0 else joined[:max_chars]).rstrip(" ,;:-") + "."
+        clean_para = _strip_emojis_and_hype(clean_para)
+        if not clean_para:
+            continue
+        if len(clean_para) <= 460:
+            segments.append(clean_para)
+        else:
+            sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[\"'(]?[A-Z0-9])", clean_para) if s.strip()]
+            if len(sents) > 1:
+                segments.extend(sents)
+            else:
+                segments.append(clean_para)
+
+    if not segments:
+        return ""
+
+    full_joined = " ".join(segments)
+    if len(full_joined) <= max_chars:
+        return full_joined
+
+    # 1. Lock opening lead segments up to ~40% of budget (always include at least segment 0)
+    lead_budget = max(240, int(max_chars * 0.42))
+    chosen_indices: List[int] = []
+    used_chars = 0
+    for idx, seg in enumerate(segments):
+        sep = 1 if chosen_indices else 0
+        if idx == 0 or (used_chars + sep + len(seg) <= lead_budget and len(chosen_indices) < 3):
+            if idx == 0 and len(seg) > max_chars:
+                return _trim_segment_to_budget(seg, max_chars)
+            chosen_indices.append(idx)
+            used_chars += sep + len(seg)
+        else:
+            break
+
+    # 2. Rank remaining segments by quantitative/benchmark/release signal and greedily fill budget
+    chosen_set = set(chosen_indices)
+    scored_rest: List[Tuple[int, int, int]] = []
+    for idx in range(len(segments)):
+        if idx in chosen_set:
+            continue
+        scored_rest.append((_score_fact_density(segments[idx]), -idx, idx))
+    scored_rest.sort(reverse=True)
+
+    for score_val, _, idx in scored_rest:
+        seg = segments[idx]
+        if used_chars + 1 + len(seg) <= max_chars:
+            chosen_indices.append(idx)
+            chosen_set.add(idx)
+            used_chars += 1 + len(seg)
+        elif score_val >= 4 and max_chars - used_chars >= 120:
+            trimmed = _trim_segment_to_budget(seg, max_chars - used_chars - 1)
+            if trimmed:
+                segments[idx] = trimmed
+                chosen_indices.append(idx)
+                chosen_set.add(idx)
+                used_chars += 1 + len(trimmed)
+                break
+
+    chosen_indices.sort()
+    packed = " ".join(segments[i] for i in chosen_indices).strip()
+    if len(packed) <= max_chars:
+        return packed
+    return _trim_segment_to_budget(packed, max_chars)
 
 
-def _ensure_complete_sentences(text: str, *, max_chars: int = 380) -> str:
-    """Return 1-2 crisp complete sentences without mid-sentence '...' cutoffs."""
+def clean_source_snippet(text: str, max_chars: int = MAX_CONTEXT_CHARS) -> str:
+    """Clean raw body/changelog text and pack opening + quantitative paragraphs within max_chars."""
+    return pack_rich_context(text, max_chars=max_chars)
+
+
+def _ensure_complete_sentences(text: str, *, max_chars: int = 420) -> str:
+    """Return 1-2 crisp complete sentences without mid-sentence '...' or abbreviation splits."""
     cleaned = _strip_emojis_and_hype(strip_markdown_formatting(_PR_NOISE_RE.sub(" ", text or "")))
     if not cleaned:
         return ""
-    if cleaned.endswith("..."):
-        cleaned = cleaned[:-3].rstrip(" ,;:-")
-        if cleaned and cleaned[-1] not in ".!?":
-            last_punc = max(cleaned.rfind(". "), cleaned.rfind("! "), cleaned.rfind("? "))
-            if last_punc >= int(len(cleaned) * 0.4):
-                cleaned = cleaned[: last_punc + 1]
-            else:
-                cleaned = f"{cleaned}."
-
-    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", cleaned) if s.strip()]
-    if sentences:
-        picked: List[str] = []
-        for s in sentences[:2]:
-            candidate = " ".join(picked + [s])
-            if len(candidate) <= max_chars or not picked:
-                picked.append(s if s[-1] in ".!?" else f"{s}.")
-            else:
-                break
-        return " ".join(picked)
-
-    return cleaned if cleaned[-1] in ".!?" else f"{cleaned}."
+    return preserve_complete_sentences(
+        cleaned, max_chars=max_chars, max_sentences=2, ensure_terminal_punct=True
+    )
 
 
 def _default_why_for_item(item: NewsItem) -> str:
@@ -178,7 +265,7 @@ def deterministic_synthesize_item(item: NewsItem) -> Tuple[str, str, List[str]]:
 
     sentences = [
         s.strip()
-        for s in re.split(r"(?<=[.!?])\s+", " ".join(candidate_lines) or what_happened)
+        for s in split_sentences_safe(" ".join(candidate_lines) or what_happened)
         if len(s.strip()) >= 18
     ]
     key_points: List[str] = []
@@ -231,7 +318,7 @@ def _build_stream_prompt(stream_key: str, items: List[NewsItem]) -> str:
     stream_label = "News & Research" if stream_key == STREAM_NEWS_RESEARCH else "Tools & Workflows"
     entries: List[str] = []
     for idx, item in enumerate(items):
-        body = clean_source_snippet(item.full_content or item.short_overview or item.title, MAX_ITEM_CONTEXT_CHARS)
+        body = pack_rich_context(item.full_content or item.short_overview or item.title, MAX_CONTEXT_CHARS)
         entries.append(
             f"[ID: it_{idx}]\n"
             f"Title: {item.title}\n"
@@ -247,16 +334,17 @@ def _build_stream_prompt(stream_key: str, items: List[NewsItem]) -> str:
         "For EVERY item ID (`it_0` .. `it_{n-1}`), output a JSON object keyed strictly by item ID:\n"
         "{\n"
         '  "it_0": {\n'
-        '    "what_happened": "1-2 crisp, complete sentences in plain everyday English that a smart non-coder grasps in 10 seconds.",\n'
-        '    "why_it_matters": "1 clear, conversational sentence explaining why readers or builders should care, strictly grounded in the facts.",\n'
-        '    "key_points": ["Plain-English fact 1.", "Plain-English fact 2."]\n'
+        '    "what_happened": "1-2 crisp, complete sentences in plain everyday English that a smart non-coder grasps in 10 seconds, leading with concrete numbers, percentages, dollar figures, speedups, or benchmark gaps whenever present in Text.",\n'
+        '    "why_it_matters": "1 clear, slightly conversational complete sentence explaining why readers or builders should care, strictly grounded in the facts.",\n'
+        '    "key_points": ["Concrete fact or figure 1.", "Concrete fact or figure 2.", "Concrete fact 3 (optional)."]\n'
         "  }\n"
         "}\n\n"
         "STRICT EDITORIAL RULES:\n"
-        "1. PLAIN EVERYDAY ENGLISH & JARGON TRANSLATION: Never copy dense PhD math terms (like Gumbel-max sampling, PRF keys, Gaussian-copula mixing, probability-binned weighting) or internal code symbols/class/function names (like for_run, BubblewrappedWorkspace, raw function signatures). Always translate them into clear real-world meaning (e.g., 'a hidden digital watermark inside AI text that keeps answer quality unchanged', 'a bug fix ensuring workspaces attach properly before a run starts'). Keep only widely known product/model names and real benchmark numbers.\n"
-        "2. SLIGHTLY CONVERSATIONAL & HUMAN (NEVER SLOPPY): Write with a natural, crisp human cadence that feels pleasant to read—never robotic PR phrasing like 'Company X announced today...'. Never distort facts and never add jokes, fluff, clickbait, emojis, mid-sentence '...' cutoffs, @usernames, PR URLs, or hype words (revolutionary, game-changer, mind-blowing, shocking, huge).\n"
-        "3. ZERO BIAS & 100% GROUNDING: Stay strictly neutral on companies, models, and policies. Attribute claims cleanly from the provided text only (e.g., 'Mistral says...', 'Researchers report...', 'The release notes state...'). Never invent benchmarks, dates, or claims.\n"
-        "4. COMPLETE JSON ONLY matching every exact item ID.\n\n"
+        "1. LEAD WITH HARD NUMBERS & REAL FACTS: Whenever the provided Text contains funding figures ($), percentages (%), speedups (3.5x), latency, parameter counts, dataset sizes, benchmark scores, or specific technical changes, ALWAYS surface those exact facts cleanly up front.\n"
+        "2. PLAIN EVERYDAY ENGLISH & JARGON TRANSLATION: Never copy dense PhD math terms (like Gumbel-max sampling, PRF keys, Gaussian-copula mixing, probability-binned weighting) or internal code symbols/class/function names (like for_run, BubblewrappedWorkspace, raw function signatures). Always translate them into clear real-world meaning (e.g., 'a hidden digital watermark inside AI text that keeps answer quality unchanged', 'a bug fix ensuring workspaces attach properly before a run starts'). Keep only widely known product/model names and real benchmark numbers.\n"
+        "3. SLIGHTLY CONVERSATIONAL & HUMAN (NEVER SLOPPY): Write with a natural, crisp human cadence that feels pleasant to read—never robotic PR phrasing like 'Company X announced today...'. Never distort facts and never add jokes, fluff, clickbait, emojis, mid-sentence '...' cutoffs, @usernames, PR URLs, or hype words (revolutionary, game-changer, mind-blowing, shocking, huge).\n"
+        "4. ZERO BIAS & 100% GROUNDING: Stay strictly neutral on companies, models, and policies. Attribute claims cleanly from the provided text only (e.g., 'Mistral says...', 'Researchers report...', 'The release notes state...'). Never invent benchmarks, dates, or claims.\n"
+        "5. COMPLETE JSON ONLY matching every exact item ID.\n\n"
         f"ITEMS ({len(items)} total):\n\n{joined_items}"
     )
 
@@ -357,8 +445,10 @@ async def _call_gemini_json(
 
     thinking_variants = _thinking_config_candidates(model_id)
     t_idx = 0
+    max_attempts = 2 if has_fallback_model else 3
 
-    for attempt in range(2):
+    for attempt in range(max_attempts):
+        is_retry_available = (attempt + 1) < max_attempts
         thinking_cfg = thinking_variants[min(t_idx, len(thinking_variants) - 1)]
         gen_cfg: Dict[str, Any] = {
             "responseMimeType": "application/json",
@@ -377,11 +467,11 @@ async def _call_gemini_json(
             telemetry.api_calls += 1
             resp = await client.post(url, headers=headers, json=body, timeout=timeout_seconds)
         except (httpx.TimeoutException, httpx.HTTPError) as exc:
-            if attempt == 0:
+            if is_retry_available:
                 delay = (
                     min(MAX_PRIMARY_RETRY_SECONDS, max(0.0, retry_delay_seconds))
                     if has_fallback_model
-                    else min(10.0, max(0.0, retry_delay_seconds))
+                    else min(12.0, max(0.0, retry_delay_seconds * (attempt + 1)))
                 )
                 if delay > 0:
                     await asyncio.sleep(delay)
@@ -392,7 +482,7 @@ async def _call_gemini_json(
             try:
                 return _extract_json_map(resp.json())
             except SynthesisApiError as exc:
-                if attempt == 0:
+                if is_retry_available:
                     logger.warning("Synthesis response retry (%s): %s", model_id, exc)
                     if retry_delay_seconds > 0:
                         await asyncio.sleep(min(2.0, retry_delay_seconds))
@@ -404,13 +494,14 @@ async def _call_gemini_json(
             continue
 
         retry_after = _parse_retry_after(resp.headers.get("Retry-After"))
-        if resp.status_code in {429, 503, 500, 502, 504} and attempt == 0:
-            base_delay = retry_after if retry_after is not None else retry_delay_seconds
-            delay = (
-                min(MAX_PRIMARY_RETRY_SECONDS, max(0.0, base_delay))
-                if has_fallback_model
-                else max(0.0, base_delay)
-            )
+        if resp.status_code in {429, 503, 500, 502, 504} and is_retry_available:
+            if has_fallback_model:
+                base_delay = retry_after if retry_after is not None else retry_delay_seconds
+                delay = min(MAX_PRIMARY_RETRY_SECONDS, max(0.0, base_delay))
+            else:
+                backoff_mult = retry_delay_seconds * (2.5 if attempt >= 1 else 1.0)
+                base_delay = retry_after if retry_after is not None else backoff_mult
+                delay = max(0.0, min(60.0, base_delay))
             if delay > 0:
                 await asyncio.sleep(delay)
             continue

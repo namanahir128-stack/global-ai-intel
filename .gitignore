@@ -2,6 +2,10 @@
 .env
 .env.*
 !.env.example
+.clasp.json
+scripts/.clasp.json
+.clasprc.json
+**/.clasprc.json
 credentials/
 *.pem
 *.key

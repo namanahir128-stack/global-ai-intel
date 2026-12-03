@@ -23,6 +23,11 @@ _RAW_MD_HEADING_RE = re.compile(r"(?:^|\s)#{1,6}\s+")
 _RAW_MD_BOLD_RE = re.compile(r"\*\*")
 _TEST_PR_TAG_RE = re.compile(r"\[test\]", re.I)
 _SPONSORED_BY_RE = re.compile(r"\bsponsored\s+by\b", re.I)
+_BROKEN_ABBREV_TAIL_RE = re.compile(
+    r"(?:(?:,\s*|\b(?:and|or|with|from|at|by|for)\s+)the\s+U\.(?:S|K)\.|"
+    r"\b(?:e\.g|i\.e|vs|etc|Dr|Mr|Mrs|Ms|Prof|Inc|Corp|Ltd|Co|Jr|Sr)\.)\s*$",
+    re.I,
+)
 
 
 class QualityGuardError(RuntimeError):
@@ -108,6 +113,16 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
         if _RAW_MD_HEADING_RE.search(text) or _RAW_MD_BOLD_RE.search(text):
             failures.append(
                 f"[{bundle.stream_key}] Raw Markdown token leaked into HTML <p>: {text[:100]!r}"
+            )
+            break
+        if text.endswith("...") or text.endswith("…"):
+            failures.append(
+                f"[{bundle.stream_key}] Mid-sentence ellipsis cutoff in HTML story <p>: {text[-60:]!r}"
+            )
+            break
+        if _BROKEN_ABBREV_TAIL_RE.search(text):
+            failures.append(
+                f"[{bundle.stream_key}] Broken abbreviation fragment at end of HTML story <p>: {text[-60:]!r}"
             )
             break
 

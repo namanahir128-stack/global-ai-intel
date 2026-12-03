@@ -29,7 +29,7 @@ from src.models import (
     NewsItem,
     format_cluster_source_line,
 )
-from src.security import strip_markdown_formatting, truncate_on_word_boundary
+from src.security import preserve_complete_sentences, strip_markdown_formatting, truncate_on_word_boundary
 
 MAX_HTML_BYTES = 61_500  # Strict safety headroom below 62 KB (63,488 bytes) and Gmail clip limit
 DEFAULT_READER_BASE_URL = "https://namanahir128-stack.github.io/global-ai-intel"
@@ -193,6 +193,18 @@ def _context_source_label(item: NewsItem) -> str:
     return "Read Article"
 
 
+def primary_research_cta_label(primary_url: Optional[str]) -> str:
+    """Return explicit secondary CTA label without generic 'Repo / Paper' fallback."""
+    low = (primary_url or "").lower()
+    if "arxiv.org" in low:
+        return "arXiv Paper"
+    if "huggingface.co/papers" in low or "openreview.net" in low:
+        return "Research Paper"
+    if "github.com" in low or "gitlab.com" in low:
+        return "GitHub Repo"
+    return "Source Link"
+
+
 def _build_preheader(
     display_name: str,
     slot_title: str,
@@ -348,7 +360,12 @@ def _render_html_shell(
             badge_html = _truth_pill_html(label_text)
 
             overview_clean = strip_markdown_formatting(item.short_overview or item.full_content)
-            overview_text = truncate_on_word_boundary(overview_clean, overview_limit)
+            overview_text = preserve_complete_sentences(
+                overview_clean,
+                max_chars=overview_limit,
+                max_sentences=2,
+                ensure_terminal_punct=False,
+            )
             omit_overview = (
                 not overview_text.strip()
                 or (
@@ -405,7 +422,7 @@ def _render_html_shell(
                 and len(item.primary_research_url) <= 180
             ):
                 href_primary = _safe_href(item.primary_research_url)
-                prim_label = "arXiv Paper" if "arxiv.org" in item.primary_research_url.lower() else "Repo / Paper"
+                prim_label = primary_research_cta_label(item.primary_research_url)
                 btn_parts.append(
                     f'<a href="{href_primary}" class="btn" '
                     f'style="background-color:#FAF9F6;border:1px solid #DFDDD5;color:#3F3F46;">'
@@ -576,26 +593,26 @@ def _render_html_within_budget(
     health_alerts: Optional[List[str]] = None,
     reader_edition_url: Optional[str] = None,
 ) -> str:
-    """Guarantee HTML output stays strictly under 62 KB with balanced per-bucket representation."""
-    for overview_limit in (260, 180, 110):
-        candidate = _render_html_shell(
-            stream_key=stream_key,
-            briefing_id=briefing_id,
-            slot_title=slot_title,
-            date_str=date_str,
-            dateline_str=dateline_str,
-            items_to_render=items,
-            item_anchor_map=item_anchor_map,
-            total_count=len(items),
-            bucket_counts=bucket_counts,
-            overview_limit=overview_limit,
-            truncated_notice=None,
-            editorial_notices=notices,
-            health_alerts=health_alerts,
-            reader_edition_url=reader_edition_url,
-        )
-        if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
-            return candidate
+    """Guarantee HTML output stays strictly under 62 KB using round-robin trimming (never mid-sentence cuts)."""
+    full_overview_limit = 420
+    candidate = _render_html_shell(
+        stream_key=stream_key,
+        briefing_id=briefing_id,
+        slot_title=slot_title,
+        date_str=date_str,
+        dateline_str=dateline_str,
+        items_to_render=items,
+        item_anchor_map=item_anchor_map,
+        total_count=len(items),
+        bucket_counts=bucket_counts,
+        overview_limit=full_overview_limit,
+        truncated_notice=None,
+        editorial_notices=notices,
+        health_alerts=health_alerts,
+        reader_edition_url=reader_edition_url,
+    )
+    if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
+        return candidate
 
     bucket_order: List[str] = STREAM_METADATA[stream_key]["bucket_order"]
     active_buckets = max(1, len({it.category for it in items}))
@@ -619,7 +636,7 @@ def _render_html_within_budget(
             item_anchor_map=item_anchor_map,
             total_count=len(items),
             bucket_counts=bucket_counts,
-            overview_limit=160,
+            overview_limit=full_overview_limit,
             truncated_notice=notice,
             editorial_notices=notices,
             health_alerts=health_alerts,
@@ -644,7 +661,7 @@ def _render_html_within_budget(
         item_anchor_map=item_anchor_map,
         total_count=len(items),
         bucket_counts=bucket_counts,
-        overview_limit=90,
+        overview_limit=300,
         truncated_notice="See attached .md and .json files for full untruncated briefing.",
         editorial_notices=notices,
         health_alerts=health_alerts,
@@ -718,7 +735,7 @@ def _render_reader_view_html(
             links_extra = ""
             if item.primary_research_url and item.primary_research_url != item.url:
                 prim_href = _safe_href(item.primary_research_url)
-                prim_lbl = "arXiv Paper" if "arxiv.org" in item.primary_research_url.lower() else "Repo / Paper"
+                prim_lbl = primary_research_cta_label(item.primary_research_url)
                 links_extra = f'<a class="src-btn sec" href="{prim_href}" target="_blank" rel="noopener">{prim_lbl} &#8599;</a>'
 
             why_block = (

@@ -14,6 +14,11 @@ from urllib.parse import urlparse
 import httpx
 
 from src.dedup import get_shingles, jaccard_similarity, normalize_title
+from src.fetcher import (
+    has_india_ai_content,
+    is_corporate_pr_fluff,
+    is_non_ai_security_story,
+)
 from src.models import (
     BUCKET_GLOBAL_LABS,
     BUCKET_INDIA_AI,
@@ -29,7 +34,7 @@ from src.models import (
     attach_corroborating_source,
     extract_domain,
 )
-from src.security import truncate_on_word_boundary
+from src.synthesizer import pack_rich_context
 
 DECISIONS_API_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 DECISIONS_MODEL = "gemini-decision-1"
@@ -139,7 +144,9 @@ class GateTelemetry:
 
 
 def is_gate1_auto_bypass(item: NewsItem) -> bool:
-    """Hard guardrail: Tier-1 official lab and IndiaAI announcements always bypass Gate 1."""
+    """Hard guardrail: Tier-1 official lab/IndiaAI news bypasses Gate 1 (never corporate PR fluff)."""
+    if is_corporate_pr_fluff(item.title, item.url, item.full_content):
+        return False
     return item.tier == 1 and item.category in {BUCKET_GLOBAL_LABS, BUCKET_INDIA_AI}
 
 
@@ -252,10 +259,10 @@ def compute_gate4_similarity(title_a: str, title_b: str) -> float:
     return max(bigram_sim, unigram_sim)
 
 
-def format_item_context(item: NewsItem, max_excerpt_chars: int = 360) -> str:
-    """Build non-headline-only context with Title, Source, Published Date, and Excerpt."""
+def format_item_context(item: NewsItem, max_excerpt_chars: int = 1400) -> str:
+    """Build non-headline-only context with Title, Source, Published Date, and fact-dense Excerpt."""
     source_text = (item.full_content or item.short_overview or "").strip()
-    excerpt = truncate_on_word_boundary(source_text, max_excerpt_chars) if source_text else ""
+    excerpt = pack_rich_context(source_text, max_chars=max_excerpt_chars) if source_text else ""
     pub_iso = item.published_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     return (
         f"Title: {item.title}\n"
@@ -543,15 +550,34 @@ class GeminiDecisionClient:
         raise last_error
 
 
+def _enforce_india_ai_content_bucket(item: NewsItem) -> None:
+    """Never allow non-India global events into INDIA_AI merely due to an Indian media publisher."""
+    if item.category == BUCKET_INDIA_AI and not has_india_ai_content(
+        item.title, item.full_content, item.url
+    ):
+        item.metadata["routed_from"] = BUCKET_INDIA_AI
+        item.category = BUCKET_GLOBAL_LABS
+
+
+def _is_hard_noise_item(item: NewsItem) -> bool:
+    return bool(
+        LISTICLE_NOISE_RE.search(item.title)
+        or is_corporate_pr_fluff(item.title, item.url, item.full_content)
+        or is_non_ai_security_story(item.title, item.full_content, item.category)
+    )
+
+
 def _deterministic_gate1(items: List[NewsItem], telemetry: GateTelemetry) -> List[NewsItem]:
     kept: List[NewsItem] = []
     for item in items:
         if is_gate1_auto_bypass(item):
+            _enforce_india_ai_content_bucket(item)
             kept.append(item)
             continue
-        if LISTICLE_NOISE_RE.search(item.title):
+        if _is_hard_noise_item(item):
             telemetry.gate1_dropped += 1
             continue
+        _enforce_india_ai_content_bucket(item)
         kept.append(item)
     return kept
 
@@ -602,6 +628,8 @@ async def run_decision_gates(
         if telemetry.fallback_reason not in telemetry.notices:
             telemetry.notices.append(telemetry.fallback_reason)
         reconciled = _deterministic_gate1(current_items, telemetry) if telemetry.gate1_dropped == 0 else current_items
+        for rec_item in reconciled:
+            _enforce_india_ai_content_bucket(rec_item)
         telemetry.label_counts = assign_verification_labels(reconciled)
         telemetry.output_count = len(reconciled)
         return reconciled, telemetry
@@ -615,6 +643,8 @@ async def run_decision_gates(
         if is_gate1_auto_bypass(item):
             telemetry.gate1_bypassed_tier1 += 1
             gate1_passed.append(item)
+        elif _is_hard_noise_item(item):
+            telemetry.gate1_dropped += 1
         else:
             gate1_eval.append(item)
 
@@ -627,17 +657,18 @@ async def run_decision_gates(
                     "type": "noul",
                     "instructions": (
                         f"Should [ITEM q{i}] be ADMITTED as genuine AI/tech signal (model launch, paper, "
-                        "developer release, security incident, AI policy, or substantive engineering deep-dive) "
-                        "rather than noise?"
+                        "developer release, AI security incident/governance, or substantive engineering deep-dive) "
+                        "rather than PR fluff or non-AI breach noise?"
                     ),
                     "criteria": {
                         "true_description": (
-                            "Concrete technical launch, research paper, security/policy update, builder tool, "
-                            "or substantive AI analysis."
+                            "Concrete technical launch, research paper, AI-related security/policy update, "
+                            "builder tool, or substantive AI analysis with real details."
                         ),
                         "false_description": (
-                            "Monthly startup listicles (e.g. '30 Startups To Watch'), generic beginner tutorials, "
-                            "marketing PR fluff, job postings, thin wrapper spam, or non-AI consumer chatter."
+                            "Monthly startup listicles (e.g. '30 Startups To Watch'), corporate customer testimonials "
+                            "or PR brand fluff (e.g. 'How Company X uses ChatGPT' with no new model/benchmark launch), "
+                            "non-AI cybersecurity/ransomware breaches lacking AI involvement, job postings, or chatter."
                         ),
                     },
                 }
@@ -708,8 +739,9 @@ async def run_decision_gates(
             "frontier model releases, breaking AI executive/media news, and broad AI newsletters."
         ),
         BUCKET_INDIA_AI: (
-            "Indian AI ecosystem news, IndiaAI Mission, sovereign compute/semiconductors in India, "
-            "or Indian deep-tech startups and AI policy."
+            "ONLY stories whose subject matter itself is materially about India's AI ecosystem "
+            "(Indian startups, IndiaAI Mission, sovereign compute/semiconductors in India, or Indian AI policy)—"
+            "never global US/world events like AWS re:Invent merely reported by Indian outlets."
         ),
         BUCKET_TOOLS_WORKFLOWS: (
             "Developer SDKs, CLI tools, open-source libraries/repos, coding workflows, practitioner "
@@ -750,6 +782,10 @@ async def run_decision_gates(
                     if isinstance(raw_ans, dict) and isinstance(raw_ans.get("confidence"), (int, float)):
                         if float(raw_ans["confidence"]) < 0.60:
                             continue
+                    if target_bucket == BUCKET_INDIA_AI and not has_india_ai_content(
+                        it.title, it.full_content, it.url
+                    ):
+                        target_bucket = BUCKET_GLOBAL_LABS
                     if target_bucket != it.category:
                         collector = str(it.metadata.get("collector", ""))
                         if collector in {"github_releases", "github_releases_atom", "github_prs", "openrouter"}:
@@ -759,6 +795,9 @@ async def run_decision_gates(
                         telemetry.gate3_rerouted += 1
             except DecisionApiError as exc:
                 return _activate_fallback(str(exc), gate2_passed)
+
+        for it in gate2_passed:
+            _enforce_india_ai_content_bucket(it)
 
     # -------------------------------------------------------------------------
     # GATE 4: Semantic Duplicate Gate & Intra-Run Cluster-Merge (Jaccard 0.35..0.79)

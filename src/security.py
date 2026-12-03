@@ -327,7 +327,9 @@ def latex_to_text(text: str) -> str:
         result = result.replace(macro, replacement)
     result = re.sub(r"\\(?:textbf|textit|emph|mathrm|mathbf|text)\{([^{}]*)\}", r"\1", result)
     result = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1/\2)", result)
-    result = result.replace("$$", "").replace("$", "")
+    result = re.sub(r"\$\$([^$]+)\$\$", r"\1", result)
+    # Strip paired inline LaTeX math ($...$) while preserving currency like $2.5 billion or $15M
+    result = re.sub(r"\$(?!\s*\d)([^$\n]{1,120})\$", r"\1", result)
     result = re.sub(r"\\[a-zA-Z]+", "", result)
     result = result.replace("{", "").replace("}", "")
     return result
@@ -435,6 +437,85 @@ _MD_HEADING_RE = re.compile(r"(?:^|\s)#{1,6}\s+")
 _MD_STYLE_RE = re.compile(r"(\*\*|__|\*|~~|`+)")
 
 
+_ABBREV_RE = re.compile(
+    r"(?:^|[\s(\"'\[])(?:(?:[A-Za-z]\.){2,}|(?:mr|mrs|ms|dr|prof|sr|jr|inc|corp|ltd|co|vs|etc|fig|eq|sec|no|st|jan|feb|mar|apr|aug|sept|sep|oct|nov|dec|approx|est|al)\.)\s*$",
+    re.I,
+)
+
+
+def split_sentences_safe(text: str) -> list[str]:
+    """Split text into complete sentences without breaking abbreviations or decimals."""
+    normalized = " ".join((text or "").split()).strip()
+    if not normalized:
+        return []
+    sentences: list[str] = []
+    start = 0
+    for m in re.finditer(r"[.!?][\"”’)\]]*(?=\s+)", normalized):
+        end_idx = m.end()
+        prefix_slice = normalized[max(0, m.start() - 24) : end_idx]
+        if m.group(0).startswith(".") and _ABBREV_RE.search(prefix_slice):
+            continue
+        seg = normalized[start:end_idx].strip()
+        if seg:
+            sentences.append(seg)
+        start = end_idx
+        while start < len(normalized) and normalized[start].isspace():
+            start += 1
+    tail = normalized[start:].strip()
+    if tail:
+        sentences.append(tail)
+    return sentences
+
+
+def preserve_complete_sentences(
+    text: str,
+    *,
+    max_chars: int = 420,
+    max_sentences: Optional[int] = None,
+    ensure_terminal_punct: bool = True,
+) -> str:
+    """Keep full complete sentences without mid-word/mid-sentence '...' or abbreviation splits."""
+    cleaned = " ".join(sanitize_untrusted_text(text).split()).strip()
+    if not cleaned:
+        return ""
+    if cleaned.endswith("..."):
+        cleaned = cleaned[:-3].rstrip(" ,;:-")
+        if cleaned and cleaned[-1] not in ".!?" and not _ABBREV_RE.search(cleaned):
+            sents = split_sentences_safe(cleaned)
+            if len(sents) > 1:
+                cleaned = " ".join(sents[:-1]).strip()
+            else:
+                cleaned = f"{cleaned}."
+
+    sentences = split_sentences_safe(cleaned)
+    if not sentences:
+        return cleaned
+
+    picked: list[str] = []
+    for sent in sentences:
+        if max_sentences is not None and len(picked) >= max_sentences:
+            break
+        candidate = " ".join(picked + [sent])
+        if len(candidate) <= max_chars:
+            picked.append(sent)
+        elif not picked:
+            # Allow a single complete sentence slightly over budget instead of chopping mid-sentence
+            if len(sent) <= max(max_chars + 160, 560):
+                picked.append(sent)
+            else:
+                cut = sent.rfind(" ", 0, max_chars)
+                trimmed = (sent[:cut] if cut > 0 else sent[:max_chars]).rstrip(" ,;:-")
+                picked.append(trimmed if not ensure_terminal_punct or trimmed.endswith((".", "!", "?")) else f"{trimmed}.")
+            break
+        else:
+            break
+
+    result = " ".join(picked).strip()
+    if ensure_terminal_punct and result and result[-1] not in ".!?":
+        result = f"{result}."
+    return result
+
+
 def strip_markdown_formatting(text: str) -> str:
     """Remove Markdown tokens (#, **, __, `, links, rules, list prefixes) cleanly into plain prose."""
     if not text:
@@ -458,7 +539,7 @@ def extract_clean_overview(full_content: str, fallback: str = "", max_chars: int
     if not flat:
         return ""
 
-    sentences = re.split(r"(?<=[.!?])\s+", flat)
+    sentences = split_sentences_safe(flat)
     selected: list[str] = []
     for sentence in sentences:
         candidate = " ".join(selected + [sentence]).strip()

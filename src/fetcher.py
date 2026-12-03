@@ -32,12 +32,17 @@ from src.security import (
     clean_text,
     extract_clean_overview,
     is_safe_url,
+    preserve_complete_sentences,
     safe_fetch_bytes,
     safe_fetch_json,
     safe_fetch_text,
     sanitize_untrusted_text,
     truncate_on_word_boundary,
 )
+
+MAX_WEB_EXTRACT_CHARS = 4000
+MAX_ARXIV_EXTRACT_CHARS = 4000
+MAX_HF_PAPER_AGE_HOURS = 72
 
 try:
     import fitz  # PyMuPDF
@@ -106,6 +111,116 @@ def is_sponsored_item(title: str, author: str = "", body: str = "") -> bool:
     if re.search(r"\bpromoted\b", author or "", re.I):
         return True
     return False
+
+
+_AI_TECH_SIGNAL_RE = re.compile(
+    r"\b(?:ai|artificial\s+intelligence|llm|llms|large\s+language\s+model|generative\s+ai|genai|"
+    r"machine\s+learning|deep\s+learning|neural|foundation\s+model|frontier\s+model|agentic|"
+    r"ai\s+agent|autonomous\s+ai|prompt\s+injection|deepfake|openai|anthropic|chatgpt|claude|"
+    r"gemini|mistral|deepseek|qwen|llama|perplexity|bedrock|nvidia|gpu|model\s+weights)\b",
+    re.I,
+)
+
+_INDIA_CONTENT_RE = re.compile(
+    r"\b(?:india|indian|indiaai|bharat|meity|bengaluru|bangalore|hyderabad|mumbai|new\s+delhi|delhi|"
+    r"chennai|pune|noida|gurugram|sarvam|krutrim|soket|gnani|bhashini|niti\s+aayog|"
+    r"rajya\s+sabha|lok\s+sabha|rbi|sebi|crore|lakh|rupees?|iisc|upi|ondc|iit\s+[a-z]+|iiit\s+[a-z]+)\b|"
+    r"₹|\.(?:gov|nic|ac)\.in\b|indiaai\.gov\.in",
+    re.I,
+)
+
+_PR_FLUFF_TITLE_RE = re.compile(
+    r"^(?:how\s+.+?(?:'s|’s)\s+(?:cio|cto|ceo|cfo|vp|team)\b|"
+    r"how\s+[a-z0-9][a-z0-9\s&.-]{1,35}\s+(?:uses?|brings?|deploys?|built)\s+(?:chatgpt|claude|gemini|copilot|dot|openai|ai)\b)",
+    re.I,
+)
+
+_SUBSTANTIVE_LAUNCH_RE = re.compile(
+    r"\b(?:new\s+model|model\s+release|frontier\s+model|open[- ]weights?|open[- ]source\s+release|"
+    r"api\s+release|released\s+v?\d+\.\d+|benchmark\s+(?:score|result)|leaderboard|arxiv|"
+    r"vulnerability|cve-|zero[- ]day|\$\d+(?:\.\d+)?\s*(?:m|b|million|billion))\b",
+    re.I,
+)
+
+_MEDIA_SUFFIX_CUE_RE = re.compile(
+    r"\b(?:news|media|times|post|journal|daily|wire|herald|hub|magazine|electronics|"
+    r"monitor|today|standard|chronicle|telegraph|tribune|reuters|bloomberg|forbes|"
+    r"techcrunch|cyberscoop|bleepingcomputer|cnbc|bbc|dd\s+news|the\s+elec)\b|"
+    r"\.(?:com|org|net|in|io|ai)\b",
+    re.I,
+)
+
+
+def has_india_ai_content(title: str, body: str = "", url: str = "") -> bool:
+    """Return True strictly when story text/gov-URL is materially about India's AI ecosystem."""
+    lead = f"{title}\n{(body or '')[:1400]}"
+    if _INDIA_CONTENT_RE.search(lead):
+        return True
+    low_u = (url or "").lower()
+    if any(dom in low_u for dom in ("pib.gov.in", "meity.gov.in", "indiaai.gov.in", "ddnews.gov.in")):
+        return True
+    return False
+
+
+def is_corporate_pr_fluff(title: str, url: str = "", body: str = "") -> bool:
+    """Reject generic corporate customer testimonials/case studies lacking model/tech launches."""
+    t = (title or "").strip()
+    u = (url or "").lower()
+    combined = f"{t}\n{(body or '')[:800]}"
+    if _SUBSTANTIVE_LAUNCH_RE.search(combined):
+        return False
+    if any(seg in u for seg in ("/customer-stories/", "/customer-story/", "/case-studies/")):
+        return True
+    if _PR_FLUFF_TITLE_RE.search(t) and len(t) > 16:
+        return True
+    return False
+
+
+def is_non_ai_security_story(title: str, body: str = "", category: str = "") -> bool:
+    """Reject generic cybersecurity/ransomware breaches lacking explicit AI involvement."""
+    if category and category != BUCKET_SECURITY_POLICY:
+        return False
+    combined = f"{title}\n{(body or '')[:1200]}"
+    return not bool(_AI_TECH_SIGNAL_RE.search(combined))
+
+
+def strip_publisher_title_suffix(title: str, pub_name: str = "") -> str:
+    """Remove redundant Google News / syndicated outlet suffixes cleanly without harming real titles."""
+    cleaned = clean_text(title or "")
+    if not cleaned:
+        return ""
+    pub = clean_text(pub_name or "")
+    if pub:
+        for sep in (" - ", " | ", " — ", " – "):
+            pattern = re.compile(rf"{re.escape(sep)}{re.escape(pub)}\s*$", re.I)
+            candidate = pattern.sub("", cleaned).strip()
+            if candidate != cleaned and len(candidate) >= 18 and len(candidate.split()) >= 4:
+                cleaned = candidate
+                break
+
+    # Strip secondary pipe brand tail e.g. '... | ETIH EdTech News'
+    pipe_m = re.search(r"\s+\|\s+([^|]{2,55})$", cleaned)
+    if pipe_m:
+        prefix = cleaned[: pipe_m.start()].strip()
+        tail = pipe_m.group(1).strip()
+        if (
+            len(prefix) >= 20
+            and len(prefix.split()) >= 4
+            and (_MEDIA_SUFFIX_CUE_RE.search(tail) or (pub and pub.lower() in tail.lower()) or len(tail.split()) <= 5)
+        ):
+            cleaned = prefix
+
+    # Strip trailing ' - Publisher Name' (including media strings with commas)
+    dash_m = re.search(r"\s+[-–—]\s+([^-–—]{2,70})$", cleaned)
+    if dash_m:
+        prefix = cleaned[: dash_m.start()].strip()
+        tail = dash_m.group(1).strip()
+        if len(prefix) >= 22 and len(prefix.split()) >= 4 and (
+            (pub and pub.lower() == tail.lower()) or _MEDIA_SUFFIX_CUE_RE.search(tail)
+        ):
+            cleaned = prefix
+
+    return cleaned
 
 
 def is_trivial_pr(title: str, labels: Optional[Iterable[str]] = None) -> bool:
@@ -593,21 +708,103 @@ async def decode_google_news_urls(
     return decoded_count
 
 
-async def extract_web_article_text(client: httpx.AsyncClient, url: str) -> str:
-    """Extract clean article text from HTML page using Readability with BS4 fallback."""
+async def extract_arxiv_html_text(
+    client: httpx.AsyncClient,
+    arxiv_url: str,
+    max_chars: int = MAX_ARXIV_EXTRACT_CHARS,
+) -> str:
+    """Best-effort SSRF-guarded fetch of arXiv HTML Introduction & Results/Conclusion (never downloads PDF)."""
+    match = ARXIV_ID_RE.search(arxiv_url or "")
+    if not match:
+        return ""
+
+    html_url = f"https://arxiv.org/html/{match.group(1)}"
     try:
-        html_text, _ = await safe_fetch_text(client, url, max_bytes=1_500_000, timeout=10.0)
-    except (HttpFetchError, SecurityError, httpx.HTTPError):
+        html_text, _ = await safe_fetch_text(client, html_url, max_bytes=800_000, timeout=8.0)
+    except (HttpFetchError, SecurityError, httpx.HTTPError, asyncio.TimeoutError):
         return ""
 
     if not html_text:
         return ""
 
     soup = BeautifulSoup(html_text, "lxml")
+    for noise in soup(["nav", "header", "footer", "aside", "script", "style", "noscript", "math"]):
+        noise.decompose()
+
+    target_section_re = re.compile(
+        r"\b(?:introduction|experiments?|evaluation|results?|findings|conclusion|discussion|limitations)\b",
+        re.I,
+    )
+    skip_section_re = re.compile(r"\b(?:references|bibliography|acknowledg|appendix)\b", re.I)
+
+    key_blocks: List[str] = []
+    fallback_paras: List[str] = []
+
+    for section in soup.find_all(["section", "div"]):
+        cls = " ".join(section.get("class") or [])
+        if "ltx_bibliography" in cls or "ltx_appendix" in cls:
+            continue
+        heading = section.find(["h1", "h2", "h3", "h4"], recursive=False)
+        h_txt = clean_text(heading.get_text(" ", strip=True)) if heading else ""
+        if h_txt and skip_section_re.search(h_txt):
+            continue
+        if h_txt and target_section_re.search(h_txt):
+            paras = [
+                clean_text(p.get_text(" ", strip=True))
+                for p in section.find_all("p", limit=6)
+            ]
+            useful = [p for p in paras if len(p) >= 40]
+            if useful:
+                key_blocks.append(f"{h_txt}: " + " ".join(useful))
+
+    if not key_blocks:
+        for p_el in soup.find_all("p", limit=24):
+            p_txt = clean_text(p_el.get_text(" ", strip=True))
+            if len(p_txt) >= 50:
+                fallback_paras.append(p_txt)
+
+    combined = "\n\n".join(key_blocks if key_blocks else fallback_paras).strip()
+    if not combined:
+        return ""
+    if len(combined) <= max_chars:
+        return sanitize_untrusted_text(combined)
+    return preserve_complete_sentences(combined, max_chars=max_chars, ensure_terminal_punct=False)
+
+
+async def extract_web_article_text(
+    client: httpx.AsyncClient,
+    url: str,
+    max_chars: int = MAX_WEB_EXTRACT_CHARS,
+) -> str:
+    """Extract clean article prose (<=4000 chars) with meta description fallback."""
+    try:
+        html_text, _ = await safe_fetch_text(client, url, max_bytes=1_500_000, timeout=10.0)
+    except (HttpFetchError, SecurityError, httpx.HTTPError, asyncio.TimeoutError):
+        return ""
+
+    if not html_text:
+        return ""
+
+    soup = BeautifulSoup(html_text, "lxml")
+
+    # Capture meta/og descriptions before decomposing head/header tags
+    meta_desc = ""
+    for attrs in (
+        {"name": re.compile(r"^description$", re.I)},
+        {"property": re.compile(r"^og:description$", re.I)},
+    ):
+        tag = soup.find("meta", attrs=attrs)
+        if tag and tag.get("content"):
+            cand = clean_text(str(tag["content"]))
+            if len(cand) > len(meta_desc):
+                meta_desc = cand
+
     for noise in soup(["nav", "header", "footer", "aside", "script", "style", "noscript", "form", "button"]):
         noise.decompose()
 
     target = soup.find("article") or soup.find("main") or soup.body or soup
+    extracted = ""
+
     if "huggingface.co/blog/" in url or "Back to Articles" in html_text[:4000]:
         prose_paras: List[str] = []
         for p_el in target.find_all("p"):
@@ -621,19 +818,34 @@ async def extract_web_article_text(client: httpx.AsyncClient, url: str) -> str:
             prose_paras.append(p_txt)
         joined_prose = "\n\n".join(prose_paras).strip()
         if len(joined_prose) >= 120:
-            return sanitize_untrusted_text(joined_prose)
+            extracted = sanitize_untrusted_text(joined_prose)
 
-    if ReadabilityDocument is not None:
+    if not extracted and ReadabilityDocument is not None:
         try:
             doc = ReadabilityDocument(html_text)
             summary_html = doc.summary(html_partial=True)
             cleaned = clean_html(summary_html)
             if len(cleaned) >= 180 and not cleaned.startswith("Back to Articles"):
-                return cleaned
+                extracted = cleaned
         except Exception:
             pass
 
-    return clean_html(str(target))
+    if not extracted:
+        body_fallback = clean_html(str(target))
+        if len(body_fallback) >= 120 or len(body_fallback) >= len(meta_desc):
+            extracted = body_fallback
+
+    # Fallback chain: main article prose -> <meta description>/og:description
+    if len(extracted) < 120 and len(meta_desc) > len(extracted):
+        extracted = meta_desc
+    elif extracted and meta_desc and meta_desc[:60].lower() not in extracted.lower() and len(extracted) < 250:
+        extracted = sanitize_untrusted_text(f"{meta_desc}\n\n{extracted}")
+
+    if not extracted:
+        return ""
+    if len(extracted) <= max_chars:
+        return sanitize_untrusted_text(extracted)
+    return preserve_complete_sentences(extracted, max_chars=max_chars, ensure_terminal_punct=False)
 
 
 async def _enrich_item_full_text(
@@ -641,7 +853,7 @@ async def _enrich_item_full_text(
     item: NewsItem,
     sem: asyncio.Semaphore,
 ) -> None:
-    """Populate richer untruncated full_content when RSS/API snippet is sparse or title-only."""
+    """Populate richer full_content (up to 4000 chars) without multi-MB arXiv PDF downloads."""
     async with sem:
         target_url = item.primary_research_url or item.url
         if "youtube.com" in target_url or "youtu.be" in target_url:
@@ -655,15 +867,26 @@ async def _enrich_item_full_text(
         )
 
         if ARXIV_ID_RE.search(target_url):
-            pdf_text = await extract_arxiv_pdf_text(client, target_url, max_pages=2)
-            if len(pdf_text) > len(item.full_content):
-                enriched = pdf_text
+            base_abstract = sanitize_untrusted_text(item.full_content or "")
+            room = max(400, MAX_ARXIV_EXTRACT_CHARS - len(base_abstract) - 4)
+            html_excerpt = await extract_arxiv_html_text(client, target_url, max_chars=room)
+            if html_excerpt:
+                if base_abstract and not title_only:
+                    item.full_content = sanitize_untrusted_text(f"{base_abstract}\n\n{html_excerpt}")
+                else:
+                    item.full_content = html_excerpt
+                if len(item.full_content) > MAX_ARXIV_EXTRACT_CHARS:
+                    item.full_content = preserve_complete_sentences(
+                        item.full_content, max_chars=MAX_ARXIV_EXTRACT_CHARS, ensure_terminal_punct=False
+                    )
+                item.short_overview = extract_clean_overview(item.full_content, fallback=item.title)
+            return
         elif GITHUB_REPO_RE.search(target_url) and (title_only or len(item.full_content) < 400):
             readme = await extract_github_readme(client, target_url)
             if len(readme) > len(item.full_content):
                 enriched = readme
         elif (title_only or len(item.full_content) < 350) and is_allowed_web_host:
-            web_text = await extract_web_article_text(client, target_url)
+            web_text = await extract_web_article_text(client, target_url, max_chars=MAX_WEB_EXTRACT_CHARS)
             if web_text and len(web_text) >= 80 and (
                 title_only or len(web_text) > len(item.full_content) + 80
             ):
@@ -671,9 +894,14 @@ async def _enrich_item_full_text(
 
         if enriched:
             if item.full_content and not title_only and item.full_content not in enriched:
-                item.full_content = sanitize_untrusted_text(f"{item.full_content}\n\n{enriched}")
+                combined = sanitize_untrusted_text(f"{item.full_content}\n\n{enriched}")
             else:
-                item.full_content = sanitize_untrusted_text(enriched)
+                combined = sanitize_untrusted_text(enriched)
+            if len(combined) > MAX_WEB_EXTRACT_CHARS:
+                combined = preserve_complete_sentences(
+                    combined, max_chars=MAX_WEB_EXTRACT_CHARS, ensure_terminal_punct=False
+                )
+            item.full_content = combined
             item.short_overview = extract_clean_overview(item.full_content, fallback=item.title)
 
 
@@ -775,7 +1003,11 @@ async def collect_rss_feed(
         cleaned_body = clean_text(raw_html) or title
         author = clean_text(str(entry.get("author") or ""))
 
-        if is_sponsored_item(title, author, cleaned_body):
+        if (
+            is_sponsored_item(title, author, cleaned_body)
+            or is_corporate_pr_fluff(title, link, cleaned_body)
+            or is_non_ai_security_story(title, cleaned_body, category)
+        ):
             telemetry.filtered_relevance += 1
             continue
 
@@ -798,16 +1030,15 @@ async def collect_rss_feed(
         if category == BUCKET_RESEARCH_PAPERS and ARXIV_ID_RE.search(link):
             primary_url = link
 
-        overview = extract_clean_overview(cleaned_body, fallback=title)
         source_id = str(entry.get("id") or entry.get("guid") or link)
         author = clean_text(str(entry.get("author") or ""))
         item_source = name
         item_meta: Dict[str, Any] = {"collector": "rss"}
+        pub_name = ""
 
         # Preserve real outlet identity & domain behind Google News aggregator links
         if urlparse(url).netloc.lower() == "news.google.com":
             pub_src = entry.get("source")
-            pub_name = ""
             pub_domain = ""
             if isinstance(pub_src, dict):
                 pub_name = clean_text(str(pub_src.get("title") or ""))
@@ -820,6 +1051,14 @@ async def collect_rss_feed(
                     pub_domain = pub_name.lower().replace(" ", "")
                 item_meta["publisher_domain"] = pub_domain
 
+        title = strip_publisher_title_suffix(title, pub_name=pub_name or name) or title
+        overview = extract_clean_overview(cleaned_body, fallback=title)
+
+        effective_category = category
+        if effective_category == BUCKET_INDIA_AI and not has_india_ai_content(title, cleaned_body, link):
+            effective_category = BUCKET_GLOBAL_LABS
+            item_meta["routed_from"] = BUCKET_INDIA_AI
+
         items.append(
             NewsItem(
                 title=title,
@@ -827,7 +1066,7 @@ async def collect_rss_feed(
                 primary_research_url=primary_url,
                 published_at=published_at,  # type: ignore[arg-type]
                 source=item_source,
-                category=category,
+                category=effective_category,
                 tier=tier,
                 short_overview=overview,
                 full_content=cleaned_body,
@@ -1000,8 +1239,17 @@ async def collect_hf_daily_papers(
         if not isinstance(paper, dict):
             continue
 
-        published_at = parse_published_at(row.get("publishedAt") or paper.get("publishedAt"))
-        if not is_within_48h(published_at, now=now, lookback_hours=lookback_hours):
+        orig_pub = parse_published_at(row.get("publishedAt") or paper.get("publishedAt"))
+        featured_at = parse_published_at(
+            paper.get("submittedOnDailyAt") or row.get("submittedOnDailyAt")
+        )
+        if is_within_48h(orig_pub, now=now, lookback_hours=lookback_hours):
+            published_at = orig_pub
+        elif is_within_48h(featured_at, now=now, lookback_hours=lookback_hours) and (
+            orig_pub is None or is_within_48h(orig_pub, now=now, lookback_hours=MAX_HF_PAPER_AGE_HOURS)
+        ):
+            published_at = featured_at
+        else:
             telemetry.filtered_old += 1
             continue
 
@@ -1036,11 +1284,12 @@ async def collect_hf_daily_papers(
                 metadata={"collector": "hf_papers", "upvotes": upvotes},
             )
         )
-        if len(items) >= limit:
-            break
 
-    items.sort(key=lambda x: int(x.metadata.get("upvotes", 0)), reverse=True)
-    return items
+    items.sort(
+        key=lambda x: (int(x.metadata.get("upvotes", 0)), x.published_at.timestamp()),
+        reverse=True,
+    )
+    return items[:limit]
 
 
 async def collect_github_trending(
@@ -2115,6 +2364,17 @@ async def fetch_all_sources(
                 )
 
     for item in balanced:
+        if item.metadata.get("routed_from") == BUCKET_INDIA_AI and has_india_ai_content(
+            item.title, item.full_content, item.url
+        ):
+            item.category = BUCKET_INDIA_AI
+            item.metadata.pop("routed_from", None)
+        elif item.category == BUCKET_INDIA_AI and not has_india_ai_content(
+            item.title, item.full_content, item.url
+        ):
+            item.metadata["routed_from"] = BUCKET_INDIA_AI
+            item.category = BUCKET_GLOBAL_LABS
+
         telemetry.bucket_counts[item.category] = telemetry.bucket_counts.get(item.category, 0) + 1
     telemetry.admitted_count = len(balanced)
 

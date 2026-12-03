@@ -15,7 +15,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from dateutil import parser as date_parser
 
-from src.models import NewsItem, attach_corroborating_source
+from src.models import BUCKET_TOOLS_WORKFLOWS, NewsItem, attach_corroborating_source
 
 logger = logging.getLogger(__name__)
 
@@ -144,6 +144,42 @@ _PUBLISHER_SUFFIX_RE = re.compile(
     r"(?:\s+\|\s+[^|]{2,45}|\s+-\s+[A-Z0-9][A-Za-z0-9.&' ]{1,40}(?:\.[a-z]{2,4})?)$"
 )
 
+_MODEL_ALIAS_PREFIX_RE = re.compile(r"^openrouter\s+model\s*:\s*", re.I)
+_MODEL_ALIAS_PAREN_RE = re.compile(r"\(\s*(?:free|beta|preview|alpha|exp|experimental|latest|chat|instruct)\s*\)|:free\b", re.I)
+_MODEL_ALIAS_QUAL_RE = re.compile(r"\b(?:latest|preview|beta|alpha|experimental|exp|stable|current|free)\b", re.I)
+_MODEL_ALIAS_VER_RE = re.compile(r"\bv?\d+(?:\.\d+)+\b|\bv\d+\b", re.I)
+
+
+def normalize_model_variant_base(title: str) -> str:
+    """Collapse OpenRouter/tool version & alias tags (e.g. 'Flint 1.1 (free)' vs 'Flint Latest (free)')."""
+    cleaned = _MODEL_ALIAS_PREFIX_RE.sub("", (title or "").strip())
+    cleaned = _MODEL_ALIAS_PAREN_RE.sub(" ", cleaned)
+    cleaned = _MODEL_ALIAS_VER_RE.sub(" ", cleaned)
+    cleaned = _MODEL_ALIAS_QUAL_RE.sub(" ", cleaned)
+    cleaned = NON_ALNUM_RE.sub(" ", cleaned.lower())
+    return " ".join(cleaned.split())
+
+
+def _has_model_alias_marker(title: str) -> bool:
+    low = (title or "").lower()
+    return bool(
+        low.startswith("openrouter model:")
+        or _MODEL_ALIAS_PAREN_RE.search(low)
+        or _MODEL_ALIAS_QUAL_RE.search(low)
+    )
+
+
+def is_model_variant_match(title_a: str, title_b: str) -> bool:
+    """Return True when two model variant titles refer to the exact same base model release."""
+    if not (_has_model_alias_marker(title_a) or _has_model_alias_marker(title_b)):
+        return False
+    base_a = normalize_model_variant_base(title_a)
+    base_b = normalize_model_variant_base(title_b)
+    if len(base_a) < 5 or base_a != base_b:
+        return False
+    # Only trigger when version/alias markers differed from raw titles (not unrelated identical models)
+    return normalize_title(title_a) != normalize_title(title_b) or _MODEL_ALIAS_VER_RE.search(f"{title_a} {title_b}") is not None or _MODEL_ALIAS_QUAL_RE.search(f"{title_a} {title_b}") is not None
+
 
 def normalize_title(title: str) -> str:
     """Normalize title text, company aliases, and monetary units into clean tokens."""
@@ -179,11 +215,26 @@ def is_intra_run_cluster_match(item_a: NewsItem, item_b: NewsItem, threshold: fl
     # Guard release/model collectors FIRST against collapsing distinct versions of the same repo
     coll_a = str(item_a.metadata.get("collector", ""))
     coll_b = str(item_b.metadata.get("collector", ""))
-    if (
-        coll_a in {"github_releases", "github_releases_atom", "github_prs", "openrouter"}
-        or coll_b in {"github_releases", "github_releases_atom", "github_prs", "openrouter"}
+    is_gh_release_or_pr = (
+        coll_a in {"github_releases", "github_releases_atom", "github_prs"}
+        or coll_b in {"github_releases", "github_releases_atom", "github_prs"}
         or item_a.source.startswith(("GitHub Release (", "GitHub Merged PR ("))
         or item_b.source.startswith(("GitHub Release (", "GitHub Merged PR ("))
+    )
+    if is_gh_release_or_pr:
+        return False
+
+    # Collapse near-identical same-launch model aliases (e.g. Flint 1.1 (free) vs Flint Latest (free))
+    if (
+        (coll_a == "openrouter" and coll_b == "openrouter")
+        or (item_a.category == BUCKET_TOOLS_WORKFLOWS and item_b.category == BUCKET_TOOLS_WORKFLOWS)
+    ) and abs((item_a.published_at - item_b.published_at).total_seconds()) <= 48 * 3600:
+        if is_model_variant_match(item_a.title, item_b.title):
+            return True
+
+    if (
+        coll_a == "openrouter"
+        or coll_b == "openrouter"
         or item_a.source == "OpenRouter Models"
         or item_b.source == "OpenRouter Models"
     ):
@@ -435,12 +486,13 @@ def deduplicate_items(
         if entry.get("title"):
             seen_titles.append(str(entry["title"]))
 
-    # Prioritize Tier-1, items with primary research/code links, richer content, and earliest publish
+    # Prioritize Tier-1, items with primary research/code links, versioned model over 'Latest', rich content, earliest
     candidate_list = list(candidates)
     candidate_list.sort(
         key=lambda item: (
             item.tier,
             0 if item.primary_research_url else 1,
+            1 if re.search(r"\blatest\b", item.title or "", re.I) else 0,
             -len(item.full_content),
             item.published_at.timestamp(),
         )
@@ -463,7 +515,12 @@ def deduplicate_items(
             are_titles_similar(item.title, prev_t, threshold=similarity_threshold)
             for prev_t in seen_titles
         )
-        if is_hist_id or is_hist_title:
+        is_hist_variant = (
+            item.category == BUCKET_TOOLS_WORKFLOWS
+            and _has_model_alias_marker(item.title)
+            and any(is_model_variant_match(item.title, prev_t) for prev_t in seen_titles)
+        )
+        if is_hist_id or is_hist_title or is_hist_variant:
             stats.skipped_history += 1
             continue
 
