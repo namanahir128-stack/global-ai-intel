@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-03T14:54:47.385409+00:00",
+  "last_updated": "2026-12-04T02:14:22.348027+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -2787,6 +2787,473 @@
       "source": "AI Security & Policy Advisories (Investing.com)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-03T14:54:47.385409+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:aegis-aead/libaegis",
+      "canonical_ids": [
+        "gh-repo:aegis-aead/libaegis",
+        "https://engineering.fb.com/?p=25140"
+      ],
+      "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l",
+      "urls": [
+        "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l",
+        "https://github.com/aegis-aead/libaegis"
+      ],
+      "title": "Using AI to Expand the Cryptanalytic Frontiers of AEGIS-128L",
+      "source": "Meta Engineering ML",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:huggingface/transformers",
+      "canonical_ids": [
+        "gh-rel:huggingface/transformers:v5.26.0"
+      ],
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+      "urls": [
+        "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
+      ],
+      "title": "huggingface/transformers Release v5.26.0",
+      "source": "GitHub Release (huggingface/transformers)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anthropics/anthropic-sdk-python",
+      "canonical_ids": [
+        "gh-rel:anthropics/anthropic-sdk-python:v2.17.0"
+      ],
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0",
+      "urls": [
+        "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.17.0"
+      ],
+      "title": "anthropics/anthropic-sdk-python v2.17.0",
+      "source": "GitHub Release (anthropics/anthropic-sdk-python)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.03900",
+      "canonical_ids": [
+        "arxiv:2612.03900",
+        "hf:2612.03900"
+      ],
+      "url": "https://huggingface.co/papers/2612.03900",
+      "urls": [
+        "https://arxiv.org/abs/2612.03900",
+        "https://huggingface.co/papers/2612.03900"
+      ],
+      "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04169",
+      "canonical_ids": [
+        "arxiv:2612.04169",
+        "hf:2612.04169"
+      ],
+      "url": "https://huggingface.co/papers/2612.04169",
+      "urls": [
+        "https://arxiv.org/abs/2612.04169",
+        "https://huggingface.co/papers/2612.04169"
+      ],
+      "title": "DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04359",
+      "canonical_ids": [
+        "arxiv:2612.04359",
+        "hf:2612.04359"
+      ],
+      "url": "https://huggingface.co/papers/2612.04359",
+      "urls": [
+        "https://arxiv.org/abs/2612.04359",
+        "https://huggingface.co/papers/2612.04359"
+      ],
+      "title": "WAMderer: Spatially Grounded World-Action Model for Coherent Traversals",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04362",
+      "canonical_ids": [
+        "arxiv:2612.04362",
+        "hf:2612.04362"
+      ],
+      "url": "https://huggingface.co/papers/2612.04362",
+      "urls": [
+        "https://arxiv.org/abs/2612.04362",
+        "https://huggingface.co/papers/2612.04362"
+      ],
+      "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04349",
+      "canonical_ids": [
+        "arxiv:2612.04349",
+        "hf:2612.04349"
+      ],
+      "url": "https://huggingface.co/papers/2612.04349",
+      "urls": [
+        "https://arxiv.org/abs/2612.04349",
+        "https://huggingface.co/papers/2612.04349"
+      ],
+      "title": "Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/datasette-graphql",
+      "canonical_ids": [
+        "gh-repo:simonw/datasette-graphql",
+        "https://simonwillison.net/2026/Dec/3/datasette-graphql/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/3/datasette-graphql",
+      "urls": [
+        "https://github.com/simonw/datasette-graphql",
+        "https://simonwillison.net/2026/Dec/3/datasette-graphql"
+      ],
+      "title": "datasette-graphql 3.1a0",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-core%3D%3D1.9.0",
+        "gh-rel:langchain-ai/langchain:langchain-core==1.9.0"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.0",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.0"
+      ],
+      "title": "langchain-ai/langchain langchain-core==1.9.0",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-anthropic%3D%3D1.8.0",
+        "gh-rel:langchain-ai/langchain:langchain-anthropic==1.8.0"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.8.0",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.8.0"
+      ],
+      "title": "langchain-ai/langchain langchain-anthropic==1.8.0",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-openai%3D%3D1.8.6",
+        "gh-rel:langchain-ai/langchain:langchain-openai==1.8.6"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.6",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.6"
+      ],
+      "title": "langchain-ai/langchain langchain-openai==1.8.6",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:crewaiinc/crewai",
+      "canonical_ids": [
+        "gh-rel:crewAIInc/crewAI:1.15.49",
+        "gh-rel:crewaiinc/crewai:1.15.49"
+      ],
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.49",
+      "urls": [
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.49"
+      ],
+      "title": "crewAIInc/crewAI 1.15.49",
+      "source": "GitHub Release (crewAIInc/crewAI)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "openrouter:minimax/minimax-m4",
+      "canonical_ids": [
+        "openrouter:minimax/minimax-m4",
+        "url:https://openrouter.ai/minimax/minimax-m4"
+      ],
+      "url": "https://openrouter.ai/minimax/minimax-m4",
+      "urls": [
+        "https://openrouter.ai/minimax/minimax-m4"
+      ],
+      "title": "OpenRouter Model: MiniMax: MiniMax M4",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://blogs.nvidia.com/?p=100440",
+      "canonical_ids": [
+        "https://blogs.nvidia.com/?p=100440"
+      ],
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum",
+      "urls": [
+        "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum"
+      ],
+      "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
+      "source": "NVIDIA Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://blogs.nvidia.com/?p=100431",
+      "canonical_ids": [
+        "https://blogs.nvidia.com/?p=100431"
+      ],
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare",
+      "urls": [
+        "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare"
+      ],
+      "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+      "source": "NVIDIA Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://blogs.nvidia.com/?p=100483",
+      "canonical_ids": [
+        "https://blogs.nvidia.com/?p=100483"
+      ],
+      "url": "https://blogs.nvidia.com/blog/grid-data-centers",
+      "urls": [
+        "https://blogs.nvidia.com/blog/grid-data-centers"
+      ],
+      "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
+      "source": "NVIDIA Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/qwen4",
+      "canonical_ids": [
+        "https://huggingface.co/blog/qwen4"
+      ],
+      "url": "https://huggingface.co/blog/qwen4",
+      "urls": [
+        "https://huggingface.co/blog/qwen4"
+      ],
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/allenai/molmo3",
+      "canonical_ids": [
+        "https://huggingface.co/blog/allenai/molmo3"
+      ],
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "urls": [
+        "https://huggingface.co/blog/allenai/molmo3"
+      ],
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://blogs.nvidia.com/?p=100466",
+      "canonical_ids": [
+        "https://blogs.nvidia.com/?p=100466"
+      ],
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer",
+      "urls": [
+        "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer"
+      ],
+      "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
+      "source": "NVIDIA Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "canonical_ids": [
+        "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+      ],
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers",
+      "urls": [
+        "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers"
+      ],
+      "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+      "source": "Google Research Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry"
+      ],
+      "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/how-we-measure-alignment",
+      "canonical_ids": [
+        "https://openai.com/index/how-we-measure-alignment"
+      ],
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "urls": [
+        "https://openai.com/index/how-we-measure-alignment"
+      ],
+      "title": "How we measure alignment",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates",
+      "urls": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates"
+      ],
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "CBMipwFBVV95cUxNLXctNDZFSExnWk4ydUVYV0VmYl8waUhpSlNyWHBMT0xIMlZrcGNIWUVXbUx0a1I2ZENMbWM3TFBmU2JLVGJxNHlDT0tGS3R4dVBfcGYwU2ZOdDJqcE1tVGJELXQ4VGJoSTc0RGVjVGRidng5SElac0FGX2ZqQ0d5N3NlVVIxeDN2MDIxSnRUX0pmTkJjVjlDVGJIeHlaUk5QQXEzckFnNA",
+      "canonical_ids": [
+        "CBMipwFBVV95cUxNLXctNDZFSExnWk4ydUVYV0VmYl8waUhpSlNyWHBMT0xIMlZrcGNIWUVXbUx0a1I2ZENMbWM3TFBmU2JLVGJxNHlDT0tGS3R4dVBfcGYwU2ZOdDJqcE1tVGJELXQ4VGJoSTc0RGVjVGRidng5SElac0FGX2ZqQ0d5N3NlVVIxeDN2MDIxSnRUX0pmTkJjVjlDVGJIeHlaUk5QQXEzckFnNA"
+      ],
+      "url": "https://inform.tmforum.org/features-and-opinion/the-ai-security-race-why-telecoms-operators-must-act-now",
+      "urls": [
+        "https://inform.tmforum.org/features-and-opinion/the-ai-security-race-why-telecoms-operators-must-act-now"
+      ],
+      "title": "The AI security race: Why telecoms operators must act now",
+      "source": "AI Security & Policy Advisories (TMForum - Inform)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "CBMioAFBVV95cUxNb24yZWVSNFZqVjlaYWFSNmhSb2VXWmlYS205Mmh4YXZ5Y2h5Zlg0SXJMVHFWN2lOcE96YXhVbGVfMmdiR2pLb2tmQmhzbDg0UmFldEFkdHFvTEpFd0lscGJwMTN3cXdrMWRZd19mYlRwMG1LczEweVBfU2YtMFBaT1VkVk1PaVZlMlM5NlZITkdycHVlRDhsSEFHaUxaOHRj",
+      "canonical_ids": [
+        "CBMioAFBVV95cUxNb24yZWVSNFZqVjlaYWFSNmhSb2VXWmlYS205Mmh4YXZ5Y2h5Zlg0SXJMVHFWN2lOcE96YXhVbGVfMmdiR2pLb2tmQmhzbDg0UmFldEFkdHFvTEpFd0lscGJwMTN3cXdrMWRZd19mYlRwMG1LczEweVBfU2YtMFBaT1VkVk1PaVZlMlM5NlZITkdycHVlRDhsSEFHaUxaOHRj"
+      ],
+      "url": "https://iapp.org/news/a/us-house-subcommittee-weighs-ai-policy-options-amid-growing-cyber-incidents",
+      "urls": [
+        "https://iapp.org/news/a/us-house-subcommittee-weighs-ai-policy-options-amid-growing-cyber-incidents"
+      ],
+      "title": "US House subcommittee weighs AI policy options amid growing cyber incidents",
+      "source": "AI Security & Policy Advisories (IAPP)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "CBMi-wFBVV95cUxQdmREN0RFSUJnMm5MXzBkbVZfSnZERUNvYlZhZ3huRERPRkpBTHQ0M2dQZkkybkFCX0c0VjBSR0x0bXZ5ZkxRakhuVkNyUFNxWXpucVJaMGRPLVdfVWZOOWVhS3VGMm9keU1XOC1uWE44ZC1nNHBNTGNNZzRXTDdKY3lUWC1KUXFjellZelpySHVLQktSVnNGc05CcWxXNDlJVi1IZTNzRnlLUlhIUnVsQVVkdUZHd3YzTTZtNnBIV01FTzFYM041TjJSVkFFeW5IZ3dub3c1ZkdaVjM3cGNIbElhc29yUzRZblVMVGtqMjI5Y2pQVzQwSkdwMA",
+      "canonical_ids": [
+        "CBMi-wFBVV95cUxQdmREN0RFSUJnMm5MXzBkbVZfSnZERUNvYlZhZ3huRERPRkpBTHQ0M2dQZkkybkFCX0c0VjBSR0x0bXZ5ZkxRakhuVkNyUFNxWXpucVJaMGRPLVdfVWZOOWVhS3VGMm9keU1XOC1uWE44ZC1nNHBNTGNNZzRXTDdKY3lUWC1KUXFjellZelpySHVLQktSVnNGc05CcWxXNDlJVi1IZTNzRnlLUlhIUnVsQVVkdUZHd3YzTTZtNnBIV01FTzFYM041TjJSVkFFeW5IZ3dub3c1ZkdaVjM3cGNIbElhc29yUzRZblVMVGtqMjI5Y2pQVzQwSkdwMA"
+      ],
+      "url": "https://fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-rigetti-computing-jumps-as-ai-security-warnings-boost-quantum-encryption-interest",
+      "urls": [
+        "https://fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-rigetti-computing-jumps-as-ai-security-warnings-boost-quantum-encryption-interest"
+      ],
+      "title": "Stock Market Today, Dec. 3: Rigetti Computing Jumps as AI Security Warnings Boost Quantum Encryption Interest",
+      "source": "AI Security & Policy Advisories (The Motley Fool)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=583264",
+      "canonical_ids": [
+        "https://inc42.com/?p=583264"
+      ],
+      "url": "https://inc42.com/buzz/ai-startup-isomorph-nets-3-5-mn-to-accelerate-gtm-efforts",
+      "urls": [
+        "https://inc42.com/buzz/ai-startup-isomorph-nets-3-5-mn-to-accelerate-gtm-efforts"
+      ],
+      "title": "AI Startup Isomorph Nets $3.5 Mn To Accelerate GTM Efforts",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "CBMiWEFVX3lxTE8zS0hlQjR4UTJ5Y3NyVGxQUUpGcmlfc2c3WUpPNjFLZWo5TzZkZmxHNklyR1Ftbmw3YUEwR1RrekdMNjFNblJUYmczWXhQU1dPNzhrQVpIdzg",
+      "canonical_ids": [
+        "CBMiWEFVX3lxTE8zS0hlQjR4UTJ5Y3NyVGxQUUpGcmlfc2c3WUpPNjFLZWo5TzZkZmxHNklyR1Ftbmw3YUEwR1RrekdMNjFNblJUYmczWXhQU1dPNzhrQVpIdzg"
+      ],
+      "url": "https://trtworld.com/article/3b67f16e8297",
+      "urls": [
+        "https://trtworld.com/article/3b67f16e8297"
+      ],
+      "title": "US tech giants unite in urgent call for stronger encryption as AI security fears mount",
+      "source": "AI Security & Policy Advisories (TRT World)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+      ],
+      "title": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack"
+      ],
+      "title": "American Bar Association battles AI-powered cyberattack",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack"
+      ],
+      "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T02:14:22.348027+00:00"
     }
   ]
 }
