@@ -298,6 +298,25 @@ def _truth_pill_html(canonical_label: str) -> str:
     )
 
 
+_INTERNAL_TELEMETRY_RE = re.compile(
+    r"(?:sticky\s+failover|remaining\s+chunks|http\s+503|http\s+429|"
+    r"gemini-4-hydrogen|gemini-3\.5-flash-lite|gemini-decision-1)",
+    re.I,
+)
+
+
+def _sanitize_user_notices(notices: Optional[List[str]]) -> List[str]:
+    """Strip internal backend telemetry strings so failover logs never render in user emails."""
+    clean: List[str] = []
+    for raw in notices or []:
+        note = (raw or "").strip()
+        if not note or _INTERNAL_TELEMETRY_RE.search(note):
+            continue
+        if note not in clean:
+            clean.append(note)
+    return clean
+
+
 def _render_html_shell(
     *,
     stream_key: str,
@@ -388,13 +407,13 @@ def _render_html_shell(
             )
 
             href_source = _safe_href(item.url)
-            if len(item.url) > 140:
-                headline_html = f'<h3 class="h3s" style="margin:0 0 8px 0;">{safe_title}</h3>'
-            else:
+            if href_source != "#":
                 headline_html = (
                     f'<h3 class="h3s" style="margin:0 0 8px 0;">'
                     f'<a href="{href_source}" style="color:#111111;text-decoration:none;">{safe_title}</a></h3>'
                 )
+            else:
+                headline_html = f'<h3 class="h3s" style="margin:0 0 8px 0;">{safe_title}</h3>'
 
             anchor_num = item_anchor_map.get(id(item))
             cta_label = html.escape(_context_source_label(item))
@@ -412,9 +431,10 @@ def _render_html_shell(
                 src_cls = "btn"
                 src_inline = f"background-color:#FFFFFF;border:1px solid {accent};color:{accent};"
 
-            btn_parts.append(
-                f'<a href="{href_source}" class="{src_cls}" style="{src_inline}">{cta_label} &#8599;</a>'
-            )
+            if href_source != "#" and len(item.url) <= 280:
+                btn_parts.append(
+                    f'<a href="{href_source}" class="{src_cls}" style="{src_inline}">{cta_label} &#8599;</a>'
+                )
 
             if (
                 item.primary_research_url
@@ -455,7 +475,7 @@ def _render_html_shell(
             f'</table></td></tr>'
         )
 
-    combined_notices: List[str] = [n for n in (editorial_notices or []) if n and n.strip()]
+    combined_notices: List[str] = _sanitize_user_notices(editorial_notices)
     if truncated_notice:
         combined_notices.append(truncated_notice)
 
@@ -744,10 +764,16 @@ def _render_reader_view_html(
                 else ""
             )
 
+            reader_headline = (
+                f'<h3><a href="{href_source}" style="color:#111111;text-decoration:none;" '
+                f'target="_blank" rel="noopener">{safe_title}</a></h3>'
+                if href_source != "#"
+                else f"<h3>{safe_title}</h3>"
+            )
             cards.append(
                 f'<article class="story" id="item-{item_idx}">'
                 f'<div class="story-meta">{safe_src} &bull; {safe_time} {pill_html}</div>'
-                f'<h3>{safe_title}</h3>'
+                f'{reader_headline}'
                 f'<p class="what">{html.escape(what_clean)}</p>'
                 f'{why_block}{kp_html}{corr_html}'
                 f'<div class="story-actions">'

@@ -28,6 +28,11 @@ _BROKEN_ABBREV_TAIL_RE = re.compile(
     r"\b(?:e\.g|i\.e|vs|etc|Dr|Mr|Mrs|Ms|Prof|Inc|Corp|Ltd|Co|Jr|Sr)\.)\s*$",
     re.I,
 )
+_LEAKED_BACKEND_TELEMETRY_RE = re.compile(
+    r"(?:sticky\s+failover|remaining\s+chunks|http\s+503|http\s+429|"
+    r"gemini-4-hydrogen|gemini-3\.5-flash-lite)",
+    re.I,
+)
 
 
 class QualityGuardError(RuntimeError):
@@ -75,6 +80,19 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
     for emoji in ("🚀", "✨", "🔥", "🤖", "⚡"):
         if emoji in bundle.html_content:
             failures.append(f"[{bundle.stream_key}] Forbidden decorative emoji in Gmail HTML: {emoji!r}")
+
+    telemetry_leak = _LEAKED_BACKEND_TELEMETRY_RE.search(bundle.html_content)
+    if telemetry_leak:
+        failures.append(
+            f"[{bundle.stream_key}] Backend telemetry leaked into Gmail HTML: {telemetry_leak.group(0)!r}"
+        )
+    if bundle.reader_path is not None and bundle.reader_path.exists():
+        reader_html = bundle.reader_path.read_text(encoding="utf-8", errors="ignore")
+        reader_leak = _LEAKED_BACKEND_TELEMETRY_RE.search(reader_html)
+        if reader_leak:
+            failures.append(
+                f"[{bundle.stream_key}] Backend telemetry leaked into Reader View HTML: {reader_leak.group(0)!r}"
+            )
 
     # Verify every active bucket has at least 1 inline story card rendered
     heading_texts = [h2.get_text(" ", strip=True) for h2 in soup.find_all("h2")]

@@ -83,6 +83,48 @@ class SynthesisTelemetry:
     elapsed_s: float = 0.0
     fallback_reason: str = ""
     notices: List[str] = field(default_factory=list)
+    internal_notices: List[str] = field(default_factory=list)
+
+
+_ORG_SLUG_MAP: Dict[str, str] = {
+    "anthropics": "Anthropic",
+    "openai": "OpenAI",
+    "google-gemini": "Google",
+    "google": "Google",
+    "huggingface": "Hugging Face",
+    "pydantic": "Pydantic",
+    "mistralai": "Mistral AI",
+    "vllm-project": "vLLM",
+    "ggml-org": "llama.cpp",
+    "langchain-ai": "LangChain",
+    "run-llama": "LlamaIndex",
+    "modelcontextprotocol": "MCP",
+    "all-hands-ai": "OpenHands",
+    "crewaiinc": "CrewAI",
+    "anomalyco": "OpenCode",
+    "browser-use": "Browser Use",
+}
+
+
+def resolve_org_display_name(item: NewsItem) -> str:
+    """Resolve clean company/org name from GitHub org slugs like 'anthropics/' -> 'Anthropic'."""
+    for candidate in (item.title or "", item.source or "", item.url or ""):
+        m = re.search(r"(?:^|github\.com/|\()([a-z0-9_.-]+)/[a-z0-9_.-]+", candidate, re.I)
+        if m:
+            slug = m.group(1).lower()
+            if slug in _ORG_SLUG_MAP:
+                return _ORG_SLUG_MAP[slug]
+    return ""
+
+
+def normalize_org_name_typos(text: str) -> str:
+    """Fix pluralized/raw GitHub org slug typos like 'Anthropics released' -> 'Anthropic released'."""
+    if not text:
+        return ""
+    fixed = re.sub(r"\bAnthropics'(?=\s|$)", "Anthropic's", text)
+    fixed = re.sub(r"\bAnthropics\b", "Anthropic", fixed)
+    fixed = re.sub(r"\banthropics/[A-Za-z0-9_.-]+", lambda m: f"Anthropic ({m.group(0).split('/', 1)[1]})", fixed)
+    return fixed
 
 
 def _strip_emojis_and_hype(text: str) -> str:
@@ -214,7 +256,9 @@ def clean_source_snippet(text: str, max_chars: int = MAX_CONTEXT_CHARS) -> str:
 
 def _ensure_complete_sentences(text: str, *, max_chars: int = 420) -> str:
     """Return 1-2 crisp complete sentences without mid-sentence '...' or abbreviation splits."""
-    cleaned = _strip_emojis_and_hype(strip_markdown_formatting(_PR_NOISE_RE.sub(" ", text or "")))
+    cleaned = _strip_emojis_and_hype(
+        normalize_org_name_typos(strip_markdown_formatting(_PR_NOISE_RE.sub(" ", text or "")))
+    )
     if not cleaned:
         return ""
     return preserve_complete_sentences(
@@ -319,10 +363,13 @@ def _build_stream_prompt(stream_key: str, items: List[NewsItem]) -> str:
     entries: List[str] = []
     for idx, item in enumerate(items):
         body = pack_rich_context(item.full_content or item.short_overview or item.title, MAX_CONTEXT_CHARS)
+        org_name = resolve_org_display_name(item)
+        org_line = f"Organization: {org_name}\n" if org_name else ""
         entries.append(
             f"[ID: it_{idx}]\n"
             f"Title: {item.title}\n"
             f"Source: {item.source}\n"
+            f"{org_line}"
             f"Category: {item.category}\n"
             f"Label: {item.verification_label or 'UNSET'}\n"
             f"Text: {body or item.title}"
@@ -340,11 +387,12 @@ def _build_stream_prompt(stream_key: str, items: List[NewsItem]) -> str:
         "  }\n"
         "}\n\n"
         "STRICT EDITORIAL RULES:\n"
-        "1. LEAD WITH HARD NUMBERS & REAL FACTS: Whenever the provided Text contains funding figures ($), percentages (%), speedups (3.5x), latency, parameter counts, dataset sizes, benchmark scores, or specific technical changes, ALWAYS surface those exact facts cleanly up front.\n"
-        "2. PLAIN EVERYDAY ENGLISH & JARGON TRANSLATION: Never copy dense PhD math terms (like Gumbel-max sampling, PRF keys, Gaussian-copula mixing, probability-binned weighting) or internal code symbols/class/function names (like for_run, BubblewrappedWorkspace, raw function signatures). Always translate them into clear real-world meaning (e.g., 'a hidden digital watermark inside AI text that keeps answer quality unchanged', 'a bug fix ensuring workspaces attach properly before a run starts'). Keep only widely known product/model names and real benchmark numbers.\n"
-        "3. SLIGHTLY CONVERSATIONAL & HUMAN (NEVER SLOPPY): Write with a natural, crisp human cadence that feels pleasant to read—never robotic PR phrasing like 'Company X announced today...'. Never distort facts and never add jokes, fluff, clickbait, emojis, mid-sentence '...' cutoffs, @usernames, PR URLs, or hype words (revolutionary, game-changer, mind-blowing, shocking, huge).\n"
-        "4. ZERO BIAS & 100% GROUNDING: Stay strictly neutral on companies, models, and policies. Attribute claims cleanly from the provided text only (e.g., 'Mistral says...', 'Researchers report...', 'The release notes state...'). Never invent benchmarks, dates, or claims.\n"
-        "5. COMPLETE JSON ONLY matching every exact item ID.\n\n"
+        "1. LEAD WITH HARD NUMBERS & REAL FACTS: Whenever the provided Text contains funding figures ($), percentages (%), speedups (3.5x), latency, parameter counts (35B, 3.8B, 1M), dataset sizes, or benchmark scores (e.g. 84.25), ALWAYS keep those concrete figures up front.\n"
+        "2. PLAIN EVERYDAY ENGLISH & JARGON TRANSLATION: Never copy dense ML/math internals (like Gated DeltaNet, Per-Layer N-gram Embedding, image-aligned camera-ray tokens, Gumbel-max sampling, PRF keys) or raw code identifiers/signatures (like for_run, BubblewrappedWorkspace). Translate every dense term immediately into simple real-world meaning (e.g., 'a memory-efficient design', 'a fast word-lookup table', 'visual camera-angle cues', 'a hidden watermark keeping quality intact'). Keep only widely known product/model names and concrete numbers.\n"
+        "3. CLEAN COMPANY & ORG NAMES: Never pluralize or garble GitHub org slugs (always write 'Anthropic' NEVER 'Anthropics', 'OpenAI', 'Google', 'Hugging Face', 'Pydantic').\n"
+        "4. SLIGHTLY CONVERSATIONAL & HUMAN (NEVER SLOPPY): Write with a crisp, natural human cadence—never robotic PR phrasing like 'Company X announced today...'. Never distort facts and never add jokes, fluff, clickbait, emojis, mid-sentence '...' cutoffs, @usernames, PR URLs, or hype words (revolutionary, game-changer, mind-blowing, shocking, huge).\n"
+        "5. ZERO BIAS & 100% GROUNDING: Stay strictly neutral and attribute claims cleanly from the provided text only ('Mistral says...', 'Researchers report...', 'The release notes state...'). Never invent facts.\n"
+        "6. COMPLETE JSON ONLY matching every exact item ID.\n\n"
         f"ITEMS ({len(items)} total):\n\n{joined_items}"
     )
 
@@ -632,7 +680,7 @@ async def synthesize_stream_briefs(
                     logger.warning("Synthesis attempt failed (%s): %s", model_id, last_err)
                     if has_fallback_model and exc.status_code in {404, 429, 503}:
                         unavailable_models.add(model_id)
-                        telemetry.notices.append(
+                        telemetry.internal_notices.append(
                             f"Sticky failover: skipped {model_id} for remaining chunks after HTTP {exc.status_code}."
                         )
                     continue
@@ -640,7 +688,7 @@ async def synthesize_stream_briefs(
             if parsed_map is None:
                 any_fallback = True
                 telemetry.fallback_reason = last_err or "All synthesis models failed"
-                telemetry.notices.append(
+                telemetry.internal_notices.append(
                     f"Synthesis deterministic fallback used for {stream_key} ({telemetry.fallback_reason})."
                 )
             _apply_synthesized_payload(chunk, parsed_map, telemetry)
@@ -654,6 +702,9 @@ async def synthesize_stream_briefs(
         else:
             telemetry.mode = "fallback"
             telemetry.model_used = "deterministic"
+            telemetry.notices.append(
+                "Note: Automated briefing summarization was temporarily unavailable; cards below use clean verbatim excerpts from primary sources."
+            )
 
     if http_client is not None:
         await _run_with_client(http_client)

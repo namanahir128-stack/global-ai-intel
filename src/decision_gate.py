@@ -64,12 +64,38 @@ TECHNICAL_LEAK_RE = re.compile(
     re.I,
 )
 
-RUMOR_CUE_RE = re.compile(
+STRONG_RUMOR_CUE_RE = re.compile(
     r"\b(?:rumor|rumors|rumored|rumour|rumours|rumoured|"
-    r"reportedly|unnamed\s+sources?|anonymous\s+sources?|people\s+familiar\s+with|"
-    r"speculation|allegedly|leaked\s+memo|leaked\s+weights|leaked\s+benchmark|unconfirmed\s+report)\b",
+    r"unnamed\s+sources?|anonymous\s+sources?|people\s+familiar\s+with|"
+    r"speculation|leaked\s+memo|leaked\s+weights|leaked\s+benchmark|unconfirmed\s+report)\b",
     re.I,
 )
+
+HEDGE_CUE_RE = re.compile(r"\b(?:reportedly|allegedly)\b", re.I)
+
+CONFIRMATION_CUE_RE = re.compile(
+    r"\b(?:disclosed|disclosing|confirmed|confirming|announced|announcing|"
+    r"published|acknowledged|advisory|incident\s+report|threat\s+report|"
+    r"verified|researchers\s+(?:found|uncovered|report|published)|security\s+firm)\b",
+    re.I,
+)
+
+ESTABLISHED_REPORTING_SOURCES = {
+    "The Hacker News",
+    "BleepingComputer",
+    "CyberScoop",
+    "Krebs on Security",
+    "Dark Reading",
+    "Schneier on Security",
+    "Reuters",
+    "TechCrunch AI",
+    "The Verge AI",
+    "Wired AI",
+    "Ars Technica AI",
+    "MIT Technology Review AI",
+}
+
+RUMOR_CUE_RE = STRONG_RUMOR_CUE_RE
 
 AGGREGATOR_HOSTS = {
     "news.google.com",
@@ -225,8 +251,19 @@ def assign_verification_label(item: NewsItem) -> str:
     else:
         lead_window = f"{item.title} {(item.short_overview or item.full_content or '')[:220]}"
         sanitized_for_rumor = TECHNICAL_LEAK_RE.sub(" ", lead_window)
-        if RUMOR_CUE_RE.search(sanitized_for_rumor):
+        if STRONG_RUMOR_CUE_RE.search(sanitized_for_rumor):
             label = LABEL_RUMOR_SPECULATION
+        elif HEDGE_CUE_RE.search(sanitized_for_rumor):
+            body_window = f"{item.title} {item.short_overview or ''} {(item.full_content or '')[:1000]}"
+            clean_src = (item.source or "").strip()
+            is_established_security = (
+                clean_src in ESTABLISHED_REPORTING_SOURCES
+                or item.category == BUCKET_SECURITY_POLICY
+            )
+            if CONFIRMATION_CUE_RE.search(body_window) or is_established_security:
+                label = LABEL_EARLY_REPORT
+            else:
+                label = LABEL_RUMOR_SPECULATION
         else:
             label = LABEL_EARLY_REPORT
 
@@ -625,8 +662,9 @@ async def run_decision_gates(
         telemetry.mode = "deterministic_fallback"
         telemetry.fallback_active = True
         telemetry.fallback_reason = f"Decisions API fallback triggered ({reason}); applied deterministic rules."
-        if telemetry.fallback_reason not in telemetry.notices:
-            telemetry.notices.append(telemetry.fallback_reason)
+        user_banner = "Automated relevance filtering temporarily fell back to deterministic rules for this edition."
+        if user_banner not in telemetry.notices:
+            telemetry.notices.append(user_banner)
         reconciled = _deterministic_gate1(current_items, telemetry) if telemetry.gate1_dropped == 0 else current_items
         for rec_item in reconciled:
             _enforce_india_ai_content_bucket(rec_item)

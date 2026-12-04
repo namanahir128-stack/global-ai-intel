@@ -506,7 +506,8 @@ def test_synthesizer_sticky_per_run_failover_and_15_item_batching(monkeypatch: p
     # Verify short primary backoff <= 5.0s plus 4.0s inter-batch pacing
     assert sleeps[0] <= 5.0
     assert sleeps[1:] == [4.0, 4.0, 4.0, 4.0, 4.0]
-    assert any("Sticky failover" in n for n in tel_sticky.notices)
+    assert tel_sticky.notices == []
+    assert any("Sticky failover" in n for n in tel_sticky.internal_notices)
 
 
 def test_synthesizer_prompt_jargon_translation_tone_and_zero_bias() -> None:

@@ -24,7 +24,28 @@
 
 var ARCHIVE_LABEL_NAME = "GlobalIntel-Archived";
 var ROOT_FOLDER_NAME = "Global AI Intel";
-var GMAIL_QUERY = 'subject:"[Global AI Intel" -label:"' + ARCHIVE_LABEL_NAME + '" newer_than:14d';
+var GMAIL_QUERY =
+  'subject:"[Global AI Intel" (subject:"News & Research" OR subject:"Tools & Workflows" OR subject:"GAI-") ' +
+  '-subject:"[ALERT]" -subject:"Dispatch Failed" -subject:"Drive Archival Stale" ' +
+  '-label:"' + ARCHIVE_LABEL_NAME + '" newer_than:14d';
+
+/**
+ * Return true for alert/non-briefing subjects so archival & stale-check never touch [ALERT] threads.
+ */
+function isAlertOrNonBriefingSubject_(subject) {
+  var s = (subject || "").trim();
+  if (!s) {
+    return true;
+  }
+  if (
+    s.indexOf("[ALERT]") !== -1 ||
+    s.indexOf("Dispatch Failed") !== -1 ||
+    s.indexOf("Drive Archival Stale") !== -1
+  ) {
+    return true;
+  }
+  return s.indexOf("[Global AI Intel") === -1;
+}
 
 var GITHUB_OWNER = "namanahir128-stack";
 var GITHUB_REPO = "global-ai-intel";
@@ -272,10 +293,14 @@ function checkStaleUnarchivedEmails() {
 
   for (var i = 0; i < threads.length; i++) {
     var thread = threads[i];
+    var firstSubj = thread.getFirstMessageSubject() || "";
+    if (isAlertOrNonBriefingSubject_(firstSubj)) {
+      continue;
+    }
     var lastDate = thread.getLastMessageDate();
     if (lastDate && (nowMs - lastDate.getTime()) > twoHoursMs) {
       stale.push(
-        thread.getFirstMessageSubject() + " (received " + lastDate.toISOString() + ")"
+        firstSubj + " (received " + lastDate.toISOString() + ")"
       );
     }
   }
@@ -302,6 +327,10 @@ function archiveDualStreams() {
 
       for (var t = 0; t < threads.length; t++) {
         var thread = threads[t];
+        var firstSubject = thread.getFirstMessageSubject() || "";
+        if (isAlertOrNonBriefingSubject_(firstSubject)) {
+          continue;
+        }
         try {
           var messages = thread.getMessages();
           var threadArchived = false;
@@ -309,7 +338,7 @@ function archiveDualStreams() {
           for (var m = 0; m < messages.length; m++) {
             var msg = messages[m];
             var subject = msg.getSubject() || "";
-            if (subject.indexOf("[Global AI Intel") === -1) {
+            if (isAlertOrNonBriefingSubject_(subject)) {
               continue;
             }
             archiveSingleMessage_(msg, baseFolder);

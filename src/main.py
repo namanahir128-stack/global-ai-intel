@@ -159,6 +159,8 @@ def _print_telemetry(
             f"fallback_count={synth_telemetry.fallback_count}, "
             f"elapsed_s={synth_telemetry.elapsed_s}"
         )
+        for internal_note in synth_telemetry.internal_notices:
+            print(f"  [Internal Synthesis Telemetry] {internal_note}")
 
     print("Bucket Breakdown (Post-Gate Final Admitted):")
     bucket_counts: Dict[str, int] = {}
@@ -269,6 +271,8 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         f"`synthesized={synth_telemetry.synthesized_count}`, "
         f"`fallback={synth_telemetry.fallback_count}`, `elapsed_s={synth_telemetry.elapsed_s}`)"
     )
+    if synth_telemetry.internal_notices:
+        synth_summary_str += f" — {'; '.join(synth_telemetry.internal_notices)}"
 
     updated_state = build_updated_history_state(
         admitted,
