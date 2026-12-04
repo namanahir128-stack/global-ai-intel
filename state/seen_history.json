@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-04T02:14:22.348027+00:00",
+  "last_updated": "2026-12-04T13:16:43.702853+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -3254,6 +3254,509 @@
       "source": "BleepingComputer",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-04T02:14:22.348027+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2611.41874",
+      "canonical_ids": [
+        "arxiv:2611.41874",
+        "urn:latent-space:post:post_fcc20518-eac9-4dc4-adce-9fbb651c1af9"
+      ],
+      "url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot",
+      "urls": [
+        "https://arxiv.org/abs/2611.41874",
+        "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot"
+      ],
+      "title": "[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot!",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:ggml-org/llama.cpp",
+      "canonical_ids": [
+        "gh-rel:ggml-org/llama.cpp:v1.1.1"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"
+      ],
+      "title": "ggml-org/llama.cpp v1.1.1",
+      "source": "GitHub Release (ggml-org/llama.cpp)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.05524",
+      "canonical_ids": [
+        "arxiv:2612.05524",
+        "hf:2612.05524"
+      ],
+      "url": "https://huggingface.co/papers/2612.05524",
+      "urls": [
+        "https://arxiv.org/abs/2612.05524",
+        "https://huggingface.co/papers/2612.05524"
+      ],
+      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04357",
+      "canonical_ids": [
+        "arxiv:2612.04357",
+        "hf:2612.04357"
+      ],
+      "url": "https://huggingface.co/papers/2612.04357",
+      "urls": [
+        "https://arxiv.org/abs/2612.04357",
+        "https://huggingface.co/papers/2612.04357"
+      ],
+      "title": "Grounded Policy Learning for Computer Use Agents",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.05086",
+      "canonical_ids": [
+        "arxiv:2612.05086",
+        "hf:2612.05086"
+      ],
+      "url": "https://huggingface.co/papers/2612.05086",
+      "urls": [
+        "https://arxiv.org/abs/2612.05086",
+        "https://huggingface.co/papers/2612.05086"
+      ],
+      "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.06322",
+      "canonical_ids": [
+        "arxiv:2612.06322",
+        "hf:2612.06322"
+      ],
+      "url": "https://huggingface.co/papers/2612.06322",
+      "urls": [
+        "https://arxiv.org/abs/2612.06322",
+        "https://huggingface.co/papers/2612.06322"
+      ],
+      "title": "Agentic Geometric Perception",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.05163",
+      "canonical_ids": [
+        "arxiv:2612.05163",
+        "hf:2612.05163"
+      ],
+      "url": "https://huggingface.co/papers/2612.05163",
+      "urls": [
+        "https://arxiv.org/abs/2612.05163",
+        "https://huggingface.co/papers/2612.05163"
+      ],
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.05396",
+      "canonical_ids": [
+        "arxiv:2612.05396",
+        "hf:2612.05396"
+      ],
+      "url": "https://huggingface.co/papers/2612.05396",
+      "urls": [
+        "https://arxiv.org/abs/2612.05396",
+        "https://huggingface.co/papers/2612.05396"
+      ],
+      "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:ollama/ollama",
+      "canonical_ids": [
+        "gh-rel:ollama/ollama:v0.40.21"
+      ],
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "urls": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+      ],
+      "title": "ollama/ollama v0.40.21",
+      "source": "GitHub Release (ollama/ollama)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "urn:latent-space:post:pod_ep_01a23f3d-c179-7886-a294-334b61bfce00",
+      "canonical_ids": [
+        "urn:latent-space:post:pod_ep_01a23f3d-c179-7886-a294-334b61bfce00"
+      ],
+      "url": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi",
+      "urls": [
+        "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi"
+      ],
+      "title": "Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04372",
+      "canonical_ids": [
+        "arxiv:2612.04372",
+        "oai:arXiv.org:2612.04372v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04372",
+      "urls": [
+        "https://arxiv.org/abs/2612.04372"
+      ],
+      "title": "Knowledge compression and reuse in AI and human contributions to mathematics",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04365",
+      "canonical_ids": [
+        "arxiv:2612.04365",
+        "oai:arXiv.org:2612.04365v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04365",
+      "urls": [
+        "https://arxiv.org/abs/2612.04365"
+      ],
+      "title": "Lead into Gold: The Surprising Effect of Symbolically Generated Deduction Data on LLMs",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04546",
+      "canonical_ids": [
+        "arxiv:2612.04546",
+        "oai:arXiv.org:2612.04546v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04546",
+      "urls": [
+        "https://arxiv.org/abs/2612.04546"
+      ],
+      "title": "Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04394",
+      "canonical_ids": [
+        "arxiv:2612.04394",
+        "oai:arXiv.org:2612.04394v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04394",
+      "urls": [
+        "https://arxiv.org/abs/2612.04394"
+      ],
+      "title": "GateCheck: Executable Semantic Contracts for Silent Failures in Learned Gates and Attention Components",
+      "source": "arXiv cs.SE",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04415",
+      "canonical_ids": [
+        "arxiv:2612.04415",
+        "oai:arXiv.org:2612.04415v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04415",
+      "urls": [
+        "https://arxiv.org/abs/2612.04415"
+      ],
+      "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04367",
+      "canonical_ids": [
+        "arxiv:2612.04367",
+        "oai:arXiv.org:2612.04367v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04367",
+      "urls": [
+        "https://arxiv.org/abs/2612.04367"
+      ],
+      "title": "Scaling fMRI Foundation Models with Native-Space Data from Heterogeneous Public Studies",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04461",
+      "canonical_ids": [
+        "arxiv:2612.04461",
+        "oai:arXiv.org:2612.04461v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04461",
+      "urls": [
+        "https://arxiv.org/abs/2612.04461"
+      ],
+      "title": "Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04420",
+      "canonical_ids": [
+        "arxiv:2612.04420",
+        "oai:arXiv.org:2612.04420v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04420",
+      "urls": [
+        "https://arxiv.org/abs/2612.04420"
+      ],
+      "title": "The Impossibility of Universal Alignment: What Must be Sacrificed?",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04451",
+      "canonical_ids": [
+        "arxiv:2612.04451",
+        "oai:arXiv.org:2612.04451v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04451",
+      "urls": [
+        "https://arxiv.org/abs/2612.04451"
+      ],
+      "title": "Reluplex made more practical: Leaky ReLU",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.04395",
+      "canonical_ids": [
+        "arxiv:2612.04395",
+        "oai:arXiv.org:2612.04395v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.04395",
+      "urls": [
+        "https://arxiv.org/abs/2612.04395"
+      ],
+      "title": "A Five-Era Taxonomy and Benchmark Framework for Lane Detection: From Classical Heuristics to Vision Foundation Models in Autonomous Driving",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:mattpocock/skills",
+      "canonical_ids": [
+        "gh-repo:mattpocock/skills",
+        "gh-trending:mattpocock/skills:2026-12-04"
+      ],
+      "url": "https://github.com/mattpocock/skills",
+      "urls": [
+        "https://github.com/mattpocock/skills"
+      ],
+      "title": "mattpocock/skills — Skills for Real Engineers. Straight from my .agents directory.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:tauricresearch/tradingagents",
+      "canonical_ids": [
+        "gh-repo:tauricresearch/tradingagents",
+        "gh-trending:TauricResearch/TradingAgents:2026-12-04"
+      ],
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "urls": [
+        "https://github.com/TauricResearch/TradingAgents"
+      ],
+      "title": "TauricResearch/TradingAgents — TradingAgents: Towards Agentic Finance Research",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:chromedevtools/chrome-devtools-mcp",
+      "canonical_ids": [
+        "gh-repo:chromedevtools/chrome-devtools-mcp",
+        "gh-trending:ChromeDevTools/chrome-devtools-mcp:2026-12-04"
+      ],
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "urls": [
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+      ],
+      "title": "ChromeDevTools/chrome-devtools-mcp — Chrome DevTools for coding agents",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=343439",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=343439"
+      ],
+      "url": "https://medianama.com/2026/12/223-rbi-final-risk-management-guidelines-agentic-ai",
+      "urls": [
+        "https://medianama.com/2026/12/223-rbi-final-risk-management-guidelines-agentic-ai"
+      ],
+      "title": "RBI issues final model risk management guidelines, with specific safeguards for agentic AI",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=343523",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=343523"
+      ],
+      "url": "https://medianama.com/2026/12/223-bhashini-dialect-data-collection-consent",
+      "urls": [
+        "https://medianama.com/2026/12/223-bhashini-dialect-data-collection-consent"
+      ],
+      "title": "Bhashini expands dialect data collection; CEO says consent mechanisms and guardrails will fall into place over time at GTS 2026",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=343492",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=343492"
+      ],
+      "url": "https://medianama.com/2026/12/223-india-not-done-anything-testing-ai-ravindran-gts",
+      "urls": [
+        "https://medianama.com/2026/12/223-india-not-done-anything-testing-ai-ravindran-gts"
+      ],
+      "title": "India “has not done anything” on testing AI where it is used, IIT Madras’s Ravindran says at GTS",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "CBMiZ0FVX3lxTE9fTENoNTA0U3oxNGtpX1VsMEg5TXdobnpvOEpsTnc0cVZZOW9LNDZqMkZXQlR3V1dLbmNxVXlVSWpfbDZZb0NVSlg2dlI1QUViT2tnOTU4RF84Q2NGUHB2MDF1QWlLQjg",
+      "canonical_ids": [
+        "CBMiZ0FVX3lxTE9fTENoNTA0U3oxNGtpX1VsMEg5TXdobnpvOEpsTnc0cVZZOW9LNDZqMkZXQlR3V1dLbmNxVXlVSWpfbDZZb0NVSlg2dlI1QUViT2tnOTU4RF84Q2NGUHB2MDF1QWlLQjg"
+      ],
+      "url": "https://calcalistech.com/ctechnews/article/hyu3iwf8i",
+      "urls": [
+        "https://calcalistech.com/ctechnews/article/hyu3iwf8i"
+      ],
+      "title": "F5 acquires Israeli AI security startup Zenity in $900 million deal",
+      "source": "AI Security & Policy Advisories (CTech)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=583458",
+      "canonical_ids": [
+        "https://inc42.com/?p=583458"
+      ],
+      "url": "https://inc42.com/buzz/govt-puts-aadhaar-npci-on-cybersecurity-alert-pushes-for-pqc-adoption",
+      "urls": [
+        "https://inc42.com/buzz/govt-puts-aadhaar-npci-on-cybersecurity-alert-pushes-for-pqc-adoption"
+      ],
+      "title": "Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "CBMizwFBVV95cUxQNVE3MjdHbV9OWUQwRkZ6RkpLbUx0SUQtN0JwRzA4LVpuOFYzU0I1TWVBWXk2ZFUyUm9tTldvTEVwbnBHcFN1akFoTE5URktDMEZtUnNSaHBXTy1lcDdJWDE4LThTenRNS0lETmNzZkt2ZXRlMWR2VVM5OFNRbTRaRVVjdGxWQlVBYkxxSXpoTmR4NTEtX3RfSjhUWlhhSEtZNkZyN1cwU01MLWYyQkhiOThwaUJWajFmVHF3dFlEMTIySDNqNk51UzVNaXB2Y00",
+      "canonical_ids": [
+        "CBMizwFBVV95cUxQNVE3MjdHbV9OWUQwRkZ6RkpLbUx0SUQtN0JwRzA4LVpuOFYzU0I1TWVBWXk2ZFUyUm9tTldvTEVwbnBHcFN1akFoTE5URktDMEZtUnNSaHBXTy1lcDdJWDE4LThTenRNS0lETmNzZkt2ZXRlMWR2VVM5OFNRbTRaRVVjdGxWQlVBYkxxSXpoTmR4NTEtX3RfSjhUWlhhSEtZNkZyN1cwU01MLWYyQkhiOThwaUJWajFmVHF3dFlEMTIySDNqNk51UzVNaXB2Y00"
+      ],
+      "url": "https://tradingview.com/news/tradingview:9a7b618be6cf4:0-f5-to-acquire-zenity-for-approximately-700-million-to-expand-ai-security",
+      "urls": [
+        "https://tradingview.com/news/tradingview:9a7b618be6cf4:0-f5-to-acquire-zenity-for-approximately-700-million-to-expand-ai-security"
+      ],
+      "title": "F5 to Acquire Zenity for Approximately $700 Million to Expand AI Security",
+      "source": "AI Security & Policy Advisories (TradingView)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+      ],
+      "title": "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cloud-security/aws-ai-agent-security-features-re-invent",
+      "canonical_ids": [
+        "https://www.darkreading.com/cloud-security/aws-ai-agent-security-features-re-invent"
+      ],
+      "url": "https://darkreading.com/cloud-security/aws-ai-agent-security-features-re-invent",
+      "urls": [
+        "https://darkreading.com/cloud-security/aws-ai-agent-security-features-re-invent"
+      ],
+      "title": "AWS Announces New Continuum Capabilities to Boost AI Security",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3195095",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3195095"
+      ],
+      "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute",
+      "urls": [
+        "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute"
+      ],
+      "title": "The biggest obstacle to runaway AI is paying for compute",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "CBMiekFVX3lxTFBob29INzNFWnZQUml6X0YwUnNxNmtsMUdVOHdmLVYwR1ZHODN4aXByZV9ZOFpGcTBSWWhTQlNuZHNuSnhILU02MUhNTVZpRTJLemJnYmNYOEU5ZFFUV1VLUHBWdGRLQmxQS2k4Xy03aW0xaF9rN3d4bDBn",
+      "canonical_ids": [
+        "CBMiekFVX3lxTFBob29INzNFWnZQUml6X0YwUnNxNmtsMUdVOHdmLVYwR1ZHODN4aXByZV9ZOFpGcTBSWWhTQlNuZHNuSnhILU02MUhNTVZpRTJLemJnYmNYOEU5ZFFUV1VLUHBWdGRLQmxQS2k4Xy03aW0xaF9rN3d4bDBn"
+      ],
+      "url": "https://barrons.com/articles/bitcoin-prices-ai-encryption-4a717aec",
+      "urls": [
+        "https://barrons.com/articles/bitcoin-prices-ai-encryption-4a717aec"
+      ],
+      "title": "Bitcoin Prices Rebound After AI Security Scare as Industry Says ‘No Immediate’ Risk",
+      "source": "AI Security & Policy Advisories (Barron's)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "CBMiwgFBVV95cUxPX05Yd05UbW55WFp5UnQ4VTcwcFlIV0Z5bVQ0QWI2OXNIMWhMc080N3A1VWxuRWhEcEtXcDRGRG00bXZyUDc3NGxidWJCQUtYX2VtT290aW1ZdlVRMERqSmY1VHRsZ3ByVWNXdS1ydFdVSFBhQ0NCYVRjOXBxYzdxOFd5YnlRZjBkN0JGalU2ZzBJT2czWVJrMUJjS1lRQ3l2MzZYYjlLLUw2YzBXNFBZQ1ZYWWt6SC10QkdrUkdmNWpSUQ",
+      "canonical_ids": [
+        "CBMiwgFBVV95cUxPX05Yd05UbW55WFp5UnQ4VTcwcFlIV0Z5bVQ0QWI2OXNIMWhMc080N3A1VWxuRWhEcEtXcDRGRG00bXZyUDc3NGxidWJCQUtYX2VtT290aW1ZdlVRMERqSmY1VHRsZ3ByVWNXdS1ydFdVSFBhQ0NCYVRjOXBxYzdxOFd5YnlRZjBkN0JGalU2ZzBJT2czWVJrMUJjS1lRQ3l2MzZYYjlLLUw2YzBXNFBZQ1ZYWWt6SC10QkdrUkdmNWpSUQ"
+      ],
+      "url": "https://investing.com/news/cryptocurrency-news/bitcoin-slumps-to-28mth-low-as-ai-security-risks-rate-fears-weigh-5066163",
+      "urls": [
+        "https://investing.com/news/cryptocurrency-news/bitcoin-slumps-to-28mth-low-as-ai-security-risks-rate-fears-weigh-5066163"
+      ],
+      "title": "Bitcoin extends declines, crypto-exposed stocks fall amid AI security fears",
+      "source": "AI Security & Policy Advisories (Investing.com)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-04T13:16:43.702853+00:00"
     }
   ]
 }
