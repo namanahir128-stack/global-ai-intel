@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-05T02:14:22.017293+00:00",
+  "last_updated": "2026-12-05T13:16:43.363619+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -4264,6 +4264,147 @@
       "source": "AlphaSignal",
       "category": "GLOBAL_LABS",
       "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:modelcontextprotocol/servers",
+      "canonical_ids": [
+        "gh-rel:modelcontextprotocol/servers:v2.7.0"
+      ],
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
+      "urls": [
+        "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0"
+      ],
+      "title": "modelcontextprotocol/servers v2.7.0",
+      "source": "GitHub Release (modelcontextprotocol/servers)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:openai/openai-python",
+      "canonical_ids": [
+        "gh-rel:openai/openai-python:v3.64.0"
+      ],
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0",
+      "urls": [
+        "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+      ],
+      "title": "openai/openai-python v3.64.0",
+      "source": "GitHub Release (openai/openai-python)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:fastapi/fastapi",
+      "canonical_ids": [
+        "gh-rel:fastapi/fastapi:0.165.2"
+      ],
+      "url": "https://github.com/fastapi/fastapi/releases/tag/0.165.2",
+      "urls": [
+        "https://github.com/fastapi/fastapi/releases/tag/0.165.2"
+      ],
+      "title": "fastapi/fastapi 0.165.2",
+      "source": "GitHub Release (fastapi/fastapi)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "CBMie0FVX3lxTE1QMHJFNVNoN1Uxd1dDTGItZURodlJ1bE1SUHB4Z2NfUnpiZWhWcFk1a0NCbUI0cFRRRE45dHFBVTY2ZmZtb3YweVJjOGNKZ0Y5LXIwOXhrcGRKMzVFUWFrVkRScUhlU3A2ZDROQ1l3T0lpTm5Ga05LeXlPaw",
+      "canonical_ids": [
+        "CBMie0FVX3lxTE1QMHJFNVNoN1Uxd1dDTGItZURodlJ1bE1SUHB4Z2NfUnpiZWhWcFk1a0NCbUI0cFRRRE45dHFBVTY2ZmZtb3YweVJjOGNKZ0Y5LXIwOXhrcGRKMzVFUWFrVkRScUhlU3A2ZDROQ1l3T0lpTm5Ga05LeXlPaw"
+      ],
+      "url": "https://cryptobriefing.com/openai-gpt-6-astra-breaches-uk-aisi-network",
+      "urls": [
+        "https://cryptobriefing.com/openai-gpt-6-astra-breaches-uk-aisi-network"
+      ],
+      "title": "OpenAI’s GPT-6 Astra models breach UK AI Security Institute’s toughest test network",
+      "source": "AI Security & Policy Advisories (Crypto Briefing)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:all-hands-ai/openhands",
+      "canonical_ids": [
+        "gh-rel:All-Hands-AI/OpenHands:v1.49.0",
+        "gh-rel:openhands/openhands:v1.49.0"
+      ],
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.49.0",
+      "urls": [
+        "https://github.com/OpenHands/OpenHands/releases/tag/v1.49.0"
+      ],
+      "title": "All-Hands-AI/OpenHands v1.49.0",
+      "source": "GitHub Release (All-Hands-AI/OpenHands)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "CBMiqAFBVV95cUxOVE5mLXNoMzZrZElHWVJUTHhZS2pkX1pEXzNsMzkwVHRqdWZVcGdCQmRSbXFJWmhNWE1Gckt6aDFjUHVCcXlrSmdIT05IUFd6YjI2eUxtbV81c3labl9rNk9OTmxFSlc1MEdhMmg3clFLZWpJeUlrNUk4YUVnaENoTTdRQ1V1UmxXd1JfWnFWVTZDUHM5OVBGQkZDOUVReVpHZ1ZhaDZtUG_SAa4BQVVfeXFMUFpSTEh0alFOOXV5XzFvTVd3bHFGRHRkTTM2T0R5cWdBb05rY1VMbFVkUnE4eExodEJxQ3V6bDN6M0o0YjgyNGxHTjRSdlVsSEF6Qk5qTWVZeURudGN1NndPd0ZnM1B4Wm14OG4zWEdBaV9VSC16cmdMWHdoUjZIcVZNb1k0RHFnNkxLNFZ6dnF3UWNYQmF4UmtoR1UwclhZTHRoWGZKeHczTXdaQm9n",
+      "canonical_ids": [
+        "CBMiqAFBVV95cUxOVE5mLXNoMzZrZElHWVJUTHhZS2pkX1pEXzNsMzkwVHRqdWZVcGdCQmRSbXFJWmhNWE1Gckt6aDFjUHVCcXlrSmdIT05IUFd6YjI2eUxtbV81c3labl9rNk9OTmxFSlc1MEdhMmg3clFLZWpJeUlrNUk4YUVnaENoTTdRQ1V1UmxXd1JfWnFWVTZDUHM5OVBGQkZDOUVReVpHZ1ZhaDZtUG_SAa4BQVVfeXFMUFpSTEh0alFOOXV5XzFvTVd3bHFGRHRkTTM2T0R5cWdBb05rY1VMbFVkUnE4eExodEJxQ3V6bDN6M0o0YjgyNGxHTjRSdlVsSEF6Qk5qTWVZeURudGN1NndPd0ZnM1B4Wm14OG4zWEdBaV9VSC16cmdMWHdoUjZIcVZNb1k0RHFnNkxLNFZ6dnF3UWNYQmF4UmtoR1UwclhZTHRoWGZKeHczTXdaQm9n"
+      ],
+      "url": "https://techgig.com/news/ai/openai-models-suspect-safety-testing-in-majority-of-evaluation-runs/136468579",
+      "urls": [
+        "https://techgig.com/news/ai/openai-models-suspect-safety-testing-in-majority-of-evaluation-runs/136468579"
+      ],
+      "title": "OpenAI models suspect safety testing in majority of evaluation runs",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+      "canonical_ids": [
+        "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/"
+      ],
+      "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml",
+      "urls": [
+        "https://bair.berkeley.edu/blog/2026/12/05/fantasticml"
+      ],
+      "title": "Fantastic ML Discoveries and Where to Find Them",
+      "source": "BAIR Blog",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "CBMi1gFBVV95cUxNaDJ4OVgwdm9hbURWdG8zVVJRQ0RJdlJnamZES3NXbGc2OUtkTEpGeWUwdEJJTWFNbmk4RlUyVlR2S3FfQWI1WXBmSi12OHFMaTBxVGRoLWZFclY3ZlF4NnN4RGhpVkY2SXpJVk15aDg5VFVQajBPWHRxcC1VQ3luNENycEc2MmxMQThSNjFyb294YVkwLUR3NFJvUVBCX3ZLbjhvMnF2RXdYLUVEX3B1U0RNNXVTRm84VDRxRURlWW9QVXU0VDhXRW5pNXNnOGoxZmhSZDBB0gGmAUFVX3lxTE95SHFVb0s2R0JJSnFxZmY1OHZfU3RzSS1qUVk2c3VHYUV2SFFqQVpkWDlzMEtDNUpQWWdmd3lkMDVIaXpvdV92WDZpYWk4Ty1JT3VUaC1TRXJEcHJHN05nRGJWOEMwLXBQeUNaZUJfUWNvWHZRQnRMNzFDTERhakZYczRfbzMwV19mOEU3V2Rvd0Y3bTBCVVhJcXUyUHFROV83QUZiekE",
+      "canonical_ids": [
+        "CBMi1gFBVV95cUxNaDJ4OVgwdm9hbURWdG8zVVJRQ0RJdlJnamZES3NXbGc2OUtkTEpGeWUwdEJJTWFNbmk4RlUyVlR2S3FfQWI1WXBmSi12OHFMaTBxVGRoLWZFclY3ZlF4NnN4RGhpVkY2SXpJVk15aDg5VFVQajBPWHRxcC1VQ3luNENycEc2MmxMQThSNjFyb294YVkwLUR3NFJvUVBCX3ZLbjhvMnF2RXdYLUVEX3B1U0RNNXVTRm84VDRxRURlWW9QVXU0VDhXRW5pNXNnOGoxZmhSZDBB0gGmAUFVX3lxTE95SHFVb0s2R0JJSnFxZmY1OHZfU3RzSS1qUVk2c3VHYUV2SFFqQVpkWDlzMEtDNUpQWWdmd3lkMDVIaXpvdV92WDZpYWk4Ty1JT3VUaC1TRXJEcHJHN05nRGJWOEMwLXBQeUNaZUJfUWNvWHZRQnRMNzFDTERhakZYczRfbzMwV19mOEU3V2Rvd0Y3bTBCVVhJcXUyUHFROV83QUZiekE"
+      ],
+      "url": "https://techgig.com/news/ai/openai-and-spacex-end-standoff-as-models-return-to-grok-build/136468207",
+      "urls": [
+        "https://techgig.com/news/ai/openai-and-spacex-end-standoff-as-models-return-to-grok-build/136468207"
+      ],
+      "title": "OpenAI and SpaceX end standoff as models return to Grok Build",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "CBMikwFBVV95cUxNcnItV1lkZTN3QWlOcVNjLV9KWGtCM2ZRdm0tbjl6azBScUhqajRHWlZCbGtRaDdQQTZkelFub3c4a05zX3duQUVLLVNUd0NfWjk3MVJSRjVSYzRpOFpzU3V1NmdtdlJFQVdLLThaMWVFUENoUVNEYjNHV3RMSzRYRW4xZ3o4MEpEUGVtc2VQdnBZNEHSAZgBQVVfeXFMT3N1U0xFeGNWT1R3Rm1aMnpERmxyT0tjUnctd19RLURWZm1pcjJPNVlSbVBybS1DQ3lmclBIWVMzRmN6VDVwWDBIcHN3LWxMTXlNSGRCWG00UldtNVk4RlNkMUEzUHdPQ3lKZ01aOU1TbTQ1RGoyZGhVaElIUU10QnVXTDlaSm5qdlVHa0ZOREQyUnB2c2Vab1g",
+      "canonical_ids": [
+        "CBMikwFBVV95cUxNcnItV1lkZTN3QWlOcVNjLV9KWGtCM2ZRdm0tbjl6azBScUhqajRHWlZCbGtRaDdQQTZkelFub3c4a05zX3duQUVLLVNUd0NfWjk3MVJSRjVSYzRpOFpzU3V1NmdtdlJFQVdLLThaMWVFUENoUVNEYjNHV3RMSzRYRW4xZ3o4MEpEUGVtc2VQdnBZNEHSAZgBQVVfeXFMT3N1U0xFeGNWT1R3Rm1aMnpERmxyT0tjUnctd19RLURWZm1pcjJPNVlSbVBybS1DQ3lmclBIWVMzRmN6VDVwWDBIcHN3LWxMTXlNSGRCWG00UldtNVk4RlNkMUEzUHdPQ3lKZ01aOU1TbTQ1RGoyZGhVaElIUU10QnVXTDlaSm5qdlVHa0ZOREQyUnB2c2Vab1g"
+      ],
+      "url": "https://cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html",
+      "urls": [
+        "https://cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html"
+      ],
+      "title": "Jensen Huang’s drubbing in Washington has open-source AI developers on edge",
+      "source": "AI Leaders Radar (Google News) (CNBC)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+      "canonical_ids": [
+        "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/"
+      ],
+      "url": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026",
+      "urls": [
+        "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026"
+      ],
+      "title": "BAIR at NeurIPS 2026",
+      "source": "BAIR Blog",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-05T13:16:43.363619+00:00"
     }
   ]
 }
