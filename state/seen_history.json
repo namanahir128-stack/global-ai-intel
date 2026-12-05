@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-04T13:16:43.702853+00:00",
+  "last_updated": "2026-12-05T02:14:22.017293+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -3757,6 +3757,513 @@
       "source": "AI Security & Policy Advisories (Investing.com)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-04T13:16:43.702853+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:sgl-project/sglang",
+      "canonical_ids": [
+        "gh-rel:sgl-project/sglang:v1.0.0"
+      ],
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "urls": [
+        "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+      ],
+      "title": "sgl-project/sglang v1.0.0",
+      "source": "GitHub Release (sgl-project/sglang)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:pydantic/pydantic-ai",
+      "canonical_ids": [
+        "gh-rel:pydantic/pydantic-ai:v2.79.0"
+      ],
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0",
+      "urls": [
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+      ],
+      "title": "pydantic/pydantic-ai v2.79.0 (2026-12-04)",
+      "source": "GitHub Release (pydantic/pydantic-ai)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:v2.4.5"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
+      ],
+      "title": "anomalyco/opencode v2.4.5",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.06137",
+      "canonical_ids": [
+        "arxiv:2612.06137",
+        "hf:2612.06137"
+      ],
+      "url": "https://huggingface.co/papers/2612.06137",
+      "urls": [
+        "https://arxiv.org/abs/2612.06137",
+        "https://huggingface.co/papers/2612.06137"
+      ],
+      "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.05986",
+      "canonical_ids": [
+        "arxiv:2612.05986",
+        "hf:2612.05986"
+      ],
+      "url": "https://huggingface.co/papers/2612.05986",
+      "urls": [
+        "https://arxiv.org/abs/2612.05986",
+        "https://huggingface.co/papers/2612.05986"
+      ],
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.06310",
+      "canonical_ids": [
+        "arxiv:2612.06310",
+        "hf:2612.06310"
+      ],
+      "url": "https://huggingface.co/papers/2612.06310",
+      "urls": [
+        "https://arxiv.org/abs/2612.06310",
+        "https://huggingface.co/papers/2612.06310"
+      ],
+      "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/datasette-lite",
+      "canonical_ids": [
+        "gh-repo:simonw/datasette-lite",
+        "https://simonwillison.net/2026/Dec/4/datasette-lite/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/4/datasette-lite",
+      "urls": [
+        "https://github.com/simonw/datasette-lite",
+        "https://simonwillison.net/2026/Dec/4/datasette-lite"
+      ],
+      "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:crewaiinc/crewai",
+      "canonical_ids": [
+        "gh-rel:crewAIInc/crewAI:1.15.50",
+        "gh-rel:crewaiinc/crewai:1.15.50"
+      ],
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.50",
+      "urls": [
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.50"
+      ],
+      "title": "crewAIInc/crewAI 1.15.50",
+      "source": "GitHub Release (crewAIInc/crewAI)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-anthropic%3D%3D1.9.0",
+        "gh-rel:langchain-ai/langchain:langchain-anthropic==1.9.0"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.0",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.0"
+      ],
+      "title": "langchain-ai/langchain langchain-anthropic==1.9.0",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-core%3D%3D1.9.1",
+        "gh-rel:langchain-ai/langchain:langchain-core==1.9.1"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.1",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.1"
+      ],
+      "title": "langchain-ai/langchain langchain-core==1.9.1",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "openrouter:qwen/qwen4-35b-a3b",
+      "canonical_ids": [
+        "openrouter:qwen/qwen4-35b-a3b",
+        "url:https://openrouter.ai/qwen/qwen4-35b-a3b"
+      ],
+      "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "urls": [
+        "https://openrouter.ai/qwen/qwen4-35b-a3b"
+      ],
+      "title": "OpenRouter Model: Qwen: Qwen4 35B A3B",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "openrouter:stealth/tinsel-alpha",
+      "canonical_ids": [
+        "openrouter:stealth/tinsel-alpha",
+        "url:https://openrouter.ai/stealth/tinsel-alpha"
+      ],
+      "url": "https://openrouter.ai/stealth/tinsel-alpha",
+      "urls": [
+        "https://openrouter.ai/stealth/tinsel-alpha"
+      ],
+      "title": "OpenRouter Model: Tinsel Alpha",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-openai%3D%3D1.8.7",
+        "gh-rel:langchain-ai/langchain:langchain-openai==1.8.7"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.7",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.7"
+      ],
+      "title": "langchain-ai/langchain langchain-openai==1.8.7",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "urn:latent-space:post:post_ae1681b5-5593-48c6-85e5-87ac9e2a20c8",
+      "canonical_ids": [
+        "urn:latent-space:post:post_ae1681b5-5593-48c6-85e5-87ac9e2a20c8"
+      ],
+      "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly",
+      "urls": [
+        "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly"
+      ],
+      "title": "Inside Ode with Anthropic's $1.5B AI Services Bet",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://engineering.fb.com/?p=25176",
+      "canonical_ids": [
+        "https://engineering.fb.com/?p=25176"
+      ],
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search",
+      "urls": [
+        "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search"
+      ],
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+      "source": "Meta Engineering ML",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "canonical_ids": [
+        "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+      ],
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "urls": [
+        "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+      ],
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "CBMijAFBVV95cUxPYTZlTGxMXzQyN2JwQkpjMWFvdVd6ZUlOOUVvMUFORzJ0c1JONDFLTjhPZ2ZCeVEtWmZHVkttbXhwT1dRVVBCQy1yNVdQVy01bnpwWm1CQ0FHM21lX0thYVl0dWdoSUkzVlV6TVZ0M29odDVvMThxTXBZZFJxcEJtWWVuY0tWOWx6bjRqRQ",
+      "canonical_ids": [
+        "CBMijAFBVV95cUxPYTZlTGxMXzQyN2JwQkpjMWFvdVd6ZUlOOUVvMUFORzJ0c1JONDFLTjhPZ2ZCeVEtWmZHVkttbXhwT1dRVVBCQy1yNVdQVy01bnpwWm1CQ0FHM21lX0thYVl0dWdoSUkzVlV6TVZ0M29odDVvMThxTXBZZFJxcEJtWWVuY0tWOWx6bjRqRQ"
+      ],
+      "url": "https://insightsonindia.com/2026/12/03/cancer-ai-technology-challenge-catch-2-0",
+      "urls": [
+        "https://insightsonindia.com/2026/12/03/cancer-ai-technology-challenge-catch-2-0"
+      ],
+      "title": "Cancer AI & Technology Challenge (CATCH 2.0)",
+      "source": "IndiaAI Updates (INSIGHTS IAS)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "urn:latent-space:post:pod_ep_01a2423f-00a7-7042-b956-6713ad184f55",
+      "canonical_ids": [
+        "urn:latent-space:post:pod_ep_01a2423f-00a7-7042-b956-6713ad184f55"
+      ],
+      "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt",
+      "urls": [
+        "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt"
+      ],
+      "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "CBMiZkFVX3lxTFBNSzI5QVl1VF9yb0tZX0dVdU5GUGtMMnFsdWVKWXExbXhTSWc4S1p5cjhUaFhqTFVfZzVDamowLW82eHQtM3FSQkF2RGpMY09zNGVQVmxia1RBMkZpbThvdFRJZmZiUQ",
+      "canonical_ids": [
+        "CBMiZkFVX3lxTFBNSzI5QVl1VF9yb0tZX0dVdU5GUGtMMnFsdWVKWXExbXhTSWc4S1p5cjhUaFhqTFVfZzVDamowLW82eHQtM3FSQkF2RGpMY09zNGVQVmxia1RBMkZpbThvdFRJZmZiUQ"
+      ],
+      "url": "https://brighterkashmir.com/ku-hosts-india-ai-programme",
+      "urls": [
+        "https://brighterkashmir.com/ku-hosts-india-ai-programme"
+      ],
+      "title": "KU hosts India AI programme",
+      "source": "IndiaAI Updates (Brighter Kashmir)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "canonical_ids": [
+        "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+      ],
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales",
+      "urls": [
+        "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales"
+      ],
+      "title": "Commitment tuning: Training reasoning models without annotated rationales",
+      "source": "Google Research Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/4/talk-python/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/4/talk-python/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/4/talk-python",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/4/talk-python"
+      ],
+      "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/expanding-ai-access-california-government",
+      "canonical_ids": [
+        "https://openai.com/index/expanding-ai-access-california-government"
+      ],
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "urls": [
+        "https://openai.com/index/expanding-ai-access-california-government"
+      ],
+      "title": "Expanding AI access for California’s public servants",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "CBMixwFBVV95cUxQbDdraHRCQmxSeDJsNjN1cjdLU05NVVlzZUt4QmtzSzN2S2FYcDVnV2NYb2NyOE9FLUdSQXFjOGtISmgyMXBJQUpuakVFZ2NMVjJfNHVEMERfTHp6Z2FXbXVGT093aDVoeG5JSHY1V0xlb2ZmeWNLX21Cb1N2WVVHUlRXaGthTFNrZlhTWk01TkJCYkI2ZWY3Uzh2SEs1R3ZhWmZ6VVFBREEtQjB5MnZDTmpYVHppSVdxUkM5Y05OcWFvZmpBSDhJ",
+      "canonical_ids": [
+        "CBMixwFBVV95cUxQbDdraHRCQmxSeDJsNjN1cjdLU05NVVlzZUt4QmtzSzN2S2FYcDVnV2NYb2NyOE9FLUdSQXFjOGtISmgyMXBJQUpuakVFZ2NMVjJfNHVEMERfTHp6Z2FXbXVGT093aDVoeG5JSHY1V0xlb2ZmeWNLX21Cb1N2WVVHUlRXaGthTFNrZlhTWk01TkJCYkI2ZWY3Uzh2SEs1R3ZhWmZ6VVFBREEtQjB5MnZDTmpYVHppSVdxUkM5Y05OcWFvZmpBSDhJ"
+      ],
+      "url": "https://ddnews.gov.in/en/india-ai-impact-summit-2026-showcases-ai-for-all-global-impact-challenge-to-drive-inclusive-innovation",
+      "urls": [
+        "https://ddnews.gov.in/en/india-ai-impact-summit-2026-showcases-ai-for-all-global-impact-challenge-to-drive-inclusive-innovation"
+      ],
+      "title": "India AI Impact Summit 2026 showcases ‘AI for ALL’ global impact challenge to drive inclusive innovation",
+      "source": "IndiaAI Updates (DD News)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:bittersecurity/decepticon",
+      "canonical_ids": [
+        "gh-repo:bittersecurity/decepticon",
+        "gh-trending:BitterSecurity/Decepticon:2026-12-05"
+      ],
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "urls": [
+        "https://github.com/BitterSecurity/Decepticon"
+      ],
+      "title": "BitterSecurity/Decepticon — Autonomous Hacking Agent for Red Team",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=91825",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=91825"
+      ],
+      "url": "https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline",
+      "urls": [
+        "https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline"
+      ],
+      "title": "NIST mulls more ‘aggressive’ timeline on PQC migration as Google phases out older forms of encryption",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "CBMizwFBVV95cUxNZmFiNEpGTnZUdUtmWERMckdHdkV5aFlFMjBRdGRPblhLZXc1UW9rcTdIdTVxWkpsMEdtSnFfVDFWZ2ZvdndEaUE0cG5XTmhKcjJjSlZXU244d05NUjNlTkRsYmo0T2ZJa0ctcEtqY0VXam0wQUpvSkpUTmsyTGh2a1BybDFja1VUUlhMN1ZWMG1oNXVETnlIc3hhYkxydi1zVXNjSXdmQlp6YkhKR0tyMWxTSlg0cWxBLXo3VkJWN05yR0FRUDA0TERMYld5OWc",
+      "canonical_ids": [
+        "CBMizwFBVV95cUxNZmFiNEpGTnZUdUtmWERMckdHdkV5aFlFMjBRdGRPblhLZXc1UW9rcTdIdTVxWkpsMEdtSnFfVDFWZ2ZvdndEaUE0cG5XTmhKcjJjSlZXU244d05NUjNlTkRsYmo0T2ZJa0ctcEtqY0VXam0wQUpvSkpUTmsyTGh2a1BybDFja1VUUlhMN1ZWMG1oNXVETnlIc3hhYkxydi1zVXNjSXdmQlp6YkhKR0tyMWxTSlg0cWxBLXo3VkJWN05yR0FRUDA0TERMYld5OWc"
+      ],
+      "url": "https://nextgov.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417586",
+      "urls": [
+        "https://nextgov.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417586"
+      ],
+      "title": "Bipartisan House proposal looks to create frontier AI safety requirements",
+      "source": "AI Security & Policy Advisories (Nextgov/FCW)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "CBMiowFBVV95cUxPN2VQTnlnVGZkLThSeFp2cktiWnQyaHdkR1l3bVFDTUNQMmRZY3pjalprLUZyQ01ISTRPNG5lOERqelgyNFRuUm5KY0hmWllMOFNFLUxHZXFRMGhtR29VOTJzMHA4M2cyVGd2OUJzQW5KNnBDQmJlV2xPSDdPaVpoM2hPR3puS1p5TUNFUHRpaFAxSjJ1cmlxSk9hQ0xGaldSN3kw",
+      "canonical_ids": [
+        "CBMiowFBVV95cUxPN2VQTnlnVGZkLThSeFp2cktiWnQyaHdkR1l3bVFDTUNQMmRZY3pjalprLUZyQ01ISTRPNG5lOERqelgyNFRuUm5KY0hmWllMOFNFLUxHZXFRMGhtR29VOTJzMHA4M2cyVGd2OUJzQW5KNnBDQmJlV2xPSDdPaVpoM2hPR3puS1p5TUNFUHRpaFAxSjJ1cmlxSk9hQ0xGaldSN3kw"
+      ],
+      "url": "https://pymnts.com/cryptocurrency/2026/crypto-ai-security-threat-could-hit-prices-before-wallets",
+      "urls": [
+        "https://pymnts.com/cryptocurrency/2026/crypto-ai-security-threat-could-hit-prices-before-wallets"
+      ],
+      "title": "Crypto’s AI Security Threat Could Hit Prices Before It Hits Wallets",
+      "source": "AI Security & Policy Advisories (PYMNTS.com)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "CBMisAFBVV95cUxPUE5XVTVhYU5CRHl5T0FOQ3BTUmhjaTJOcU5WelluZ2lldVFEVW9Bd3FlNGpkQ1NHMTUydjBUYzMxTXN3dDlNUklGN2xBMkJlMHhRSWFQSmdQNU9vc2phRnpnN01CUDZTX09DdDF3QW5lZmlIRFVXS0VtNWttd3N0WERtUUNHWE5CM2R1VHp0Z1paUkdXLVJVRjI2YldvdFpTZmgxdk9xbTNHRVlHTXRNTg",
+      "canonical_ids": [
+        "CBMisAFBVV95cUxPUE5XVTVhYU5CRHl5T0FOQ3BTUmhjaTJOcU5WelluZ2lldVFEVW9Bd3FlNGpkQ1NHMTUydjBUYzMxTXN3dDlNUklGN2xBMkJlMHhRSWFQSmdQNU9vc2phRnpnN01CUDZTX09DdDF3QW5lZmlIRFVXS0VtNWttd3N0WERtUUNHWE5CM2R1VHp0Z1paUkdXLVJVRjI2YldvdFpTZmgxdk9xbTNHRVlHTXRNTg"
+      ],
+      "url": "https://govtech.com/education/higher-ed/academic-offenses-prompt-university-of-kentucky-to-review-ai-policy",
+      "urls": [
+        "https://govtech.com/education/higher-ed/academic-offenses-prompt-university-of-kentucky-to-review-ai-policy"
+      ],
+      "title": "Academic Offenses Prompt University of Kentucky to Review AI Policy",
+      "source": "AI Security & Policy Advisories (GovTech)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "CBMi5AFBVV95cUxOQl9vQUdSV2VlX2x0dGJfa0x5dHRZZzk5aXU0bGRvSEFDcFBYMGpZeURnWGFkZ3lyakpIejRYdlRZOWluWXBIMURkYVZ3MEM1T2N0aXRDQ0sybEtpMmZkUlRhZkMyNUtWZlpFXzZrWnZLcjIyTEdERHZDR050dzRKWDRlZ0o4QXJ5SUZ0bTNldDU5VnZjTXR5VTA5dmdWMnZfcGowRWZnU1BsMl9hX0V6Q29zQlVhTFJzWXp3VXpjeUptMEpaUkdlcllNam91Unhpdjlyby1DSVhnLVJXeUpoR3dhUko",
+      "canonical_ids": [
+        "CBMi5AFBVV95cUxOQl9vQUdSV2VlX2x0dGJfa0x5dHRZZzk5aXU0bGRvSEFDcFBYMGpZeURnWGFkZ3lyakpIejRYdlRZOWluWXBIMURkYVZ3MEM1T2N0aXRDQ0sybEtpMmZkUlRhZkMyNUtWZlpFXzZrWnZLcjIyTEdERHZDR050dzRKWDRlZ0o4QXJ5SUZ0bTNldDU5VnZjTXR5VTA5dmdWMnZfcGowRWZnU1BsMl9hX0V6Q29zQlVhTFJzWXp3VXpjeUptMEpaUkdlcllNam91Unhpdjlyby1DSVhnLVJXeUpoR3dhUko"
+      ],
+      "url": "https://proactiveinvestors.com/companies/news/1102997/bitcoin-tumbles-to-51-000-as-ai-security-fears-wipe-billions-from-crypto-market-1102997.html",
+      "urls": [
+        "https://proactiveinvestors.com/companies/news/1102997/bitcoin-tumbles-to-51-000-as-ai-security-fears-wipe-billions-from-crypto-market-1102997.html"
+      ],
+      "title": "Bitcoin tumbles to $51,000 as AI security fears wipe billions from crypto market",
+      "source": "AI Security & Policy Advisories (Proactive financial news)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor",
+      "canonical_ids": [
+        "https://www.darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor"
+      ],
+      "url": "https://darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor",
+      "urls": [
+        "https://darkreading.com/cybersecurity-operations/us-post-quantum-encryption-warning-ai-cracks-armor"
+      ],
+      "title": "Pressure Mounts for PQC Migration as AI Finds Cracks in Cryptographic Armor",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network",
+      "canonical_ids": [
+        "https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network"
+      ],
+      "url": "https://darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network",
+      "urls": [
+        "https://darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network"
+      ],
+      "title": "Who's Responsible for the AI Agents Running in Your Network?",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3195652",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3195652"
+      ],
+      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues",
+      "urls": [
+        "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues"
+      ],
+      "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261204/p46#a261204p46",
+      "canonical_ids": [
+        "https://www.techmeme.com/261204/p46#a261204p46",
+        "url:https://nbcnews.com/business/corporations/house-releases-transcript-jensen-huangs-closed-door-testimony-nvidia-rcna612897"
+      ],
+      "url": "https://techmeme.com/261204/p46",
+      "urls": [
+        "https://nbcnews.com/business/corporations/house-releases-transcript-jensen-huangs-closed-door-testimony-nvidia-rcna612897",
+        "https://techmeme.com/261204/p46"
+      ],
+      "title": "The House Foreign Affairs Committee says Jensen Huang \"claims to lack basic knowledge of Megaspeed\" and refuses to repeat previous denials of AI chip smuggling (Steve Kopack/NBC News)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/4ce37257-eb00-4851-b030-48bc8e5d5ff4",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/4ce37257-eb00-4851-b030-48bc8e5d5ff4"
+      ],
+      "url": "https://alphasignal.ai/model/jujohotaru-s-hotarubreedanima-3-0-rolls-back-to-boost-lora-compatibility",
+      "urls": [
+        "https://alphasignal.ai/model/jujohotaru-s-hotarubreedanima-3-0-rolls-back-to-boost-lora-compatibility"
+      ],
+      "title": "JujoHotaru's HotaruBreedAnima 3.0 Rolls Back to Boost LoRA Compatibility",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/b4a9b4a8-07b6-430d-a69a-f898e88b4f2c",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/b4a9b4a8-07b6-430d-a69a-f898e88b4f2c"
+      ],
+      "url": "https://alphasignal.ai/news/google-s-antigravity-gains-parallel-ai-agents-terminal-and-80-plugins",
+      "urls": [
+        "https://alphasignal.ai/news/google-s-antigravity-gains-parallel-ai-agents-terminal-and-80-plugins"
+      ],
+      "title": "Google's Antigravity Gains Parallel AI Agents, Terminal and 80 Plugins",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-05T02:14:22.017293+00:00"
     }
   ]
 }
