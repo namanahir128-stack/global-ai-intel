@@ -143,6 +143,11 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
                 f"[{bundle.stream_key}] Broken abbreviation fragment at end of HTML story <p>: {text[-60:]!r}"
             )
             break
+        if re.search(r'(?:[^.]\.\.|[.!?]["”’]\.)\s*$', text):
+            failures.append(
+                f"[{bundle.stream_key}] Double punctuation glitch at end of HTML story <p>: {text[-50:]!r}"
+            )
+            break
 
     # Verify ZERO 'UNCONFIRMED' in badge spans
     for span in soup.find_all("span"):
@@ -171,13 +176,14 @@ def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
         failures.append(f"[{bundle.stream_key}] Malformed JSON payload: {exc}")
         return
 
-    items = payload.get("items") if isinstance(payload, dict) else None
-    if not isinstance(items, list):
-        failures.append(f"[{bundle.stream_key}] JSON payload missing items list")
-        return
-
-    seen_urls: Dict[str, str] = {}
-    for row in items:
+def _validate_json_item_list(
+    rows: List[Any],
+    *,
+    stream_key: str,
+    seen_urls: Dict[str, str],
+    failures: List[str],
+) -> None:
+    for row in rows:
         if not isinstance(row, dict):
             continue
         title = str(row.get("title") or "")
@@ -189,7 +195,7 @@ def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
         collector = str(meta.get("collector") or "")
 
         if "unconfirmed" in label.lower():
-            failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' JSON label on {title!r}")
+            failures.append(f"[{stream_key}] Forbidden 'UNCONFIRMED' JSON label on {title!r}")
 
         prim_url = str(row.get("primary_research_url") or "")
         combined_urls = f"{raw_url} {prim_url}".lower()
@@ -198,14 +204,14 @@ def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
             and label.strip().upper() == "RUMOR / SPECULATION"
         ):
             failures.append(
-                f"[{bundle.stream_key}] Research paper mislabeled as RUMOR / SPECULATION: {title!r}"
+                f"[{stream_key}] Research paper mislabeled as RUMOR / SPECULATION: {title!r}"
             )
 
         norm_u = normalize_url(raw_url)
         if norm_u:
             if norm_u in seen_urls:
                 failures.append(
-                    f"[{bundle.stream_key}] Duplicate canonical URL {norm_u!r} "
+                    f"[{stream_key}] Duplicate canonical URL {norm_u!r} "
                     f"({seen_urls[norm_u]!r} vs {title!r})"
                 )
             else:
@@ -213,12 +219,55 @@ def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
 
         if is_sponsored_item(title, author):
             failures.append(
-                f"[{bundle.stream_key}] Sponsored item leaked into stream: {title!r} (author={author!r})"
+                f"[{stream_key}] Sponsored item leaked into stream: {title!r} (author={author!r})"
             )
 
         is_pr = collector == "github_prs" or source.startswith("GitHub Merged PR (")
         if _TEST_PR_TAG_RE.search(title) or (is_pr and is_trivial_pr(title.split(": ", 1)[-1])):
-            failures.append(f"[{bundle.stream_key}] Trivial/[Test] PR leaked into stream: {title!r}")
+            failures.append(f"[{stream_key}] Trivial/[Test] PR leaked into stream: {title!r}")
+
+
+def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
+    """Validate Markdown labels, JSON labels, URL uniqueness, and item-level noise guards."""
+    for line in bundle.markdown_content.splitlines():
+        if line.startswith("- **Verification Label:**") and "unconfirmed" in line.lower():
+            failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' Markdown label: {line!r}")
+
+    try:
+        payload = json.loads(bundle.json_content)
+    except (ValueError, json.JSONDecodeError) as exc:
+        failures.append(f"[{bundle.stream_key}] Malformed JSON payload: {exc}")
+        return
+
+    items = payload.get("items") if isinstance(payload, dict) else None
+    top_edition = payload.get("top_edition") if isinstance(payload, dict) else None
+    archive_rows = payload.get("full_archive_items") if isinstance(payload, dict) else None
+    if not isinstance(items, list):
+        failures.append(f"[{bundle.stream_key}] JSON payload missing items list")
+        return
+
+    seen_urls: Dict[str, str] = {}
+    _validate_json_item_list(
+        items,
+        stream_key=bundle.stream_key,
+        seen_urls=seen_urls,
+        failures=failures,
+    )
+    if isinstance(top_edition, list) and top_edition != items:
+        top_seen: Dict[str, str] = {}
+        _validate_json_item_list(
+            top_edition,
+            stream_key=bundle.stream_key,
+            seen_urls=top_seen,
+            failures=failures,
+        )
+    if isinstance(archive_rows, list) and archive_rows:
+        _validate_json_item_list(
+            archive_rows,
+            stream_key=bundle.stream_key,
+            seen_urls=seen_urls,
+            failures=failures,
+        )
 
 
 def validate_stream_bundle(bundle: StreamBundle) -> List[str]:

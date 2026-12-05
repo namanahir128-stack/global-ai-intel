@@ -79,7 +79,7 @@ GITHUB_REPO_RE = re.compile(r"https?://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.
 URL_RE = re.compile(r"https?://[^\s<>\"'\)\]]+", re.I)
 SEMVER_RE = re.compile(r"v?(\d+)\.(\d+)\.(\d+)(?:[-+][0-9A-Za-z.-]+)?$")
 NIGHTLY_TAG_RE = re.compile(
-    r"^(?:b\d{4,}|viable/strict/.*|.*(?:nightly|canary|\.dev\d+|-rc\d*).*)$",
+    r"^(?:b\d{4,}|viable/strict/.*|trunk/.*|.*(?:nightly|canary|bleeding|\.dev\d+).*|v?\d+\.\d+\.\d+[-.]?(?:rc|alpha|beta)\d*)$",
     re.I,
 )
 TRIVIAL_PR_PREFIX_RE = re.compile(
@@ -234,6 +234,44 @@ def is_trivial_pr(title: str, labels: Optional[Iterable[str]] = None) -> bool:
     return False
 
 
+def _parse_star_number(raw: str) -> int:
+    """Parse star counts like '1,234', '14.2k', or '120 stars today' into integer."""
+    cleaned = clean_text(raw or "").lower().replace(",", "")
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(k|m)?", cleaned)
+    if not m:
+        return 0
+    num = float(m.group(1))
+    suffix = m.group(2)
+    if suffix == "k":
+        num *= 1000.0
+    elif suffix == "m":
+        num *= 1_000_000.0
+    return int(round(num))
+
+
+_TEASER_TAIL_DANGLING_WORDS = {
+    "a", "an", "and", "as", "at", "by", "for", "from", "her", "his", "in",
+    "into", "its", "of", "on", "or", "our", "the", "their", "this", "to", "with",
+}
+
+
+def is_teaser_cutoff(text: str) -> bool:
+    """Return True when RSS snippet ends with ellipsis, teaser prompt, or dangling article/preposition."""
+    raw = " ".join((text or "").split()).strip()
+    if not raw:
+        return True
+    low = raw.lower()
+    if low.endswith(("...", "…", "[...]", "[…]", "continue reading", "read more", "see more")):
+        return True
+    if "the post " in low[-120:] and "appeared first on" in low[-120:]:
+        return True
+    if raw[-1] not in ".!?)\"”’'":
+        last_tok = re.sub(r"[^a-zA-Z0-9']", "", raw.rsplit(" ", 1)[-1]).lower()
+        if last_tok in _TEASER_TAIL_DANGLING_WORDS:
+            return True
+    return False
+
+
 def is_sparse_or_title_only_item(item: NewsItem) -> bool:
     """Return True when item body is empty, <60 chars, or >=0.85 overlap with its title."""
     raw_content = (item.full_content or "").strip()
@@ -252,6 +290,20 @@ def is_sparse_or_title_only_item(item: NewsItem) -> bool:
         if overlap >= 0.85:
             return True
     return False
+
+
+def needs_full_text_hydration(item: NewsItem) -> bool:
+    """Return True for short RSS teasers (<400 chars), teaser cutoffs, and unhydrated GitHub Trending repos."""
+    target_url = item.primary_research_url or item.url
+    if "youtube.com" in target_url or "youtu.be" in target_url:
+        return False
+    collector = str(item.metadata.get("collector", ""))
+    if collector == "github_trending" and not item.metadata.get("readme_hydrated"):
+        return True
+    raw_content = clean_text(item.full_content or "")
+    if len(raw_content) < 400 or is_teaser_cutoff(raw_content):
+        return True
+    return is_sparse_or_title_only_item(item)
 
 
 @dataclass
@@ -277,6 +329,8 @@ class FetchTelemetry:
     filtered_relevance: int = 0
     filtered_trivial_patch: int = 0
     google_news_decoded: int = 0
+    rss_backfilled_count: int = 0
+    github_readme_fetched_count: int = 0
     bucket_counts: Dict[str, int] = field(default_factory=dict)
 
 
@@ -425,8 +479,17 @@ def is_trivial_patch_release(
     body: str,
     trivial_keywords: Iterable[str],
 ) -> bool:
-    """Exclude rolling nightly tags, routine Stainless/client-SDK bumps, and trivial patches."""
+    """Exclude rolling nightly/trunk/bleeding tags, [Test]/[CI] snapshots, Stainless bumps, and trivial patches."""
     combined = clean_text(f"{title}\n{body}").lower()
+    stripped_rel_title = re.sub(
+        r"^(?:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\s+)?(?:trunk/[0-9a-f]+:\s*)?",
+        "",
+        (title or "").strip(),
+        flags=re.I,
+    )
+    if (TRIVIAL_PR_CONTAINS_RE.search(title or "") or is_trivial_pr(stripped_rel_title)) and "cve-" not in combined:
+        return True
+
     tag_clean = (tag_name or "").strip()
     if not tag_clean and title:
         toks = title.split()
@@ -634,21 +697,68 @@ async def extract_arxiv_pdf_text(
         return ""
 
 
-async def extract_github_readme(client: httpx.AsyncClient, repo_url: str) -> str:
-    """Fetch raw README.md from GitHub repository via main/master fallback."""
-    match = GITHUB_REPO_RE.search(repo_url)
+def _strip_github_readme_noise(raw_text: str) -> str:
+    """Strip Markdown badges, shield links, HTML comments, and HTML wrappers from README content."""
+    text = raw_text or ""
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    text = re.sub(r"\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)", " ", text)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    text = re.sub(r"<img[^>]*>", " ", text, flags=re.I)
+    text = re.sub(r"https?://(?:img\.shields\.io|badges?\.[a-z0-9.-]+|badge\.fury\.io)\S*", " ", text, flags=re.I)
+    cleaned = clean_text(text)
+    if len(cleaned) <= MAX_WEB_EXTRACT_CHARS:
+        return cleaned
+    return preserve_complete_sentences(cleaned, max_chars=MAX_WEB_EXTRACT_CHARS, ensure_terminal_punct=False)
+
+
+async def extract_github_readme(
+    client: httpx.AsyncClient,
+    repo_url: str,
+    *,
+    github_token: Optional[str] = None,
+    max_chars: int = MAX_WEB_EXTRACT_CHARS,
+) -> str:
+    """Fetch raw README.md from GitHub repo (HEAD -> main -> master -> API) and strip badge clutter."""
+    match = GITHUB_REPO_RE.search(repo_url or "")
     if not match:
         return ""
-    slug = match.group(1).removesuffix(".git")
-    for branch in ("main", "master"):
+    slug = match.group(1).removesuffix(".git").rstrip("/")
+    parts = slug.split("/")
+    if len(parts) != 2:
+        return ""
+    for branch in ("HEAD", "main", "master"):
         raw_url = f"https://raw.githubusercontent.com/{slug}/{branch}/README.md"
         try:
-            text, _ = await safe_fetch_text(client, raw_url, max_bytes=300_000, timeout=10.0)
-            cleaned = clean_text(text)
+            text, _ = await safe_fetch_text(client, raw_url, max_bytes=400_000, timeout=8.0)
+            cleaned = _strip_github_readme_noise(text)
             if len(cleaned) > 120:
-                return cleaned
-        except (HttpFetchError, SecurityError, httpx.HTTPError):
+                return cleaned[:max_chars] if len(cleaned) <= max_chars else preserve_complete_sentences(
+                    cleaned, max_chars=max_chars, ensure_terminal_punct=False
+                )
+        except (HttpFetchError, SecurityError, httpx.HTTPError, asyncio.TimeoutError):
             continue
+
+    api_headers: Dict[str, str] = {
+        "Accept": "application/vnd.github.raw+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if github_token:
+        api_headers["Authorization"] = f"Bearer {github_token}"
+    try:
+        text, _ = await safe_fetch_text(
+            client,
+            f"https://api.github.com/repos/{slug}/readme",
+            max_bytes=400_000,
+            headers=api_headers,
+            timeout=8.0,
+        )
+        cleaned = _strip_github_readme_noise(text)
+        if len(cleaned) > 120:
+            return cleaned[:max_chars] if len(cleaned) <= max_chars else preserve_complete_sentences(
+                cleaned, max_chars=max_chars, ensure_terminal_punct=False
+            )
+    except (HttpFetchError, SecurityError, httpx.HTTPError, asyncio.TimeoutError):
+        pass
     return ""
 
 
@@ -657,9 +767,12 @@ async def decode_google_news_urls(
     *,
     decoder_fn: Optional[Any] = None,
     per_item_timeout: float = 6.0,
-    total_budget_seconds: float = 20.0,
+    total_budget_seconds: float = 35.0,
+    chunk_size: int = 6,
 ) -> int:
-    """Resolve Google News redirect links into canonical SSRF-checked publisher URLs cleanly."""
+    """Resolve Google News redirect links in chunks so partial successes never fail to a single timeout."""
+    import time
+
     fn = decoder_fn or gnews_decoder_async
     if fn is None or not items:
         return 0
@@ -673,37 +786,45 @@ async def decode_google_news_urls(
     if not gn_items:
         return 0
 
-    raw_urls = [it.url for it in gn_items]
-    try:
-        results = await asyncio.wait_for(
-            fn(raw_urls, timeout=per_item_timeout, concurrency=6),
-            timeout=total_budget_seconds,
-        )
-    except Exception:
-        return 0
-
-    if isinstance(results, dict):
-        results = [results]
-    if not isinstance(results, list):
-        return 0
-
     decoded_count = 0
-    for item, res in zip(gn_items, results):
-        if not isinstance(res, dict) or not res.get("success"):
+    deadline = time.monotonic() + total_budget_seconds
+    safe_chunk = max(1, chunk_size)
+
+    for start in range(0, len(gn_items), safe_chunk):
+        remaining = deadline - time.monotonic()
+        if remaining <= 1.0:
+            break
+        batch_items = gn_items[start : start + safe_chunk]
+        raw_urls = [it.url for it in batch_items]
+        try:
+            results = await asyncio.wait_for(
+                fn(raw_urls, timeout=per_item_timeout, concurrency=min(6, len(raw_urls))),
+                timeout=min(15.0, remaining),
+            )
+        except Exception:
             continue
-        candidate = str(res.get("decoded_url") or "").strip()
-        if not candidate or not candidate.lower().startswith(("http://", "https://")):
+
+        if isinstance(results, dict):
+            results = [results]
+        if not isinstance(results, list):
             continue
-        ok, _ = await is_safe_url(candidate)
-        if not ok:
-            continue
-        item.url = candidate
-        dom = extract_domain(candidate)
-        if dom:
-            item.metadata["publisher_domain"] = dom
-        if item.primary_research_url and "news.google.com/" in item.primary_research_url.lower():
-            item.primary_research_url = candidate
-        decoded_count += 1
+
+        for item, res in zip(batch_items, results):
+            if not isinstance(res, dict) or not res.get("success"):
+                continue
+            candidate = str(res.get("decoded_url") or "").strip()
+            if not candidate or not candidate.lower().startswith(("http://", "https://")):
+                continue
+            ok, _ = await is_safe_url(candidate)
+            if not ok:
+                continue
+            item.url = candidate
+            dom = extract_domain(candidate)
+            if dom:
+                item.metadata["publisher_domain"] = dom
+            if item.primary_research_url and "news.google.com/" in item.primary_research_url.lower():
+                item.primary_research_url = candidate
+            decoded_count += 1
 
     return decoded_count
 
@@ -771,14 +892,50 @@ async def extract_arxiv_html_text(
     return preserve_complete_sentences(combined, max_chars=max_chars, ensure_terminal_punct=False)
 
 
+def _extract_jsonld_article_body(soup: BeautifulSoup) -> str:
+    """Extract longest clean articleBody or description from JSON-LD structured data."""
+    import json
+
+    best = ""
+
+    def _walk(node: Any) -> None:
+        nonlocal best
+        if isinstance(node, list):
+            for child in node:
+                _walk(child)
+        elif isinstance(node, dict):
+            for key in ("articleBody", "text", "description"):
+                val = node.get(key)
+                if isinstance(val, str):
+                    cand = clean_text(val)
+                    if len(cand) > len(best):
+                        best = cand
+            for v in node.values():
+                if isinstance(v, (dict, list)):
+                    _walk(v)
+
+    for script_tag in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
+        raw_json = script_tag.string or script_tag.get_text() or ""
+        if not raw_json.strip():
+            continue
+        try:
+            parsed = json.loads(raw_json)
+        except (ValueError, TypeError):
+            continue
+        _walk(parsed)
+    return best
+
+
 async def extract_web_article_text(
     client: httpx.AsyncClient,
     url: str,
     max_chars: int = MAX_WEB_EXTRACT_CHARS,
+    *,
+    timeout: float = 8.0,
 ) -> str:
-    """Extract clean article prose (<=4000 chars) with meta description fallback."""
+    """Extract clean article prose (<=4000 chars): <article>/<p> -> JSON-LD articleBody -> <meta description>."""
     try:
-        html_text, _ = await safe_fetch_text(client, url, max_bytes=1_500_000, timeout=10.0)
+        html_text, _ = await safe_fetch_text(client, url, max_bytes=1_500_000, timeout=timeout)
     except (HttpFetchError, SecurityError, httpx.HTTPError, asyncio.TimeoutError):
         return ""
 
@@ -787,7 +944,7 @@ async def extract_web_article_text(
 
     soup = BeautifulSoup(html_text, "lxml")
 
-    # Capture meta/og descriptions before decomposing head/header tags
+    # Capture meta/og descriptions & JSON-LD articleBody BEFORE decomposing tags
     meta_desc = ""
     for attrs in (
         {"name": re.compile(r"^description$", re.I)},
@@ -799,12 +956,15 @@ async def extract_web_article_text(
             if len(cand) > len(meta_desc):
                 meta_desc = cand
 
+    jsonld_body = _extract_jsonld_article_body(soup)
+
     for noise in soup(["nav", "header", "footer", "aside", "script", "style", "noscript", "form", "button"]):
         noise.decompose()
 
     target = soup.find("article") or soup.find("main") or soup.body or soup
     extracted = ""
 
+    # 1. Explicit <article>/<main> paragraph extraction (handles modern blogs, news sites, HF blog)
     if "huggingface.co/blog/" in url or "Back to Articles" in html_text[:4000]:
         prose_paras: List[str] = []
         for p_el in target.find_all("p"):
@@ -819,23 +979,45 @@ async def extract_web_article_text(
         joined_prose = "\n\n".join(prose_paras).strip()
         if len(joined_prose) >= 120:
             extracted = sanitize_untrusted_text(joined_prose)
+    else:
+        art_container = soup.find("article") or soup.find("main")
+        if art_container is not None:
+            prose_paras = [
+                clean_text(p_el.get_text(" ", strip=True))
+                for p_el in art_container.find_all("p")
+            ]
+            useful_paras = [
+                p
+                for p in prose_paras
+                if len(p) >= 45
+                and not p.lower().startswith(("subscribe to ", "sign up ", "advertisement", "cookie "))
+            ]
+            joined_prose = "\n\n".join(useful_paras).strip()
+            if len(joined_prose) >= 180:
+                extracted = sanitize_untrusted_text(joined_prose)
 
-    if not extracted and ReadabilityDocument is not None:
+    # 2. Readability extraction if paragraph extraction didn't capture full body
+    if len(extracted) < 250 and ReadabilityDocument is not None:
         try:
             doc = ReadabilityDocument(html_text)
             summary_html = doc.summary(html_partial=True)
             cleaned = clean_html(summary_html)
-            if len(cleaned) >= 180 and not cleaned.startswith("Back to Articles"):
+            if len(cleaned) > len(extracted) and not cleaned.startswith("Back to Articles"):
                 extracted = cleaned
         except Exception:
             pass
 
+    # 3. JSON-LD articleBody when richer than DOM extraction
+    if len(jsonld_body) >= 90 and (len(jsonld_body) > len(extracted) + 40 or len(extracted) < 180):
+        extracted = jsonld_body
+
+    # 4. Remaining container fallback
     if not extracted:
         body_fallback = clean_html(str(target))
         if len(body_fallback) >= 120 or len(body_fallback) >= len(meta_desc):
             extracted = body_fallback
 
-    # Fallback chain: main article prose -> <meta description>/og:description
+    # 5. <meta description> / og:description fallback
     if len(extracted) < 120 and len(meta_desc) > len(extracted):
         extracted = meta_desc
     elif extracted and meta_desc and meta_desc[:60].lower() not in extracted.lower() and len(extracted) < 250:
@@ -852,18 +1034,26 @@ async def _enrich_item_full_text(
     client: httpx.AsyncClient,
     item: NewsItem,
     sem: asyncio.Semaphore,
+    *,
+    telemetry: Optional[FetchTelemetry] = None,
+    github_token: Optional[str] = None,
 ) -> None:
     """Populate richer full_content (up to 4000 chars) without multi-MB arXiv PDF downloads."""
     async with sem:
         target_url = item.primary_research_url or item.url
         if "youtube.com" in target_url or "youtu.be" in target_url:
             return
+        collector = str(item.metadata.get("collector", ""))
         enriched = ""
         title_only = is_sparse_or_title_only_item(item)
+        teaser_cutoff = is_teaser_cutoff(item.full_content or "")
+        short_rss = len(clean_text(item.full_content or "")) < 400 or teaser_cutoff
         parsed_target = urlparse(target_url)
         host = parsed_target.netloc.lower()
-        is_allowed_web_host = (host not in AGGREGATOR_DOMAINS) or (
-            host == "huggingface.co" and parsed_target.path.startswith("/blog/")
+        is_allowed_web_host = (
+            (host not in AGGREGATOR_DOMAINS)
+            or (host == "huggingface.co" and parsed_target.path.startswith("/blog/"))
+            or (host == "alphasignal.ai" and bool(parsed_target.path.strip("/")))
         )
 
         if ARXIV_ID_RE.search(target_url):
@@ -880,20 +1070,50 @@ async def _enrich_item_full_text(
                         item.full_content, max_chars=MAX_ARXIV_EXTRACT_CHARS, ensure_terminal_punct=False
                     )
                 item.short_overview = extract_clean_overview(item.full_content, fallback=item.title)
+                if telemetry is not None:
+                    telemetry.rss_backfilled_count += 1
             return
-        elif GITHUB_REPO_RE.search(target_url) and (title_only or len(item.full_content) < 400):
-            readme = await extract_github_readme(client, target_url)
-            if len(readme) > len(item.full_content):
-                enriched = readme
-        elif (title_only or len(item.full_content) < 350) and is_allowed_web_host:
-            web_text = await extract_web_article_text(client, target_url, max_chars=MAX_WEB_EXTRACT_CHARS)
+
+        # GitHub Trending repos OR sparse links to GitHub repositories (never replace release/PR notes with repo README)
+        is_gh_release_or_pr = collector in {"github_releases", "github_releases_atom", "github_prs"}
+        repo_match_url = (
+            item.url
+            if collector == "github_trending"
+            else (target_url if GITHUB_REPO_RE.search(target_url) else "")
+        )
+        if (
+            not is_gh_release_or_pr
+            and repo_match_url
+            and (
+                (collector == "github_trending" and not item.metadata.get("readme_hydrated"))
+                or (title_only or len(item.full_content) < 400)
+            )
+        ):
+            readme = await extract_github_readme(client, repo_match_url, github_token=github_token)
+            if readme and len(readme) > 120:
+                item.metadata["readme_hydrated"] = True
+                if telemetry is not None:
+                    telemetry.github_readme_fetched_count += 1
+                header_ctx = (item.full_content or "").strip()
+                if collector == "github_trending" and header_ctx:
+                    enriched = f"{header_ctx}\n\n{readme}"
+                else:
+                    enriched = readme
+
+        elif (title_only or short_rss) and is_allowed_web_host:
+            web_text = await extract_web_article_text(
+                client, target_url, max_chars=MAX_WEB_EXTRACT_CHARS, timeout=8.0
+            )
             if web_text and len(web_text) >= 80 and (
-                title_only or len(web_text) > len(item.full_content) + 80
+                title_only or teaser_cutoff or len(web_text) > len(item.full_content) + 40
             ):
                 enriched = web_text
+                item.metadata["rss_backfilled"] = True
+                if telemetry is not None:
+                    telemetry.rss_backfilled_count += 1
 
         if enriched:
-            if item.full_content and not title_only and item.full_content not in enriched:
+            if item.full_content and not title_only and not teaser_cutoff and item.full_content not in enriched and enriched not in item.full_content:
                 combined = sanitize_untrusted_text(f"{item.full_content}\n\n{enriched}")
             else:
                 combined = sanitize_untrusted_text(enriched)
@@ -1366,10 +1586,18 @@ async def collect_github_trending(
             seen_repos.add(repo_slug)
             repo_url = f"https://github.com/{repo_slug}"
             stars_today_el = row.select_one("span.d-inline-block.float-sm-right")
-            stars_today = clean_text(stars_today_el.get_text(" ", strip=True)) if stars_today_el else ""
-            full_desc = f"{description}\n\nLanguage: {prog_lang}".strip()
-            if stars_today:
-                full_desc = f"{full_desc} | {stars_today}"
+            stars_today_raw = clean_text(stars_today_el.get_text(" ", strip=True)) if stars_today_el else ""
+            stars_today_int = _parse_star_number(stars_today_raw)
+            stars_link_el = row.select_one('a[href$="/stargazers"]')
+            total_stars_raw = clean_text(stars_link_el.get_text(" ", strip=True)) if stars_link_el else ""
+            total_stars_int = _parse_star_number(total_stars_raw)
+
+            stat_bits = [f"Language: {prog_lang}"]
+            if total_stars_int > 0:
+                stat_bits.append(f"{total_stars_int:,} total stars")
+            if stars_today_raw:
+                stat_bits.append(stars_today_raw)
+            full_desc = f"{description}\n\n{' | '.join(stat_bits)}".strip()
 
             items.append(
                 NewsItem(
@@ -1383,7 +1611,12 @@ async def collect_github_trending(
                     short_overview=extract_clean_overview(description or f"Trending {prog_lang} repository {repo_slug}"),
                     full_content=full_desc or repo_slug,
                     source_id=f"gh-trending:{repo_slug}:{now.strftime('%Y-%m-%d')}",
-                    metadata={"collector": "github_trending", "language": prog_lang},
+                    metadata={
+                        "collector": "github_trending",
+                        "language": prog_lang,
+                        "stars_today": stars_today_int,
+                        "total_stars": total_stars_int,
+                    },
                 )
             )
 
@@ -1503,7 +1736,8 @@ async def _fetch_single_repo_releases(
         rel_name = clean_text(str(entry.get("title") or ""))
         link = str(entry.get("link") or f"https://github.com/{repo}/releases").strip()
         tag = unquote(link.rstrip("/").split("/")[-1])
-        if any(pre in tag.lower() for pre in ("-rc", "-alpha", "-beta")):
+        tag_low = tag.lower()
+        if tag_low.startswith("trunk/") or re.search(r"(?:-alpha|-beta|-rc|(?:\d|\.)rc\d*|bleeding)", tag_low):
             continue
 
         full_rel_title = (
@@ -2038,8 +2272,32 @@ async def collect_openrouter_models(
         name = clean_text(str(model.get("name") or model_id))
         desc = clean_text(str(model.get("description") or ""))
         ctx = model.get("context_length")
-        ctx_str = f"{int(ctx):,} token context" if isinstance(ctx, int) and ctx > 0 else ""
-        full_text = " — ".join(part for part in (desc, ctx_str) if part) or f"New OpenRouter model: {model_id}"
+        ctx_int = int(ctx) if isinstance(ctx, int) and ctx > 0 else 0
+        ctx_str = f"{ctx_int:,} token context" if ctx_int > 0 else ""
+
+        pricing = model.get("pricing") if isinstance(model.get("pricing"), dict) else {}
+        is_free = model_id.endswith(":free") or "(free)" in name.lower()
+        pricing_str = ""
+        try:
+            p_in = float(pricing.get("prompt")) if pricing.get("prompt") is not None else None
+            p_out = float(pricing.get("completion")) if pricing.get("completion") is not None else None
+        except (ValueError, TypeError):
+            p_in = p_out = None
+        if p_in is not None and p_out is not None:
+            if p_in == 0.0 and p_out == 0.0:
+                is_free = True
+                pricing_str = "Free tier ($0 / 1M input & output tokens)"
+            else:
+                pricing_str = f"Pricing: ${p_in * 1_000_000:.2f} / 1M input tokens, ${p_out * 1_000_000:.2f} / 1M output tokens"
+        elif is_free:
+            pricing_str = "Free tier listed"
+
+        arch = model.get("architecture") if isinstance(model.get("architecture"), dict) else {}
+        modality = str(arch.get("modality") or "").strip()
+        mod_str = f"Modality: {modality}" if modality else ""
+
+        spec_parts = [p for p in (ctx_str, pricing_str, mod_str) if p]
+        full_text = "\n\n".join(p for p in (desc, " | ".join(spec_parts)) if p) or f"New OpenRouter model: {model_id}"
         model_url = f"https://openrouter.ai/{model_id}"
 
         items.append(
@@ -2051,10 +2309,16 @@ async def collect_openrouter_models(
                 source="OpenRouter Models",
                 category=category,
                 tier=tier,
-                short_overview=extract_clean_overview(full_text, fallback=name),
+                short_overview=extract_clean_overview(full_text, fallback=name, max_chars=450),
                 full_content=full_text,
                 source_id=f"openrouter:{model_id}",
-                metadata={"collector": "openrouter", "model_id": model_id},
+                metadata={
+                    "collector": "openrouter",
+                    "model_id": model_id,
+                    "context_length": ctx_int,
+                    "is_free": is_free,
+                    "pricing_summary": pricing_str,
+                },
             )
         )
 
@@ -2342,26 +2606,40 @@ async def fetch_all_sources(
             telemetry.google_news_decoded = await decode_google_news_urls(balanced)
 
         if enrich_full_text and balanced:
-            title_only_first = [item for item in balanced if is_sparse_or_title_only_item(item)]
+            priority_hydrate = [item for item in balanced if needs_full_text_hydration(item)]
             other_enrich = [
                 item
                 for item in balanced
-                if item not in title_only_first
+                if item not in priority_hydrate
                 and (
                     ARXIV_ID_RE.search(item.primary_research_url or item.url)
                     or GITHUB_REPO_RE.search(item.primary_research_url or item.url)
-                    or len(item.full_content) < 350
                 )
             ]
-            # Always backfill ALL sparse/title-only RSS items (capped safely) plus regular enrichments
-            max_candidates = max(extract_limit, 24, len(title_only_first))
-            candidates = (title_only_first + other_enrich)[:max_candidates]
+            # Hydrate short RSS teasers (<400 chars / cutoffs), GitHub Trending READMEs, and sparse items within safe budget
+            max_candidates = max(extract_limit, 56, len(priority_hydrate))
+            candidates = (priority_hydrate + other_enrich)[:max_candidates]
             if candidates:
-                enrich_sem = asyncio.Semaphore(5)
-                await asyncio.gather(
-                    *(_enrich_item_full_text(client, item, enrich_sem) for item in candidates),
-                    return_exceptions=True,
-                )
+                enrich_sem = asyncio.Semaphore(6)
+                try:
+                    await asyncio.wait_for(
+                        asyncio.gather(
+                            *(
+                                _enrich_item_full_text(
+                                    client,
+                                    item,
+                                    enrich_sem,
+                                    telemetry=telemetry,
+                                    github_token=github_token,
+                                )
+                                for item in candidates
+                            ),
+                            return_exceptions=True,
+                        ),
+                        timeout=55.0,
+                    )
+                except asyncio.TimeoutError:
+                    pass
 
     for item in balanced:
         if item.metadata.get("routed_from") == BUCKET_INDIA_AI and has_india_ai_content(

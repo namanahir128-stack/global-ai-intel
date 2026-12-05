@@ -49,16 +49,31 @@ def extract_domain(url: Optional[str]) -> str:
 
 
 def _excerpt_for_corroboration(secondary_text: str, winner_text: str, title: str, source: str, limit: int = 360) -> str:
-    """Build non-redundant clean excerpt for merged corroborating outlet."""
-    flat = " ".join((secondary_text or "").split())
-    if not flat or flat.lower() == " ".join((winner_text or "").split())[: len(flat)].lower():
+    """Build non-redundant clean excerpt for merged corroborating outlet (preserving numeric facts)."""
+    raw_flat = " ".join((secondary_text or "").split())
+    winner_flat = " ".join((winner_text or "").split())
+    if not raw_flat or raw_flat.lower() == winner_flat[: len(raw_flat)].lower():
         return f"{title} ({source})"
-    if len(flat) <= limit:
-        return flat
-    cut = flat.rfind(" ", 0, limit - 3)
-    if cut <= 0:
-        return flat[: limit - 3] + "..."
-    return flat[:cut].rstrip(" ,;:-") + "..."
+    if len(raw_flat) <= limit:
+        return raw_flat
+    # Keep opening sentence + any sentence carrying quantitative figures ($/%)
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", raw_flat) if s.strip()]
+    if len(sents) > 1:
+        picked = [sents[0]]
+        for s in sents[1:]:
+            if re.search(r"(?:\$\s*\d|\b\d+(?:\.\d+)?\s*(?:million|billion|mn|bn|m|b|%)\b)", s, re.I):
+                if len(" ".join(picked + [s])) <= limit:
+                    picked.append(s)
+        joined = " ".join(picked)
+        if 40 <= len(joined) <= limit:
+            return joined
+    cut = raw_flat.rfind(". ", 0, limit - 1)
+    if cut >= int(limit * 0.45):
+        return raw_flat[: cut + 1].strip()
+    cut_ws = raw_flat.rfind(" ", 0, limit - 3)
+    if cut_ws <= 0:
+        return raw_flat[: limit - 3] + "..."
+    return raw_flat[:cut_ws].rstrip(" ,;:-") + "..."
 
 
 def _item_effective_domain(item: "NewsItem") -> str:
@@ -100,6 +115,7 @@ def attach_corroborating_source(
         winner.full_content or winner.short_overview,
         secondary.title,
         secondary.source,
+        limit=480,
     )
     winner.corroborating_sources.append(
         {
@@ -153,7 +169,7 @@ def format_cluster_source_line(
 
 @dataclass
 class NewsItem:
-    """Normalized factual news, research, or tool item without subjective LLM scoring."""
+    """Normalized factual news, research, or tool item with auditable proof-based scoring."""
 
     title: str
     url: str
@@ -170,7 +186,12 @@ class NewsItem:
     corroborating_sources: List[Dict[str, str]] = field(default_factory=list)
     verification_label: str = ""
     why_it_matters: str = ""
+    real_impact_catch: str = ""
     key_points: List[str] = field(default_factory=list)
+    evidence_score: int = 0
+    impact_score: int = 0
+    total_score: int = 0
+    score_reason: str = ""
 
     @property
     def stream(self) -> str:

@@ -84,6 +84,7 @@ class SynthesisTelemetry:
     fallback_reason: str = ""
     notices: List[str] = field(default_factory=list)
     internal_notices: List[str] = field(default_factory=list)
+    macro_shift: List[str] = field(default_factory=list)
 
 
 _ORG_SLUG_MAP: Dict[str, str] = {
@@ -254,16 +255,91 @@ def clean_source_snippet(text: str, max_chars: int = MAX_CONTEXT_CHARS) -> str:
     return pack_rich_context(text, max_chars=max_chars)
 
 
-def _ensure_complete_sentences(text: str, *, max_chars: int = 420) -> str:
-    """Return 1-2 crisp complete sentences without mid-sentence '...' or abbreviation splits."""
+def normalize_clean_punctuation(text: str) -> str:
+    """Fix double-punctuation glitches ('.\"', '..', ',.', '?.') cleanly without harming decimals/ellipses."""
+    cleaned = " ".join((text or "").split()).strip()
+    if not cleaned:
+        return ""
+    # Fix stray period after closing quote or punctuation (e.g. 'deal.".' -> 'deal."', 'score?.' -> 'score?')
+    cleaned = re.sub(r'([.!?]["”’\')]+)\s*\.', r'\1', cleaned)
+    cleaned = re.sub(r"([!?])\s*\.+", r"\1", cleaned)
+    cleaned = re.sub(r",\s*\.", ".", cleaned)
+    # Collapse accidental double period (ignoring '...' and 'U.S.')
+    cleaned = re.sub(r"(?<!\.)\.\.(?!\.)", ".", cleaned)
+    return cleaned.strip()
+
+
+def _ensure_complete_sentences(
+    text: str,
+    *,
+    max_chars: int = 600,
+    max_sentences: int = 4,
+) -> str:
+    """Return 1-4 crisp complete sentences without mid-sentence '...', abbreviation splits, or double punct."""
     cleaned = _strip_emojis_and_hype(
         normalize_org_name_typos(strip_markdown_formatting(_PR_NOISE_RE.sub(" ", text or "")))
     )
+    cleaned = normalize_clean_punctuation(cleaned)
     if not cleaned:
         return ""
-    return preserve_complete_sentences(
-        cleaned, max_chars=max_chars, max_sentences=2, ensure_terminal_punct=True
+    out = preserve_complete_sentences(
+        cleaned, max_chars=max_chars, max_sentences=max_sentences, ensure_terminal_punct=True
     )
+    return normalize_clean_punctuation(out)
+
+
+def _detect_conflicting_figures_note(item: NewsItem) -> str:
+    """Detect divergent dollar/numerical valuations across clustered sources for the Catch line."""
+    if not item.corroborating_sources:
+        return ""
+    primary_money = set(re.findall(r"\$\s*\d+(?:\.\d+)?\s*(?:million|billion|mn|bn|m|b)\b", f"{item.title} {item.full_content or ''}", re.I))
+    corr_money = set()
+    for cs in item.corroborating_sources:
+        blob = f"{cs.get('title', '')} {cs.get('excerpt', '')}"
+        for m in re.findall(r"\$\s*\d+(?:\.\d+)?\s*(?:million|billion|mn|bn|m|b)\b", blob, re.I):
+            corr_money.add(m)
+    norm_p = {re.sub(r"\s+", "", x.lower()).replace("million", "m").replace("billion", "b").replace("mn", "m").replace("bn", "b") for x in primary_money}
+    norm_c = {re.sub(r"\s+", "", x.lower()).replace("million", "m").replace("billion", "b").replace("mn", "m").replace("bn", "b") for x in corr_money}
+    if norm_p and norm_c and norm_p != norm_c:
+        all_figs = sorted(primary_money | corr_money)
+        if len(all_figs) >= 2:
+            return f"Reported figures differ across outlets ({' vs. '.join(all_figs[:3])})."
+    return ""
+
+
+def _default_real_impact_catch(item: NewsItem) -> str:
+    """Return grounded 1-2 sentence Real Impact & Catch (noting catches, conflicts, or tool fit)."""
+    conflict_note = _detect_conflicting_figures_note(item)
+    if item.category == BUCKET_TOOLS_WORKFLOWS:
+        if item.source.startswith("GitHub Release ("):
+            repo = item.source.removeprefix("GitHub Release (").removesuffix(")")
+            return (
+                f"Solves workflow friction or adds new capabilities for developers using {repo}; "
+                "check breaking changes and dependency notes before upgrading production stacks."
+            )
+        if item.source == "GitHub Trending":
+            repo = (item.title or "").split("—")[0].strip()
+            lang = str((item.metadata or {}).get("language") or "open-source")
+            return (
+                f"Built for developers exploring {lang} AI workflows with {repo}; "
+                "early trending repositories often change APIs quickly, so verify maintenance and license readiness before production use."
+            )
+        if item.source == "OpenRouter Models":
+            is_free = bool((item.metadata or {}).get("is_free"))
+            pricing_note = "listed with a free tier" if is_free else "subject to per-token API pricing"
+            return (
+                f"Gives app builders immediate hosted API access and broad context headroom ({pricing_note}); "
+                "run task-specific latency and quality checks before switching production traffic."
+            )
+        return (
+            "Solves practical workflow challenges for AI developers and engineering teams; "
+            "review integration overhead and hosting requirements prior to production rollout."
+        )
+
+    base = _default_why_for_item(item)
+    if conflict_note:
+        return normalize_clean_punctuation(f"{base} Catch: {conflict_note}")
+    return base
 
 
 def _default_why_for_item(item: NewsItem) -> str:
@@ -286,7 +362,7 @@ def _default_why_for_item(item: NewsItem) -> str:
 
 
 def deterministic_synthesize_item(item: NewsItem) -> Tuple[str, str, List[str]]:
-    """Produce grounded clean what_happened, why_it_matters, and key_points without LLM calls."""
+    """Produce grounded clean 3-4 sentence what_happened, real_impact_catch, and key_points without LLM calls."""
     raw = sanitize_untrusted_text(item.full_content or item.short_overview or item.title)
     raw = _PR_NOISE_RE.sub(" ", raw)
 
@@ -300,12 +376,12 @@ def deterministic_synthesize_item(item: NewsItem) -> Tuple[str, str, List[str]]:
         candidate_lines.append(clean_ln if clean_ln[-1] in ".!?" else f"{clean_ln}.")
 
     joined = " ".join(candidate_lines) or _strip_emojis_and_hype(strip_markdown_formatting(item.title))
-    what_happened = _ensure_complete_sentences(joined, max_chars=360)
+    what_happened = _ensure_complete_sentences(joined, max_chars=580, max_sentences=4)
     if not what_happened:
         clean_title = _strip_emojis_and_hype(item.title)
         what_happened = clean_title if clean_title.endswith((".", "!", "?")) else f"{clean_title}."
 
-    why_it_matters = _default_why_for_item(item)
+    why_it_matters = _default_real_impact_catch(item)
 
     sentences = [
         s.strip()
@@ -315,12 +391,12 @@ def deterministic_synthesize_item(item: NewsItem) -> Tuple[str, str, List[str]]:
     key_points: List[str] = []
     seen_low: set[str] = set()
     for s in sentences:
-        pt = s if s[-1] in ".!?" else f"{s}."
+        pt = normalize_clean_punctuation(s if s[-1] in ".!?" else f"{s}.")
         key = pt.lower()
         if key not in seen_low:
             seen_low.add(key)
             key_points.append(pt)
-        if len(key_points) >= 3:
+        if len(key_points) >= 4:
             break
 
     if len(key_points) < 2:
@@ -328,7 +404,7 @@ def deterministic_synthesize_item(item: NewsItem) -> Tuple[str, str, List[str]]:
         if src_note.lower() not in seen_low:
             key_points.append(src_note)
 
-    return what_happened, why_it_matters, key_points[:3]
+    return what_happened, why_it_matters, key_points[:4]
 
 
 def _resolve_model_chain(environ: Mapping[str, str]) -> List[str]:
@@ -358,13 +434,62 @@ def _parse_retry_after(header_value: Optional[str]) -> Optional[float]:
         return None
 
 
-def _build_stream_prompt(stream_key: str, items: List[NewsItem]) -> str:
+def build_deterministic_macro_shift(news_items: Sequence[NewsItem]) -> List[str]:
+    """Generate 3 strictly grounded executive bullets connecting top-scoring News & Research stories."""
+    if not news_items:
+        return []
+    ranked = sorted(
+        news_items,
+        key=lambda x: (-int(getattr(x, "total_score", 0)), x.tier, -x.published_at.timestamp()),
+    )
+    bullets: List[str] = []
+    seen_buckets: set[str] = set()
+    for it in ranked:
+        if it.category in seen_buckets and len(ranked) > 3:
+            continue
+        lead_src = it.source.split(" (")[0]
+        body_sent = _ensure_complete_sentences(
+            it.short_overview or it.title, max_chars=185, max_sentences=1
+        )
+        if not body_sent:
+            continue
+        score_tag = f" (Signal {it.total_score}/100)" if it.total_score > 0 else ""
+        bullets.append(
+            normalize_clean_punctuation(f"[{lead_src}]{score_tag} {body_sent}")
+        )
+        seen_buckets.add(it.category)
+        if len(bullets) >= 3:
+            break
+    if len(bullets) < 3:
+        for it in ranked:
+            body_sent = _ensure_complete_sentences(
+                it.short_overview or it.title, max_chars=185, max_sentences=1
+            )
+            if not body_sent:
+                continue
+            cand = normalize_clean_punctuation(f"[{it.source}] {body_sent}")
+            if cand not in bullets:
+                bullets.append(cand)
+            if len(bullets) >= 3:
+                break
+    return bullets[:3]
+
+
+def _build_stream_prompt(stream_key: str, items: List[NewsItem], *, include_macro_shift: bool = False) -> str:
     stream_label = "News & Research" if stream_key == STREAM_NEWS_RESEARCH else "Tools & Workflows"
     entries: List[str] = []
     for idx, item in enumerate(items):
         body = pack_rich_context(item.full_content or item.short_overview or item.title, MAX_CONTEXT_CHARS)
         org_name = resolve_org_display_name(item)
         org_line = f"Organization: {org_name}\n" if org_name else ""
+        corr_lines = ""
+        if item.corroborating_sources:
+            parts = [
+                f"  - {cs.get('source', 'Outlet')}: {cs.get('title', '')} — {cs.get('excerpt', '')}"
+                for cs in item.corroborating_sources[:3]
+            ]
+            corr_lines = "Corroborating Coverage:\n" + "\n".join(parts) + "\n"
+        score_line = f"ObjectiveSignalScore: {item.total_score}/100 ({item.score_reason})\n" if item.total_score > 0 else ""
         entries.append(
             f"[ID: it_{idx}]\n"
             f"Title: {item.title}\n"
@@ -372,25 +497,39 @@ def _build_stream_prompt(stream_key: str, items: List[NewsItem]) -> str:
             f"{org_line}"
             f"Category: {item.category}\n"
             f"Label: {item.verification_label or 'UNSET'}\n"
+            f"{score_line}"
+            f"{corr_lines}"
             f"Text: {body or item.title}"
         )
+
+    macro_schema = (
+        '  "_macro_shift": ["1st concrete cross-story takeaway grounded in these items.", "2nd grounded takeaway.", "3rd grounded takeaway."],\n'
+        if include_macro_shift
+        else ""
+    )
+    impact_instruction = (
+        "1-2 grounded complete sentences explaining practical impact, what it solves, and who should use it, PLUS any concrete catch (setup cost, dependency caveat, or limitation strictly from Text)."
+        if stream_key == STREAM_TOOLS_WORKFLOWS
+        else "1-2 grounded complete sentences combining real practical impact with any genuine limitation, catch, pricing caveat, or conflicting figures across clustered outlets (note divergent dollar figures explicitly when Corroborating Coverage differs)."
+    )
 
     joined_items = "\n\n".join(entries)
     return (
         f"You are a neutral, sharp human AI briefing editor preparing the '{stream_label}' edition.\n"
         "For EVERY item ID (`it_0` .. `it_{n-1}`), output a JSON object keyed strictly by item ID:\n"
         "{\n"
+        f"{macro_schema}"
         '  "it_0": {\n'
-        '    "what_happened": "1-2 crisp, complete sentences in plain everyday English that a smart non-coder grasps in 10 seconds, leading with concrete numbers, percentages, dollar figures, speedups, or benchmark gaps whenever present in Text.",\n'
-        '    "why_it_matters": "1 clear, slightly conversational complete sentence explaining why readers or builders should care, strictly grounded in the facts.",\n'
-        '    "key_points": ["Concrete fact or figure 1.", "Concrete fact or figure 2.", "Concrete fact 3 (optional)."]\n'
+        '    "what_happened": "3-4 complete, crisp, slightly conversational sentences (up to ~600 chars) in plain everyday English giving the reader the whole picture up front—leading with concrete numbers, percentages, dollar figures, speedups, architecture details, or benchmark gaps from Text.",\n'
+        f'    "real_impact_catch": "{impact_instruction}",\n'
+        '    "key_points": ["Concrete fact or metric 1.", "Concrete fact or metric 2.", "Concrete fact 3.", "Concrete fact 4 (optional)."]\n'
         "  }\n"
         "}\n\n"
         "STRICT EDITORIAL RULES:\n"
-        "1. LEAD WITH HARD NUMBERS & REAL FACTS: Whenever the provided Text contains funding figures ($), percentages (%), speedups (3.5x), latency, parameter counts (35B, 3.8B, 1M), dataset sizes, or benchmark scores (e.g. 84.25), ALWAYS keep those concrete figures up front.\n"
+        "1. LEAD WITH HARD NUMBERS & REAL FACTS: Whenever the provided Text contains funding figures ($), percentages (%), speedups (3.5x), latency, parameter counts (35B, 3.8B, 1M), dataset sizes, or benchmark scores (e.g. 84.25), ALWAYS keep those concrete figures up front. If Corroborating Coverage reports conflicting numbers (e.g. $900M vs $700M), note both figures transparently.\n"
         "2. PLAIN EVERYDAY ENGLISH & JARGON TRANSLATION: Never copy dense ML/math internals (like Gated DeltaNet, Per-Layer N-gram Embedding, image-aligned camera-ray tokens, Gumbel-max sampling, PRF keys) or raw code identifiers/signatures (like for_run, BubblewrappedWorkspace). Translate every dense term immediately into simple real-world meaning (e.g., 'a memory-efficient design', 'a fast word-lookup table', 'visual camera-angle cues', 'a hidden watermark keeping quality intact'). Keep only widely known product/model names and concrete numbers.\n"
         "3. CLEAN COMPANY & ORG NAMES: Never pluralize or garble GitHub org slugs (always write 'Anthropic' NEVER 'Anthropics', 'OpenAI', 'Google', 'Hugging Face', 'Pydantic').\n"
-        "4. SLIGHTLY CONVERSATIONAL & HUMAN (NEVER SLOPPY): Write with a crisp, natural human cadence—never robotic PR phrasing like 'Company X announced today...'. Never distort facts and never add jokes, fluff, clickbait, emojis, mid-sentence '...' cutoffs, @usernames, PR URLs, or hype words (revolutionary, game-changer, mind-blowing, shocking, huge).\n"
+        "4. SLIGHTLY CONVERSATIONAL & HUMAN (NEVER SLOPPY): Write with a crisp, natural human cadence—never robotic PR phrasing like 'Company X announced today...'. Never distort facts, never emit double punctuation (like .. or .\".), and never add jokes, fluff, clickbait, emojis, mid-sentence '...' cutoffs, @usernames, PR URLs, or hype words (revolutionary, game-changer, mind-blowing, shocking, huge).\n"
         "5. ZERO BIAS & 100% GROUNDING: Stay strictly neutral and attribute claims cleanly from the provided text only ('Mistral says...', 'Researchers report...', 'The release notes state...'). Never invent facts.\n"
         "6. COMPLETE JSON ONLY matching every exact item ID.\n\n"
         f"ITEMS ({len(items)} total):\n\n{joined_items}"
@@ -455,6 +594,15 @@ def _extract_json_map(response_data: Dict[str, Any]) -> Dict[str, Dict[str, Any]
 
     mapped: Dict[str, Dict[str, Any]] = {}
     if isinstance(parsed, dict):
+        macro_raw = parsed.get("_macro_shift") or parsed.get("macro_shift")
+        if isinstance(macro_raw, list):
+            clean_macro = [
+                _ensure_complete_sentences(str(b or ""), max_chars=210, max_sentences=1)
+                for b in macro_raw[:3]
+                if str(b or "").strip()
+            ]
+            if clean_macro:
+                mapped["_macro_shift"] = {"bullets": clean_macro}
         for k, v in parsed.items():
             if isinstance(v, dict):
                 norm_k = _normalize_item_key(k)
@@ -568,35 +716,47 @@ def _apply_synthesized_payload(
     entry_map: Optional[Dict[str, Dict[str, Any]]],
     telemetry: SynthesisTelemetry,
 ) -> None:
+    if isinstance(entry_map, dict) and isinstance(entry_map.get("_macro_shift"), dict):
+        bullets = entry_map["_macro_shift"].get("bullets") or []
+        if bullets and not telemetry.macro_shift:
+            telemetry.macro_shift = list(bullets)[:3]
+
     for idx, item in enumerate(items):
         raw_entry = (entry_map or {}).get(f"it_{idx}")
         if not isinstance(raw_entry, dict):
             what, why, pts = deterministic_synthesize_item(item)
             item.short_overview = what
             item.why_it_matters = why
+            item.real_impact_catch = why
             item.key_points = pts
             telemetry.fallback_count += 1
             continue
 
         det_what, det_why, det_pts = deterministic_synthesize_item(item)
         raw_what = str(raw_entry.get("what_happened") or "").strip()
-        raw_why = str(raw_entry.get("why_it_matters") or "").strip()
+        raw_impact = str(
+            raw_entry.get("real_impact_catch") or raw_entry.get("why_it_matters") or ""
+        ).strip()
         raw_pts = raw_entry.get("key_points")
 
-        what = _ensure_complete_sentences(raw_what, max_chars=420) if raw_what else det_what
-        why = _ensure_complete_sentences(raw_why, max_chars=240) if raw_why else det_why
+        what = _ensure_complete_sentences(raw_what, max_chars=620, max_sentences=4) if raw_what else det_what
+        impact = _ensure_complete_sentences(raw_impact, max_chars=360, max_sentences=2) if raw_impact else det_why
+        conflict_note = _detect_conflicting_figures_note(item)
+        if conflict_note and not any(tok in impact for tok in re.findall(r"\$\d+", conflict_note)):
+            impact = normalize_clean_punctuation(f"{impact} {conflict_note}")
 
         clean_pts: List[str] = []
         if isinstance(raw_pts, list):
-            for pt in raw_pts[:3]:
-                cleaned_pt = _ensure_complete_sentences(str(pt or ""), max_chars=220)
+            for pt in raw_pts[:4]:
+                cleaned_pt = _ensure_complete_sentences(str(pt or ""), max_chars=240, max_sentences=2)
                 if cleaned_pt:
                     clean_pts.append(cleaned_pt)
         if not clean_pts:
             clean_pts = det_pts
 
         item.short_overview = what or det_what
-        item.why_it_matters = why or det_why
+        item.real_impact_catch = impact or det_why
+        item.why_it_matters = item.real_impact_catch
         item.key_points = clean_pts
         if raw_what:
             telemetry.synthesized_count += 1
@@ -630,6 +790,9 @@ async def synthesize_stream_briefs(
         telemetry.model_used = "deterministic"
         telemetry.fallback_reason = "GEMINI_API_KEY unavailable; used deterministic prose cleaner."
         _apply_synthesized_payload(all_items, None, telemetry)
+        news_only = [it for it in all_items if it.stream == STREAM_NEWS_RESEARCH]
+        if news_only and not telemetry.macro_shift:
+            telemetry.macro_shift = build_deterministic_macro_shift(news_only)
         telemetry.elapsed_s = round(time.monotonic() - t0, 2)
         return telemetry
 
@@ -649,7 +812,10 @@ async def synthesize_stream_briefs(
             if c_idx > 0 and telemetry.api_calls > 0 and pacing_seconds > 0:
                 await asyncio.sleep(pacing_seconds)
 
-            prompt = _build_stream_prompt(stream_key, chunk)
+            include_macro = (
+                stream_key == STREAM_NEWS_RESEARCH and c_idx == 0
+            )
+            prompt = _build_stream_prompt(stream_key, chunk, include_macro_shift=include_macro)
             parsed_map: Optional[Dict[str, Dict[str, Any]]] = None
             last_err = ""
 
@@ -711,6 +877,10 @@ async def synthesize_stream_briefs(
     else:
         async with httpx.AsyncClient(timeout=timeout_seconds) as owned_client:
             await _run_with_client(owned_client)
+
+    news_only = [it for it in all_items if it.stream == STREAM_NEWS_RESEARCH]
+    if news_only and not telemetry.macro_shift:
+        telemetry.macro_shift = build_deterministic_macro_shift(news_only)
 
     telemetry.elapsed_s = round(time.monotonic() - t0, 2)
     return telemetry

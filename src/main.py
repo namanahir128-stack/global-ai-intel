@@ -17,7 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.decision_gate import GateTelemetry, assign_verification_labels, run_decision_gates
+from src.decision_gate import GateTelemetry, assign_verification_labels, curate_top_editions, run_decision_gates
 from src.dedup import (
     build_updated_history_state,
     deduplicate_items,
@@ -99,6 +99,8 @@ def _print_telemetry(
     failing_sources: List[Dict[str, Any]] | None = None,
     quality_report: QualityReport | None = None,
     synth_telemetry: SynthesisTelemetry | None = None,
+    top_items: List[NewsItem] | None = None,
+    archive_items: List[NewsItem] | None = None,
 ) -> None:
     """Print structured execution metrics and diagnostics."""
     print("=" * 72)
@@ -126,7 +128,9 @@ def _print_telemetry(
         f"non_ai_filtered={telemetry.filtered_relevance}, "
         f"trivial_nightly_excluded={telemetry.filtered_trivial_patch}, "
         f"balanced_candidates={telemetry.admitted_count}, "
-        f"google_news_decoded={telemetry.google_news_decoded}"
+        f"google_news_decoded={telemetry.google_news_decoded}, "
+        f"rss_backfilled={telemetry.rss_backfilled_count}, "
+        f"github_readme_fetched={telemetry.github_readme_fetched_count}"
     )
     print(
         f"Deterministic Dedup (14d): after_dedup={dedup_stats.admitted_count}, "
@@ -176,6 +180,17 @@ def _print_telemetry(
         label_counts[lbl] = label_counts.get(lbl, 0) + 1
     for lbl, cnt in sorted(label_counts.items()):
         print(f"  - {lbl}: {cnt}")
+
+    if top_items is not None:
+        top_news_n = sum(1 for x in top_items if x.category != "TOOLS_WORKFLOWS")
+        top_papers_n = sum(1 for x in top_items if x.category == "RESEARCH_PAPERS")
+        top_tools_n = sum(1 for x in top_items if x.category == "TOOLS_WORKFLOWS")
+        rem_n = len(archive_items or [])
+        print(
+            f"Two-Layer Edition Split: top_news={top_news_n} (research_papers={top_papers_n}), "
+            f"top_tools={top_tools_n}, full_archive_remaining={rem_n}, "
+            f"total_preserved_in_drive={len(top_items) + rem_n}"
+        )
 
     print("Output Streams:")
     for key, bundle in bundles.items():
@@ -263,9 +278,11 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         deduped,
         active_entries,
         now=now,
+        score_impact=True,
     )
     assign_verification_labels(admitted)
-    synth_telemetry = await synthesize_stream_briefs(admitted)
+    top_items, archive_items = curate_top_editions(admitted)
+    synth_telemetry = await synthesize_stream_briefs(top_items)
     synth_summary_str = (
         f"`{synth_telemetry.model_used}` (`mode={synth_telemetry.mode}`, "
         f"`synthesized={synth_telemetry.synthesized_count}`, "
@@ -285,7 +302,7 @@ async def run_pipeline(args: argparse.Namespace) -> int:
     combined_notices = list(gate_telemetry.notices) + list(synth_telemetry.notices)
 
     bundles = format_dual_streams(
-        admitted,
+        top_items,
         slot=slot,
         output_dir=output_dir,
         now=now,
@@ -293,11 +310,13 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         health_alerts=health_alerts,
         reader_dir=reader_target_dir,
         prune_reader_days=0 if args.dry_run else 14,
+        archive_items=archive_items,
+        macro_shift=synth_telemetry.macro_shift,
     )
 
     quality_report: QualityReport
     try:
-        quality_report = validate_all_bundles(bundles, admitted)
+        quality_report = validate_all_bundles(bundles, top_items)
     except QualityGuardError as exc:
         failed_report = QualityReport(passed=False, failures=exc.failures)
         _print_telemetry(
@@ -311,6 +330,8 @@ async def run_pipeline(args: argparse.Namespace) -> int:
             failing_sources=failing_sources,
             quality_report=failed_report,
             synth_telemetry=synth_telemetry,
+            top_items=top_items,
+            archive_items=archive_items,
         )
         write_github_step_summary(
             slot=slot,
@@ -339,6 +360,8 @@ async def run_pipeline(args: argparse.Namespace) -> int:
         failing_sources=failing_sources,
         quality_report=quality_report,
         synth_telemetry=synth_telemetry,
+        top_items=top_items,
+        archive_items=archive_items,
     )
 
     try:

@@ -55,6 +55,110 @@ CLUSTER_STOPWORDS = {
     "news", "report", "update",
 }
 
+_GENERIC_ENTITY_TOKENS = CLUSTER_STOPWORDS | {
+    "ai", "artificial", "intelligence", "ml", "llm", "llms", "model", "models",
+    "startup", "startups", "company", "companies", "firm", "firms", "giant",
+    "global", "tech", "technology", "platform", "platforms", "system", "systems",
+    "cloud", "data", "security", "cyber", "cybersecurity", "agent", "agents",
+    "agentic", "server", "servers", "open", "source", "free", "version", "new",
+    "india", "indiaai", "indian", "us", "usa", "uk", "eu", "china", "israel",
+    "million", "billion", "mn", "bn", "deal", "cash", "round", "funding",
+    "seed", "series", "today", "now", "live", "post", "market", "markets",
+    "stock", "stocks", "share", "shares", "price", "prices", "research",
+    "breakthrough", "announce", "announces", "announced", "launch", "launches",
+    "launched", "release", "releases", "released", "acquire", "acquires",
+    "acquired", "acquisition", "buys", "bought", "buy", "raises", "raised",
+    "raise", "lands", "landed", "secures", "secured", "warnings", "warning",
+    "lab", "labs", "item", "coding", "reasoning", "suite", "framework",
+    "benchmark", "benchmarks", "evaluation", "evals", "toolkit", "sdk", "cli",
+    "api", "apis", "tender", "compute", "cluster", "clusters", "weights",
+    "scaling", "paper", "papers", "edition", "daily", "weekly", "report",
+    "update", "updates", "policy", "safety", "advisory", "guidance",
+}
+
+_EVENT_ACTION_GROUPS: Dict[str, Tuple[str, ...]] = {
+    "ACT_ACQUIRE": (
+        "acquire", "acquires", "acquired", "acquiring", "acquisition",
+        "buy", "buys", "bought", "buying", "takeover", "merge", "merges", "merger",
+    ),
+    "ACT_RAISE": (
+        "raise", "raises", "raised", "raising", "land", "lands", "landed",
+        "secure", "secures", "secured", "financing", "funding", "valuation",
+    ),
+    "ACT_BREACH": (
+        "breach", "breaches", "breached", "hack", "hacks", "hacked", "hacking",
+        "compromise", "compromised", "target", "targets", "targeted", "attack", "attacked",
+    ),
+    "ACT_LAUNCH": (
+        "launch", "launches", "launched", "unveil", "unveils", "unveiled",
+        "introduce", "introduces", "introduced", "release", "releases", "released", "ship", "ships",
+    ),
+    "ACT_DEAL": (
+        "partner", "partners", "partnered", "partnership", "sign", "signs", "signed",
+        "contract", "collaboration", "collaborates",
+    ),
+}
+_WORD_TO_ACTION: Dict[str, str] = {
+    word: act for act, words in _EVENT_ACTION_GROUPS.items() for word in words
+}
+
+_MARKET_ECHO_SUBJECT_RE = re.compile(
+    r"\b(?:bitcoin|btc|ethereum|eth|crypto|cryptocurrency|rigetti|d-wave|ionq|nasdaq|dow|s&p)\b",
+    re.I,
+)
+_MARKET_MOVEMENT_RE = re.compile(
+    r"\b(?:stock|stocks|shares|selloff|sell-off|tumbles?|drops?|falls?|plunges?|slides?|slumps?|"
+    r"surges?|jumps?|rallies?|rally|price\s+drop|market\s+today|crypto)\b",
+    re.I,
+)
+
+
+def _extract_event_actions(title: str) -> Set[str]:
+    norm = normalize_title(title)
+    return {_WORD_TO_ACTION[tok] for tok in norm.split() if tok in _WORD_TO_ACTION}
+
+
+def _extract_specific_entities(title: str) -> Set[str]:
+    norm = normalize_title(title)
+    entities: Set[str] = set()
+    for tok in norm.split():
+        if tok.isdigit() or tok in _GENERIC_ENTITY_TOKENS or tok in _WORD_TO_ACTION:
+            continue
+        if len(tok) >= 2:
+            entities.add(tok)
+    return entities
+
+
+def _is_market_echo_pair(title_a: str, title_b: str) -> bool:
+    """Return True when two headlines are repetitive market/crypto/stock movement echoes on the same asset."""
+    if not (_MARKET_MOVEMENT_RE.search(title_a) and _MARKET_MOVEMENT_RE.search(title_b)):
+        return False
+    subj_a = {m.group(0).lower().replace("btc", "bitcoin").replace("eth", "ethereum") for m in _MARKET_ECHO_SUBJECT_RE.finditer(title_a)}
+    subj_b = {m.group(0).lower().replace("btc", "bitcoin").replace("eth", "ethereum") for m in _MARKET_ECHO_SUBJECT_RE.finditer(title_b)}
+    if subj_a and subj_b and (subj_a & subj_b):
+        return True
+    toks_a = _extract_specific_entities(title_a)
+    toks_b = _extract_specific_entities(title_b)
+    return bool(toks_a & toks_b)
+
+
+def _is_event_cluster_match(title_a: str, title_b: str) -> bool:
+    """Detect same underlying event despite differing headlines/figures (e.g. F5 buys Zenity $700M vs $900M)."""
+    ents_a = _extract_specific_entities(title_a)
+    ents_b = _extract_specific_entities(title_b)
+    shared_ents = ents_a & ents_b
+    if len(shared_ents) < 2:
+        return False
+    # Never collapse two differently versioned announcements when distinct numeric versions exist without conflict cue
+    acts_a = _extract_event_actions(title_a)
+    acts_b = _extract_event_actions(title_b)
+    overlap_min = len(shared_ents) / min(len(ents_a), len(ents_b))
+    if acts_a & acts_b:
+        return True
+    if len(shared_ents) >= 2 and overlap_min >= 0.60:
+        return True
+    return False
+
 
 @dataclass
 class DedupStats:
@@ -260,6 +364,10 @@ def is_intra_run_cluster_match(item_a: NewsItem, item_b: NewsItem, threshold: fl
     if shingle_sim >= 0.65 and has_key_cue:
         return True
     if token_sim >= 0.48 and (len(shared) >= 3 or (len(shared) >= 2 and any(t.isdigit() for t in shared))):
+        return True
+    if _is_event_cluster_match(item_a.title, item_b.title):
+        return True
+    if _is_market_echo_pair(item_a.title, item_b.title):
         return True
 
     overlap_coeff = len(shared) / min(len(toks_a), len(toks_b))
@@ -468,7 +576,9 @@ def deduplicate_items(
     seen_ids: Set[str] = set()
     seen_urls: Set[str] = set()
     seen_titles: List[str] = []
+    seen_recent_48h_titles: List[str] = []
 
+    cutoff_48h = ref_now - timedelta(hours=48)
     for entry in active_entries:
         for cid in entry.get("canonical_ids") or []:
             if cid:
@@ -484,7 +594,11 @@ def deduplicate_items(
             if nu:
                 seen_urls.add(nu)
         if entry.get("title"):
-            seen_titles.append(str(entry["title"]))
+            t_str = str(entry["title"])
+            seen_titles.append(t_str)
+            seen_dt = _parse_seen_timestamp(entry.get("seen_at"))
+            if seen_dt is not None and seen_dt >= cutoff_48h:
+                seen_recent_48h_titles.append(t_str)
 
     # Prioritize Tier-1, items with primary research/code links, versioned model over 'Latest', rich content, earliest
     candidate_list = list(candidates)
@@ -520,7 +634,15 @@ def deduplicate_items(
             and _has_model_alias_marker(item.title)
             and any(is_model_variant_match(item.title, prev_t) for prev_t in seen_titles)
         )
-        if is_hist_id or is_hist_title or is_hist_variant:
+        is_hist_echo_48h = (
+            not str(item.metadata.get("collector", "")).startswith("github_releases")
+            and item.source != "OpenRouter Models"
+            and any(
+                _is_event_cluster_match(item.title, prev_t) or _is_market_echo_pair(item.title, prev_t)
+                for prev_t in seen_recent_48h_titles
+            )
+        )
+        if is_hist_id or is_hist_title or is_hist_variant or is_hist_echo_48h:
             stats.skipped_history += 1
             continue
 

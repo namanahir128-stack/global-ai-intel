@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from src.decision_gate import assign_verification_label
+from src.dedup import normalize_url
 from src.models import (
     BUCKET_GLOBAL_LABS,
     BUCKET_INDIA_AI,
@@ -305,6 +306,89 @@ _INTERNAL_TELEMETRY_RE = re.compile(
 )
 
 
+def _clean_card_punctuation(text: str) -> str:
+    """Fix stray double punctuation like '..' (not '...') or '.\".' cleanly."""
+    cleaned = " ".join((text or "").split()).strip()
+    if not cleaned:
+        return ""
+    cleaned = re.sub(r'([.!?]["”’\')]+)\s*\.', r'\1', cleaned)
+    cleaned = re.sub(r"([!?])\s*\.+", r"\1", cleaned)
+    cleaned = re.sub(r",\s*\.", ".", cleaned)
+    cleaned = re.sub(r"(?<!\.)\.\.(?!\.)", ".", cleaned)
+    return cleaned.strip()
+
+
+def _extract_hard_numbers_specs(item: NewsItem, max_items: int = 5) -> List[str]:
+    """Extract grounded quantitative facts/specs ($, %, x, benchmarks, CVEs, stars, context) from item."""
+    pool_texts = [item.short_overview or "", item.full_content or ""]
+    for cs in item.corroborating_sources or []:
+        pool_texts.append(f"{cs.get('source', '')}: {cs.get('excerpt', '')}")
+    joined = strip_markdown_formatting(" ".join(t for t in pool_texts if t))
+    if not joined:
+        return []
+
+    quant_re = re.compile(
+        r"(?:\$\s*\d|₹\s*\d|\b\d+(?:\.\d+)?\s*(?:%|percent|x|million|billion|mn|bn|tok/s|tokens?|stars(?:\s+today)?)\b|"
+        r"\bCVE-\d{4}-\d+\b|\b(?:MMLU|SWE-bench|GPQA|HumanEval|context\s+(?:window|length))\b)",
+        re.I,
+    )
+    from src.security import split_sentences_safe
+
+    out: List[str] = []
+    seen: set[str] = set()
+    for sent in split_sentences_safe(joined):
+        s_clean = _clean_card_punctuation(sent)
+        if len(s_clean) < 16 or len(s_clean) > 260:
+            continue
+        if not quant_re.search(s_clean):
+            continue
+        key = s_clean.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(s_clean if s_clean[-1] in ".!?" else f"{s_clean}.")
+        if len(out) >= max_items:
+            break
+
+    # Include structured metadata highlights if present (OpenRouter context/pricing, GH stars)
+    md = item.metadata or {}
+    if md.get("context_length") and int(md["context_length"]) > 0:
+        ctx_fact = f"Context window: {int(md['context_length']):,} tokens."
+        if ctx_fact.lower() not in seen and len(out) < max_items:
+            out.append(ctx_fact)
+    if md.get("pricing_summary"):
+        p_fact = _clean_card_punctuation(str(md["pricing_summary"]))
+        if not p_fact.endswith("."):
+            p_fact += "."
+        if p_fact.lower() not in seen and len(out) < max_items:
+            out.append(p_fact)
+    return out[:max_items]
+
+
+def _reader_complementary_context(item: NewsItem, what_clean: str, max_chars: int = 900) -> str:
+    """Return additional non-overlapping hydrated source prose for Deep Reader View."""
+    raw_full = _clean_card_punctuation(strip_markdown_formatting(item.full_content or ""))
+    if not raw_full or len(raw_full) < 220:
+        return ""
+    what_norm = re.sub(r"[^a-z0-9]+", " ", (what_clean or "").lower()).strip()
+    what_words = set(what_norm.split())
+    from src.security import split_sentences_safe
+
+    extra_sents: List[str] = []
+    total_len = 0
+    for sent in split_sentences_safe(raw_full):
+        s_clean = _clean_card_punctuation(sent)
+        if len(s_clean) < 25:
+            continue
+        s_words = set(re.sub(r"[^a-z0-9]+", " ", s_clean.lower()).split())
+        if s_words and what_words and (len(s_words & what_words) / len(s_words)) >= 0.72:
+            continue
+        if total_len + len(s_clean) + 1 > max_chars:
+            break
+        extra_sents.append(s_clean)
+        total_len += len(s_clean) + 1
+    return " ".join(extra_sents).strip()
+
+
 def _sanitize_user_notices(notices: Optional[List[str]]) -> List[str]:
     """Strip internal backend telemetry strings so failover logs never render in user emails."""
     clean: List[str] = []
@@ -333,6 +417,7 @@ def _render_html_shell(
     editorial_notices: Optional[List[str]] = None,
     health_alerts: Optional[List[str]] = None,
     reader_edition_url: Optional[str] = None,
+    macro_shift: Optional[List[str]] = None,
 ) -> str:
     """Render mobile-first table-based light-only editorial HTML safe for Gmail (<62 KB)."""
     meta = STREAM_METADATA[stream_key]
@@ -377,14 +462,20 @@ def _render_html_shell(
             safe_time = html.escape(_format_ist_timestamp(item.published_at))
             label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
             badge_html = _truth_pill_html(label_text)
+            score_tag = (
+                f' &bull; Signal {int(item.total_score)}/100'
+                if int(getattr(item, "total_score", 0)) > 0
+                else ""
+            )
 
-            overview_clean = strip_markdown_formatting(item.short_overview or item.full_content)
+            overview_clean = _clean_card_punctuation(strip_markdown_formatting(item.short_overview or item.full_content))
             overview_text = preserve_complete_sentences(
                 overview_clean,
                 max_chars=overview_limit,
-                max_sentences=2,
+                max_sentences=4,
                 ensure_terminal_punct=False,
             )
+            overview_text = _clean_card_punctuation(overview_text)
             omit_overview = (
                 not overview_text.strip()
                 or (
@@ -398,13 +489,20 @@ def _render_html_shell(
                 else f'<p class="pw" style="margin:0 0 8px 0;">{html.escape(overview_text)}</p>'
             )
 
-            why_clean = strip_markdown_formatting(item.why_it_matters or "")
-            why_html = (
-                f'<p class="py" style="margin:0 0 10px 0;padding-left:10px;border-left:2px solid #E5E2DC;">'
-                f'<strong>Why it matters:</strong> {html.escape(why_clean)}</p>'
-                if why_clean
-                else ""
-            )
+            impact_raw = _clean_card_punctuation(strip_markdown_formatting(item.real_impact_catch or ""))
+            why_clean = _clean_card_punctuation(strip_markdown_formatting(item.why_it_matters or ""))
+            if impact_raw:
+                why_html = (
+                    f'<p class="py" style="margin:0 0 10px 0;padding-left:10px;border-left:2px solid #E5E2DC;">'
+                    f'<strong>Real Impact &amp; Catch:</strong> {html.escape(impact_raw)}</p>'
+                )
+            elif why_clean:
+                why_html = (
+                    f'<p class="py" style="margin:0 0 10px 0;padding-left:10px;border-left:2px solid #E5E2DC;">'
+                    f'<strong>Why it matters:</strong> {html.escape(why_clean)}</p>'
+                )
+            else:
+                why_html = ""
 
             href_source = _safe_href(item.url)
             if href_source != "#":
@@ -452,7 +550,7 @@ def _render_html_shell(
             actions_row = " &nbsp;".join(btn_parts)
             rows_html.append(
                 f'<tr><td class="card" style="padding:15px 0;{border_style}">'
-                f'<div class="meta" style="margin:0 0 6px 0;">{safe_source} &bull; {safe_time} {badge_html}</div>'
+                f'<div class="meta" style="margin:0 0 6px 0;">{safe_source} &bull; {safe_time}{score_tag} {badge_html}</div>'
                 f'{headline_html}'
                 f'{overview_html}'
                 f'{why_html}'
@@ -473,6 +571,24 @@ def _render_html_shell(
             f'</tr></table></td></tr>'
             f'{"".join(rows_html)}'
             f'</table></td></tr>'
+        )
+
+    macro_html = ""
+    clean_macro = [_clean_card_punctuation(strip_markdown_formatting(b)) for b in (macro_shift or []) if b and str(b).strip()]
+    if stream_key == STREAM_NEWS_RESEARCH and clean_macro:
+        macro_lis = "".join(
+            f'<li style="margin:0 0 5px 0;font-size:13.5px;line-height:1.48;color:#18181B;">{html.escape(b)}</li>'
+            for b in clean_macro[:3]
+        )
+        macro_html = (
+            f'<tr><td class="mobile-pad" style="padding:14px 28px 0 28px;background-color:#FFFFFF;">'
+            f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" '
+            f'style="background-color:#FAF9F6;border:1px solid #E5E2DC;border-left:3px solid {accent};">'
+            f'<tr><td style="padding:12px 14px;text-align:left;">'
+            f'<div style="font-size:11px;line-height:1.3;font-weight:700;letter-spacing:0.06em;'
+            f'text-transform:uppercase;color:{accent};margin:0 0 4px 0;">TODAY&#39;S MACRO SHIFT</div>'
+            f'<ul style="margin:4px 0 0 18px;padding:0;text-align:left;">{macro_lis}</ul>'
+            f'</td></tr></table></td></tr>'
         )
 
     combined_notices: List[str] = _sanitize_user_notices(editorial_notices)
@@ -549,7 +665,7 @@ body, table, td {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', R
 <p style="margin:0 0 8px 0;font-size:14.5px;line-height:1.45;color:#3F3F46;text-align:left;">{safe_date_line}</p>
 <div style="text-align:left;">{jump_chips_html}</div>
 </td></tr>
-{notice_html}
+{macro_html}{notice_html}
 {"".join(sections_html)}
 <tr><td class="mobile-pad" style="padding:18px 28px 22px 28px;background-color:#FAF9F6;border-top:1px solid #E5E2DC;text-align:left;">
 <p style="margin:0 0 4px 0;font-size:12.5px;line-height:1.5;color:#52525B;text-align:left;">
@@ -612,9 +728,10 @@ def _render_html_within_budget(
     notices: Optional[List[str]] = None,
     health_alerts: Optional[List[str]] = None,
     reader_edition_url: Optional[str] = None,
+    macro_shift: Optional[List[str]] = None,
 ) -> str:
     """Guarantee HTML output stays strictly under 62 KB using round-robin trimming (never mid-sentence cuts)."""
-    full_overview_limit = 420
+    full_overview_limit = 640
     candidate = _render_html_shell(
         stream_key=stream_key,
         briefing_id=briefing_id,
@@ -630,6 +747,7 @@ def _render_html_within_budget(
         editorial_notices=notices,
         health_alerts=health_alerts,
         reader_edition_url=reader_edition_url,
+        macro_shift=macro_shift,
     )
     if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
         return candidate
@@ -661,6 +779,7 @@ def _render_html_within_budget(
             editorial_notices=notices,
             health_alerts=health_alerts,
             reader_edition_url=reader_edition_url,
+            macro_shift=macro_shift,
         )
         if len(candidate.encode("utf-8")) <= MAX_HTML_BYTES:
             best_html = candidate
@@ -686,6 +805,7 @@ def _render_html_within_budget(
         editorial_notices=notices,
         health_alerts=health_alerts,
         reader_edition_url=reader_edition_url,
+        macro_shift=macro_shift,
     )
 
 
@@ -698,8 +818,9 @@ def _render_reader_view_html(
     dateline_str: str,
     ordered_items: List[NewsItem],
     bucket_counts: Dict[str, int],
+    macro_shift: Optional[List[str]] = None,
 ) -> str:
-    """Render a clean mobile-first light-only Reader View HTML page for GitHub Pages / local preview."""
+    """Render a clean mobile-first light-only Deep Reader View HTML page for GitHub Pages / local preview."""
     meta = STREAM_METADATA[stream_key]
     display_name = meta["display_name"]
     accent = meta["accent_color"]
@@ -713,6 +834,17 @@ def _render_reader_view_html(
         for b in bucket_order
         if bucket_counts.get(b, 0) > 0
     )
+
+    macro_reader_html = ""
+    clean_macro = [_clean_card_punctuation(strip_markdown_formatting(b)) for b in (macro_shift or []) if b and str(b).strip()]
+    if stream_key == STREAM_NEWS_RESEARCH and clean_macro:
+        m_items = "".join(f"<li>{html.escape(b)}</li>" for b in clean_macro[:3])
+        macro_reader_html = (
+            f'<section class="macro-box">'
+            f'<div class="kp-title" style="color:{accent};margin-top:0;">Today&#39;s Macro Shift</div>'
+            f'<ul class="kp" style="margin-bottom:0;">{m_items}</ul>'
+            f'</section>'
+        )
 
     sections_out: List[str] = []
     item_idx = 0
@@ -732,23 +864,68 @@ def _render_reader_view_html(
             safe_time = html.escape(_format_ist_timestamp(item.published_at))
             label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
             pill_html = _truth_pill_html(label_text)
+            score_val = int(getattr(item, "total_score", 0))
+            score_pill = (
+                f'<span class="score-pill">Signal {score_val}/100</span>'
+                if score_val > 0
+                else ""
+            )
 
-            what_clean = strip_markdown_formatting(item.short_overview or item.full_content)
-            why_clean = strip_markdown_formatting(item.why_it_matters or "")
-            kp_items = [strip_markdown_formatting(str(pt)) for pt in (item.key_points or []) if str(pt).strip()]
+            what_clean = _clean_card_punctuation(strip_markdown_formatting(item.short_overview or item.full_content))
+            extra_ctx = _reader_complementary_context(item, what_clean)
+            ctx_html = (
+                f'<p class="what sec-ctx">{html.escape(extra_ctx)}</p>'
+                if extra_ctx
+                else ""
+            )
+            breakdown_html = (
+                f'<div class="kp-title">Full Breakdown</div>'
+                f'<p class="what">{html.escape(what_clean)}</p>{ctx_html}'
+            )
+
+            specs = _extract_hard_numbers_specs(item)
+            specs_html = ""
+            if specs:
+                spec_lis = "".join(f"<li>{html.escape(sp)}</li>" for sp in specs)
+                specs_html = f'<div class="kp-title">Hard Numbers &amp; Specs</div><ul class="kp">{spec_lis}</ul>'
+
+            kp_items = [_clean_card_punctuation(strip_markdown_formatting(str(pt))) for pt in (item.key_points or []) if str(pt).strip()]
             kp_html = ""
             if kp_items:
-                li_tags = "".join(f"<li>{html.escape(pt)}</li>" for pt in kp_items[:3])
-                kp_html = f'<div class="kp-title">Key Points</div><ul class="kp">{li_tags}</ul>'
+                li_tags = "".join(f"<li>{html.escape(pt)}</li>" for pt in kp_items[:4])
+                kp_html = f'<div class="kp-title">Key Points &amp; Takeaways</div><ul class="kp">{li_tags}</ul>'
+
+            impact_clean = _clean_card_punctuation(strip_markdown_formatting(item.real_impact_catch or ""))
+            why_clean = _clean_card_punctuation(strip_markdown_formatting(item.why_it_matters or ""))
+            impact_label = "Real Impact &amp; Catch:" if impact_clean else "Why it matters:"
+            impact_body = impact_clean or why_clean
+            reason_line = (
+                f'<div class="score-reason"><strong>Score Breakdown ({int(item.evidence_score)}/60 Proof + {int(item.impact_score)}/40 Impact):</strong> '
+                f'{html.escape(str(item.score_reason))}</div>'
+                if getattr(item, "score_reason", "")
+                else ""
+            )
+            why_block = (
+                f'<div class="why-box"><strong>{impact_label}</strong> {html.escape(impact_body)}{reason_line}</div>'
+                if impact_body or reason_line
+                else ""
+            )
 
             corr_html = ""
             if item.corroborating_sources:
-                outlets = "".join(
-                    f'<li><strong>{html.escape(clean_publisher_label(str(cs.get("source") or "")))}:</strong> '
-                    f'{html.escape(strip_markdown_formatting(str(cs.get("excerpt") or cs.get("title") or "")))}</li>'
-                    for cs in item.corroborating_sources[:3]
-                )
-                corr_html = f'<div class="corr"><div class="kp-title">Corroborating Coverage</div><ul class="kp">{outlets}</ul></div>'
+                outlets = []
+                for cs in item.corroborating_sources[:3]:
+                    c_src = html.escape(clean_publisher_label(str(cs.get("source") or "")))
+                    c_href = _safe_href(cs.get("url"))
+                    c_title = html.escape(str(cs.get("title") or "Source Link"))
+                    c_exc = html.escape(_clean_card_punctuation(strip_markdown_formatting(str(cs.get("excerpt") or ""))))
+                    link_part = (
+                        f'<a href="{c_href}" target="_blank" rel="noopener">{c_title}</a>'
+                        if c_href != "#"
+                        else c_title
+                    )
+                    outlets.append(f'<li><strong>{c_src}</strong> ({link_part}): {c_exc}</li>')
+                corr_html = f'<div class="corr"><div class="kp-title">Corroborating Sources</div><ul class="kp">{"".join(outlets)}</ul></div>'
 
             src_cta = html.escape(_context_source_label(item))
             href_source = _safe_href(item.url)
@@ -758,12 +935,6 @@ def _render_reader_view_html(
                 prim_lbl = primary_research_cta_label(item.primary_research_url)
                 links_extra = f'<a class="src-btn sec" href="{prim_href}" target="_blank" rel="noopener">{prim_lbl} &#8599;</a>'
 
-            why_block = (
-                f'<div class="why-box"><strong>Why it matters:</strong> {html.escape(why_clean)}</div>'
-                if why_clean
-                else ""
-            )
-
             reader_headline = (
                 f'<h3><a href="{href_source}" style="color:#111111;text-decoration:none;" '
                 f'target="_blank" rel="noopener">{safe_title}</a></h3>'
@@ -772,10 +943,13 @@ def _render_reader_view_html(
             )
             cards.append(
                 f'<article class="story" id="item-{item_idx}">'
-                f'<div class="story-meta">{safe_src} &bull; {safe_time} {pill_html}</div>'
+                f'<div class="story-meta">{safe_src} &bull; {safe_time} {score_pill} {pill_html}</div>'
                 f'{reader_headline}'
-                f'<p class="what">{html.escape(what_clean)}</p>'
-                f'{why_block}{kp_html}{corr_html}'
+                f'{breakdown_html}'
+                f'{specs_html}'
+                f'{kp_html}'
+                f'{why_block}'
+                f'{corr_html}'
                 f'<div class="story-actions">'
                 f'<a class="src-btn" href="{href_source}" target="_blank" rel="noopener">{src_cta} &#8599;</a>'
                 f'{links_extra}'
@@ -817,6 +991,10 @@ h1 {{ margin:10px 0 6px; font-family:Georgia,'Times New Roman',serif; font-size:
 .chapter-bar span {{ font-size:12px; color:#52525B; font-weight:600; }}
 .story {{ background:#FFFFFF; border:1px solid #E5E2DC; border-radius:10px; padding:18px 20px; margin-bottom:12px; }}
 .story-meta {{ font-size:12px; color:#52525B; margin-bottom:8px; }}
+.macro-box {{ background:#FAF9F6; border:1px solid #E5E2DC; border-left:4px solid {accent}; border-radius:10px; padding:14px 18px; margin-bottom:18px; }}
+.score-pill {{ display:inline-block; margin-left:6px; padding:1px 6px; background:#F4F4F5; border:1px solid #D4D4D8; border-radius:4px; font-size:10.5px; font-weight:700; color:#27272A; }}
+.score-reason {{ margin-top:6px; font-size:12.5px; color:#52525B; }}
+.sec-ctx {{ color:#3F3F46; font-size:15px; }}
 .story h3 {{ margin:0 0 10px; font-family:Georgia,'Times New Roman',serif; font-size:20px; line-height:1.3; color:#111111; }}
 .what {{ margin:0 0 12px; font-size:16px; line-height:1.6; color:#27272A; }}
 .why-box {{ margin:0 0 12px; padding:10px 12px; background:#FAF9F6; border-left:3px solid {accent}; border-radius:4px; font-size:14.5px; line-height:1.5; color:#18181B; }}
@@ -845,7 +1023,7 @@ h1 {{ margin:10px 0 6px; font-family:Georgia,'Times New Roman',serif; font-size:
 <p class="sub">{safe_slot} Edition &mdash; {safe_date} ({len(ordered_items)} {upd_word})</p>
 <nav class="chips">{nav_chips}</nav>
 </header>
-{"".join(sections_out)}
+{macro_reader_html}{"".join(sections_out)}
 <footer class="foot">
 <p><a href="../index.html">&larr; All Editions</a> &bull; Ref: {safe_id} &bull; Light Editorial Edition</p>
 </footer>
@@ -945,24 +1123,38 @@ def _render_markdown(
     date_str: str,
     items: List[NewsItem],
     bucket_counts: Dict[str, int],
+    archive_items: Optional[List[NewsItem]] = None,
+    macro_shift: Optional[List[str]] = None,
 ) -> str:
-    """Render complete two-layer Markdown document with 100% untruncated content."""
+    """Render complete two-layer Markdown document (top_edition + 100% full_archive_items)."""
     meta = STREAM_METADATA[stream_key]
     display_name = meta["display_name"]
     bucket_order: List[str] = meta["bucket_order"]
+    rem_archive = list(archive_items or [])
 
     lines: List[str] = [
         f"# Global AI Intel — {display_name}",
         "",
         f"- **Edition:** {slot_title} ({date_str})",
         f"- **Briefing ID:** `{briefing_id}`",
-        f"- **Total Updates:** {len(items)}",
+        f"- **Top Edition Items (`top_edition`):** {len(items)}",
+        f"- **Full Drive Archive Items (`full_archive_items`):** {len(rem_archive)} (Total Preserved: {len(items) + len(rem_archive)})",
         "",
+    ]
+
+    if stream_key == STREAM_NEWS_RESEARCH and macro_shift:
+        lines.append("## Today's Macro Shift")
+        lines.append("")
+        for b in macro_shift[:3]:
+            lines.append(f"- {b}")
+        lines.append("")
+
+    lines.extend([
         "## Layer 1 — Executive Index Table",
         "",
-        "| # | Bucket | Source | Published (UTC) | Title | Links |",
-        "|---:|:---|:---|:---|:---|:---|",
-    ]
+        "| # | Bucket | Score | Source | Published (UTC) | Title | Links |",
+        "|---:|:---|---:|:---|:---|:---|:---|",
+    ])
 
     ordered_items: List[NewsItem] = []
     for bucket in bucket_order:
@@ -972,6 +1164,7 @@ def _render_markdown(
 
     for idx, item in enumerate(ordered_items, start=1):
         bucket_label = _esc_md_cell(BUCKET_LABELS.get(item.category, item.category))
+        score_cell = f"{int(getattr(item, 'total_score', 0))}/100" if int(getattr(item, "total_score", 0)) > 0 else "-"
         source_cell = _esc_md_cell(item.source)
         pub_cell = item.published_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M")
         title_cell = _esc_md_cell(item.title)
@@ -979,10 +1172,10 @@ def _render_markdown(
         if item.primary_research_url and item.primary_research_url != item.url:
             links.append(f"[Primary]({item.primary_research_url})")
         lines.append(
-            f"| {idx} | {bucket_label} | {source_cell} | {pub_cell} | {title_cell} | {' / '.join(links)} |"
+            f"| {idx} | {bucket_label} | {score_cell} | {source_cell} | {pub_cell} | {title_cell} | {' / '.join(links)} |"
         )
 
-    lines.extend(["", "## Layer 2 — Full Untruncated Content", ""])
+    lines.extend(["", "## Layer 2 — Full Untruncated Content (`top_edition`)", ""])
 
     grouped: Dict[str, List[NewsItem]] = {b: [] for b in bucket_order}
     for item in ordered_items:
@@ -1005,14 +1198,22 @@ def _render_markdown(
             else:
                 lines.append(f"- **Source:** {item.source} (Tier {item.tier})")
             lines.append(f"- **Verification Label:** {truth_label}")
+            if int(getattr(item, "total_score", 0)) > 0:
+                lines.append(
+                    f"- **Signal Score:** {int(item.total_score)}/100 "
+                    f"(Evidence {int(item.evidence_score)}/60 + Impact {int(item.impact_score)}/40)"
+                )
+                if item.score_reason:
+                    lines.append(f"- **Score Reason:** {item.score_reason}")
             lines.append(f"- **Published (UTC):** {pub_iso}")
             if item.author:
                 lines.append(f"- **Author:** {item.author}")
             lines.append(f"- **URL:** {item.url}")
             if item.primary_research_url and item.primary_research_url != item.url:
                 lines.append(f"- **Primary Research / Repo:** {item.primary_research_url}")
-            if item.why_it_matters:
-                lines.append(f"- **Why it matters:** {item.why_it_matters}")
+            impact_line = item.real_impact_catch or item.why_it_matters
+            if impact_line:
+                lines.append(f"- **Real Impact & Catch:** {impact_line}")
             if item.key_points:
                 lines.append("- **Key Points:**")
                 for kp in item.key_points:
@@ -1037,6 +1238,34 @@ def _render_markdown(
             lines.append("</details>")
             lines.append("")
 
+    if rem_archive:
+        lines.extend([
+            "## Full Archive Items (`full_archive_items` — Remaining Admitted & Scored Raw Intelligence)",
+            "",
+        ])
+        for idx, arc in enumerate(rem_archive, start=1):
+            pub_iso = arc.published_at.astimezone(timezone.utc).isoformat()
+            truth_label = arc.verification_label or assign_verification_label(arc)
+            lines.append(f"### Archive #{idx}: {arc.title}")
+            lines.append("")
+            lines.append(f"- **Bucket:** {BUCKET_LABELS.get(arc.category, arc.category)}")
+            lines.append(f"- **Source:** {arc.source} (Tier {arc.tier})")
+            lines.append(f"- **Verification Label:** {truth_label}")
+            if int(getattr(arc, "total_score", 0)) > 0:
+                lines.append(
+                    f"- **Signal Score:** {int(arc.total_score)}/100 "
+                    f"(Evidence {int(arc.evidence_score)}/60 + Impact {int(arc.impact_score)}/40)"
+                )
+            if getattr(arc, "score_reason", ""):
+                lines.append(f"- **Score Reason:** {arc.score_reason}")
+            lines.append(f"- **Published (UTC):** {pub_iso}")
+            lines.append(f"- **URL:** {arc.url}")
+            if arc.primary_research_url and arc.primary_research_url != arc.url:
+                lines.append(f"- **Primary Research / Repo:** {arc.primary_research_url}")
+            lines.append("")
+            lines.append(arc.full_content or arc.short_overview or arc.title)
+            lines.append("")
+
     return "\n".join(lines)
 
 
@@ -1049,19 +1278,29 @@ def _render_json(
     items: List[NewsItem],
     bucket_counts: Dict[str, int],
     now: datetime,
+    archive_items: Optional[List[NewsItem]] = None,
+    macro_shift: Optional[List[str]] = None,
 ) -> str:
-    """Render complete structured JSON export with zero truncation."""
+    """Render complete two-layer structured JSON export (top_edition + 100% full_archive_items)."""
     meta = STREAM_METADATA[stream_key]
-    payload = {
+    top_dicts = [item.to_dict() for item in items]
+    archive_dicts = [item.to_dict() for item in (archive_items or [])]
+    payload: Dict[str, Any] = {
         "briefing_id": briefing_id,
         "stream": stream_key,
         "stream_label": meta["display_name"],
         "slot": slot,
         "date": date_str,
         "generated_at": now.astimezone(timezone.utc).isoformat(),
-        "count": len(items),
+        "count": len(top_dicts),
+        "top_count": len(top_dicts),
+        "archive_count": len(archive_dicts),
+        "total_preserved_count": len(top_dicts) + len(archive_dicts),
         "bucket_counts": bucket_counts,
-        "items": [item.to_dict() for item in items],
+        "macro_shift": list(macro_shift or []) if stream_key == STREAM_NEWS_RESEARCH else [],
+        "top_edition": top_dicts,
+        "full_archive_items": archive_dicts,
+        "items": top_dicts,
     }
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
@@ -1078,8 +1317,10 @@ def format_dual_streams(
     reader_base_url: str = DEFAULT_READER_BASE_URL,
     enable_reader_links: Optional[bool] = None,
     prune_reader_days: int = 14,
+    archive_items: Optional[List[NewsItem]] = None,
+    macro_shift: Optional[List[str]] = None,
 ) -> Dict[str, StreamBundle]:
-    """Partition admitted items into Dual Streams and write Gmail HTML, Reader View, MD & JSON."""
+    """Partition admitted items into Dual Streams and write Gmail HTML, Deep Reader View, 2-layer MD & JSON."""
     ref_now = now or datetime.now(timezone.utc)
     ist_now = ref_now.astimezone(timezone(timedelta(hours=5, minutes=30)))
     date_str = ist_now.strftime("%Y-%m-%d")
@@ -1114,6 +1355,25 @@ def format_dual_streams(
             ordered_items.extend(it for it in stream_items if it.category == b)
         item_anchor_map = {id(it): idx for idx, it in enumerate(ordered_items, start=1)}
 
+        top_ids = {id(it) for it in ordered_items}
+        top_norm_urls = {normalize_url(it.url) for it in ordered_items if it.url}
+        stream_archive: List[NewsItem] = []
+        for arc in archive_items or []:
+            if arc.stream != stream_key:
+                continue
+            if id(arc) in top_ids:
+                continue
+            norm_u = normalize_url(arc.url)
+            if norm_u and norm_u in top_norm_urls:
+                continue
+            if not arc.verification_label:
+                assign_verification_label(arc)
+            stream_archive.append(arc)
+
+        stream_macro = (
+            list(macro_shift or []) if stream_key == STREAM_NEWS_RESEARCH else []
+        )
+
         briefing_id = f"{meta['id_prefix']}-{date_str}-{slot_clean}"
         display_name = meta["display_name"]
         update_word = "Update" if len(ordered_items) == 1 else "Updates"
@@ -1145,6 +1405,7 @@ def format_dual_streams(
             notices=notices,
             health_alerts=health_alerts,
             reader_edition_url=reader_edition_url,
+            macro_shift=stream_macro,
         )
         md_content = _render_markdown(
             stream_key=stream_key,
@@ -1153,6 +1414,8 @@ def format_dual_streams(
             date_str=date_str,
             items=ordered_items,
             bucket_counts=bucket_counts,
+            archive_items=stream_archive,
+            macro_shift=stream_macro,
         )
         json_content = _render_json(
             stream_key=stream_key,
@@ -1162,10 +1425,12 @@ def format_dual_streams(
             items=ordered_items,
             bucket_counts=bucket_counts,
             now=ref_now,
+            archive_items=stream_archive,
+            macro_shift=stream_macro,
         )
 
         written_reader_path: Optional[Path] = None
-        if ordered_items:
+        if ordered_items or stream_archive:
             html_path.write_bytes(html_content.encode("utf-8"))
             md_path.write_bytes(md_content.encode("utf-8"))
             json_path.write_bytes(json_content.encode("utf-8"))
@@ -1177,6 +1442,7 @@ def format_dual_streams(
                 dateline_str=dateline_str,
                 ordered_items=ordered_items,
                 bucket_counts=bucket_counts,
+                macro_shift=stream_macro,
             )
             reader_file_path.write_bytes(reader_html.encode("utf-8"))
             written_reader_path = reader_file_path
