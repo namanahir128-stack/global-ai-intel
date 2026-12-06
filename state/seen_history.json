@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-05T13:16:43.363619+00:00",
+  "last_updated": "2026-12-06T02:14:17.587134+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -4405,6 +4405,307 @@
       "source": "BAIR Blog",
       "category": "RESEARCH_PAPERS",
       "seen_at": "2026-12-05T13:16:43.363619+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
+      ],
+      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:jundot/omlx",
+      "canonical_ids": [
+        "gh-repo:jundot/omlx",
+        "gh-trending:jundot/omlx:2026-12-06"
+      ],
+      "url": "https://github.com/jundot/omlx",
+      "urls": [
+        "https://github.com/jundot/omlx"
+      ],
+      "title": "jundot/omlx — LLM inference server with continuous batching & SSD caching for Apple Silicon...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:unslothai/unsloth",
+      "canonical_ids": [
+        "gh-repo:unslothai/unsloth",
+        "gh-trending:unslothai/unsloth:2026-12-06"
+      ],
+      "url": "https://github.com/unslothai/unsloth",
+      "urls": [
+        "https://github.com/unslothai/unsloth"
+      ],
+      "title": "unslothai/unsloth — Local UI to run and train LLMs and diffusion models.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/dd4478d1-edfd-474f-b680-21d83a8f489b",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/dd4478d1-edfd-474f-b680-21d83a8f489b"
+      ],
+      "url": "https://alphasignal.ai/model/alibaba-s-qwen4-35b-a3b-runs-a-million-tokens-on-3b-active-parameters",
+      "urls": [
+        "https://alphasignal.ai/model/alibaba-s-qwen4-35b-a3b-runs-a-million-tokens-on-3b-active-parameters"
+      ],
+      "title": "Alibaba's Qwen4-35B-A3B Runs a Million Tokens on 3B Active Parameters",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/68becad5-12cf-4d59-97cf-3e792352d3c3",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/68becad5-12cf-4d59-97cf-3e792352d3c3"
+      ],
+      "url": "https://alphasignal.ai/model/openbmb-s-minicpm5-runs-a-15b-model-at-52-tokens-per-second-on-iphones",
+      "urls": [
+        "https://alphasignal.ai/model/openbmb-s-minicpm5-runs-a-15b-model-at-52-tokens-per-second-on-iphones"
+      ],
+      "title": "OpenBMB's MiniCPM5 Runs a 15B Model at 52 Tokens per Second on iPhones",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "canonical_ids": [
+        "https://www.anthropic.com/news/joint-statement-cryptography"
+      ],
+      "url": "https://anthropic.com/news/joint-statement-cryptography",
+      "urls": [
+        "https://anthropic.com/news/joint-statement-cryptography"
+      ],
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "source": "Anthropic News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:niko1221/strata",
+      "canonical_ids": [
+        "gh-repo:niko1221/strata",
+        "gh-trending:Niko1221/Strata:2026-12-06"
+      ],
+      "url": "https://github.com/Niko1221/Strata",
+      "urls": [
+        "https://github.com/Niko1221/Strata"
+      ],
+      "title": "Niko1221/Strata — Big AI models on any consumer hardware: one-click install for Windows / Linux...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:datasette/datasette-llm",
+      "canonical_ids": [
+        "gh-repo:datasette/datasette-llm",
+        "https://simonwillison.net/2026/Dec/5/datasette-llm/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm",
+      "urls": [
+        "https://github.com/datasette/datasette-llm",
+        "https://simonwillison.net/2026/Dec/5/datasette-llm"
+      ],
+      "title": "datasette-llm 0.2a0",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/5/datasette-agent/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/5/datasette-agent"
+      ],
+      "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/ecdb0d43-d474-4fbe-bb4c-ba41d3b38d4e",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/ecdb0d43-d474-4fbe-bb4c-ba41d3b38d4e"
+      ],
+      "url": "https://alphasignal.ai/paper/mit-formalizes-how-neural-networks-actually-move-data-in-lean",
+      "urls": [
+        "https://alphasignal.ai/paper/mit-formalizes-how-neural-networks-actually-move-data-in-lean"
+      ],
+      "title": "MIT Formalizes How Neural Networks Actually Move Data in Lean",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/8986cd76-74cd-43fe-a56c-4b45e8a46ce3",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/8986cd76-74cd-43fe-a56c-4b45e8a46ce3"
+      ],
+      "url": "https://alphasignal.ai/paper/apollo-research-finds-rl-training-grows-penalized-ai-behaviors-despite-negative",
+      "urls": [
+        "https://alphasignal.ai/paper/apollo-research-finds-rl-training-grows-penalized-ai-behaviors-despite-negative"
+      ],
+      "title": "Apollo Research Finds RL Training Grows Penalized AI Behaviors Despite Negative Rewards",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "CBMiW0FVX3lxTFBuSGVaOVdMQ1JabnRLU2xWUmNUWnprb0ZXV1E5XzBsSjktTHgxZ0MxRjhFZEpPUTl3QklUS25rNXhFMXF1MjZLNldUMTF0cXpzRGtKMjNRTlhWVlE",
+      "canonical_ids": [
+        "CBMiW0FVX3lxTFBuSGVaOVdMQ1JabnRLU2xWUmNUWnprb0ZXV1E5XzBsSjktTHgxZ0MxRjhFZEpPUTl3QklUS25rNXhFMXF1MjZLNldUMTF0cXpzRGtKMjNRTlhWVlE"
+      ],
+      "url": "https://bbc.com/news/articles/ckreg03197ygo",
+      "urls": [
+        "https://bbc.com/news/articles/ckreg03197ygo"
+      ],
+      "title": "OpenAI and Anthropic say their discovery prompted US encryption warning",
+      "source": "Frontier Labs Radar (Google News) (BBC)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "CBMijwFBVV95cUxNRy0zcXBybEZORUE3UFFxVEtYOEhtM0JnYk5PWmE1RFdLQ2d2aC1HOFBIaWd3LVhVMEEyOGEtenM2YVZyVlVzYTdrZnczRjFFbzRfYkhjN09mM01NRU9ObEpqcm5hSEFKVGM0QTJSRFRHdDJlQUhWUUxsVWdSbHl4UGRmQTVBbnVyVVhUeGZuNA",
+      "canonical_ids": [
+        "CBMijwFBVV95cUxNRy0zcXBybEZORUE3UFFxVEtYOEhtM0JnYk5PWmE1RFdLQ2d2aC1HOFBIaWd3LVhVMEEyOGEtenM2YVZyVlVzYTdrZnczRjFFbzRfYkhjN09mM01NRU9ObEpqcm5hSEFKVGM0QTJSRFRHdDJlQUhWUUxsVWdSbHl4UGRmQTVBbnVyVVhUeGZuNA"
+      ],
+      "url": "https://theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+      "urls": [
+        "https://theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards"
+      ],
+      "title": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+      "source": "Frontier Labs Radar (Google News) (The Guardian)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "CBMi2wFBVV95cUxQNzYxWkxlMjdKbXJQOHJSY3dYVnBpeEt0aC1tZ0Z6eGtCSTlrc2QwZ1ZTY3F1ZDFhTi1WVDloLS16QUZSUWtxTnlqdEJrU0Qwb0dUMFBjWnpoUkpKRzZpZHktSFNCd1RvU3BsUkpqdkd2bWpkWlZ3UGhVQmRDTXYtdEpEcXBuOHBKV3VVUHFxSmJrZHFGaFNzVWRDT0pYNFZCVkZ2TmxZOWZKQURKc3ljUFlzYlU5RTEzb05xdXJGWkJVbU9PTmdSTFhFQTF6RkN4WFFteVhhejlEa2c",
+      "canonical_ids": [
+        "CBMi2wFBVV95cUxQNzYxWkxlMjdKbXJQOHJSY3dYVnBpeEt0aC1tZ0Z6eGtCSTlrc2QwZ1ZTY3F1ZDFhTi1WVDloLS16QUZSUWtxTnlqdEJrU0Qwb0dUMFBjWnpoUkpKRzZpZHktSFNCd1RvU3BsUkpqdkd2bWpkWlZ3UGhVQmRDTXYtdEpEcXBuOHBKV3VVUHFxSmJrZHFGaFNzVWRDT0pYNFZCVkZ2TmxZOWZKQURKc3ljUFlzYlU5RTEzb05xdXJGWkJVbU9PTmdSTFhFQTF6RkN4WFFteVhhejlEa2c"
+      ],
+      "url": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade",
+      "urls": [
+        "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade"
+      ],
+      "title": "OpenAI and Anthropic confirm unreleased AI models found weak spots in internet encryption, prompting a mid-2027 upgrade",
+      "source": "Frontier Labs Radar (Google News) (The Decoder)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3195735",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3195735"
+      ],
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat",
+      "urls": [
+        "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat"
+      ],
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261205/p14#a261205p14",
+      "canonical_ids": [
+        "https://www.techmeme.com/261205/p14#a261205p14",
+        "url:https://theinformation.com/articles/softbank-quietly-flipped-megaspeed-linked-data-center-firm"
+      ],
+      "url": "https://techmeme.com/261205/p14",
+      "urls": [
+        "https://techmeme.com/261205/p14",
+        "https://theinformation.com/articles/softbank-quietly-flipped-megaspeed-linked-data-center-firm"
+      ],
+      "title": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divested it as concerns about its Megaspeed ties grew (The Information)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "CBMingFBVV95cUxPY0w2Z0lDRWZwZTVER0NEUVVGc0RFU2MtSlQ2SFZaTmxjcmU1X2VlZm9neVd1bkQ1SzEtQWVDeXA3XzU2ZEV3ZW5JVmI5QUtEeS0taFJyY0JBb1VYM3dSbEtvX0x2Q0RDdU0zaW40eTBBcGJpWXV1akdyeDEwQV9IMlM3NjZlNGI1Wlh2SkxzVE5HeGFFZXk1dlRycG14QQ",
+      "canonical_ids": [
+        "CBMingFBVV95cUxPY0w2Z0lDRWZwZTVER0NEUVVGc0RFU2MtSlQ2SFZaTmxjcmU1X2VlZm9neVd1bkQ1SzEtQWVDeXA3XzU2ZEV3ZW5JVmI5QUtEeS0taFJyY0JBb1VYM3dSbEtvX0x2Q0RDdU0zaW40eTBBcGJpWXV1akdyeDEwQV9IMlM3NjZlNGI1Wlh2SkxzVE5HeGFFZXk1dlRycG14QQ"
+      ],
+      "url": "https://finance.yahoo.com/technology/ai/articles/crowdstrike-crwd-lands-federal-ai-190849835.html",
+      "urls": [
+        "https://finance.yahoo.com/technology/ai/articles/crowdstrike-crwd-lands-federal-ai-190849835.html"
+      ],
+      "title": "CrowdStrike (CRWD) Lands Federal AI Security Role After Endpoint Leader Recognition",
+      "source": "AI Security & Policy Advisories (Yahoo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "CBMitwFBVV95cUxNUlBTWmxkMy1rZURHc0gybk1uSl9DR0VzRHFDNERuaE1Wd29xN1ZBVm9SRG1VdHZvY3N3NnhCLWhCb205aUhkTlJrcTdkYVRYR1NxMnhFQVJ0WUxyQmY5ajRCVl9KTlVGUjRYNnVteThnUmJZaFh1WmhOc1N3eFBvU2paZFBxX3o1cUxpN0ljWWJRLUpXaU8wbHZ5NkdrUldnY1Fkbnh6bVNRdGV4cmJWRHVJbUFfRW8",
+      "canonical_ids": [
+        "CBMitwFBVV95cUxNUlBTWmxkMy1rZURHc0gybk1uSl9DR0VzRHFDNERuaE1Wd29xN1ZBVm9SRG1VdHZvY3N3NnhCLWhCb205aUhkTlJrcTdkYVRYR1NxMnhFQVJ0WUxyQmY5ajRCVl9KTlVGUjRYNnVteThnUmJZaFh1WmhOc1N3eFBvU2paZFBxX3o1cUxpN0ljWWJRLUpXaU8wbHZ5NkdrUldnY1Fkbnh6bVNRdGV4cmJWRHVJbUFfRW8"
+      ],
+      "url": "https://news.sky.com/story/anthropic-and-openai-agressively-changing-their-systems-to-cope-with-ai-advances-13603481",
+      "urls": [
+        "https://news.sky.com/story/anthropic-and-openai-agressively-changing-their-systems-to-cope-with-ai-advances-13603481"
+      ],
+      "title": "Anthropic and OpenAI 'aggressively' changing their systems to cope with AI advances",
+      "source": "Frontier Labs Radar (Google News) (Sky News)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "CBMitgFBVV95cUxPWnk4MnhSUTJNLU4zTjFPR2xOLU5BTG9EMGR5LVRCTGJKQlMxLWJUUmRSbTBJNFpoMk5fVFc2WWo0TmhzZEhPLTd6Z1I3elF5SmNYN1lRNUlIRnpsQmJ5MThjZWR4QVJMUVFNUlIxS3VMY2thY3haUGVsYmxuMVFwNS1vT1NGekpFZDVtM0pUTzcwSEVwTjBjYUhSOFdzdjZOTVpOcWJnZjhudGN4NW85eERNZW02UQ",
+      "canonical_ids": [
+        "CBMitgFBVV95cUxPWnk4MnhSUTJNLU4zTjFPR2xOLU5BTG9EMGR5LVRCTGJKQlMxLWJUUmRSbTBJNFpoMk5fVFc2WWo0TmhzZEhPLTd6Z1I3elF5SmNYN1lRNUlIRnpsQmJ5MThjZWR4QVJMUVFNUlIxS3VMY2thY3haUGVsYmxuMVFwNS1vT1NGekpFZDVtM0pUTzcwSEVwTjBjYUhSOFdzdjZOTVpOcWJnZjhudGN4NW85eERNZW02UQ"
+      ],
+      "url": "https://kashmirconvener.com/indiaai-mission-organises-aikosh-university-engagement-programme-at-kashmir-university",
+      "urls": [
+        "https://kashmirconvener.com/indiaai-mission-organises-aikosh-university-engagement-programme-at-kashmir-university"
+      ],
+      "title": "IndiaAI Mission Organises AIKosh University Engagement Programme at Kashmir University",
+      "source": "IndiaAI Updates (Kashmir Convener)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "CBMikAFBVV95cUxNWmItOXJ1Um9Vdmc0Rm1nQk4zUHlWWm9ZWUV0VFhfdFRGemNyY3hLb0dDQTlEdlpFOEJJQUxVLTFlV2Q3MHdzSEhkZUlZd19uc29tMGl4ZWMzRW1mUzZqNm9PenJEamtIbVNLbTVDSXV4SXgzdUpiN3hZdWV6blVvRDdmUXVDOG5rbnlwajRtN3g",
+      "canonical_ids": [
+        "CBMikAFBVV95cUxNWmItOXJ1Um9Vdmc0Rm1nQk4zUHlWWm9ZWUV0VFhfdFRGemNyY3hLb0dDQTlEdlpFOEJJQUxVLTFlV2Q3MHdzSEhkZUlZd19uc29tMGl4ZWMzRW1mUzZqNm9PenJEamtIbVNLbTVDSXV4SXgzdUpiN3hZdWV6blVvRDdmUXVDOG5rbnlwajRtN3g"
+      ],
+      "url": "https://telegraph.co.uk/politics/2026/12/05/burnhams-ai-policy-disarray-departures",
+      "urls": [
+        "https://telegraph.co.uk/politics/2026/12/05/burnhams-ai-policy-disarray-departures"
+      ],
+      "title": "Burnham’s AI policy in disarray after string of departures",
+      "source": "AI Security & Policy Advisories (The Telegraph)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cyber-risk/security-skeptic-guide-frontier-model-speculation",
+      "canonical_ids": [
+        "https://www.darkreading.com/cyber-risk/security-skeptic-guide-frontier-model-speculation"
+      ],
+      "url": "https://darkreading.com/cyber-risk/security-skeptic-guide-frontier-model-speculation",
+      "urls": [
+        "https://darkreading.com/cyber-risk/security-skeptic-guide-frontier-model-speculation"
+      ],
+      "title": "A Security Skeptic's Guide to Frontier Model Speculation",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-06T02:14:17.587134+00:00"
     }
   ]
 }
