@@ -142,3 +142,42 @@ jobs:
             echo "ERROR: Failed to push state updates after rebase retries."
             exit 1
           fi
+
+      - name: "Notify Owner on CI Workflow Failure"
+        if: ${{ failure() && inputs.dry_run != true && inputs.dry_run != 'true' }}
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_RECIPIENT: ${{ secrets.GMAIL_RECIPIENT }}
+          RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          RUN_SLOT: "${{ steps.resolve_slot.outputs.slot || inputs.slot || 'auto' }}"
+        run: |
+          python - <<'PY'
+          import os, smtplib, ssl
+          from email.message import EmailMessage
+
+          user = (os.environ.get("GMAIL_USER") or "").strip()
+          pwd = (os.environ.get("GMAIL_APP_PASSWORD") or "").replace(" ", "").strip()
+          raw_rcpt = (os.environ.get("GMAIL_RECIPIENT") or "").strip()
+          primary_list = [r.strip() for r in raw_rcpt.split(",") if r.strip()]
+          if not (user and pwd and primary_list):
+              print("Owner alert skipped: Gmail credentials unavailable.")
+              raise SystemExit(0)
+
+          owner = primary_list[0]
+          run_url = os.environ.get("RUN_URL", "")
+          slot = os.environ.get("RUN_SLOT", "auto")
+          msg = EmailMessage()
+          msg["Subject"] = f"[ALERT] Global AI Intel CI Workflow Failed ({slot})"
+          msg["From"] = user
+          msg["To"] = owner
+          msg.set_content(
+              f"Global AI Intel scheduled/dispatched workflow failed for slot '{slot}'.\n\n"
+              f"Inspect the failed GitHub Actions step here:\n{run_url}\n\n"
+              "Note: This alert is sent strictly to the repository owner and is excluded from Drive archival."
+          )
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=25, context=ssl.create_default_context()) as s:
+              s.login(user, pwd)
+              s.send_message(msg, from_addr=user, to_addrs=[owner])
+          print("Owner CI failure [ALERT] sent cleanly.")
+          PY

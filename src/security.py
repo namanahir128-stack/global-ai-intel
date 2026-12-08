@@ -32,6 +32,28 @@ CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 MULTI_SPACE_RE = re.compile(r"[ \t\f\v]+")
 MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
 
+UNTRUSTED_CONSUMER_EMAIL_RE = re.compile(
+    r"(?:mailto:)?[A-Za-z0-9._%+-]+@(?:gmail|googlemail|yahoo|outlook|hotmail)\.[A-Za-z0-9.-]+",
+    re.I,
+)
+UNTRUSTED_WINDOWS_USER_PATH_RE = re.compile(
+    r"[A-Za-z]:[/\\]{1,2}Users[/\\][^\s\"'<>|]+",
+    re.I,
+)
+UNTRUSTED_SECRET_TOKEN_RE = re.compile(
+    r"(?:sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,})"
+)
+
+
+def redact_untrusted_pii_and_tokens(text: str) -> str:
+    """Scrub external consumer emails, personal Windows user paths, and token-shaped strings from fetched text."""
+    if not text:
+        return ""
+    cleaned = UNTRUSTED_CONSUMER_EMAIL_RE.sub("[redacted-email]", text)
+    cleaned = UNTRUSTED_WINDOWS_USER_PATH_RE.sub("<USER_PATH>", cleaned)
+    cleaned = UNTRUSTED_SECRET_TOKEN_RE.sub("[redacted-token]", cleaned)
+    return cleaned
+
 DEFAULT_HEADERS = {
     "User-Agent": (
         "GlobalAIIntel/1.0 (+https://github.com/topics/artificial-intelligence)"
@@ -286,6 +308,7 @@ def sanitize_untrusted_text(text: Any, max_length: Optional[int] = None) -> str:
     lines = [MULTI_SPACE_RE.sub(" ", line).strip() for line in text.split("\n")]
     cleaned = "\n".join(lines)
     cleaned = MULTI_NEWLINE_RE.sub("\n\n", cleaned).strip()
+    cleaned = redact_untrusted_pii_and_tokens(cleaned)
 
     if max_length is not None and max_length > 0 and len(cleaned) > max_length:
         cleaned = truncate_on_word_boundary(cleaned, max_length)

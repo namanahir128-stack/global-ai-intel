@@ -14,6 +14,11 @@ from src.dedup import normalize_url
 from src.fetcher import is_sponsored_item, is_trivial_pr
 from src.formatter import StreamBundle
 from src.models import BUCKET_LABELS, NewsItem
+from src.security import (
+    UNTRUSTED_CONSUMER_EMAIL_RE,
+    UNTRUSTED_SECRET_TOKEN_RE,
+    UNTRUSTED_WINDOWS_USER_PATH_RE,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +38,16 @@ _LEAKED_BACKEND_TELEMETRY_RE = re.compile(
     r"gemini-4-hydrogen|gemini-3\.5-flash-lite)",
     re.I,
 )
+
+
+def _check_unredacted_pii_or_secrets(surface: str, text: str, stream_key: str, failures: List[str]) -> None:
+    """Block personal emails, local user paths, or secret-shaped tokens before CI commits or delivery."""
+    if UNTRUSTED_CONSUMER_EMAIL_RE.search(text):
+        failures.append(f"[{stream_key}] Unredacted personal email leaked into {surface}")
+    if UNTRUSTED_WINDOWS_USER_PATH_RE.search(text):
+        failures.append(f"[{stream_key}] Personal user path leaked into {surface}")
+    if UNTRUSTED_SECRET_TOKEN_RE.search(text):
+        failures.append(f"[{stream_key}] Secret-shaped token leaked into {surface}")
 
 
 class QualityGuardError(RuntimeError):
@@ -86,6 +101,7 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
         failures.append(
             f"[{bundle.stream_key}] Backend telemetry leaked into Gmail HTML: {telemetry_leak.group(0)!r}"
         )
+    _check_unredacted_pii_or_secrets("Gmail HTML", bundle.html_content, bundle.stream_key, failures)
     if bundle.reader_path is not None and bundle.reader_path.exists():
         reader_html = bundle.reader_path.read_text(encoding="utf-8", errors="ignore")
         reader_leak = _LEAKED_BACKEND_TELEMETRY_RE.search(reader_html)
@@ -93,6 +109,7 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
             failures.append(
                 f"[{bundle.stream_key}] Backend telemetry leaked into Reader View HTML: {reader_leak.group(0)!r}"
             )
+        _check_unredacted_pii_or_secrets("Reader View HTML", reader_html, bundle.stream_key, failures)
 
     # Verify every active bucket has at least 1 inline story card rendered
     heading_texts = [h2.get_text(" ", strip=True) for h2 in soup.find_all("h2")]
@@ -165,7 +182,9 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
 
 
 def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
-    """Validate Markdown labels, JSON labels, URL uniqueness, and item-level noise guards."""
+    """Validate Markdown labels, JSON labels, URL uniqueness, PII hygiene, and item-level noise guards."""
+    _check_unredacted_pii_or_secrets("Markdown", bundle.markdown_content, bundle.stream_key, failures)
+    _check_unredacted_pii_or_secrets("JSON", bundle.json_content, bundle.stream_key, failures)
     for line in bundle.markdown_content.splitlines():
         if line.startswith("- **Verification Label:**") and "unconfirmed" in line.lower():
             failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' Markdown label: {line!r}")
@@ -228,7 +247,9 @@ def _validate_json_item_list(
 
 
 def _check_markdown_and_json(bundle: StreamBundle, failures: List[str]) -> None:
-    """Validate Markdown labels, JSON labels, URL uniqueness, and item-level noise guards."""
+    """Validate Markdown labels, JSON labels, URL uniqueness, PII hygiene, and item-level noise guards."""
+    _check_unredacted_pii_or_secrets("Markdown", bundle.markdown_content, bundle.stream_key, failures)
+    _check_unredacted_pii_or_secrets("JSON", bundle.json_content, bundle.stream_key, failures)
     for line in bundle.markdown_content.splitlines():
         if line.startswith("- **Verification Label:**") and "unconfirmed" in line.lower():
             failures.append(f"[{bundle.stream_key}] Forbidden 'UNCONFIRMED' Markdown label: {line!r}")

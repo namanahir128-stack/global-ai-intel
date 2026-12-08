@@ -30,7 +30,12 @@ from src.models import (
     NewsItem,
     format_cluster_source_line,
 )
-from src.security import preserve_complete_sentences, strip_markdown_formatting, truncate_on_word_boundary
+from src.security import (
+    preserve_complete_sentences,
+    redact_untrusted_pii_and_tokens,
+    strip_markdown_formatting,
+    truncate_on_word_boundary,
+)
 
 MAX_HTML_BYTES = 61_500  # Strict safety headroom below 62 KB (63,488 bytes) and Gmail clip limit
 DEFAULT_READER_BASE_URL = "https://namanahir128-stack.github.io/global-ai-intel"
@@ -375,9 +380,9 @@ def _reader_complementary_context(item: NewsItem, what_clean: str, max_chars: in
 
     extra_sents: List[str] = []
     total_len = 0
-    for sent in split_sentences_safe(raw_full):
+    for sent in split_sentences_safe(redact_untrusted_pii_and_tokens(raw_full)):
         s_clean = _clean_card_punctuation(sent)
-        if len(s_clean) < 25:
+        if len(s_clean) < 25 or s_clean.count("·") >= 3:
             continue
         s_words = set(re.sub(r"[^a-z0-9]+", " ", s_clean.lower()).split())
         if s_words and what_words and (len(s_words & what_words) / len(s_words)) >= 0.72:
@@ -1393,7 +1398,7 @@ def format_dual_streams(
             f"{base_url}/editions/{reader_filename}" if emit_reader_urls else None
         )
 
-        html_content = _render_html_within_budget(
+        html_content = redact_untrusted_pii_and_tokens(_render_html_within_budget(
             stream_key=stream_key,
             briefing_id=briefing_id,
             slot_title=slot_title,
@@ -1406,8 +1411,8 @@ def format_dual_streams(
             health_alerts=health_alerts,
             reader_edition_url=reader_edition_url,
             macro_shift=stream_macro,
-        )
-        md_content = _render_markdown(
+        ))
+        md_content = redact_untrusted_pii_and_tokens(_render_markdown(
             stream_key=stream_key,
             briefing_id=briefing_id,
             slot_title=slot_title,
@@ -1416,8 +1421,8 @@ def format_dual_streams(
             bucket_counts=bucket_counts,
             archive_items=stream_archive,
             macro_shift=stream_macro,
-        )
-        json_content = _render_json(
+        ))
+        json_content = redact_untrusted_pii_and_tokens(_render_json(
             stream_key=stream_key,
             briefing_id=briefing_id,
             slot=slot_clean,
@@ -1427,14 +1432,14 @@ def format_dual_streams(
             now=ref_now,
             archive_items=stream_archive,
             macro_shift=stream_macro,
-        )
+        ))
 
         written_reader_path: Optional[Path] = None
         if ordered_items or stream_archive:
             html_path.write_bytes(html_content.encode("utf-8"))
             md_path.write_bytes(md_content.encode("utf-8"))
             json_path.write_bytes(json_content.encode("utf-8"))
-            reader_html = _render_reader_view_html(
+            reader_html = redact_untrusted_pii_and_tokens(_render_reader_view_html(
                 stream_key=stream_key,
                 briefing_id=briefing_id,
                 slot_title=slot_title,
@@ -1443,7 +1448,7 @@ def format_dual_streams(
                 ordered_items=ordered_items,
                 bucket_counts=bucket_counts,
                 macro_shift=stream_macro,
-            )
+            ))
             reader_file_path.write_bytes(reader_html.encode("utf-8"))
             written_reader_path = reader_file_path
 

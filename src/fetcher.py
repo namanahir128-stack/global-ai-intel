@@ -698,13 +698,21 @@ async def extract_arxiv_pdf_text(
 
 
 def _strip_github_readme_noise(raw_text: str) -> str:
-    """Strip Markdown badges, shield links, HTML comments, and HTML wrappers from README content."""
+    """Strip Markdown badges, shield/mailto links, README navbar clutter, HTML comments, and external PII."""
     text = raw_text or ""
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
     text = re.sub(r"\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)", " ", text)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
     text = re.sub(r"<img[^>]*>", " ", text, flags=re.I)
+    text = re.sub(r"<a\b[^>]*href=[\"']mailto:[^\"']*[\"'][^>]*>.*?</a>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"\[[^\]]*\]\(mailto:[^)]+\)", " ", text, flags=re.I)
     text = re.sub(r"https?://(?:img\.shields\.io|badges?\.[a-z0-9.-]+|badge\.fury\.io)\S*", " ", text, flags=re.I)
+    # Strip README inline middot navbar rows (e.g. 'Install · Quickstart · Features · Models · CLI')
+    text = re.sub(
+        r"(?:\b[A-Za-z0-9_-]{2,20}\s*[·•|]\s*){3,}\b[A-Za-z0-9_-]{2,20}\b",
+        " ",
+        text,
+    )
     cleaned = clean_text(text)
     if len(cleaned) <= MAX_WEB_EXTRACT_CHARS:
         return cleaned

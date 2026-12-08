@@ -16,6 +16,7 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from dateutil import parser as date_parser
 
 from src.models import BUCKET_TOOLS_WORKFLOWS, NewsItem, attach_corroborating_source
+from src.security import redact_untrusted_pii_and_tokens
 
 logger = logging.getLogger(__name__)
 
@@ -684,18 +685,18 @@ def deduplicate_items(
 
 
 def build_history_entry(item: NewsItem, *, seen_at: datetime) -> Dict[str, Any]:
-    """Serialize a NewsItem into a compact persistent history record."""
+    """Serialize a NewsItem into a compact persistent history record with PII redaction."""
     item_ids, item_urls = _item_keys(item)
     primary_cid = extract_canonical_id(
         item.primary_research_url or item.url, source_id=item.source_id
     )
     return {
-        "canonical_id": primary_cid,
-        "canonical_ids": sorted(item_ids),
-        "url": normalize_url(item.url),
-        "urls": sorted(item_urls),
-        "title": item.title,
-        "source": item.source,
+        "canonical_id": redact_untrusted_pii_and_tokens(primary_cid),
+        "canonical_ids": [redact_untrusted_pii_and_tokens(c) for c in sorted(item_ids)],
+        "url": redact_untrusted_pii_and_tokens(normalize_url(item.url)),
+        "urls": [redact_untrusted_pii_and_tokens(u) for u in sorted(item_urls)],
+        "title": redact_untrusted_pii_and_tokens(item.title),
+        "source": redact_untrusted_pii_and_tokens(item.source),
         "category": item.category,
         "seen_at": seen_at.isoformat(),
     }
