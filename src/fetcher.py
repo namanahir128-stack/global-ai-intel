@@ -1378,6 +1378,9 @@ async def collect_youtube_channels(
 
             desc_raw = str(entry.get("summary") or entry.get("media_description") or "")
             cleaned_body = clean_text(desc_raw) or f"Video by {ch_name}: {title}"
+            if is_sponsored_item(title, ch_name, cleaned_body):
+                telemetry.filtered_relevance += 1
+                continue
             primary_url = extract_primary_research_url(link, desc_raw)
             video_id = str(entry.get("yt_videoid") or entry.get("id") or link)
 
@@ -1495,6 +1498,10 @@ async def collect_hf_daily_papers(
             for a in (paper.get("authors") or [])[:5]
             if isinstance(a, dict) and a.get("name")
         ]
+        author_str = ", ".join(authors_list)
+        if is_sponsored_item(title, author_str, summary):
+            telemetry.filtered_relevance += 1
+            continue
 
         items.append(
             NewsItem(
@@ -1587,6 +1594,9 @@ async def collect_github_trending(
             lang_el = row.select_one("[itemprop='programmingLanguage']")
             prog_lang = clean_text(lang_el.get_text(" ", strip=True)) if lang_el else (lang or "Multi")
 
+            if is_sponsored_item(repo_slug, "", description):
+                telemetry.filtered_relevance += 1
+                continue
             if require_ai and not matches_keywords(f"{repo_slug} {description}", tools_keywords):
                 telemetry.filtered_relevance += 1
                 continue
@@ -1680,7 +1690,9 @@ async def _fetch_single_repo_releases(
                         rel_name = clean_text(str(rel.get("name") or tag))
                         full_rel_title = f"{repo} {rel_name}" if repo not in rel_name else rel_name
                         body = clean_text(str(rel.get("body") or ""))
-                        if is_trivial_patch_release(full_rel_title, tag, body, trivial_keywords):
+                        if is_sponsored_item(full_rel_title, "", body) or is_trivial_patch_release(
+                            full_rel_title, tag, body, trivial_keywords
+                        ):
                             telemetry.filtered_trivial_patch += 1
                             continue
                         html_url = str(rel.get("html_url") or f"https://github.com/{repo}/releases")
@@ -1754,7 +1766,9 @@ async def _fetch_single_repo_releases(
             else rel_name
         )
         body = clean_text(_extract_entry_html(entry))
-        if is_trivial_patch_release(full_rel_title, tag, body, trivial_keywords):
+        if is_sponsored_item(full_rel_title, "", body) or is_trivial_patch_release(
+            full_rel_title, tag, body, trivial_keywords
+        ):
             telemetry.filtered_trivial_patch += 1
             continue
 
@@ -2279,6 +2293,9 @@ async def collect_openrouter_models(
         model_id = str(model.get("id") or "").strip()
         name = clean_text(str(model.get("name") or model_id))
         desc = clean_text(str(model.get("description") or ""))
+        if is_sponsored_item(name, "", desc):
+            telemetry.filtered_relevance += 1
+            continue
         ctx = model.get("context_length")
         ctx_int = int(ctx) if isinstance(ctx, int) and ctx > 0 else 0
         ctx_str = f"{ctx_int:,} token context" if ctx_int > 0 else ""

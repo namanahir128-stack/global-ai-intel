@@ -131,6 +131,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No state or docs changes to commit."
           else
+            python -m pytest tests/test_core_pipeline.py -k test_zero_pii_or_secrets_in_repository -q
             git commit -m "chore(state): update rolling state and reader editions [skip ci]"
             for attempt in 1 2 3; do
               git pull --rebase --autostash origin main
@@ -153,7 +154,7 @@ jobs:
           RUN_SLOT: "${{ steps.resolve_slot.outputs.slot || inputs.slot || 'auto' }}"
         run: |
           python - <<'PY'
-          import os, smtplib, ssl
+          import os, pathlib, smtplib, ssl
           from email.message import EmailMessage
 
           user = (os.environ.get("GMAIL_USER") or "").strip()
@@ -164,6 +165,21 @@ jobs:
               print("Owner alert skipped: Gmail credentials unavailable.")
               raise SystemExit(0)
 
+          err_excerpt = ""
+          log_path = pathlib.Path("/tmp/global_ai_intel_pipeline.log")
+          if log_path.exists():
+              import sys
+              sys.path.insert(0, ".")
+              from src.security import redact_untrusted_pii_and_tokens
+
+              hits = [
+                  redact_untrusted_pii_and_tokens(ln.strip())[:220]
+                  for ln in log_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+                  if any(tok in ln for tok in ("QualityGuard violation:", "ERROR:", "FAILED "))
+              ]
+              if hits:
+                  err_excerpt = "\nDiagnostic summary:\n" + "\n".join(hits[-6:]) + "\n"
+
           owner = primary_list[0]
           run_url = os.environ.get("RUN_URL", "")
           slot = os.environ.get("RUN_SLOT", "auto")
@@ -173,7 +189,8 @@ jobs:
           msg["To"] = owner
           msg.set_content(
               f"Global AI Intel scheduled/dispatched workflow failed for slot '{slot}'.\n\n"
-              f"Inspect the failed GitHub Actions step here:\n{run_url}\n\n"
+              f"Inspect the failed GitHub Actions step here:\n{run_url}\n"
+              f"{err_excerpt}\n"
               "Note: This alert is sent strictly to the repository owner and is excluded from Drive archival."
           )
           with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=25, context=ssl.create_default_context()) as s:

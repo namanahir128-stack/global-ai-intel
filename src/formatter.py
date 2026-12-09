@@ -33,6 +33,7 @@ from src.models import (
 from src.security import (
     preserve_complete_sentences,
     redact_untrusted_pii_and_tokens,
+    strip_decorative_emojis,
     strip_markdown_formatting,
     truncate_on_word_boundary,
 )
@@ -127,10 +128,10 @@ def is_reader_view_enabled() -> bool:
 
 
 def _safe_href(url: Optional[str]) -> str:
-    """Permit only http/https links in HTML href attributes."""
+    """Permit only http/https links in HTML href attributes without decorative emoji codepoints."""
     if not url:
         return "#"
-    clean = str(url).strip()
+    clean = strip_decorative_emojis(str(url).strip())
     if clean.lower().startswith(("http://", "https://")):
         return html.escape(clean, quote=True)
     return "#"
@@ -394,11 +395,61 @@ def _reader_complementary_context(item: NewsItem, what_clean: str, max_chars: in
     return " ".join(extra_sents).strip()
 
 
+def _finalize_html_paragraph(
+    raw_text: Any,
+    *,
+    max_chars: int = 640,
+    max_sentences: int = 4,
+    ensure_terminal_punct: bool = True,
+) -> str:
+    """Normalize card/banner copy so HTML <p> elements never carry emojis, Markdown, ellipses, or PII."""
+    raw_str = str(raw_text or "")
+    if not raw_str.strip():
+        return ""
+    cleaned = strip_decorative_emojis(
+        strip_markdown_formatting(redact_untrusted_pii_and_tokens(raw_str))
+    )
+    cleaned = _clean_card_punctuation(cleaned)
+    if not cleaned:
+        return ""
+    preserved = preserve_complete_sentences(
+        cleaned,
+        max_chars=max_chars,
+        max_sentences=max_sentences,
+        ensure_terminal_punct=ensure_terminal_punct,
+    )
+    finalized = _clean_card_punctuation(strip_markdown_formatting(preserved))
+    # Prevent trailing abbreviation false-positives in QualityGuard (e.g. '...and the U.S.' -> '...and the United States.')
+    finalized = re.sub(
+        r"(?i)((?:,\s*|\b(?:and|or|with|from|at|by|for)\s+)the\s+)U\.S\.\s*$",
+        r"\1United States.",
+        finalized,
+    )
+    finalized = re.sub(
+        r"(?i)((?:,\s*|\b(?:and|or|with|from|at|by|for)\s+)the\s+)U\.K\.\s*$",
+        r"\1United Kingdom.",
+        finalized,
+    )
+    if re.search(r"(?:^|\s)\b(?:e\.g|i\.e|vs|Dr|Mr|Mrs|Ms|Prof)\.\s*$", finalized, re.I):
+        from src.security import split_sentences_safe
+
+        sents = split_sentences_safe(finalized)
+        if len(sents) > 1:
+            finalized = " ".join(sents[:-1]).strip()
+    if finalized.endswith(("...", "…")):
+        finalized = re.sub(r"(?:\.{2,}|…)+$", "", finalized).rstrip(" ,;:-")
+        if finalized and finalized[-1] not in ".!?":
+            finalized = f"{finalized}."
+    elif ensure_terminal_punct and finalized and finalized[-1] not in ".!?":
+        finalized = f"{finalized}."
+    return _clean_card_punctuation(finalized)
+
+
 def _sanitize_user_notices(notices: Optional[List[str]]) -> List[str]:
     """Strip internal backend telemetry strings so failover logs never render in user emails."""
     clean: List[str] = []
     for raw in notices or []:
-        note = (raw or "").strip()
+        note = strip_decorative_emojis(redact_untrusted_pii_and_tokens((raw or "").strip()))
         if not note or _INTERNAL_TELEMETRY_RE.search(note):
             continue
         if note not in clean:
@@ -431,7 +482,9 @@ def _render_html_shell(
     masthead_bg = meta["masthead_bg"]
     chapter_bg = meta["chapter_bg"]
     bucket_order: List[str] = meta["bucket_order"]
-    preheader = _build_preheader(display_name, slot_title, date_str, items_to_render, bucket_counts)
+    preheader = strip_decorative_emojis(
+        _build_preheader(display_name, slot_title, date_str, items_to_render, bucket_counts)
+    )
 
     grouped: Dict[str, List[NewsItem]] = {b: [] for b in bucket_order}
     for item in items_to_render:
@@ -461,11 +514,12 @@ def _render_html_shell(
         for idx, item in enumerate(bucket_items):
             is_last = idx == len(bucket_items) - 1
             border_style = "border-bottom:1px solid #ECEAE4;" if not is_last else ""
-            safe_title = html.escape(item.title)
-            source_line = _format_clean_card_source_line(item)
+            clean_title = strip_decorative_emojis(redact_untrusted_pii_and_tokens(item.title)) or "AI Intelligence Update"
+            safe_title = html.escape(clean_title)
+            source_line = strip_decorative_emojis(redact_untrusted_pii_and_tokens(_format_clean_card_source_line(item)))
             safe_source = html.escape(source_line)
             safe_time = html.escape(_format_ist_timestamp(item.published_at))
-            label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
+            label_text = strip_decorative_emojis((item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", ""))
             badge_html = _truth_pill_html(label_text)
             score_tag = (
                 f' &bull; Signal {int(item.total_score)}/100'
@@ -473,19 +527,17 @@ def _render_html_shell(
                 else ""
             )
 
-            overview_clean = _clean_card_punctuation(strip_markdown_formatting(item.short_overview or item.full_content))
-            overview_text = preserve_complete_sentences(
-                overview_clean,
+            overview_text = _finalize_html_paragraph(
+                item.short_overview or item.full_content,
                 max_chars=overview_limit,
                 max_sentences=4,
                 ensure_terminal_punct=False,
             )
-            overview_text = _clean_card_punctuation(overview_text)
             omit_overview = (
                 not overview_text.strip()
                 or (
                     not item.source.startswith("YouTube (")
-                    and _is_title_repeat_overview(item.title, overview_text)
+                    and _is_title_repeat_overview(clean_title, overview_text)
                 )
             )
             overview_html = (
@@ -494,8 +546,18 @@ def _render_html_shell(
                 else f'<p class="pw" style="margin:0 0 8px 0;">{html.escape(overview_text)}</p>'
             )
 
-            impact_raw = _clean_card_punctuation(strip_markdown_formatting(item.real_impact_catch or ""))
-            why_clean = _clean_card_punctuation(strip_markdown_formatting(item.why_it_matters or ""))
+            impact_raw = _finalize_html_paragraph(
+                item.real_impact_catch or "",
+                max_chars=420,
+                max_sentences=3,
+                ensure_terminal_punct=True,
+            )
+            why_clean = _finalize_html_paragraph(
+                item.why_it_matters or "",
+                max_chars=420,
+                max_sentences=3,
+                ensure_terminal_punct=True,
+            )
             if impact_raw:
                 why_html = (
                     f'<p class="py" style="margin:0 0 10px 0;padding-left:10px;border-left:2px solid #E5E2DC;">'
@@ -579,7 +641,12 @@ def _render_html_shell(
         )
 
     macro_html = ""
-    clean_macro = [_clean_card_punctuation(strip_markdown_formatting(b)) for b in (macro_shift or []) if b and str(b).strip()]
+    clean_macro = [
+        _finalize_html_paragraph(b, max_chars=240, max_sentences=2, ensure_terminal_punct=True)
+        for b in (macro_shift or [])
+        if b and str(b).strip()
+    ]
+    clean_macro = [b for b in clean_macro if b]
     if stream_key == STREAM_NEWS_RESEARCH and clean_macro:
         macro_lis = "".join(
             f'<li style="margin:0 0 5px 0;font-size:13.5px;line-height:1.48;color:#18181B;">{html.escape(b)}</li>'
@@ -598,7 +665,9 @@ def _render_html_shell(
 
     combined_notices: List[str] = _sanitize_user_notices(editorial_notices)
     if truncated_notice:
-        combined_notices.append(truncated_notice)
+        clean_trunc = _finalize_html_paragraph(truncated_notice, max_chars=280, max_sentences=2, ensure_terminal_punct=True)
+        if clean_trunc:
+            combined_notices.append(clean_trunc)
 
     notice_html = ""
     if combined_notices:
@@ -613,7 +682,12 @@ def _render_html_shell(
             f'{notice_blocks}</td></tr>'
         )
 
-    clean_health_alerts = [a.strip() for a in (health_alerts or []) if a and a.strip()]
+    clean_health_alerts = [
+        _finalize_html_paragraph(a, max_chars=300, max_sentences=2, ensure_terminal_punct=False)
+        for a in (health_alerts or [])
+        if a and a.strip()
+    ]
+    clean_health_alerts = [a for a in clean_health_alerts if a]
     health_footer_html = "".join(
         f'<p style="margin:6px 0 0 0;font-size:11px;line-height:1.45;color:#71717A;text-align:left;">'
         f'{html.escape(alert)}</p>'
@@ -841,7 +915,12 @@ def _render_reader_view_html(
     )
 
     macro_reader_html = ""
-    clean_macro = [_clean_card_punctuation(strip_markdown_formatting(b)) for b in (macro_shift or []) if b and str(b).strip()]
+    clean_macro = [
+        _finalize_html_paragraph(b, max_chars=240, max_sentences=2, ensure_terminal_punct=True)
+        for b in (macro_shift or [])
+        if b and str(b).strip()
+    ]
+    clean_macro = [b for b in clean_macro if b]
     if stream_key == STREAM_NEWS_RESEARCH and clean_macro:
         m_items = "".join(f"<li>{html.escape(b)}</li>" for b in clean_macro[:3])
         macro_reader_html = (
@@ -864,10 +943,10 @@ def _render_reader_view_html(
 
         for item in b_items:
             item_idx += 1
-            safe_title = html.escape(item.title)
-            safe_src = html.escape(_format_clean_card_source_line(item))
+            safe_title = html.escape(strip_decorative_emojis(redact_untrusted_pii_and_tokens(item.title)) or "AI Intelligence Update")
+            safe_src = html.escape(strip_decorative_emojis(redact_untrusted_pii_and_tokens(_format_clean_card_source_line(item))))
             safe_time = html.escape(_format_ist_timestamp(item.published_at))
-            label_text = (item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", "")
+            label_text = strip_decorative_emojis((item.verification_label or assign_verification_label(item)).replace("UNCONFIRMED", ""))
             pill_html = _truth_pill_html(label_text)
             score_val = int(getattr(item, "total_score", 0))
             score_pill = (
@@ -876,8 +955,13 @@ def _render_reader_view_html(
                 else ""
             )
 
-            what_clean = _clean_card_punctuation(strip_markdown_formatting(item.short_overview or item.full_content))
-            extra_ctx = _reader_complementary_context(item, what_clean)
+            what_clean = _finalize_html_paragraph(
+                item.short_overview or item.full_content,
+                max_chars=900,
+                max_sentences=6,
+                ensure_terminal_punct=True,
+            )
+            extra_ctx = strip_decorative_emojis(_reader_complementary_context(item, what_clean))
             ctx_html = (
                 f'<p class="what sec-ctx">{html.escape(extra_ctx)}</p>'
                 if extra_ctx
@@ -888,25 +972,31 @@ def _render_reader_view_html(
                 f'<p class="what">{html.escape(what_clean)}</p>{ctx_html}'
             )
 
-            specs = _extract_hard_numbers_specs(item)
+            specs = [strip_decorative_emojis(sp) for sp in _extract_hard_numbers_specs(item)]
+            specs = [sp for sp in specs if sp]
             specs_html = ""
             if specs:
                 spec_lis = "".join(f"<li>{html.escape(sp)}</li>" for sp in specs)
                 specs_html = f'<div class="kp-title">Hard Numbers &amp; Specs</div><ul class="kp">{spec_lis}</ul>'
 
-            kp_items = [_clean_card_punctuation(strip_markdown_formatting(str(pt))) for pt in (item.key_points or []) if str(pt).strip()]
+            kp_items = [
+                strip_decorative_emojis(_clean_card_punctuation(strip_markdown_formatting(str(pt))))
+                for pt in (item.key_points or [])
+                if str(pt).strip()
+            ]
+            kp_items = [pt for pt in kp_items if pt]
             kp_html = ""
             if kp_items:
                 li_tags = "".join(f"<li>{html.escape(pt)}</li>" for pt in kp_items[:4])
                 kp_html = f'<div class="kp-title">Key Points &amp; Takeaways</div><ul class="kp">{li_tags}</ul>'
 
-            impact_clean = _clean_card_punctuation(strip_markdown_formatting(item.real_impact_catch or ""))
-            why_clean = _clean_card_punctuation(strip_markdown_formatting(item.why_it_matters or ""))
+            impact_clean = _finalize_html_paragraph(item.real_impact_catch or "", max_chars=420, max_sentences=3, ensure_terminal_punct=True)
+            why_clean = _finalize_html_paragraph(item.why_it_matters or "", max_chars=420, max_sentences=3, ensure_terminal_punct=True)
             impact_label = "Real Impact &amp; Catch:" if impact_clean else "Why it matters:"
             impact_body = impact_clean or why_clean
             reason_line = (
                 f'<div class="score-reason"><strong>Score Breakdown ({int(item.evidence_score)}/60 Proof + {int(item.impact_score)}/40 Impact):</strong> '
-                f'{html.escape(str(item.score_reason))}</div>'
+                f'{html.escape(strip_decorative_emojis(redact_untrusted_pii_and_tokens(str(item.score_reason))))}</div>'
                 if getattr(item, "score_reason", "")
                 else ""
             )
@@ -920,10 +1010,10 @@ def _render_reader_view_html(
             if item.corroborating_sources:
                 outlets = []
                 for cs in item.corroborating_sources[:3]:
-                    c_src = html.escape(clean_publisher_label(str(cs.get("source") or "")))
+                    c_src = html.escape(strip_decorative_emojis(clean_publisher_label(str(cs.get("source") or ""))))
                     c_href = _safe_href(cs.get("url"))
-                    c_title = html.escape(str(cs.get("title") or "Source Link"))
-                    c_exc = html.escape(_clean_card_punctuation(strip_markdown_formatting(str(cs.get("excerpt") or ""))))
+                    c_title = html.escape(strip_decorative_emojis(redact_untrusted_pii_and_tokens(str(cs.get("title") or "Source Link"))))
+                    c_exc = html.escape(strip_decorative_emojis(_clean_card_punctuation(strip_markdown_formatting(redact_untrusted_pii_and_tokens(str(cs.get("excerpt") or ""))))))
                     link_part = (
                         f'<a href="{c_href}" target="_blank" rel="noopener">{c_title}</a>'
                         if c_href != "#"
@@ -1113,7 +1203,7 @@ h1 {{ margin:8px 0 6px; font-family:Georgia,'Times New Roman',serif; font-size:2
 </div>
 </body>
 </html>"""
-    (reader_root / "index.html").write_text(index_html, encoding="utf-8")
+    (reader_root / "index.html").write_text(redact_untrusted_pii_and_tokens(index_html), encoding="utf-8")
 
 
 def _esc_md_cell(text: str) -> str:
@@ -1353,15 +1443,28 @@ def format_dual_streams(
         for item in stream_items:
             bucket_counts[item.category] = bucket_counts.get(item.category, 0) + 1
 
-        # Deterministic bucket ordering shared between HTML cards, Reader View #item-N, and MD
+        # Deterministic bucket ordering + defensive canonical-URL dedup
         bucket_order: List[str] = meta["bucket_order"]
         ordered_items: List[NewsItem] = []
+        seen_top_urls: Set[str] = set()
         for b in bucket_order:
-            ordered_items.extend(it for it in stream_items if it.category == b)
+            for it in stream_items:
+                if it.category != b:
+                    continue
+                nu = normalize_url(it.url)
+                if nu and nu in seen_top_urls:
+                    continue
+                if nu:
+                    seen_top_urls.add(nu)
+                ordered_items.append(it)
+        bucket_counts = {}
+        for item in ordered_items:
+            bucket_counts[item.category] = bucket_counts.get(item.category, 0) + 1
         item_anchor_map = {id(it): idx for idx, it in enumerate(ordered_items, start=1)}
 
         top_ids = {id(it) for it in ordered_items}
         top_norm_urls = {normalize_url(it.url) for it in ordered_items if it.url}
+        seen_archive_urls = set(top_norm_urls)
         stream_archive: List[NewsItem] = []
         for arc in archive_items or []:
             if arc.stream != stream_key:
@@ -1369,8 +1472,10 @@ def format_dual_streams(
             if id(arc) in top_ids:
                 continue
             norm_u = normalize_url(arc.url)
-            if norm_u and norm_u in top_norm_urls:
+            if norm_u and norm_u in seen_archive_urls:
                 continue
+            if norm_u:
+                seen_archive_urls.add(norm_u)
             if not arc.verification_label:
                 assign_verification_label(arc)
             stream_archive.append(arc)
@@ -1382,9 +1487,11 @@ def format_dual_streams(
         briefing_id = f"{meta['id_prefix']}-{date_str}-{slot_clean}"
         display_name = meta["display_name"]
         update_word = "Update" if len(ordered_items) == 1 else "Updates"
-        subject = (
-            f"[Global AI Intel — {display_name}] {slot_title} ({date_str}) "
-            f"— {len(ordered_items)} {update_word} [ID: {briefing_id}]"
+        subject = strip_decorative_emojis(
+            redact_untrusted_pii_and_tokens(
+                f"[Global AI Intel — {display_name}] {slot_title} ({date_str}) "
+                f"— {len(ordered_items)} {update_word} [ID: {briefing_id}]"
+            )
         )
 
         slug = meta["file_slug"]

@@ -702,6 +702,21 @@ def build_history_entry(item: NewsItem, *, seen_at: datetime) -> Dict[str, Any]:
     }
 
 
+def _sanitize_history_entry_dict(entry: Dict[str, Any]) -> Dict[str, Any]:
+    """Ensure persisted history records never retain unredacted external emails, user paths, or tokens."""
+    sanitized = dict(entry)
+    for key in ("canonical_id", "url", "title", "source"):
+        if isinstance(sanitized.get(key), str):
+            sanitized[key] = redact_untrusted_pii_and_tokens(sanitized[key])
+    for list_key in ("canonical_ids", "urls"):
+        if isinstance(sanitized.get(list_key), list):
+            sanitized[list_key] = [
+                redact_untrusted_pii_and_tokens(str(val))
+                for val in sanitized[list_key]
+            ]
+    return sanitized
+
+
 def build_updated_history_state(
     admitted_items: Iterable[NewsItem],
     history_state: Dict[str, Any],
@@ -720,9 +735,10 @@ def build_updated_history_state(
         retention_days=retention_days,
         max_entries=max_entries,
     )
+    sanitized_entries = [_sanitize_history_entry_dict(e) for e in active_entries]
     return {
         "version": int(history_state.get("version", 1)),
         "retention_days": retention_days,
         "last_updated": ref_now.isoformat(),
-        "items": active_entries,
+        "items": sanitized_entries,
     }

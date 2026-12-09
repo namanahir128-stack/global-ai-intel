@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from src.models import BUCKET_LABELS, NewsItem
+from src.security import redact_untrusted_pii_and_tokens
 
 logger = logging.getLogger(__name__)
 
@@ -91,10 +92,12 @@ def update_source_health(
         ok = bool(status.get("ok", False))
         err = str(status.get("error") or "")
 
+        url_clean = redact_untrusted_pii_and_tokens(str(status.get("url") or prev.get("url") or ""))
+        err_clean = redact_untrusted_pii_and_tokens(err)
         if ok:
             updated_sources[src_name] = {
                 "name": src_name,
-                "url": str(status.get("url") or prev.get("url") or ""),
+                "url": url_clean,
                 "category": str(status.get("category") or prev.get("category") or ""),
                 "optional_best_effort": optional,
                 "consecutive_failures": 0,
@@ -106,11 +109,11 @@ def update_source_health(
             prev_fails = int(prev.get("consecutive_failures") or 0)
             updated_sources[src_name] = {
                 "name": src_name,
-                "url": str(status.get("url") or prev.get("url") or ""),
+                "url": url_clean,
                 "category": str(status.get("category") or prev.get("category") or ""),
                 "optional_best_effort": optional,
                 "consecutive_failures": prev_fails + 1,
-                "last_error": err,
+                "last_error": err_clean,
                 "last_ok_at": prev.get("last_ok_at"),
                 "last_failed_at": ref_now,
             }

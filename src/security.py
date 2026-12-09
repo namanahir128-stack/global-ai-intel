@@ -33,16 +33,34 @@ MULTI_SPACE_RE = re.compile(r"[ \t\f\v]+")
 MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
 
 UNTRUSTED_CONSUMER_EMAIL_RE = re.compile(
-    r"(?:mailto:)?[A-Za-z0-9._%+-]+@(?:gmail|googlemail|yahoo|outlook|hotmail)\.[A-Za-z0-9.-]+",
+    r"(?:mailto:)?[A-Za-z0-9._%+-]+@(?:gmail|googlemail|yahoo|outlook|hotmail)\.(?:[A-Za-z0-9.-]+)?",
     re.I,
 )
 UNTRUSTED_WINDOWS_USER_PATH_RE = re.compile(
-    r"[A-Za-z]:[/\\]{1,2}Users[/\\][^\s\"'<>|]+",
+    r"[A-Za-z]:[/\\]{1,2}Users[/\\][^\s\"'<>|]*",
     re.I,
 )
 UNTRUSTED_SECRET_TOKEN_RE = re.compile(
-    r"(?:sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,})"
+    r"(?<![A-Za-z0-9])(?:"
+    r"sk-(?:ant|proj|svcacct|live|test)-[A-Za-z0-9_-]{16,}|"
+    r"sk-[A-Za-z0-9]{20,}|"
+    r"gh[pousr]_[A-Za-z0-9]{20,}|"
+    r"AIza[0-9A-Za-z_-]{30,}"
+    r")"
 )
+DECORATIVE_EMOJI_RE = re.compile(
+    r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u23E9-\u23FA\u2B00-\u2BFF🚀✨🔥🤖⚡]+(?:\ufe0f|\u200d[\U0001F300-\U0001FAFF\u2600-\u27BF]|\ufe0f)*"
+)
+
+
+def strip_decorative_emojis(text: Any) -> str:
+    """Remove decorative emojis and variation selectors cleanly while preserving line breaks."""
+    if text is None:
+        return ""
+    raw = text if isinstance(text, str) else str(text)
+    cleaned = DECORATIVE_EMOJI_RE.sub("", raw).replace("\ufe0f", "")
+    lines = [MULTI_SPACE_RE.sub(" ", ln).strip() for ln in cleaned.split("\n")]
+    return "\n".join(lines).strip()
 
 
 def redact_untrusted_pii_and_tokens(text: str) -> str:
@@ -501,8 +519,8 @@ def preserve_complete_sentences(
     cleaned = " ".join(sanitize_untrusted_text(text).split()).strip()
     if not cleaned:
         return ""
-    if cleaned.endswith("..."):
-        cleaned = cleaned[:-3].rstrip(" ,;:-")
+    if cleaned.endswith(("...", "…")):
+        cleaned = re.sub(r"(?:\.{3,}|…)+$", "", cleaned).rstrip(" ,;:-")
         if cleaned and cleaned[-1] not in ".!?" and not _ABBREV_RE.search(cleaned):
             sents = split_sentences_safe(cleaned)
             if len(sents) > 1:
@@ -512,7 +530,7 @@ def preserve_complete_sentences(
 
     sentences = split_sentences_safe(cleaned)
     if not sentences:
-        return cleaned
+        return re.sub(r"(?:\.{2,}|…)+$", ".", cleaned)
 
     picked: list[str] = []
     for sent in sentences:
@@ -534,7 +552,11 @@ def preserve_complete_sentences(
             break
 
     result = " ".join(picked).strip()
-    if ensure_terminal_punct and result and result[-1] not in ".!?":
+    if result.endswith(("...", "…")):
+        result = re.sub(r"(?:\.{3,}|…)+$", "", result).rstrip(" ,;:-")
+        if result and result[-1] not in ".!?":
+            result = f"{result}."
+    elif ensure_terminal_punct and result and result[-1] not in ".!?":
         result = f"{result}."
     return result
 

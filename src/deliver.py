@@ -6,6 +6,7 @@ import logging
 import os
 import smtplib
 import ssl
+import time
 from dataclasses import dataclass, field
 from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
@@ -117,8 +118,9 @@ def deliver_streams(
     *,
     dry_run: bool = False,
     env: Optional[Mapping[str, str]] = None,
+    retry_delay_seconds: float = 3.0,
 ) -> DeliveryReport:
-    """Send non-empty stream emails via Gmail SMTP SSL (:465); skip empty streams cleanly."""
+    """Send non-empty stream emails via Gmail SMTP SSL (:465) with per-stream reconnect retry."""
     report = DeliveryReport()
     non_empty: List[StreamBundle] = []
 
@@ -168,20 +170,33 @@ def deliver_streams(
     report.bcc_count = len(bcc_recipients)
 
     ssl_context = ssl.create_default_context()
-    try:
-        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=30, context=ssl_context) as server:
-            server.login(gmail_user, gmail_password)
-            for bundle in non_empty:
-                message = build_email_message(
-                    bundle,
-                    sender=gmail_user,
-                    recipients=recipients,
-                )
-                server.send_message(message, from_addr=gmail_user, to_addrs=envelope_recipients)
-                report.sent_streams.append(bundle.stream_key)
-    except DeliveryError:
-        raise
-    except (smtplib.SMTPException, OSError) as exc:
-        raise DeliveryError(f"Gmail SMTP delivery failed: {exc}") from exc
+    pending = list(non_empty)
+    last_exc: Optional[Exception] = None
 
-    return report
+    for attempt in range(2):
+        try:
+            with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=30, context=ssl_context) as server:
+                server.login(gmail_user, gmail_password)
+                while pending:
+                    bundle = pending[0]
+                    message = build_email_message(
+                        bundle,
+                        sender=gmail_user,
+                        recipients=recipients,
+                    )
+                    server.send_message(message, from_addr=gmail_user, to_addrs=envelope_recipients)
+                    report.sent_streams.append(bundle.stream_key)
+                    pending.pop(0)
+            return report
+        except DeliveryError:
+            raise
+        except (smtplib.SMTPException, OSError) as exc:
+            last_exc = exc
+            if attempt == 0 and pending:
+                logger.warning("Transient SMTP failure on remaining streams %s (%s); retrying once cleanly.", [b.stream_key for b in pending], exc)
+                if retry_delay_seconds > 0:
+                    time.sleep(retry_delay_seconds)
+                continue
+            break
+
+    raise DeliveryError(f"Gmail SMTP delivery failed: {last_exc}") from last_exc

@@ -18,6 +18,7 @@ from src.fetcher import (
     has_india_ai_content,
     is_corporate_pr_fluff,
     is_non_ai_security_story,
+    is_sponsored_item,
 )
 from src.models import (
     BUCKET_GLOBAL_LABS,
@@ -209,9 +210,15 @@ class GateTelemetry:
 
 
 def is_gate1_auto_bypass(item: NewsItem) -> bool:
-    """Hard guardrail: Tier-1 official lab/IndiaAI news bypasses Gate 1 (never PR/niche noise)."""
+    """Hard guardrail: Tier-1 official lab/IndiaAI news bypasses Gate 1 (never PR/sponsored/[test]/listicle noise)."""
     combined = f"{item.title}\n{(item.full_content or '')[:600]}"
-    if is_corporate_pr_fluff(item.title, item.url, item.full_content) or _NICHE_ANIME_OR_CAMPUS_NOISE_RE.search(combined):
+    if (
+        is_sponsored_item(item.title, item.author, item.full_content)
+        or re.search(r"\[(?:test|tests|ci|chore)\]", item.title or "", re.I)
+        or LISTICLE_NOISE_RE.search(item.title or "")
+        or is_corporate_pr_fluff(item.title, item.url, item.full_content)
+        or _NICHE_ANIME_OR_CAMPUS_NOISE_RE.search(combined)
+    ):
         return False
     return item.tier == 1 and item.category in {BUCKET_GLOBAL_LABS, BUCKET_INDIA_AI}
 
@@ -803,7 +810,9 @@ def _enforce_india_ai_content_bucket(item: NewsItem) -> None:
 def _is_hard_noise_item(item: NewsItem) -> bool:
     combined = f"{item.title}\n{(item.full_content or '')[:800]}"
     return bool(
-        LISTICLE_NOISE_RE.search(item.title)
+        is_sponsored_item(item.title, item.author, item.full_content)
+        or re.search(r"\[test\]", item.title or "", re.I)
+        or LISTICLE_NOISE_RE.search(item.title)
         or _NICHE_ANIME_OR_CAMPUS_NOISE_RE.search(combined)
         or is_corporate_pr_fluff(item.title, item.url, item.full_content)
         or is_non_ai_security_story(item.title, item.full_content, item.category)

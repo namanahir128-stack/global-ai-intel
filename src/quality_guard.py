@@ -24,18 +24,19 @@ logger = logging.getLogger(__name__)
 
 MAX_INLINE_HTML_BYTES = 63_488  # Strictly < 62 KB (safe headroom below Gmail clipping)
 
-_RAW_MD_HEADING_RE = re.compile(r"(?:^|\s)#{1,6}\s+")
+_RAW_MD_HEADING_RE = re.compile(r"(?:^|\s)(?:#{2,6}\s+|#\s+(?=[A-Za-z*]))")
 _RAW_MD_BOLD_RE = re.compile(r"\*\*")
 _TEST_PR_TAG_RE = re.compile(r"\[test\]", re.I)
 _SPONSORED_BY_RE = re.compile(r"\bsponsored\s+by\b", re.I)
 _BROKEN_ABBREV_TAIL_RE = re.compile(
     r"(?:(?:,\s*|\b(?:and|or|with|from|at|by|for)\s+)the\s+U\.(?:S|K)\.|"
-    r"\b(?:e\.g|i\.e|vs|etc|Dr|Mr|Mrs|Ms|Prof|Inc|Corp|Ltd|Co|Jr|Sr)\.)\s*$",
+    r"\b(?:e\.g|i\.e|vs|Dr|Mr|Mrs|Ms|Prof)\.)\s*$",
     re.I,
 )
 _LEAKED_BACKEND_TELEMETRY_RE = re.compile(
-    r"(?:sticky\s+failover|remaining\s+chunks|http\s+503|http\s+429|"
-    r"gemini-4-hydrogen|gemini-3\.5-flash-lite)",
+    r"(?:sticky\s+failover|remaining\s+chunks|\[internal\s+synthesis\s+telemetry\]|"
+    r"decisions\s+api\s+fallback\s+triggered|deterministic\s+fallback\s+used\s+for|"
+    r"skipped\s+gemini-[a-z0-9.-]+\s+for)",
     re.I,
 )
 
@@ -110,6 +111,14 @@ def _check_html_structure(bundle: StreamBundle, failures: List[str]) -> None:
                 f"[{bundle.stream_key}] Backend telemetry leaked into Reader View HTML: {reader_leak.group(0)!r}"
             )
         _check_unredacted_pii_or_secrets("Reader View HTML", reader_html, bundle.stream_key, failures)
+        reader_index = bundle.reader_path.parent.parent / "index.html"
+        if reader_index.exists():
+            _check_unredacted_pii_or_secrets(
+                "Reader Index HTML",
+                reader_index.read_text(encoding="utf-8", errors="ignore"),
+                bundle.stream_key,
+                failures,
+            )
 
     # Verify every active bucket has at least 1 inline story card rendered
     heading_texts = [h2.get_text(" ", strip=True) for h2 in soup.find_all("h2")]

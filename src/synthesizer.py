@@ -25,8 +25,10 @@ from src.models import (
 )
 from src.security import (
     preserve_complete_sentences,
+    redact_untrusted_pii_and_tokens,
     sanitize_untrusted_text,
     split_sentences_safe,
+    strip_decorative_emojis,
     strip_markdown_formatting,
 )
 
@@ -34,6 +36,7 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_PRIMARY_MODEL = "gemini-4-hydrogen"
 DEFAULT_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_TERTIARY_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_PACING_SECONDS = 4.0
 DEFAULT_RETRY_DELAY_SECONDS = 4.0
 MAX_PRIMARY_RETRY_SECONDS = 5.0
@@ -129,7 +132,7 @@ def normalize_org_name_typos(text: str) -> str:
 
 
 def _strip_emojis_and_hype(text: str) -> str:
-    cleaned = _BANNED_EMOJI_RE.sub("", text or "")
+    cleaned = strip_decorative_emojis(_BANNED_EMOJI_RE.sub("", text or ""))
     cleaned = _HYPE_RE.sub("notable", cleaned)
     return " ".join(cleaned.split()).strip()
 
@@ -275,9 +278,11 @@ def _ensure_complete_sentences(
     max_chars: int = 600,
     max_sentences: int = 4,
 ) -> str:
-    """Return 1-4 crisp complete sentences without mid-sentence '...', abbreviation splits, or double punct."""
-    cleaned = _strip_emojis_and_hype(
-        normalize_org_name_typos(strip_markdown_formatting(_PR_NOISE_RE.sub(" ", text or "")))
+    """Return 1-4 crisp complete sentences without mid-sentence '...', emojis, PII, or double punct."""
+    cleaned = redact_untrusted_pii_and_tokens(
+        _strip_emojis_and_hype(
+            normalize_org_name_typos(strip_markdown_formatting(_PR_NOISE_RE.sub(" ", text or "")))
+        )
     )
     cleaned = normalize_clean_punctuation(cleaned)
     if not cleaned:
@@ -410,7 +415,7 @@ def deterministic_synthesize_item(item: NewsItem) -> Tuple[str, str, List[str]]:
 def _resolve_model_chain(environ: Mapping[str, str]) -> List[str]:
     override = (environ.get("SYNTHESIS_MODEL") or "").strip().removeprefix("models/")
     chain: List[str] = []
-    for candidate in (override, DEFAULT_PRIMARY_MODEL, DEFAULT_FALLBACK_MODEL):
+    for candidate in (override, DEFAULT_PRIMARY_MODEL, DEFAULT_FALLBACK_MODEL, DEFAULT_TERTIARY_MODEL):
         if candidate and candidate not in chain:
             chain.append(candidate)
     return chain
@@ -418,8 +423,12 @@ def _resolve_model_chain(environ: Mapping[str, str]) -> List[str]:
 
 def _thinking_config_candidates(model_id: str) -> List[Optional[Dict[str, Any]]]:
     low = model_id.lower()
-    if "3.5-flash-lite" in low:
+    if "3.5-flash-lite" in low or "3.1-flash-lite" in low:
         return [{"thinkingLevel": "MINIMAL"}, None]
+    if "flash-lite-latest" in low:
+        return [None]
+    if "2.5-flash" in low:
+        return [{"thinkingBudget": 0}, None]
     if "3." in low and "flash" in low:
         return [{"thinkingLevel": "LOW"}, None]
     return [{"thinkingBudget": 0}, {"thinkingLevel": "MINIMAL"}, None]
@@ -567,7 +576,41 @@ def _extract_json_map(response_data: Dict[str, Any]) -> Dict[str, Dict[str, Any]
     try:
         parsed: Any = json.loads(raw_text)
     except (ValueError, json.JSONDecodeError) as exc:
-        raise SynthesisApiError(200, f"Malformed synthesis JSON: {exc}") from exc
+        repaired_candidate = raw_text
+        brace_idx = repaired_candidate.find("{")
+        arr_idx = repaired_candidate.find("[")
+        starts = [idx for idx in (brace_idx, arr_idx) if idx != -1]
+        if starts:
+            start_i = min(starts)
+            end_char = "}" if repaired_candidate[start_i] == "{" else "]"
+            end_i = repaired_candidate.rfind(end_char)
+            if end_i > start_i:
+                repaired_candidate = repaired_candidate[start_i : end_i + 1]
+        repaired_candidate = re.sub(r",(\s*[}\]])", r"\1", repaired_candidate)
+        try:
+            parsed = json.loads(repaired_candidate)
+        except (ValueError, json.JSONDecodeError):
+            salvaged: Dict[str, Any] = {}
+            decoder = json.JSONDecoder()
+            m_macro = re.search(r'"(?:_macro_shift|macro_shift)"\s*:\s*(?=\[)', raw_text)
+            if m_macro:
+                try:
+                    macro_val, _ = decoder.raw_decode(raw_text, m_macro.end())
+                    if isinstance(macro_val, list):
+                        salvaged["_macro_shift"] = macro_val
+                except (ValueError, json.JSONDecodeError):
+                    pass
+            for m_item in re.finditer(r'"(it_\d+)"\s*:\s*(?=\{)', raw_text):
+                try:
+                    obj_val, _ = decoder.raw_decode(raw_text, m_item.end())
+                    if isinstance(obj_val, dict):
+                        salvaged[m_item.group(1)] = obj_val
+                except (ValueError, json.JSONDecodeError):
+                    continue
+            if any(k.startswith("it_") for k in salvaged):
+                parsed = salvaged
+            else:
+                raise SynthesisApiError(200, f"Malformed synthesis JSON: {exc}") from exc
 
     # Unwrap common wrapper containers (e.g., {"items": {"it_0": ...}} or {"Tools & Workflows": ...})
     for _ in range(2):
@@ -618,7 +661,7 @@ def _extract_json_map(response_data: Dict[str, Any]) -> Dict[str, Dict[str, Any]
     else:
         raise SynthesisApiError(200, "Unexpected JSON top-level type in synthesis response")
 
-    if not mapped:
+    if not any(k.startswith("it_") for k in mapped):
         raise SynthesisApiError(200, "Synthesis JSON contained zero matching item entries")
     return mapped
 
