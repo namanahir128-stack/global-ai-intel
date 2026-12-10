@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-09T13:17:07.899088+00:00",
+  "last_updated": "2026-12-10T02:14:46.499208+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -6507,6 +6507,405 @@
       "source": "AI Security & Policy Advisories (The Free Press)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-09T13:17:07.899088+00:00"
+    },
+    {
+      "canonical_id": "CBMi3wFBVV95cUxQZ0VWUFl4blpid0dWaHVGS3o5cGc5N3g2VzhZSGNmdFdONDFabFJ2U1ltV3VvVlZBc3dseDl4bUpGN3o3VTNycTRWYk0zV2dDdFFRTVpjelZabFVtTnZidU9iRV9sRXQ4UGNfM2g1QVdENjN1cEhFS3lXSzc4bUZDSU9mdHVxMFJKYk0wTHFSNTJXQzM0MlVOV0FhTzQ5UWlmUEp5LV9tTVlxaWNab0NOSzRiTVZGQnZFX08xOFJsUld6VFg5RjFOV3QyUDZMV3BveDZGbHEtdTJFM002QXRz0gGvAUFVX3lxTFBSTmhKei1Udk40Z09nSmhIRUtSWG9DTlRET1I5c05ud1NJVy1jMXdKNWFadUlPM1JHcVRzWEFLQVpwZ3JxNy1YSkFMbXNrel84VUZBc1JlOEVvX09PTzBGN1lIM09EVkNNeF9uV0RtcXc2YWxMZ016TUk5dkRyWXRNVmZ6QTd5R2JhX3ZfX1FQQXY3aEtoQy0zSXhud3VtWWFON2p2ckZyN2gyTy1tUTQ",
+      "canonical_ids": [
+        "CBMi3wFBVV95cUxQZ0VWUFl4blpid0dWaHVGS3o5cGc5N3g2VzhZSGNmdFdONDFabFJ2U1ltV3VvVlZBc3dseDl4bUpGN3o3VTNycTRWYk0zV2dDdFFRTVpjelZabFVtTnZidU9iRV9sRXQ4UGNfM2g1QVdENjN1cEhFS3lXSzc4bUZDSU9mdHVxMFJKYk0wTHFSNTJXQzM0MlVOV0FhTzQ5UWlmUEp5LV9tTVlxaWNab0NOSzRiTVZGQnZFX08xOFJsUld6VFg5RjFOV3QyUDZMV3BveDZGbHEtdTJFM002QXRz0gGvAUFVX3lxTFBSTmhKei1Udk40Z09nSmhIRUtSWG9DTlRET1I5c05ud1NJVy1jMXdKNWFadUlPM1JHcVRzWEFLQVpwZ3JxNy1YSkFMbXNrel84VUZBc1JlOEVvX09PTzBGN1lIM09EVkNNeF9uV0RtcXc2YWxMZ016TUk5dkRyWXRNVmZ6QTd5R2JhX3ZfX1FQQXY3aEtoQy0zSXhud3VtWWFON2p2ckZyN2gyTy1tUTQ"
+      ],
+      "url": "https://techgig.com/news/ai/servicenow-launches-open-source-craft-sharing-protocol-for-ai-agents/136608304",
+      "urls": [
+        "https://techgig.com/news/ai/servicenow-launches-open-source-craft-sharing-protocol-for-ai-agents/136608304"
+      ],
+      "title": "ServiceNow launches open source Craft Sharing Protocol for AI agents",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents",
+      "urls": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents"
+      ],
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "source": "Google AI Blog",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:v2.5.1"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
+      ],
+      "title": "anomalyco/opencode v2.5.1",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:hindsightai/hindsight",
+      "canonical_ids": [
+        "gh-repo:hindsightai/hindsight",
+        "gh-trending:hindsightai/hindsight:2026-12-10"
+      ],
+      "url": "https://github.com/hindsightai/hindsight",
+      "urls": [
+        "https://github.com/hindsightai/hindsight"
+      ],
+      "title": "hindsightai/hindsight — Hindsight: Agent Memory That Learns",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/async-tools",
+      "canonical_ids": [
+        "https://claude.com/blog/async-tools"
+      ],
+      "url": "https://claude.com/resources/articles/async-tools",
+      "urls": [
+        "https://claude.com/resources/articles/async-tools"
+      ],
+      "title": "Keep agents working while they wait for tools",
+      "source": "Claude Blog",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:datasette/datasette-llama-server",
+      "canonical_ids": [
+        "gh-repo:datasette/datasette-llama-server",
+        "https://simonwillison.net/2026/Dec/9/datasette-llama-server/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server",
+      "urls": [
+        "https://github.com/datasette/datasette-llama-server",
+        "https://simonwillison.net/2026/Dec/9/datasette-llama-server"
+      ],
+      "title": "datasette-llama-server 0.1a0",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data"
+      ],
+      "title": "ClickFix attacks install OpenCode AI agent to steal victim’s data",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/microsoft-purview-sensitivity-labels",
+      "canonical_ids": [
+        "https://claude.com/blog/microsoft-purview-sensitivity-labels"
+      ],
+      "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+      "urls": [
+        "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels"
+      ],
+      "title": "Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "canonical_ids": [
+        "https://openai.com/index/mazda-openai-automotive-design-astra"
+      ],
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "urls": [
+        "https://openai.com/index/mazda-openai-automotive-design-astra"
+      ],
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "canonical_ids": [
+        "https://openai.com/index/violence-interventions-in-chatgpt"
+      ],
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "urls": [
+        "https://openai.com/index/violence-interventions-in-chatgpt"
+      ],
+      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/recall-eval",
+      "canonical_ids": [
+        "https://huggingface.co/blog/recall-eval"
+      ],
+      "url": "https://huggingface.co/blog/recall-eval",
+      "urls": [
+        "https://huggingface.co/blog/recall-eval"
+      ],
+      "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+      "source": "Hugging Face Blog",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+      "canonical_ids": [
+        "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
+      ],
+      "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+      "urls": [
+        "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
+      ],
+      "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+      "source": "Hugging Face Blog",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research",
+      "urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research"
+      ],
+      "title": "We’re co-designing an AI research assistant for policymakers.",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/explore-artifacts",
+      "canonical_ids": [
+        "https://claude.com/blog/explore-artifacts"
+      ],
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "urls": [
+        "https://claude.com/resources/articles/explore-artifacts"
+      ],
+      "title": "Find and build on artifacts your coworkers share",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "canonical_ids": [
+        "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+      ],
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "urls": [
+        "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+      ],
+      "title": "How much water and electricity does AI use?",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13675",
+      "canonical_ids": [
+        "arxiv:2612.13675",
+        "hf:2612.13675"
+      ],
+      "url": "https://huggingface.co/papers/2612.13675",
+      "urls": [
+        "https://arxiv.org/abs/2612.13675",
+        "https://huggingface.co/papers/2612.13675"
+      ],
+      "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.12225",
+      "canonical_ids": [
+        "arxiv:2612.12225",
+        "hf:2612.12225"
+      ],
+      "url": "https://huggingface.co/papers/2612.12225",
+      "urls": [
+        "https://arxiv.org/abs/2612.12225",
+        "https://huggingface.co/papers/2612.12225"
+      ],
+      "title": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "CBMi7AFBVV95cUxPMXVpTV9PeTBGdC00SEttX1hobkNBd1dQRG5la0tIZ2w5ZTB0WHJoWGFxNzZSVERYdTBuYWo3aDBzWktkRGtLWDV4Nk5peHBFQ2Q1NVBCWnhfZW4xSmtZUVN1TVQ5TkwyVW5seVlHOE1CTGU0ZnVrS2lBOTdyMktSUHgtaUNVZWhkM0xTN1JDaHM5VzRWUkxreUYyT1c2Z3pWVHVjQ3VRUWg1NlBDMlo3eFhzdGh4Zlc2RTVCaGxESzR3MENfd1lWcUdWdWxOWVdvVzh3VTBBWml0TUFHWXdGQ1NqWFpkRnRVaTNsWtIBvAFBVV95cUxPV3NPSnlHeWNCWURfaThidjU1bUphTEJuNmtVR19sV2F5RmltZzRDazVzQ0JxelNDbG1qTWhyNVBialN6YnRxQTBfLW02OFRXRnFsRUhRb0JlVTNhazhQd2E0UTlhOVo5VHNqT0h3RmZ6eHhleDBfUHhuQnotb1JSa1Z6cGExWEpJYno3cFdMVGpFNEhxTklETnJ1SkFJd3UtaWw0TlVtRk5JREw5UVFfN0gtZ09vUE4wWmk3Uw",
+      "canonical_ids": [
+        "CBMi7AFBVV95cUxPMXVpTV9PeTBGdC00SEttX1hobkNBd1dQRG5la0tIZ2w5ZTB0WHJoWGFxNzZSVERYdTBuYWo3aDBzWktkRGtLWDV4Nk5peHBFQ2Q1NVBCWnhfZW4xSmtZUVN1TVQ5TkwyVW5seVlHOE1CTGU0ZnVrS2lBOTdyMktSUHgtaUNVZWhkM0xTN1JDaHM5VzRWUkxreUYyT1c2Z3pWVHVjQ3VRUWg1NlBDMlo3eFhzdGh4Zlc2RTVCaGxESzR3MENfd1lWcUdWdWxOWVdvVzh3VTBBWml0TUFHWXdGQ1NqWFpkRnRVaTNsWtIBvAFBVV95cUxPV3NPSnlHeWNCWURfaThidjU1bUphTEJuNmtVR19sV2F5RmltZzRDazVzQ0JxelNDbG1qTWhyNVBialN6YnRxQTBfLW02OFRXRnFsRUhRb0JlVTNhazhQd2E0UTlhOVo5VHNqT0h3RmZ6eHhleDBfUHhuQnotb1JSa1Z6cGExWEpJYno3cFdMVGpFNEhxTklETnJ1SkFJd3UtaWw0TlVtRk5JREw5UVFfN0gtZ09vUE4wWmk3Uw"
+      ],
+      "url": "https://techgig.com/news/ai/harness-survey-reveals-81-per-cent-of-firms-hit-by-ai-agent-security-incidents/136608300",
+      "urls": [
+        "https://techgig.com/news/ai/harness-survey-reveals-81-per-cent-of-firms-hit-by-ai-agent-security-incidents/136608300"
+      ],
+      "title": "Harness survey reveals 81 per cent of firms hit by AI agent security incidents",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=584292",
+      "canonical_ids": [
+        "https://inc42.com/?p=584292"
+      ],
+      "url": "https://inc42.com/buzz/rbi-panel-submits-report-to-make-indias-financial-sector-quantum-safe",
+      "urls": [
+        "https://inc42.com/buzz/rbi-panel-submits-report-to-make-indias-financial-sector-quantum-safe"
+      ],
+      "title": "RBI Panel Submits Report To Make India’s Financial Sector Quantum-Safe",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=584146",
+      "canonical_ids": [
+        "https://inc42.com/?p=584146"
+      ],
+      "url": "https://inc42.com/features/indian-startups-chasing-enterprise-ai-gold",
+      "urls": [
+        "https://inc42.com/features/indian-startups-chasing-enterprise-ai-gold"
+      ],
+      "title": "Indian Startups Chasing Enterprise AI Gold",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images",
+      "canonical_ids": [
+        "https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images"
+      ],
+      "url": "https://darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images",
+      "urls": [
+        "https://darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images"
+      ],
+      "title": "'Dolos' AI Attack Hides Malicious Instructions Inside Images",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+      "canonical_ids": [
+        "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx"
+      ],
+      "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+      "urls": [
+        "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx"
+      ],
+      "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+      "source": "Hugging Face Blog",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "CBMivAFBVV95cUxONDJVdEV3Tm01UGx5Q09TSGgtU201YzFGUkhxYnpyX3c3bnlSTmVwZGpaeUlkQmhrYWRrVDl1SGZhOGtEUEttRFFEMXBnNzU0YkhZVHlLbkVjeFh4OUw2QWljQU4tUEFJYkdBX0Fwc2M5ZVd5NHFiTGE2OW1mWFl3N3Bidm9jcVhyT1JQQ2lrSGVpMFBqWGF2TFBmZ2NKbm10b2RTUHRfZkxlOG5IWE13VnZoek9PMVRCTW4yQg",
+      "canonical_ids": [
+        "CBMivAFBVV95cUxONDJVdEV3Tm01UGx5Q09TSGgtU201YzFGUkhxYnpyX3c3bnlSTmVwZGpaeUlkQmhrYWRrVDl1SGZhOGtEUEttRFFEMXBnNzU0YkhZVHlLbkVjeFh4OUw2QWljQU4tUEFJYkdBX0Fwc2M5ZVd5NHFiTGE2OW1mWFl3N3Bidm9jcVhyT1JQQ2lrSGVpMFBqWGF2TFBmZ2NKbm10b2RTUHRfZkxlOG5IWE13VnZoek9PMVRCTW4yQg"
+      ],
+      "url": "https://hpcwire.com/aiwire/2026/12/09/hirundo-launches-activationguard-to-detect-prompt-injection-in-open-ai-models",
+      "urls": [
+        "https://hpcwire.com/aiwire/2026/12/09/hirundo-launches-activationguard-to-detect-prompt-injection-in-open-ai-models"
+      ],
+      "title": "Hirundo Launches ActivationGuard to Detect Prompt Injection in Open AI Models",
+      "source": "AI Security & Policy Advisories (HPCwire)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "CBMi7AFBVV95cUxNZ0FkaWZHRVllQmozUi12Q3YzN0lIQXNOUHgxMzBodDFwd1VfYnEydzk1NnBhUnBuQXFPOTAyN3dET1UtZnZPdUQ4Z3JocVgwSFhYUklhOXJjc1g3eVI3dGg2ckdjUTVnTkdmR21PNXVqX2NVWFRYbTZQWWRDRlFaRzVWRHJRYUluVjZSTTVTNUQ3b1pyQXNsUXlxQmsxUzJJb0Nvalk0M1VER0lmN1Ywb0E5WWJ1b1U5N2Zaajk2OV9fRDZZODFzRkFCSnl0ZUdNUFVRdFZ3UTJFYkNoVW9pOGxQSi1sSFhabGd6TNIBvAFBVV95cUxOdnVGaDBqenkybFN4WGZjX0N5OTUtb244WHlLTFBlUHRONzVuTDlQaXRRSkItZWRCTmk1SVFiZ3RiTDJUSWlWQ1IxUGtzOGhHUXh4TS1OUVlIWVdvYXBwaFJBWHJ4NGVUVGJkRElBZXhQZUFFNUFzZjhqWE9vb2Rzako5Tkphak9KUlMxMGdDS015VlVNMFpjdFpIdm1xZU9EN2l5S0ZST2Q2UzFYQlZ5bEQxVmNheTlyQ0NRMA",
+      "canonical_ids": [
+        "CBMi7AFBVV95cUxNZ0FkaWZHRVllQmozUi12Q3YzN0lIQXNOUHgxMzBodDFwd1VfYnEydzk1NnBhUnBuQXFPOTAyN3dET1UtZnZPdUQ4Z3JocVgwSFhYUklhOXJjc1g3eVI3dGg2ckdjUTVnTkdmR21PNXVqX2NVWFRYbTZQWWRDRlFaRzVWRHJRYUluVjZSTTVTNUQ3b1pyQXNsUXlxQmsxUzJJb0Nvalk0M1VER0lmN1Ywb0E5WWJ1b1U5N2Zaajk2OV9fRDZZODFzRkFCSnl0ZUdNUFVRdFZ3UTJFYkNoVW9pOGxQSi1sSFhabGd6TNIBvAFBVV95cUxOdnVGaDBqenkybFN4WGZjX0N5OTUtb244WHlLTFBlUHRONzVuTDlQaXRRSkItZWRCTmk1SVFiZ3RiTDJUSWlWQ1IxUGtzOGhHUXh4TS1OUVlIWVdvYXBwaFJBWHJ4NGVUVGJkRElBZXhQZUFFNUFzZjhqWE9vb2Rzako5Tkphak9KUlMxMGdDS015VlVNMFpjdFpIdm1xZU9EN2l5S0ZST2Q2UzFYQlZ5bEQxVmNheTlyQ0NRMA"
+      ],
+      "url": "https://techgig.com/news/cybersecurity/telecom-security-executives-report-surge-in-ai-powered-cyberattacks/136607545",
+      "urls": [
+        "https://techgig.com/news/cybersecurity/telecom-security-executives-report-surge-in-ai-powered-cyberattacks/136607545"
+      ],
+      "title": "Telecom security executives report surge in AI-powered cyberattacks",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "yt:9cAkSBXcPUk",
+      "canonical_ids": [
+        "yt:9cAkSBXcPUk"
+      ],
+      "url": "https://youtube.com/watch?v=9cAkSBXcPUk",
+      "urls": [
+        "https://youtube.com/watch?v=9cAkSBXcPUk"
+      ],
+      "title": "This Free AI Just Made AI Subscriptions Look Ridiculous (Two Minute Papers)",
+      "source": "YouTube (Two Minute Papers)",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "CBMijgFBVV95cUxQX2Q5ZkREOWN2YXM0dG1RUUkxNmswYjhtU1RUSEdSQ1J0VjZtdEJWV3lkQ0Y4R21la1o0dkhWUmFic05ZRVJkeUxVSWhoempGMVlzVHJvWG1oZU9nRlo4R29zWTRLWnpSeFN2NjdBLWY3TUNBZTlNVmpmM3pCOHk2UEJSdzA1MnNfUmxmV1dB",
+      "canonical_ids": [
+        "CBMijgFBVV95cUxQX2Q5ZkREOWN2YXM0dG1RUUkxNmswYjhtU1RUSEdSQ1J0VjZtdEJWV3lkQ0Y4R21la1o0dkhWUmFic05ZRVJkeUxVSWhoempGMVlzVHJvWG1oZU9nRlo4R29zWTRLWnpSeFN2NjdBLWY3TUNBZTlNVmpmM3pCOHk2UEJSdzA1MnNfUmxmV1dB"
+      ],
+      "url": "https://fortune.com/2026/12/09/jamie-dimon-jpmorgan-outage-mistake-ai-rush-10-errors",
+      "urls": [
+        "https://fortune.com/2026/12/09/jamie-dimon-jpmorgan-outage-mistake-ai-rush-10-errors"
+      ],
+      "title": "Jamie Dimon says JPMorgan's outage was its mistake—and warns the AI will bring 10 times more errors",
+      "source": "AI Security & Policy Advisories (Fortune)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "CBMidEFVX3lxTFBVV2hTMkdjWE9VYlhBY3NDNkRFd1d1dmZpOS00Vy1vdTFNUURfRWRGaUxpYTAxTlA4WThzZG0xSGdCWVk1YldhTlpITEVZNHdOalMxZ20yRnFtWDh1RWJqT1ZOX29RQng4ODFzSUk0T3VWRWpP",
+      "canonical_ids": [
+        "CBMidEFVX3lxTFBVV2hTMkdjWE9VYlhBY3NDNkRFd1d1dmZpOS00Vy1vdTFNUURfRWRGaUxpYTAxTlA4WThzZG0xSGdCWVk1YldhTlpITEVZNHdOalMxZ20yRnFtWDh1RWJqT1ZOX29RQng4ODFzSUk0T3VWRWpP"
+      ],
+      "url": "https://madrona.com/gray-swan-how-your-ai-agents-get-hijacked",
+      "urls": [
+        "https://madrona.com/gray-swan-how-your-ai-agents-get-hijacked"
+      ],
+      "title": "How Your AI Agents Get Hijacked (and How to Stop It)",
+      "source": "AI Security & Policy Advisories (Madrona)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "CBMiyAFBVV95cUxPeFRoZ0tuQkphSjFuUnk3cWxhWWNkWnNMcTU2VHNTNnFxWFk2QV9tSUM3Yl9CQTN4bXdvUjl2Z3VVeEc5bG9QZjRzYmNteHd3QjlFNlU2NHpCSThyZ2pNRnZ1NmhQU0RxMWhTUlBVVDNRaXdyZFhhN3lXdXpIOVU5Zk9mLVVHUFRlSldHLUswR2lLX1BfRXp0MjBONW5IN3U5a1kxQkJYUzdXTTR6SkJXQ2JzZDctUzBqMnhBZVRMUVpacHZqdE56Qg",
+      "canonical_ids": [
+        "CBMiyAFBVV95cUxPeFRoZ0tuQkphSjFuUnk3cWxhWWNkWnNMcTU2VHNTNnFxWFk2QV9tSUM3Yl9CQTN4bXdvUjl2Z3VVeEc5bG9QZjRzYmNteHd3QjlFNlU2NHpCSThyZ2pNRnZ1NmhQU0RxMWhTUlBVVDNRaXdyZFhhN3lXdXpIOVU5Zk9mLVVHUFRlSldHLUswR2lLX1BfRXp0MjBONW5IN3U5a1kxQkJYUzdXTTR6SkJXQ2JzZDctUzBqMnhBZVRMUVpacHZqdE56Qg"
+      ],
+      "url": "https://c-span.org/program/public-affairs-event/incoming-banking-chair-elizabeth-warren-on-nvidia-ceo-ai-policy-agenda/688770",
+      "urls": [
+        "https://c-span.org/program/public-affairs-event/incoming-banking-chair-elizabeth-warren-on-nvidia-ceo-ai-policy-agenda/688770"
+      ],
+      "title": "Incoming Banking Chair Elizabeth Warren on Nvidia CEO & AI Policy Agenda",
+      "source": "AI Security & Policy Advisories (C-SPAN)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T02:14:46.499208+00:00"
     }
   ]
 }
