@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-10T02:14:46.499208+00:00",
+  "last_updated": "2026-12-10T13:18:30.555415+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -6906,6 +6906,538 @@
       "source": "AI Security & Policy Advisories (C-SPAN)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-10T02:14:46.499208+00:00"
+    },
+    {
+      "canonical_id": "CBMivgFBVV95cUxNZnptVUtsd0hxcVdwTDhJbGRsWXVJd0UySVZFTUh3eGFGZ3B6SlJhT0V5d2hXZUNqM0lIdXhRZmJiampjQWdfZXhGYjBBNkhxQnlXbXFTU2NyTTQ2dHBBREYyaGR3VkV0cm1mNGVSWXNuaTJBQUQxYVAxQUh3Zklnc1B6dWVkU29ERFdlLTJ5M3BZbUVVN0tMbzFYOVJ4OXczZXdTa0F5dXM4X25NVkJnUGNYUTYxU1lXaS1VeXN3",
+      "canonical_ids": [
+        "CBMivgFBVV95cUxNZnptVUtsd0hxcVdwTDhJbGRsWXVJd0UySVZFTUh3eGFGZ3B6SlJhT0V5d2hXZUNqM0lIdXhRZmJiampjQWdfZXhGYjBBNkhxQnlXbXFTU2NyTTQ2dHBBREYyaGR3VkV0cm1mNGVSWXNuaTJBQUQxYVAxQUh3Zklnc1B6dWVkU29ERFdlLTJ5M3BZbUVVN0tMbzFYOVJ4OXczZXdTa0F5dXM4X25NVkJnUGNYUTYxU1lXaS1VeXN3"
+      ],
+      "url": "https://csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html",
+      "urls": [
+        "https://csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html"
+      ],
+      "title": "F5 warns of actively exploited bugs in its BIG-IP and AI security products",
+      "source": "AI Security & Policy Advisories (CSO Online)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:nousresearch/hermes-agent",
+      "canonical_ids": [
+        "gh-repo:nousresearch/hermes-agent",
+        "gh-trending:NousResearch/hermes-agent:2026-12-10"
+      ],
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "urls": [
+        "https://github.com/NousResearch/hermes-agent"
+      ],
+      "title": "NousResearch/hermes-agent — The agent that grows with you",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langbot-app/langbot",
+      "canonical_ids": [
+        "gh-repo:langbot-app/langbot",
+        "gh-trending:langbot-app/LangBot:2026-12-10"
+      ],
+      "url": "https://github.com/langbot-app/LangBot",
+      "urls": [
+        "https://github.com/langbot-app/LangBot"
+      ],
+      "title": "langbot-app/LangBot — Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-core%3D%3D1.9.3",
+        "gh-rel:langchain-ai/langchain:langchain-core==1.9.3"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.3",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.3"
+      ],
+      "title": "langchain-ai/langchain langchain-core==1.9.3",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/qvac/transcribepsy2",
+      "canonical_ids": [
+        "https://huggingface.co/blog/qvac/transcribepsy2"
+      ],
+      "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+      "urls": [
+        "https://huggingface.co/blog/qvac/transcribepsy2"
+      ],
+      "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13699",
+      "canonical_ids": [
+        "arxiv:2612.13699",
+        "hf:2612.13699"
+      ],
+      "url": "https://huggingface.co/papers/2612.13699",
+      "urls": [
+        "https://arxiv.org/abs/2612.13699",
+        "https://huggingface.co/papers/2612.13699"
+      ],
+      "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.14240",
+      "canonical_ids": [
+        "arxiv:2612.14240",
+        "hf:2612.14240"
+      ],
+      "url": "https://huggingface.co/papers/2612.14240",
+      "urls": [
+        "https://arxiv.org/abs/2612.14240",
+        "https://huggingface.co/papers/2612.14240"
+      ],
+      "title": "SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/amazon-bets-on-ai-exports-and-rail-as-it-outlines-india-push-at-smbhav-2026",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/amazon-bets-on-ai-exports-and-rail-as-it-outlines-india-push-at-smbhav-2026"
+      ],
+      "url": "https://yourstory.com/2026/12/amazon-bets-on-ai-exports-and-rail-as-it-outlines-india-push-at-smbhav-2026",
+      "urls": [
+        "https://yourstory.com/2026/12/amazon-bets-on-ai-exports-and-rail-as-it-outlines-india-push-at-smbhav-2026"
+      ],
+      "title": "Amazon bets on AI, exports as it outlines India push at Smbhav 2026",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html"
+      ],
+      "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.15097",
+      "canonical_ids": [
+        "arxiv:2612.15097",
+        "hf:2612.15097"
+      ],
+      "url": "https://huggingface.co/papers/2612.15097",
+      "urls": [
+        "https://arxiv.org/abs/2612.15097",
+        "https://huggingface.co/papers/2612.15097"
+      ],
+      "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://entrackr.com/snippets/amazon-rolls-out-ai-tools-for-sellers-targets-10-of-indias-textile-exports-by-2030-12893659",
+      "canonical_ids": [
+        "https://entrackr.com/snippets/amazon-rolls-out-ai-tools-for-sellers-targets-10-of-indias-textile-exports-by-2030-12893659"
+      ],
+      "url": "https://entrackr.com/snippets/amazon-rolls-out-ai-tools-for-sellers-targets-10-of-indias-textile-exports-by-2030-12893659",
+      "urls": [
+        "https://entrackr.com/snippets/amazon-rolls-out-ai-tools-for-sellers-targets-10-of-indias-textile-exports-by-2030-12893659"
+      ],
+      "title": "Amazon rolls out AI tools for sellers, targets 10% of India's textile exports by 2030",
+      "source": "Entrackr",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "CBMisgFBVV95cUxNMnNIQTdMUU1fZlNVSmhBeWlrMjJWeGU4T0NtUzhNVFNhalo1UjBPc0tWaHloYXVBOGhTTDBPYldOclctUlFsbks5LWlpR0pBUDhYVEg0UGs4R1lQVWJZejhkOXVRRDR4MTZqTlJJWFRkdDROemxwcHVWVGdaTXZOZWppQVhubXhVYnp6Y3dqcHI3WGxGSzZtZWVNTVRwdW1taDJzSVdyVjRvSHdSTVpXaENn0gG3AUFVX3lxTE1qcVJwN01xYXkxUjdfTXZrd2ZWckQzY2pZOGNWX0lpc1J5QjJtbVp0MTZCSGd0bDI2azlYQTVPTUNXQ2tTRVIwRnQ4VG9SdU5CTkU2MDVaWFBGU2prbkdpaDE4UzVJTDJ6MmJHVm5oVGJXVmprS0VxYTgwOVZ0TWNYbkRKdHp0blp6OV9GWGRBVmp0Q2RIWmtPWTM4ZFFCSDRtcjZ0cHVTb2l5SUNoMFFYc245RDZVQQ",
+      "canonical_ids": [
+        "CBMisgFBVV95cUxNMnNIQTdMUU1fZlNVSmhBeWlrMjJWeGU4T0NtUzhNVFNhalo1UjBPc0tWaHloYXVBOGhTTDBPYldOclctUlFsbks5LWlpR0pBUDhYVEg0UGs4R1lQVWJZejhkOXVRRDR4MTZqTlJJWFRkdDROemxwcHVWVGdaTXZOZWppQVhubXhVYnp6Y3dqcHI3WGxGSzZtZWVNTVRwdW1taDJzSVdyVjRvSHdSTVpXaENn0gG3AUFVX3lxTE1qcVJwN01xYXkxUjdfTXZrd2ZWckQzY2pZOGNWX0lpc1J5QjJtbVp0MTZCSGd0bDI2azlYQTVPTUNXQ2tTRVIwRnQ4VG9SdU5CTkU2MDVaWFBGU2prbkdpaDE4UzVJTDJ6MmJHVm5oVGJXVmprS0VxYTgwOVZ0TWNYbkRKdHp0blp6OV9GWGRBVmp0Q2RIWmtPWTM4ZFFCSDRtcjZ0cHVTb2l5SUNoMFFYc245RDZVQQ"
+      ],
+      "url": "https://techgig.com/news/ai/anthropic-details-five-phase-engineering-playbook-for-enterprise-ai-agents/136568617",
+      "urls": [
+        "https://techgig.com/news/ai/anthropic-details-five-phase-engineering-playbook-for-enterprise-ai-agents/136568617"
+      ],
+      "title": "Anthropic details five-phase engineering playbook for enterprise AI agents",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13801",
+      "canonical_ids": [
+        "arxiv:2612.13801",
+        "oai:arXiv.org:2612.13801v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13801",
+      "urls": [
+        "https://arxiv.org/abs/2612.13801"
+      ],
+      "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+      "source": "arXiv cs.SE",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13820",
+      "canonical_ids": [
+        "arxiv:2612.13820",
+        "hf:2612.13820"
+      ],
+      "url": "https://huggingface.co/papers/2612.13820",
+      "urls": [
+        "https://arxiv.org/abs/2612.13820",
+        "https://huggingface.co/papers/2612.13820"
+      ],
+      "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:forcedotcom/sf-skills",
+      "canonical_ids": [
+        "gh-repo:forcedotcom/sf-skills",
+        "gh-trending:forcedotcom/sf-skills:2026-12-10"
+      ],
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "urls": [
+        "https://github.com/forcedotcom/sf-skills"
+      ],
+      "title": "forcedotcom/sf-skills — Salesforce's curated collection of agent skills for building applications.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13805",
+      "canonical_ids": [
+        "arxiv:2612.13805",
+        "oai:arXiv.org:2612.13805v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13805",
+      "urls": [
+        "https://arxiv.org/abs/2612.13805"
+      ],
+      "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13082",
+      "canonical_ids": [
+        "arxiv:2612.13082",
+        "hf:2612.13082"
+      ],
+      "url": "https://huggingface.co/papers/2612.13082",
+      "urls": [
+        "https://arxiv.org/abs/2612.13082",
+        "https://huggingface.co/papers/2612.13082"
+      ],
+      "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13254",
+      "canonical_ids": [
+        "arxiv:2612.13254",
+        "hf:2612.13254"
+      ],
+      "url": "https://huggingface.co/papers/2612.13254",
+      "urls": [
+        "https://arxiv.org/abs/2612.13254",
+        "https://huggingface.co/papers/2612.13254"
+      ],
+      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://entrackr.com/snippets/atomcrest-raises-rs-10-cr-in-pre-seed-round-led-by-speciale-invest-12888520",
+      "canonical_ids": [
+        "https://entrackr.com/snippets/atomcrest-raises-rs-10-cr-in-pre-seed-round-led-by-speciale-invest-12888520"
+      ],
+      "url": "https://entrackr.com/snippets/atomcrest-raises-rs-10-cr-in-pre-seed-round-led-by-speciale-invest-12888520",
+      "urls": [
+        "https://entrackr.com/snippets/atomcrest-raises-rs-10-cr-in-pre-seed-round-led-by-speciale-invest-12888520"
+      ],
+      "title": "AtomCrest raises Rs 10 Cr in pre-seed round led by Speciale Invest",
+      "source": "Entrackr",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13750",
+      "canonical_ids": [
+        "arxiv:2612.13750",
+        "oai:arXiv.org:2612.13750v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13750",
+      "urls": [
+        "https://arxiv.org/abs/2612.13750"
+      ],
+      "title": "FineSum: Compact LLM Adaptation for Enterprise Issue Summarization and KB Retrieval",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "CBMingFBVV95cUxPVHBDMC1rTG5DdTFjVnowR0NENElyX0kzQUo3dUV3cXltUFUtYXVhOEJQT1VSZU56R1F4NG5wWWh2djFOZG1VVVpPbUZwanRadVNUelBHLUhyM21IMDVMeWl1aXhGdFFOZW43R3o1eUtaVEw5UXQ2Z3VFMWRCT2g2YXNnSFRDeTdvandieTZ1aGJ2MXl0U1ZuY3hhSE1adw",
+      "canonical_ids": [
+        "CBMingFBVV95cUxPVHBDMC1rTG5DdTFjVnowR0NENElyX0kzQUo3dUV3cXltUFUtYXVhOEJQT1VSZU56R1F4NG5wWWh2djFOZG1VVVpPbUZwanRadVNUelBHLUhyM21IMDVMeWl1aXhGdFFOZW43R3o1eUtaVEw5UXQ2Z3VFMWRCT2g2YXNnSFRDeTdvandieTZ1aGJ2MXl0U1ZuY3hhSE1adw"
+      ],
+      "url": "https://finance.yahoo.com/technology/ai/articles/fortinet-ftnt-unveils-ai-security-031240551.html",
+      "urls": [
+        "https://finance.yahoo.com/technology/ai/articles/fortinet-ftnt-unveils-ai-security-031240551.html"
+      ],
+      "title": "Fortinet (FTNT) Unveils New AI Security Tools For Cloud Workloads",
+      "source": "AI Security & Policy Advisories (Yahoo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:scottstts/nedo-web-sim",
+      "canonical_ids": [
+        "gh-repo:scottstts/nedo-web-sim",
+        "yt:BsfkD3cw1fU"
+      ],
+      "url": "https://youtube.com/watch?v=BsfkD3cw1fU",
+      "urls": [
+        "https://github.com/scottstts/NeDO-Web-Sim",
+        "https://youtube.com/watch?v=BsfkD3cw1fU"
+      ],
+      "title": "NVIDIA's AI Just Made Game Physics Insanely Fast (Two Minute Papers)",
+      "source": "YouTube (Two Minute Papers)",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13794",
+      "canonical_ids": [
+        "arxiv:2612.13794",
+        "oai:arXiv.org:2612.13794v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13794",
+      "urls": [
+        "https://arxiv.org/abs/2612.13794"
+      ],
+      "title": "2D Gaussian Splatting for Semantic Segmentation via Discrete-to-Continuous Representation toward Boundary-Preserving Feature Upsampling",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/8/the-datasette-json-api"
+      ],
+      "title": "The Datasette JSON API (Datasette Advent Day 8)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13797",
+      "canonical_ids": [
+        "arxiv:2612.13797",
+        "oai:arXiv.org:2612.13797v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13797",
+      "urls": [
+        "https://arxiv.org/abs/2612.13797"
+      ],
+      "title": "A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "CBMi1gFBVV95cUxPVjRRMnVXaV9HX1pOY2t6MkdrcDl1Z1lNQkRLSEJnekJpUHVnbUFYT1hyN0VGM1pORndqTTJaWERTNlNRZkVVS1diUUpadGtGNDBRd2JWUkdzY29Cb0lVNG5fQnZLR09TTjJwbE9yN29udTZ6NFNZcTVpZW5sV1ZycjF0NWtoYkQ3OWs1SFJ1NWZiRHIyc1NMTk1sRlhXM2lqbEFKQlVGdGN1d3dnenM3MlliN3NvLXJ1TnhKTmhWa2xmU01ZOW1RVTFvRmc0SWRWVGoyYURB0gGmAUFVX3lxTE9KdThpckpJV2JWd2dOcnpWVXNfT0JSUVRCaUUyYTg4V2o5cHEzbFJnMDIyOUNqQ0hEX1U3clg5R3pnTW0xV01wSkVoME9uY2lLRUdfaG9uUmt2SGQ0N0pZLWtkYzBQZVhyR09kMWpjRTh5UHkwaUV3bzhlTVhLazBWem91VGp6UUV4S3ZRSGtCRi1Kd2dQUi1zajg4RGprMUNXQ0VIblE",
+      "canonical_ids": [
+        "CBMi1gFBVV95cUxPVjRRMnVXaV9HX1pOY2t6MkdrcDl1Z1lNQkRLSEJnekJpUHVnbUFYT1hyN0VGM1pORndqTTJaWERTNlNRZkVVS1diUUpadGtGNDBRd2JWUkdzY29Cb0lVNG5fQnZLR09TTjJwbE9yN29udTZ6NFNZcTVpZW5sV1ZycjF0NWtoYkQ3OWs1SFJ1NWZiRHIyc1NMTk1sRlhXM2lqbEFKQlVGdGN1d3dnenM3MlliN3NvLXJ1TnhKTmhWa2xmU01ZOW1RVTFvRmc0SWRWVGoyYURB0gGmAUFVX3lxTE9KdThpckpJV2JWd2dOcnpWVXNfT0JSUVRCaUUyYTg4V2o5cHEzbFJnMDIyOUNqQ0hEX1U3clg5R3pnTW0xV01wSkVoME9uY2lLRUdfaG9uUmt2SGQ0N0pZLWtkYzBQZVhyR09kMWpjRTh5UHkwaUV3bzhlTVhLazBWem91VGp6UUV4S3ZRSGtCRi1Kd2dQUi1zajg4RGprMUNXQ0VIblE"
+      ],
+      "url": "https://techgig.com/news/ai/blue-machines-ai-expands-into-enterprise-applied-ai-workflows/136622018",
+      "urls": [
+        "https://techgig.com/news/ai/blue-machines-ai-expands-into-enterprise-applied-ai-workflows/136622018"
+      ],
+      "title": "Blue Machines AI expands into enterprise applied AI workflows",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=584390",
+      "canonical_ids": [
+        "https://inc42.com/?p=584390"
+      ],
+      "url": "https://inc42.com/buzz/foxconn-eyes-entering-indian-ai-server-manufacturing-market",
+      "urls": [
+        "https://inc42.com/buzz/foxconn-eyes-entering-indian-ai-server-manufacturing-market"
+      ],
+      "title": "Foxconn Eyes Entering Indian AI Server Manufacturing Market",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13754",
+      "canonical_ids": [
+        "arxiv:2612.13754",
+        "oai:arXiv.org:2612.13754v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13754",
+      "urls": [
+        "https://arxiv.org/abs/2612.13754"
+      ],
+      "title": "Large language models' biased associations towards people with HIV",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13806",
+      "canonical_ids": [
+        "arxiv:2612.13806",
+        "oai:arXiv.org:2612.13806v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13806",
+      "urls": [
+        "https://arxiv.org/abs/2612.13806"
+      ],
+      "title": "Adversarial Anti-Forensics Against ML-Enabled NSFW Detection in Digital Forensic Triage: Poisoning and Evasion Attacks on IPED",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "CBMiqAFBVV95cUxQM2dyQ3ZmQ0lTc3RSdjUwelhZZ3RQeUJSMXlVX3dNRXZGcXpWc2VCQU10dGNfLUVwX2VpZVJCS0VfT3R2b3hmV0h5bmpmMTJtdWtVallWeV9NTURybE50SlhsT3c0MFlqQzdWQnpydW53dm5SLU53M1RmMlBPQk9Wc2VydmU5RzJjbmY0RzVMU19xTU5qazBWb01uZmFhTGxNYXdZM25MeGc",
+      "canonical_ids": [
+        "CBMiqAFBVV95cUxQM2dyQ3ZmQ0lTc3RSdjUwelhZZ3RQeUJSMXlVX3dNRXZGcXpWc2VCQU10dGNfLUVwX2VpZVJCS0VfT3R2b3hmV0h5bmpmMTJtdWtVallWeV9NTURybE50SlhsT3c0MFlqQzdWQnpydW53dm5SLU53M1RmMlBPQk9Wc2VydmU5RzJjbmY0RzVMU19xTU5qazBWb01uZmFhTGxNYXdZM25MeGc"
+      ],
+      "url": "https://cnbc.com/video/2026/12/10/aws-europe-head-worry-about-ai-security-a-lot-its-our-job-zero.html",
+      "urls": [
+        "https://cnbc.com/video/2026/12/10/aws-europe-head-worry-about-ai-security-a-lot-its-our-job-zero.html"
+      ],
+      "title": "AWS Europe head: Worry about AI security a lot, it's our 'job zero'",
+      "source": "AI Security & Policy Advisories (CNBC)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://www.schneier.com/?p=73063",
+      "canonical_ids": [
+        "https://www.schneier.com/?p=73063"
+      ],
+      "url": "https://schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html",
+      "urls": [
+        "https://schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html"
+      ],
+      "title": "Character.ai Wants to Sell Its Personal Data",
+      "source": "Schneier on Security",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "CBMijwFBVV95cUxNUDZwcEhOeFpORUg3b2tzV1kwWUdqb2s2N2dkdl9tYTg0NW1aZGRDMHJCWjRHTm96dE4xcVQ2LUZzQ3MwbUxqUkg5Y1I4ZkNYWEZSaGJhNlIxMVZZcGlQZnBNT3g5R3JyUzEyaF9tZjdkUVBGbGx0bDlYdlVZUXFQSzBPMHVIbkxlOTdTRGdmZw",
+      "canonical_ids": [
+        "CBMijwFBVV95cUxNUDZwcEhOeFpORUg3b2tzV1kwWUdqb2s2N2dkdl9tYTg0NW1aZGRDMHJCWjRHTm96dE4xcVQ2LUZzQ3MwbUxqUkg5Y1I4ZkNYWEZSaGJhNlIxMVZZcGlQZnBNT3g5R3JyUzEyaF9tZjdkUVBGbGx0bDlYdlVZUXFQSzBPMHVIbkxlOTdTRGdmZw"
+      ],
+      "url": "https://shattered.io/prompt-injection-defense-schema-lock-structured-outputs-12-steps",
+      "urls": [
+        "https://shattered.io/prompt-injection-defense-schema-lock-structured-outputs-12-steps"
+      ],
+      "title": "Prompt Injection Defense: Schema Lock in 12 Steps, 75 Min",
+      "source": "AI Security & Policy Advisories (shattered.io)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/india-can-offer-the-world-people-centric-alternative-in-ai-must-build-own-models-sarvams-kumar-",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/india-can-offer-the-world-people-centric-alternative-in-ai-must-build-own-models-sarvams-kumar-"
+      ],
+      "url": "https://yourstory.com/2026/12/india-can-offer-the-world-people-centric-alternative-in-ai-must-build-own-models-sarvams-kumar-",
+      "urls": [
+        "https://yourstory.com/2026/12/india-can-offer-the-world-people-centric-alternative-in-ai-must-build-own-models-sarvams-kumar-"
+      ],
+      "title": "India can offer the world people-centric alternative in AI, must build own models: Sarvam founder Pratyush Kumar",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13798",
+      "canonical_ids": [
+        "arxiv:2612.13798",
+        "oai:arXiv.org:2612.13798v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13798",
+      "urls": [
+        "https://arxiv.org/abs/2612.13798"
+      ],
+      "title": "Human Understanding at Machine Speed: A Decision Model of Research Comprehension, with Conditional Bounds and Simulations",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13757",
+      "canonical_ids": [
+        "arxiv:2612.13757",
+        "oai:arXiv.org:2612.13757v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13757",
+      "urls": [
+        "https://arxiv.org/abs/2612.13757"
+      ],
+      "title": "Supervised Machine Learning for Predicting Intimate Partner Violence from Population-Based Survey Data",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.13773",
+      "canonical_ids": [
+        "arxiv:2612.13773",
+        "oai:arXiv.org:2612.13773v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.13773",
+      "urls": [
+        "https://arxiv.org/abs/2612.13773"
+      ],
+      "title": "Contact-Centric Intelligence for Physical AI: Action-Dependent Perception, Embodied Learning, and Predictive Robotic Manipulation",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-10T13:18:30.555415+00:00"
     }
   ]
 }
