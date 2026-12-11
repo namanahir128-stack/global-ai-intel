@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-10T13:18:30.555415+00:00",
+  "last_updated": "2026-12-11T02:14:45.187249+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -7438,6 +7438,628 @@
       "source": "arXiv cs.RO",
       "category": "RESEARCH_PAPERS",
       "seen_at": "2026-12-10T13:18:30.555415+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "canonical_ids": [
+        "https://huggingface.co/blog/allenai/google-cloud-neurips"
+      ],
+      "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "urls": [
+        "https://huggingface.co/blog/allenai/google-cloud-neurips"
+      ],
+      "title": "Training the next Olmo with Google Cloud TPUs",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain%3D%3D1.6.0",
+        "gh-rel:langchain-ai/langchain:langchain==1.6.0"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0"
+      ],
+      "title": "langchain-ai/langchain langchain==1.6.0",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anthropics/anthropic-sdk-python",
+      "canonical_ids": [
+        "gh-rel:anthropics/anthropic-sdk-python:v2.20.0"
+      ],
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
+      "urls": [
+        "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0"
+      ],
+      "title": "anthropics/anthropic-sdk-python v2.20.0",
+      "source": "GitHub Release (anthropics/anthropic-sdk-python)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:mksglu/context-mode",
+      "canonical_ids": [
+        "gh-repo:mksglu/context-mode",
+        "gh-trending:mksglu/context-mode:2026-12-11"
+      ],
+      "url": "https://github.com/mksglu/context-mode",
+      "urls": [
+        "https://github.com/mksglu/context-mode"
+      ],
+      "title": "mksglu/context-mode — Free, local plugin that keeps tool output out of your coding agent's context...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:all-hands-ai/openhands",
+      "canonical_ids": [
+        "gh-rel:All-Hands-AI/OpenHands:v1.52.0",
+        "gh-rel:openhands/openhands:v1.52.0"
+      ],
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.52.0",
+      "urls": [
+        "https://github.com/OpenHands/OpenHands/releases/tag/v1.52.0"
+      ],
+      "title": "All-Hands-AI/OpenHands v1.52.0",
+      "source": "GitHub Release (All-Hands-AI/OpenHands)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:katawwr/decision-models-review",
+      "canonical_ids": [
+        "gh-repo:katawwr/decision-models-review",
+        "urn:latent-space:post:post_69899305-9f8b-4a02-8bf4-68532de5a93b"
+      ],
+      "url": "https://latent.space/p/decision-models-security",
+      "urls": [
+        "https://github.com/Katawwr/decision-models-review",
+        "https://latent.space/p/decision-models-security"
+      ],
+      "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
+      "urls": [
+        "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+      ],
+      "title": "New updates to SynthID Detector",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:thinkoffapp/tensorfold-iphone",
+      "canonical_ids": [
+        "gh-repo:thinkoffapp/tensorfold-iphone",
+        "urn:latent-space:post:post_584efce5-2eeb-41b8-a452-ec9c6748f95d"
+      ],
+      "url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus",
+      "urls": [
+        "https://github.com/ThinkOffApp/tensorfold-iphone",
+        "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus"
+      ],
+      "title": "[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "canonical_ids": [
+        "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+      ],
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio",
+      "urls": [
+        "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio"
+      ],
+      "title": "Accurate, robust transcription for real-world audio",
+      "source": "Google DeepMind Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "canonical_ids": [
+        "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
+      ],
+      "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "urls": [
+        "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
+      ],
+      "title": "The Open Data Behind Nemotron Models",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations"
+      ],
+      "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.14607",
+      "canonical_ids": [
+        "arxiv:2612.14607",
+        "hf:2612.14607"
+      ],
+      "url": "https://huggingface.co/papers/2612.14607",
+      "urls": [
+        "https://arxiv.org/abs/2612.14607",
+        "https://huggingface.co/papers/2612.14607"
+      ],
+      "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/investing-in-san-francisco-housing",
+      "canonical_ids": [
+        "https://openai.com/index/investing-in-san-francisco-housing"
+      ],
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
+      "urls": [
+        "https://openai.com/index/investing-in-san-francisco-housing"
+      ],
+      "title": "Investing in San Francisco",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "hn:50843712",
+      "canonical_ids": [
+        "hn:50843712",
+        "url:https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance"
+      ],
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance",
+      "urls": [
+        "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance"
+      ],
+      "title": "GitLab pushes a prompt injection to every instance",
+      "source": "Hacker News (story)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+      "canonical_ids": [
+        "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
+      ],
+      "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live",
+      "urls": [
+        "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live"
+      ],
+      "title": "Search Live adds new visual responses for your voice conversations.",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/phonon-15-languages",
+      "canonical_ids": [
+        "https://huggingface.co/blog/phonon-15-languages"
+      ],
+      "url": "https://huggingface.co/blog/phonon-15-languages",
+      "urls": [
+        "https://huggingface.co/blog/phonon-15-languages"
+      ],
+      "title": "Phonon TTS now speaks 15 languages",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion",
+      "urls": [
+        "https://blog.google/innovation-and-ai/technology/ai/playground-expansion"
+      ],
+      "title": "Playground is expanding to more countries and languages around the world.",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMiugFBVV95cUxNbTZxZVJOaExTUWwzT2VjQ3lLWndfeDRYTmNGbWJvcUkzWjYwU242VWlrR2xyNWpuZ2cxTi03UTRrd3g4Z1BmR3NSa3JkY09pbGhwZV9NX1FMYkc3TkZHTHFmZ3llQy1DQ2lIbVRuQlZMalA3Tnp1S0NOTUZ4cUl5bGRCSGE4c0NKSXB3N005U1pGdTFUX05HMEJVS3ZmUFJfOFRKS0NxRVVIbGI5SnhFR0lUa3cyT1pJQVHSAb8BQVVfeXFMT083bWxEcHFONmNQWXExZ01JdnBaY1pBaXBNbFFwM3hmQ3pvVFhXUTV2QkVMU043bWlJYmFkU0hURHlFcTBQRFV0d3RrRGJQWHhmeEFpZHhMTXRWMHNoTm56ZTN1SW5kNXM4U3ByYzBOR3cwbFdXOVdZWVpXWERKVVoxTGJVMUZPcVEyRjJJX0loNnJ3Q0NidHp2LVQ4a0UtVHAwTGpSRHNRclZWT2hNZnpjWTdIM25XRkhRY1RSSHM",
+      "canonical_ids": [
+        "CBMiugFBVV95cUxNbTZxZVJOaExTUWwzT2VjQ3lLWndfeDRYTmNGbWJvcUkzWjYwU242VWlrR2xyNWpuZ2cxTi03UTRrd3g4Z1BmR3NSa3JkY09pbGhwZV9NX1FMYkc3TkZHTHFmZ3llQy1DQ2lIbVRuQlZMalA3Tnp1S0NOTUZ4cUl5bGRCSGE4c0NKSXB3N005U1pGdTFUX05HMEJVS3ZmUFJfOFRKS0NxRVVIbGI5SnhFR0lUa3cyT1pJQVHSAb8BQVVfeXFMT083bWxEcHFONmNQWXExZ01JdnBaY1pBaXBNbFFwM3hmQ3pvVFhXUTV2QkVMU043bWlJYmFkU0hURHlFcTBQRFV0d3RrRGJQWHhmeEFpZHhMTXRWMHNoTm56ZTN1SW5kNXM4U3ByYzBOR3cwbFdXOVdZWVpXWERKVVoxTGJVMUZPcVEyRjJJX0loNnJ3Q0NidHp2LVQ4a0UtVHAwTGpSRHNRclZWT2hNZnpjWTdIM25XRkhRY1RSSHM"
+      ],
+      "url": "https://techgig.com/news/ai/google-expands-gemini-agent-globally-across-workspace-with-model-routing-support/136610105",
+      "urls": [
+        "https://techgig.com/news/ai/google-expands-gemini-agent-globally-across-workspace-with-model-routing-support/136610105"
+      ],
+      "title": "Google expands Gemini agent globally across Workspace with model routing support",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=91920",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=91920"
+      ],
+      "url": "https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai",
+      "urls": [
+        "https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai"
+      ],
+      "title": "At least 7 state unemployment systems remain offline after cyberattacks leveraged by AI",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "canonical_ids": [
+        "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+      ],
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "urls": [
+        "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+      ],
+      "title": "Reconstructing molecular structures with AI",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMipgFBVV95cUxQME8taEJ2dEdUcU9DZjhSRkg1U1kzR1docktEZWVoeHhDTGxia29UWTV1MlBBWlpjM2FUdklKOTdITHo4Y2pEWVQ1eVhWajNXQXFGY25SN0ZUUFhBNDNrazJVODNwcnNXZG1hOTJ1TlhfODZVdG5wSUtIUzlPN2ZVS0paNHlISG1wZHRObDJ5NlRKYmk3eWxoMXQ0T2QzSkdHYzd4MVhB",
+      "canonical_ids": [
+        "CBMipgFBVV95cUxQME8taEJ2dEdUcU9DZjhSRkg1U1kzR1docktEZWVoeHhDTGxia29UWTV1MlBBWlpjM2FUdklKOTdITHo4Y2pEWVQ1eVhWajNXQXFGY25SN0ZUUFhBNDNrazJVODNwcnNXZG1hOTJ1TlhfODZVdG5wSUtIUzlPN2ZVS0paNHlISG1wZHRObDJ5NlRKYmk3eWxoMXQ0T2QzSkdHYzd4MVhB"
+      ],
+      "url": "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together",
+      "urls": [
+        "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together"
+      ],
+      "title": "Zero Trust Is Not Enough for AI Security: How Agents Fail Together",
+      "source": "AI Security & Policy Advisories (Check Point Research)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "canonical_ids": [
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      ],
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell",
+      "urls": [
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell"
+      ],
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "source": "Google DeepMind Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/claude-duet-waitlist-lifted",
+      "canonical_ids": [
+        "https://claude.com/blog/claude-duet-waitlist-lifted"
+      ],
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "urls": [
+        "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+      ],
+      "title": "Work has a new rhythm with Claude Duet",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:danini/optimal-angular-synchronization",
+      "canonical_ids": [
+        "gh-repo:danini/optimal-angular-synchronization",
+        "https://www.microsoft.com/en-us/research/?p=1196254"
+      ],
+      "url": "https://microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026",
+      "urls": [
+        "https://github.com/danini/optimal-angular-synchronization",
+        "https://microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026"
+      ],
+      "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "source": "Microsoft Research",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.15352",
+      "canonical_ids": [
+        "arxiv:2612.15352",
+        "hf:2612.15352"
+      ],
+      "url": "https://huggingface.co/papers/2612.15352",
+      "urls": [
+        "https://arxiv.org/abs/2612.15352",
+        "https://huggingface.co/papers/2612.15352"
+      ],
+      "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:nvidia-omniverse/ovnewton",
+      "canonical_ids": [
+        "gh-repo:nvidia-omniverse/ovnewton",
+        "https://blogs.nvidia.com/?p=98677"
+      ],
+      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
+      "urls": [
+        "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
+        "https://github.com/NVIDIA-Omniverse/ovnewton"
+      ],
+      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "source": "NVIDIA Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "urn:latent-space:post:pod_ep_01a26192-840d-7894-b643-ea17fb4598a3",
+      "canonical_ids": [
+        "urn:latent-space:post:pod_ep_01a26192-840d-7894-b643-ea17fb4598a3"
+      ],
+      "url": "https://latent.space/p/lovable",
+      "urls": [
+        "https://latent.space/p/lovable"
+      ],
+      "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.15486",
+      "canonical_ids": [
+        "arxiv:2612.15486",
+        "hf:2612.15486"
+      ],
+      "url": "https://huggingface.co/papers/2612.15486",
+      "urls": [
+        "https://arxiv.org/abs/2612.15486",
+        "https://huggingface.co/papers/2612.15486"
+      ],
+      "title": "CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.15485",
+      "canonical_ids": [
+        "arxiv:2612.15485",
+        "hf:2612.15485"
+      ],
+      "url": "https://huggingface.co/papers/2612.15485",
+      "urls": [
+        "https://arxiv.org/abs/2612.15485",
+        "https://huggingface.co/papers/2612.15485"
+      ],
+      "title": "DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/evaleval-eu-ai-office",
+      "canonical_ids": [
+        "https://huggingface.co/blog/evaleval-eu-ai-office"
+      ],
+      "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
+      "urls": [
+        "https://huggingface.co/blog/evaleval-eu-ai-office"
+      ],
+      "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership",
+      "urls": [
+        "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership"
+      ],
+      "title": "Our work with the Farm Bureau to support U.S. farmers",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMimAFBVV95cUxQUWp4ZnRJM0MxczRXZFNxa3I3T1Y1MHVNWEFZbDJieHRHX2NfX3dJTjJ5T0pwUU9ZVFkzMlljMFU5T2lnZ3pPY2U5QVNvOGgtZ2Z6WlE1NG1sdjFadmRzbnlBdVN3bkpZWEFHOXc5NU43aHA2VlFxelY5T0NOa1Nid1MzMHdwcDV2X3YyUWswYkdCaFUyY3Z0Wg",
+      "canonical_ids": [
+        "CBMimAFBVV95cUxQUWp4ZnRJM0MxczRXZFNxa3I3T1Y1MHVNWEFZbDJieHRHX2NfX3dJTjJ5T0pwUU9ZVFkzMlljMFU5T2lnZ3pPY2U5QVNvOGgtZ2Z6WlE1NG1sdjFadmRzbnlBdVN3bkpZWEFHOXc5NU43aHA2VlFxelY5T0NOa1Nid1MzMHdwcDV2X3YyUWswYkdCaFUyY3Z0Wg"
+      ],
+      "url": "https://ddnews.gov.in/en/india-emerges-as-ai-export-hub-for-global-south-says-new-repository",
+      "urls": [
+        "https://ddnews.gov.in/en/india-emerges-as-ai-export-hub-for-global-south-says-new-repository"
+      ],
+      "title": "India emerges as AI export hub for Global South, says new repository",
+      "source": "IndiaAI Updates (DD News)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://www.anthropic.com/news/risk-report-updates",
+      "canonical_ids": [
+        "https://www.anthropic.com/news/risk-report-updates"
+      ],
+      "url": "https://anthropic.com/news/risk-report-updates",
+      "urls": [
+        "https://anthropic.com/news/risk-report-updates"
+      ],
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "source": "Anthropic News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/color-speech",
+      "canonical_ids": [
+        "https://huggingface.co/blog/color-speech"
+      ],
+      "url": "https://huggingface.co/blog/color-speech",
+      "urls": [
+        "https://huggingface.co/blog/color-speech"
+      ],
+      "title": "Accelerating Color’s beta development with open models",
+      "source": "Hugging Face Blog",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
+      "canonical_ids": [
+        "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games"
+      ],
+      "url": "https://darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
+      "urls": [
+        "https://darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games"
+      ],
+      "title": "Researchers Trick Offensive AI Agents Into Playing Video Games",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=91933",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=91933"
+      ],
+      "url": "https://cyberscoop.com/house-homeland-security-hearing-ai-enabled-hacking-cisa-critical-infrastructure",
+      "urls": [
+        "https://cyberscoop.com/house-homeland-security-hearing-ai-enabled-hacking-cisa-critical-infrastructure"
+      ],
+      "title": "Cyber experts, Democrats accuse feds of being asleep at the wheel on AI hacks",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMivAFBVV95cUxOb2hDb2F1N3JKNWJjNWFMVFNuQmZlRjRxWm5oMUs5YUpaMVU0ckFBbVZ5MktuUGgyTnl4a2ItcjdINThOc18zTlVvakpSMzVLcFBISG5raUoxODNyYjd4WWxtUXhjMFBfbVQxSkUyMGJEZ2o1ZEk1YkpycUtPSzAwa0RtWWRKdDRNWS1LbTR4SmN6Tjd6ZnlaNTRUYm9RZW1KZkNPVHRQVk9JbzlSYVNhUW5nQmtvQ204aTBVWA",
+      "canonical_ids": [
+        "CBMivAFBVV95cUxOb2hDb2F1N3JKNWJjNWFMVFNuQmZlRjRxWm5oMUs5YUpaMVU0ckFBbVZ5MktuUGgyTnl4a2ItcjdINThOc18zTlVvakpSMzVLcFBISG5raUoxODNyYjd4WWxtUXhjMFBfbVQxSkUyMGJEZ2o1ZEk1YkpycUtPSzAwa0RtWWRKdDRNWS1LbTR4SmN6Tjd6ZnlaNTRUYm9RZW1KZkNPVHRQVk9JbzlSYVNhUW5nQmtvQ204aTBVWA"
+      ],
+      "url": "https://visualstudiomagazine.com/articles/2026/12/10/low-code-ai-security-dont-let-agents-share-their-makers-access.aspx",
+      "urls": [
+        "https://visualstudiomagazine.com/articles/2026/12/10/low-code-ai-security-dont-let-agents-share-their-makers-access.aspx"
+      ],
+      "title": "Low-Code AI Security: Don't Let Agents Share Their Maker's Access",
+      "source": "AI Security & Policy Advisories (Visual Studio Magazine)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/policies/au-privacy-information",
+      "canonical_ids": [
+        "https://openai.com/policies/au-privacy-information"
+      ],
+      "url": "https://openai.com/policies/au-privacy-information",
+      "urls": [
+        "https://openai.com/policies/au-privacy-information"
+      ],
+      "title": "Additional privacy information for Australian users",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMitgFBVV95cUxNSDNaS3dHYUo4OGUzUUZHZTdrUW1Zdk44NUNSXzJuUm1CRFRxTlFUTjRMdmVEOHd1ZTlCQUo5aW8td0pxMHhlU3BjbUJHbEZUWlRhNENfNmN5OWwtTzNiNzZkNThxdG9VMlZWWE51VHJRZG53bS10QlZmSzRSVmhGYVZjU2hIaWJoMG1ZTDYzRmF1dHJvQXhBdXJFbng1Vm4xblFHVjhmcTZfZ1phVzRtVE9KQTRuQdIBuwFBVV95cUxOTW1LaFdrNTBmdVpvRGh0SC1HaUlxWEhqMk9Bd3YxYjgwTXJla0J2V1JUblU1ZHlCRk5xdzRzZldnZEJCSjE5WVhHUEV1NlAydUxkemRfTGN2UnQxanV1dERPOTJfWEdWeDlzbzluUHpwN3JvaGZIV0F6Z3k2clZKWG4xOHg5N0FMM3dpQ0Q3eS1fcXQwOG5aaFpwRXI3XzZEMXBWTWpFMklsYzkwZkRiZUNCbDhrYi03SHNZ",
+      "canonical_ids": [
+        "CBMitgFBVV95cUxNSDNaS3dHYUo4OGUzUUZHZTdrUW1Zdk44NUNSXzJuUm1CRFRxTlFUTjRMdmVEOHd1ZTlCQUo5aW8td0pxMHhlU3BjbUJHbEZUWlRhNENfNmN5OWwtTzNiNzZkNThxdG9VMlZWWE51VHJRZG53bS10QlZmSzRSVmhGYVZjU2hIaWJoMG1ZTDYzRmF1dHJvQXhBdXJFbng1Vm4xblFHVjhmcTZfZ1phVzRtVE9KQTRuQdIBuwFBVV95cUxOTW1LaFdrNTBmdVpvRGh0SC1HaUlxWEhqMk9Bd3YxYjgwTXJla0J2V1JUblU1ZHlCRk5xdzRzZldnZEJCSjE5WVhHUEV1NlAydUxkemRfTGN2UnQxanV1dERPOTJfWEdWeDlzbzluUHpwN3JvaGZIV0F6Z3k2clZKWG4xOHg5N0FMM3dpQ0Q3eS1fcXQwOG5aaFpwRXI3XzZEMXBWTWpFMklsYzkwZkRiZUNCbDhrYi03SHNZ"
+      ],
+      "url": "https://techgig.com/news/governance-policy/meity-weighs-extending-ai-rules-to-businesses-deploying-models/136598785",
+      "urls": [
+        "https://techgig.com/news/governance-policy/meity-weighs-extending-ai-rules-to-businesses-deploying-models/136598785"
+      ],
+      "title": "MeitY weighs extending AI rules to businesses deploying models",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMiyAFBVV95cUxPcGIyQm5zN3pUUTdfMnJVeVFCWlZGckN2Rkkxdnh2MTVQck5tU1RyYjY2a3h1cnNIUXlETzQ5NE02TEk3dVRIbzVPN0JwbnM0Vi1NUUdIZGdWSS1oWEt2Tld1N2hwTnNmWXVDUkFFanFqc0pzbG02eUczNDlfVWk1MXdIMjhUdWtVZ1VpZ2lOcGJlbTg1LWEzNXpacUptV3puUFhnVGtnb1JrTkFxam1tVTBBRlE4VllON010UnhnRm1XR25hdFFxdg",
+      "canonical_ids": [
+        "CBMiyAFBVV95cUxPcGIyQm5zN3pUUTdfMnJVeVFCWlZGckN2Rkkxdnh2MTVQck5tU1RyYjY2a3h1cnNIUXlETzQ5NE02TEk3dVRIbzVPN0JwbnM0Vi1NUUdIZGdWSS1oWEt2Tld1N2hwTnNmWXVDUkFFanFqc0pzbG02eUczNDlfVWk1MXdIMjhUdWtVZ1VpZ2lOcGJlbTg1LWEzNXpacUptV3puUFhnVGtnb1JrTkFxam1tVTBBRlE4VllON010UnhnRm1XR25hdFFxdg"
+      ],
+      "url": "https://edweek.org/technology/google-ai-policy-has-eroded-trust-with-k-12-schools-more-than-50-education-groups-argue/2026/12",
+      "urls": [
+        "https://edweek.org/technology/google-ai-policy-has-eroded-trust-with-k-12-schools-more-than-50-education-groups-argue/2026/12"
+      ],
+      "title": "Google AI Policy Has 'Eroded Trust' With K-12 Schools, More Than 50 Education Groups Argue",
+      "source": "AI Security & Policy Advisories (Education Week)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMiqAFBVV95cUxQdmNEWTJOcGJfV1kyUnJCRzFwT0R4QlNEdnJGZFZ1aGY3bXZ5RENYTFE1cUNUWU0xM2cwLWdMN2RFckE5aTZIcXZjSUdlOXE2ZFR0YzFOTV9tRjJNMjI4X1lYR3BORm1Gb0h6WWdCNWdYdWt3YlUtVkJjNWQxODcwaVdjeS1qU3NHU1U4ZDM3YmtYLVIzV0h6MHJNa0VISlRaMi1sVi0yZTE",
+      "canonical_ids": [
+        "CBMiqAFBVV95cUxQdmNEWTJOcGJfV1kyUnJCRzFwT0R4QlNEdnJGZFZ1aGY3bXZ5RENYTFE1cUNUWU0xM2cwLWdMN2RFckE5aTZIcXZjSUdlOXE2ZFR0YzFOTV9tRjJNMjI4X1lYR3BORm1Gb0h6WWdCNWdYdWt3YlUtVkJjNWQxODcwaVdjeS1qU3NHU1U4ZDM3YmtYLVIzV0h6MHJNa0VISlRaMi1sVi0yZTE"
+      ],
+      "url": "https://ddnews.gov.in/en/pm-modi-explores-artificial-intelligence-innovation-exhibits-at-india-ai-summit",
+      "urls": [
+        "https://ddnews.gov.in/en/pm-modi-explores-artificial-intelligence-innovation-exhibits-at-india-ai-summit"
+      ],
+      "title": "PM Modi explores Artificial Intelligence innovation exhibits at India AI Summit",
+      "source": "IndiaAI Updates (DD News)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMiugFBVV95cUxNVDRWTHVaeUJzNWhzQnNlMHpUNnhOVXdaZ3BBQmZqaVpSZDdNb29YTzBYM09GZjJkRGZWVERZMFpQa0NDT3pCeERFSHhBWWlZdlBYMkxhRlZpY1RuVmIwT2xkbW1QQTdOZHBpbzdkZjAybEJTbTRHRFAyU21iU0d4b3ViSEtyTHoza0FqNnJyQTJfSTY3S1VhRTU4c2RIM1g3d3dzU2I1enB3cE1PendvTFZuS1dxMFppVXc",
+      "canonical_ids": [
+        "CBMiugFBVV95cUxNVDRWTHVaeUJzNWhzQnNlMHpUNnhOVXdaZ3BBQmZqaVpSZDdNb29YTzBYM09GZjJkRGZWVERZMFpQa0NDT3pCeERFSHhBWWlZdlBYMkxhRlZpY1RuVmIwT2xkbW1QQTdOZHBpbzdkZjAybEJTbTRHRFAyU21iU0d4b3ViSEtyTHoza0FqNnJyQTJfSTY3S1VhRTU4c2RIM1g3d3dzU2I1enB3cE1PendvTFZuS1dxMFppVXc"
+      ],
+      "url": "https://fastcompany.com/91656349/aarp-outage-retirement-benefits-accounts-services-taken-offline-ai-security-risks",
+      "urls": [
+        "https://fastcompany.com/91656349/aarp-outage-retirement-benefits-accounts-services-taken-offline-ai-security-risks"
+      ],
+      "title": "AARP down: Some services taken offline after AI security concerns",
+      "source": "AI Security & Policy Advisories (Fast Company)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
+    },
+    {
+      "canonical_id": "CBMipwJBVV95cUxNYUt5TVNlN0szVXdGY19WOGN4QzRKMHNVSGR2VDdjME9zZmx6QnpGblcwQVIxUGxTMUFQN1M5RDExRHVLcGl6TzB2ZGFiNGRCS0Rkdl9hM2N2RjIwVlBlemtxaTRyeGV1ZVFqckNmdTNMQTA1Q3lNTHlMcWdXMFZveE9UNjdWVXpGaTViNU9fVThtODJ0NlBZZVNvZW5QaF93U1htaHdRd3lqbnNleEI5Qm5TUE5NR2VCa0xPYTBtRGszTksycS1nMGMyRWsyYVRKT1JFQS1XRUxqSXZEbHVIcFBnUnRGelJkUUZhTXVuSjhCSnBuZy1BVkdiVDJ6WTZOOUtwSG9oeEIzQkJMSVRRUUE1MV9ENHg0VkM0ZkNGYnE5WDBJVGNB",
+      "canonical_ids": [
+        "CBMipwJBVV95cUxNYUt5TVNlN0szVXdGY19WOGN4QzRKMHNVSGR2VDdjME9zZmx6QnpGblcwQVIxUGxTMUFQN1M5RDExRHVLcGl6TzB2ZGFiNGRCS0Rkdl9hM2N2RjIwVlBlemtxaTRyeGV1ZVFqckNmdTNMQTA1Q3lNTHlMcWdXMFZveE9UNjdWVXpGaTViNU9fVThtODJ0NlBZZVNvZW5QaF93U1htaHdRd3lqbnNleEI5Qm5TUE5NR2VCa0xPYTBtRGszTksycS1nMGMyRWsyYVRKT1JFQS1XRUxqSXZEbHVIcFBnUnRGelJkUUZhTXVuSjhCSnBuZy1BVkdiVDJ6WTZOOUtwSG9oeEIzQkJMSVRRUUE1MV9ENHg0VkM0ZkNGYnE5WDBJVGNB"
+      ],
+      "url": "https://wusa9.com/article/news/education/montgomery-county-parents-students-push-back-against-proposed-ai-policy-in-schools-artificial-intelligence-maryland/65-04e0ca2c-8535-4dca-a7f3-b6e0e6f4adba",
+      "urls": [
+        "https://wusa9.com/article/news/education/montgomery-county-parents-students-push-back-against-proposed-ai-policy-in-schools-artificial-intelligence-maryland/65-04e0ca2c-8535-4dca-a7f3-b6e0e6f4adba"
+      ],
+      "title": "Montgomery County parents, students push back against proposed AI policy in schools",
+      "source": "AI Security & Policy Advisories (WUSA9)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-11T02:14:45.187249+00:00"
     }
   ]
 }
