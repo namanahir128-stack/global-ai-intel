@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-12T02:14:50.047941+00:00",
+  "last_updated": "2026-12-12T13:17:12.076024+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -8974,6 +8974,123 @@
       "source": "AI Security & Policy Advisories (Huntress)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:zed-industries/gpui",
+      "canonical_ids": [
+        "gh-repo:zed-industries/gpui",
+        "gh-trending:zed-industries/gpui:2026-12-12"
+      ],
+      "url": "https://github.com/zed-industries/gpui",
+      "urls": [
+        "https://github.com/zed-industries/gpui"
+      ],
+      "title": "zed-industries/gpui — A GPU-accelerated, open-source UI framework for Rust that combines immediate...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "CBMipgFBVV95cUxNSmNReEluRU9rdHc2SHFiamVsNUZJV0RqSmk0S2JUVDFzYjdlS3htMlNtQXJINmd2cDNJWDBRNVVIVDdIMGhyeXBqdHZxdmFCWU5xNllrT3M5M2IybTUtR0pUclo5alNwX2JwM1Y1S0dDTlR4enBwWXBmX2tTUElqTXRMelB5aGptRFVHangwWE5yTzNlQjRxRW9MM0FMMmxTY2p0OVBR0gGrAUFVX3lxTE5tbFhLYnFuX1ktUXJJNEJlZ3E5eVktLUtTSkxzOElVQkg5VURYTkQ4OUFna0hrdWJyeGlnNXItV2s0TWt4NkIzTkMwdjVxeFBNWl9ZLUhnSS1xOTNlVHZ1LTBPbkxmeV90QXMzbHdnVU13SXE1R2pwdDZyMkI5X1l5TkJ1LUFTZE1naUFNaDdGM3U4Ql9vdDMwSF9uWGNMa20xLTZhRDJKTDZYRQ",
+      "canonical_ids": [
+        "CBMipgFBVV95cUxNSmNReEluRU9rdHc2SHFiamVsNUZJV0RqSmk0S2JUVDFzYjdlS3htMlNtQXJINmd2cDNJWDBRNVVIVDdIMGhyeXBqdHZxdmFCWU5xNllrT3M5M2IybTUtR0pUclo5alNwX2JwM1Y1S0dDTlR4enBwWXBmX2tTUElqTXRMelB5aGptRFVHangwWE5yTzNlQjRxRW9MM0FMMmxTY2p0OVBR0gGrAUFVX3lxTE5tbFhLYnFuX1ktUXJJNEJlZ3E5eVktLUtTSkxzOElVQkg5VURYTkQ4OUFna0hrdWJyeGlnNXItV2s0TWt4NkIzTkMwdjVxeFBNWl9ZLUhnSS1xOTNlVHZ1LTBPbkxmeV90QXMzbHdnVU13SXE1R2pwdDZyMkI5X1l5TkJ1LUFTZE1naUFNaDdGM3U4Ql9vdDMwSF9uWGNMa20xLTZhRDJKTDZYRQ"
+      ],
+      "url": "https://techgig.com/news/ai/linear-unveils-ai-agent-platform-to-link-feedback-and-code-review/136671016",
+      "urls": [
+        "https://techgig.com/news/ai/linear-unveils-ai-agent-platform-to-link-feedback-and-code-review/136671016"
+      ],
+      "title": "Linear unveils AI-agent platform to link feedback and code review",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+      ],
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2104.09864",
+      "canonical_ids": [
+        "arxiv:2104.09864",
+        "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on"
+      ],
+      "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+      "urls": [
+        "https://arxiv.org/abs/2104.09864",
+        "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on"
+      ],
+      "title": "How US and Chinese LLMs Build on Each Other",
+      "source": "Ahead of AI (Sebastian Raschka)",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261212/p11#a261212p11",
+      "canonical_ids": [
+        "https://www.techmeme.com/261212/p11#a261212p11",
+        "url:https://nature.com/articles/d41586-026-04061-4"
+      ],
+      "url": "https://techmeme.com/261212/p11",
+      "urls": [
+        "https://nature.com/articles/d41586-026-04061-4",
+        "https://techmeme.com/261212/p11"
+      ],
+      "title": "Q&A with Anthropic Chief Scientist Jared Kaplan on the company's focus on biomedical research, choosing which scientific problems to work on, and more (Nature)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "CBMigwFBVV95cUxPajFKeGJiVzdjc2RJQl9vdFRCTWFwTVRNWnplbWw1QWJMU28tVFNkTmNXeU50d2IxOGE5QjJUUlZ4dzBhdEpCVms5UzMzOHlTcURVdjJrTzJrZzNLYno3V05ORDRfM1lFSk51a0dtSDU5ZE83WUM3VE9Lend6akVBLU9hSQ",
+      "canonical_ids": [
+        "CBMigwFBVV95cUxPajFKeGJiVzdjc2RJQl9vdFRCTWFwTVRNWnplbWw1QWJMU28tVFNkTmNXeU50d2IxOGE5QjJUUlZ4dzBhdEpCVms5UzMzOHlTcURVdjJrTzJrZzNLYno3V05ORDRfM1lFSk51a0dtSDU5ZE83WUM3VE9Lend6akVBLU9hSQ"
+      ],
+      "url": "https://wired.com/story/kernel-panic-jen-easterly-ai-encryption-security",
+      "urls": [
+        "https://wired.com/story/kernel-panic-jen-easterly-ai-encryption-security"
+      ],
+      "title": "AI Security Risks Have Created a ‘Closing Window of Peril’",
+      "source": "AI Security & Policy Advisories (WIRED)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "CBMiO0FVX3lxTE5NY0puTFJTdG1ZT2pxNDZfdWptU3FQdXNZY2ltQThBMHpVMDVIRWw5bldldVViTHlIWi0w",
+      "canonical_ids": [
+        "CBMiO0FVX3lxTE5NY0puTFJTdG1ZT2pxNDZfdWptU3FQdXNZY2ltQThBMHpVMDVIRWw5bldldVViTHlIWi0w"
+      ],
+      "url": "https://t.co/VEfmzavmU5",
+      "urls": [
+        "https://t.co/VEfmzavmU5"
+      ],
+      "title": "Bypassing WarevilleBot via Prefix Prompt Injection in Advent of Cyber 2026 Day 11 + Video",
+      "source": "AI Security & Policy Advisories (Howl.Link)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "CBMingFBVV95cUxNRERyYndHUnBDRG1xdXdqZ0RqellVOFJma1R4YXpUSzczRkxQaEVtamRVRlFmdUlDODJmbTlzUjFVUFRNVUhINHpEMWFnbVlzU0pqNjlXY0dhZmxBcWF3ekVHbDJUNHpLY1ZrZWc2NEQwYUZ5Y2JJdHYwZFRwMk9sODFmblE2aFVGR3paTVVSRGU5ZTRVUzV2UkdYRGJidw",
+      "canonical_ids": [
+        "CBMingFBVV95cUxNRERyYndHUnBDRG1xdXdqZ0RqellVOFJma1R4YXpUSzczRkxQaEVtamRVRlFmdUlDODJmbTlzUjFVUFRNVUhINHpEMWFnbVlzU0pqNjlXY0dhZmxBcWF3ekVHbDJUNHpLY1ZrZWc2NEQwYUZ5Y2JJdHYwZFRwMk9sODFmblE2aFVGR3paTVVSRGU5ZTRVUzV2UkdYRGJidw"
+      ],
+      "url": "https://minotdailynews.com/news/local-news/2026/12/mps-produces-draft-on-classroom-ai-policy",
+      "urls": [
+        "https://minotdailynews.com/news/local-news/2026/12/mps-produces-draft-on-classroom-ai-policy"
+      ],
+      "title": "MPS produces draft on classroom AI policy",
+      "source": "AI Security & Policy Advisories (Minot Daily News)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T13:17:12.076024+00:00"
     }
   ]
 }
