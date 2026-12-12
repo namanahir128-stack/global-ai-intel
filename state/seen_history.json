@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-11T13:17:08.670672+00:00",
+  "last_updated": "2026-12-12T02:14:50.047941+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -8622,6 +8622,358 @@
       "source": "AI Security & Policy Advisories (Institute for Family Studies)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-11T13:17:08.670672+00:00"
+    },
+    {
+      "canonical_id": "openrouter:openai/gpt-6.3-astra:batch",
+      "canonical_ids": [
+        "openrouter:openai/gpt-6.3-astra:batch",
+        "url:https://openrouter.ai/openai/gpt-6.3-astra:batch"
+      ],
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra:batch",
+      "urls": [
+        "https://openrouter.ai/openai/gpt-6.3-astra:batch"
+      ],
+      "title": "OpenRouter Model: OpenAI: GPT-6.3 Astra (batch)",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:pydantic/pydantic-ai",
+      "canonical_ids": [
+        "gh-rel:pydantic/pydantic-ai:v2.81.0"
+      ],
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+      "urls": [
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0"
+      ],
+      "title": "pydantic/pydantic-ai v2.81.0 (2026-12-11)",
+      "source": "GitHub Release (pydantic/pydantic-ai)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "openrouter:openai/gpt-6.3-astra",
+      "canonical_ids": [
+        "openrouter:openai/gpt-6.3-astra",
+        "url:https://openrouter.ai/openai/gpt-6.3-astra"
+      ],
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "urls": [
+        "https://openrouter.ai/openai/gpt-6.3-astra"
+      ],
+      "title": "OpenRouter Model: OpenAI: GPT-6.3 Astra",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:openai/openai-python",
+      "canonical_ids": [
+        "gh-rel:openai/openai-python:v3.67.0"
+      ],
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+      "urls": [
+        "https://github.com/openai/openai-python/releases/tag/v3.67.0"
+      ],
+      "title": "openai/openai-python v3.67.0",
+      "source": "GitHub Release (openai/openai-python)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-openai%3D%3D1.8.9",
+        "gh-rel:langchain-ai/langchain:langchain-openai==1.8.9"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9"
+      ],
+      "title": "langchain-ai/langchain langchain-openai==1.8.9",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "canonical_ids": [
+        "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+      ],
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion",
+      "urls": [
+        "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion"
+      ],
+      "title": "Easing power grid congestion",
+      "source": "Google DeepMind Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:gizai/gizlang",
+      "canonical_ids": [
+        "gh-repo:gizai/gizlang",
+        "urn:latent-space:post:post_5629d44f-5edf-49cf-830d-7ceb70d30457"
+      ],
+      "url": "https://latent.space/p/ainews-template-substack-style-02ee96225573512b",
+      "urls": [
+        "https://github.com/gizai/gizlang",
+        "https://latent.space/p/ainews-template-substack-style-02ee96225573512b"
+      ],
+      "title": "[AINews] TRACE Act tracks Open Weights Downloads",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:crewaiinc/crewai",
+      "canonical_ids": [
+        "gh-rel:crewAIInc/crewAI:1.15.52",
+        "gh-rel:crewaiinc/crewai:1.15.52"
+      ],
+      "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52",
+      "urls": [
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52"
+      ],
+      "title": "crewAIInc/crewAI 1.15.52",
+      "source": "GitHub Release (crewAIInc/crewAI)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-mistralai%3D%3D1.2.1",
+        "gh-rel:langchain-ai/langchain:langchain-mistralai==1.2.1"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.1",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.1"
+      ],
+      "title": "langchain-ai/langchain langchain-mistralai==1.2.1",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-fireworks%3D%3D1.8.1",
+        "gh-rel:langchain-ai/langchain:langchain-fireworks==1.8.1"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D1.8.1",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D1.8.1"
+      ],
+      "title": "langchain-ai/langchain langchain-fireworks==1.8.1",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "CBMiugFBVV95cUxNS3lleGRadTBCV1hsTTFFMVRDOFk0cy10cXFWdzBaVEd2cWhaUy03cmp1aURVeHBHczExeHFlVnRWWnFJa0ticld3Y2hrSEt5c3NhTllueVd2NUQwdW1IQklpSndIT2hmNDM1dmpvN0JuUWNzdW5OMUlmMFpzZUhwb19nR1YzNS1xOGVPUXREV0RsVTdjVEZTbnE1cUdDbzJKRFhDTjVlcjd2VTRUbkxqMWNmS3lYSHo0dGc",
+      "canonical_ids": [
+        "CBMiugFBVV95cUxNS3lleGRadTBCV1hsTTFFMVRDOFk0cy10cXFWdzBaVEd2cWhaUy03cmp1aURVeHBHczExeHFlVnRWWnFJa0ticld3Y2hrSEt5c3NhTllueVd2NUQwdW1IQklpSndIT2hmNDM1dmpvN0JuUWNzdW5OMUlmMFpzZUhwb19nR1YzNS1xOGVPUXREV0RsVTdjVEZTbnE1cUdDbzJKRFhDTjVlcjd2VTRUbkxqMWNmS3lYSHo0dGc"
+      ],
+      "url": "https://crn.com/news/networking/2026/cisco-quietly-acquires-ai-security-startup-crimson-ray-in-fourth-deal-of-2026",
+      "urls": [
+        "https://crn.com/news/networking/2026/cisco-quietly-acquires-ai-security-startup-crimson-ray-in-fourth-deal-of-2026"
+      ],
+      "title": "Cisco Quietly Acquires AI Security Startup Crimson Ray in Fourth Deal Of 2026",
+      "source": "AI Security & Policy Advisories (CRN)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:process-daemon-v0.6.1"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1"
+      ],
+      "title": "anomalyco/opencode process-daemon v0.6.1",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "CBMiggJBVV95cUxOZ3ZIU3AtOGk4WnpDLXNhLUUtakJkS1BfNVlnZ24yamNudmIyN2Vvb0diNEJJUk4xNC1kSG80M0lMZUhkMDR1YmhfYjFlRFd4dDlzVXplQ20tQTE5Wk1YSG9hcTZ3aXFuTVhjYmxNS0VuX3hNWTNFS3QxSnE3c0EzVjIzbTcwMFhGQVd3Yng2T294TG01aHU3U0djSXE2Z0R2a0pSc0tqU2lqUTRheGZkbG05QUFCbk5oLWJuNnhoVUlFcWlOMG40ZVZ1dU1Sem1UWm5zMUZiZi1uQUtiVV9LX2Vsb2xNUjFaSk1nREpxdVFUdFpiaDZiTGdtWWt4bDhCalE",
+      "canonical_ids": [
+        "CBMiggJBVV95cUxOZ3ZIU3AtOGk4WnpDLXNhLUUtakJkS1BfNVlnZ24yamNudmIyN2Vvb0diNEJJUk4xNC1kSG80M0lMZUhkMDR1YmhfYjFlRFd4dDlzVXplQ20tQTE5Wk1YSG9hcTZ3aXFuTVhjYmxNS0VuX3hNWTNFS3QxSnE3c0EzVjIzbTcwMFhGQVd3Yng2T294TG01aHU3U0djSXE2Z0R2a0pSc0tqU2lqUTRheGZkbG05QUFCbk5oLWJuNnhoVUlFcWlOMG40ZVZ1dU1Sem1UWm5zMUZiZi1uQUtiVV9LX2Vsb2xNUjFaSk1nREpxdVFUdFpiaDZiTGdtWWt4bDhCalE"
+      ],
+      "url": "https://techgig.com/news/cybersecurity/forescout-report-reveals-most-ai-generated-malware-relies-on-simple-commodity-tools/136670284",
+      "urls": [
+        "https://techgig.com/news/cybersecurity/forescout-report-reveals-most-ai-generated-malware-relies-on-simple-commodity-tools/136670284"
+      ],
+      "title": "Forescout report reveals most AI-generated malware relies on simple commodity tools",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+      "canonical_ids": [
+        "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/"
+      ],
+      "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings",
+      "urls": [
+        "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings"
+      ],
+      "title": "10 years: From a landmark paper to one million AI eye screenings",
+      "source": "Google Research Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.16918",
+      "canonical_ids": [
+        "arxiv:2612.16918",
+        "hf:2612.16918"
+      ],
+      "url": "https://huggingface.co/papers/2612.16918",
+      "urls": [
+        "https://arxiv.org/abs/2612.16918",
+        "https://huggingface.co/papers/2612.16918"
+      ],
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=91958",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=91958"
+      ],
+      "url": "https://fedscoop.com/trump-memo-agency-ai-security-threats-si",
+      "urls": [
+        "https://fedscoop.com/trump-memo-agency-ai-security-threats-si"
+      ],
+      "title": "Trump memo directs agencies to improve security with AI ‘wherever possible’",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.16321",
+      "canonical_ids": [
+        "arxiv:2612.16321",
+        "hf:2612.16321"
+      ],
+      "url": "https://huggingface.co/papers/2612.16321",
+      "urls": [
+        "https://arxiv.org/abs/2612.16321",
+        "https://huggingface.co/papers/2612.16321"
+      ],
+      "title": "JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.17346",
+      "canonical_ids": [
+        "arxiv:2612.17346",
+        "hf:2612.17346"
+      ],
+      "url": "https://huggingface.co/papers/2612.17346",
+      "urls": [
+        "https://arxiv.org/abs/2612.17346",
+        "https://huggingface.co/papers/2612.17346"
+      ],
+      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "CBMimwFBVV95cUxNRlc0S1VLdlQwMmhBTnRjOEZ0OE9oNzlfMUVKRDd6ZHFBMklMNmlMSEM0RThHZVIwQ0xfMmg3Rl9pN1NZblJNdkRoalhzdzhNZTctT0owTkxRVXREYWVVVEFid1J0Ul9rUHVreUk3QzVQeHVPMnU5LVBDbDBCZHdwZkJtMVByd1JOa05wVGhEdzFadm16Q0RGWWtmcw",
+      "canonical_ids": [
+        "CBMimwFBVV95cUxNRlc0S1VLdlQwMmhBTnRjOEZ0OE9oNzlfMUVKRDd6ZHFBMklMNmlMSEM0RThHZVIwQ0xfMmg3Rl9pN1NZblJNdkRoalhzdzhNZTctT0owTkxRVXREYWVVVEFid1J0Ul9rUHVreUk3QzVQeHVPMnU5LVBDbDBCZHdwZkJtMVByd1JOa05wVGhEdzFadm16Q0RGWWtmcw"
+      ],
+      "url": "https://scworld.com/brief/ai-security-startup-runlayer-raises-90-million-dollars-in-funding",
+      "urls": [
+        "https://scworld.com/brief/ai-security-startup-runlayer-raises-90-million-dollars-in-funding"
+      ],
+      "title": "AI security startup Runlayer raises 90 million dollars in funding",
+      "source": "AI Security & Policy Advisories (SC Media)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/08d4d8cd-c02e-4f8b-b534-8461eeb93e5d",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/08d4d8cd-c02e-4f8b-b534-8461eeb93e5d"
+      ],
+      "url": "https://alphasignal.ai/repo/meta-s-universal-brain-model-unifies-five-brain-recording-methods-into-one",
+      "urls": [
+        "https://alphasignal.ai/repo/meta-s-universal-brain-model-unifies-five-brain-recording-methods-into-one"
+      ],
+      "title": "Meta's Universal Brain Model Unifies Five Brain-Recording Methods Into One Transformer",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition",
+      "canonical_ids": [
+        "https://claude.com/blog/giving-defenders-the-advantage-in-the-ai-transition"
+      ],
+      "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+      "urls": [
+        "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition"
+      ],
+      "title": "Giving defenders the advantage in the AI transition",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261211/p40#a261211p40",
+      "canonical_ids": [
+        "https://www.techmeme.com/261211/p40#a261211p40",
+        "url:https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen"
+      ],
+      "url": "https://techmeme.com/261211/p40",
+      "urls": [
+        "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen",
+        "https://techmeme.com/261211/p40"
+      ],
+      "title": "OpenAI says it will not reveal its hardware device in 2026 as initially planned, delaying the first look until 2027 (Emily Forlini/Fortune)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
+      "canonical_ids": [
+        "https://www.interconnects.ai/p/advice-for-new-people-in-ml"
+      ],
+      "url": "https://interconnects.ai/p/advice-for-new-people-in-ml",
+      "urls": [
+        "https://interconnects.ai/p/advice-for-new-people-in-ml"
+      ],
+      "title": "Advice for new people in ML",
+      "source": "Interconnects.ai",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
+    },
+    {
+      "canonical_id": "CBMic0FVX3lxTE9IUVcxQlJNeFp6NXA2WGZTLTR1WG1WdV9TNnBhS0FrNGktb0tvWFBYNU1SZXc5S3Q4UElmYnhaM0o0bU5jUGE3eXd4Rm9NbkJSQVJRci05V1RMWHpEaDVGbHpvN2hsVi12Ml8zaWd6ampIZFE",
+      "canonical_ids": [
+        "CBMic0FVX3lxTE9IUVcxQlJNeFp6NXA2WGZTLTR1WG1WdV9TNnBhS0FrNGktb0tvWFBYNU1SZXc5S3Q4UElmYnhaM0o0bU5jUGE3eXd4Rm9NbkJSQVJRci05V1RMWHpEaDVGbHpvN2hsVi12Ml8zaWd6ampIZFE"
+      ],
+      "url": "https://huntress.com/blog/shadow-ai-msp-security-conversation",
+      "urls": [
+        "https://huntress.com/blog/shadow-ai-msp-security-conversation"
+      ],
+      "title": "Shadow AI: How MSPs Lead the AI Security Conversation",
+      "source": "AI Security & Policy Advisories (Huntress)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-12T02:14:50.047941+00:00"
     }
   ]
 }
