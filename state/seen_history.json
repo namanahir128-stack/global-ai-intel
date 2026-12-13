@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-13T02:14:43.356322+00:00",
+  "last_updated": "2026-12-13T13:16:55.302603+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -9349,6 +9349,240 @@
       "source": "Frontier Labs Radar (Google News) (TechCrunch)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:keygraphhq/shannon",
+      "canonical_ids": [
+        "gh-repo:keygraphhq/shannon",
+        "gh-trending:KeygraphHQ/shannon:2026-12-13"
+      ],
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "urls": [
+        "https://github.com/KeygraphHQ/shannon"
+      ],
+      "title": "KeygraphHQ/shannon — Shannon is an AI pentester for web applications and APIs.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:dietrichgebert/ponytail",
+      "canonical_ids": [
+        "gh-repo:dietrichgebert/ponytail",
+        "gh-trending:DietrichGebert/ponytail:2026-12-13"
+      ],
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "urls": [
+        "https://github.com/DietrichGebert/ponytail"
+      ],
+      "title": "DietrichGebert/ponytail — Makes your AI agent think like the laziest senior dev in the room.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "6b1b75b9f7afdbffc0efb20d",
+      "canonical_ids": [
+        "6b1b75b9f7afdbffc0efb20d"
+      ],
+      "url": "https://wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here",
+      "urls": [
+        "https://wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here"
+      ],
+      "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here",
+      "source": "Wired AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/0fe02831-676a-49e2-9c31-a4e6fa68130f",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/0fe02831-676a-49e2-9c31-a4e6fa68130f"
+      ],
+      "url": "https://alphasignal.ai/model/comfy-org-ships-direct3d-v3-to-preserve-tiny-3d-details-latent-diffusion",
+      "urls": [
+        "https://alphasignal.ai/model/comfy-org-ships-direct3d-v3-to-preserve-tiny-3d-details-latent-diffusion"
+      ],
+      "title": "Comfy-Org Ships Direct3D-V3 to Preserve Tiny 3D Details Latent Diffusion Destroys",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/b1d76707-c2ed-428b-9940-2457d5f5dea8",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/b1d76707-c2ed-428b-9940-2457d5f5dea8"
+      ],
+      "url": "https://alphasignal.ai/repo/google-releases-mecari-to-fix-japanese-pitch-accent-in-open-source-speech-tools",
+      "urls": [
+        "https://alphasignal.ai/repo/google-releases-mecari-to-fix-japanese-pitch-accent-in-open-source-speech-tools"
+      ],
+      "title": "Google Releases Mecari to Fix Japanese Pitch Accent in Open-Source Speech Tools",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261213/p9#a261213p9",
+      "canonical_ids": [
+        "https://www.techmeme.com/261213/p9#a261213p9",
+        "url:https://technode.com/2026/12/08/ai-materials-startup-kairos-materials-raises-nearly-100-million-in-pre-a-funding"
+      ],
+      "url": "https://techmeme.com/261213/p9",
+      "urls": [
+        "https://techmeme.com/261213/p9",
+        "https://technode.com/2026/12/08/ai-materials-startup-kairos-materials-raises-nearly-100-million-in-pre-a-funding"
+      ],
+      "title": "China-based Kairos Materials, which develops AI tools that combine with lab experiments and engineering for materials discovery, raised a ~$100M pre-Series A (TechNode)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/8c03f632-c4b7-45bc-94f2-8b0a79c3cc07",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/8c03f632-c4b7-45bc-94f2-8b0a79c3cc07"
+      ],
+      "url": "https://alphasignal.ai/paper/tsinghua-s-dbcooker-beats-claude-code-by-28-points-on-database-coding",
+      "urls": [
+        "https://alphasignal.ai/paper/tsinghua-s-dbcooker-beats-claude-code-by-28-points-on-database-coding"
+      ],
+      "title": "Tsinghua's DBCooker Beats Claude Code by 28 Points on Database Coding",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "CBMilwFBVV95cUxNWjhsTFBhdVJiOWM4Mzcxb21Ia2VSSnZZekFWY0hUZWJwZVN6WE5lY3d0aGYteEpfWnhDR3pRcTh0Tlk3RXJkcThydnJwSGdaNlE5NG9hbGFYel81b3kzTWdISEROM0lfZXNBcUtfdHU0SUdxY2lGd2JZT0VPVkpfRkVpNkVIU0ZucXdHYVVMWTFFdXRLZnY4",
+      "canonical_ids": [
+        "CBMilwFBVV95cUxNWjhsTFBhdVJiOWM4Mzcxb21Ia2VSSnZZekFWY0hUZWJwZVN6WE5lY3d0aGYteEpfWnhDR3pRcTh0Tlk3RXJkcThydnJwSGdaNlE5NG9hbGFYel81b3kzTWdISEROM0lfZXNBcUtfdHU0SUdxY2lGd2JZT0VPVkpfRkVpNkVIU0ZucXdHYVVMWTFFdXRLZnY4"
+      ],
+      "url": "https://tech.yahoo.com/ai/claude/articles/anthropic-explore-page-turns-claude-052410905.html",
+      "urls": [
+        "https://tech.yahoo.com/ai/claude/articles/anthropic-explore-page-turns-claude-052410905.html"
+      ],
+      "title": "Anthropic’s new Explore page turns Claude into a showroom for homemade AI apps",
+      "source": "Frontier Labs Radar (Google News) (Yahoo Tech)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "CBMi2gFBVV95cUxQQjFFSUFXSHZjVnh6bEVyQjJpbUthcVpCcHM1LWlVNGd2WC1adWZhR0cyYjNkLUFHWmstWjQ5d1RNbmRvV29EeEp0aHdQNzVTRTVJbkJoQVZhSlF1bXhGX3ExTXF0VDl4emc4aDNrNlc3Y21aclF0Z09rd2pUejBWZmxqSnd3OUJGZ1BjXzc0MUl5TnBlcjBnb09GLXZseTZNMWtOQnpYUkJLS2J0ZVFfOXJzVFl6SU9zdVpFdFZsU2Q3WVMwdmhfRUJEM0kxZkpPTF96OGpzclNOQQ",
+      "canonical_ids": [
+        "CBMi2gFBVV95cUxQQjFFSUFXSHZjVnh6bEVyQjJpbUthcVpCcHM1LWlVNGd2WC1adWZhR0cyYjNkLUFHWmstWjQ5d1RNbmRvV29EeEp0aHdQNzVTRTVJbkJoQVZhSlF1bXhGX3ExTXF0VDl4emc4aDNrNlc3Y21aclF0Z09rd2pUejBWZmxqSnd3OUJGZ1BjXzc0MUl5TnBlcjBnb09GLXZseTZNMWtOQnpYUkJLS2J0ZVFfOXJzVFl6SU9zdVpFdFZsU2Q3WVMwdmhfRUJEM0kxZkpPTF96OGpzclNOQQ"
+      ],
+      "url": "https://thestandard.com.hk/news/article/351228/Almost-600-firms-apply-for-AI-security-scans-as-departments-build-cryptographic-inventories",
+      "urls": [
+        "https://thestandard.com.hk/news/article/351228/Almost-600-firms-apply-for-AI-security-scans-as-departments-build-cryptographic-inventories"
+      ],
+      "title": "Almost 600 firms apply for AI security scans as departments build cryptographic inventories",
+      "source": "AI Security & Policy Advisories (The Standard (HK))",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "CBMiywFBVV95cUxON1NxQUtZU0ZXd3ZCc1ZCUjE1R1NhbXpHbHlGZ1pud0tjSUZpUGtfc0dpUjZ0MFVBT25nWU0tcERxSkJTYmoyRWlvUDlucFJwcW5pTzFReVlXM0xSbmk1ZUpmWE5HdERkZGI3RzlYTzJsdk95eTQyTDdVc1VpRGVJWk84MXBuZlJnT2VNdXZvVGVENlRKVWhaOEI2aGZ1Y0x0aUh5Y2doTDRDbzRxTWFUcjRCRWZodTd0ODlLNDl0Z0pHMFVJMExoblJHYw",
+      "canonical_ids": [
+        "CBMiywFBVV95cUxON1NxQUtZU0ZXd3ZCc1ZCUjE1R1NhbXpHbHlGZ1pud0tjSUZpUGtfc0dpUjZ0MFVBT25nWU0tcERxSkJTYmoyRWlvUDlucFJwcW5pTzFReVlXM0xSbmk1ZUpmWE5HdERkZGI3RzlYTzJsdk95eTQyTDdVc1VpRGVJWk84MXBuZlJnT2VNdXZvVGVENlRKVWhaOEI2aGZ1Y0x0aUh5Y2doTDRDbzRxTWFUcjRCRWZodTd0ODlLNDl0Z0pHMFVJMExoblJHYw"
+      ],
+      "url": "https://rfi.fr/en/international/20261213-ai-security-fears-drive-a-push-to-overhaul-how-personal-data-is-protected-cryptography",
+      "urls": [
+        "https://rfi.fr/en/international/20261213-ai-security-fears-drive-a-push-to-overhaul-how-personal-data-is-protected-cryptography"
+      ],
+      "title": "AI security fears drive push to overhaul how personal data is protected",
+      "source": "AI Security & Policy Advisories (RFI)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "CBMijAFBVV95cUxQRmVVdnlMSVJkTW0yWkJIRjE2MUh1VGhlUlh2d2ttQmc1aUxORko2Vm95N3BaaVVEaWg2OVpFUS1PajJUeTBRaDdYWGlDYkFkSjVUMjVUUGFaVHJ3TUdDbzRWUFdJUUtoOXhBSmNNa3hQOGRmWnI3aVVUU2puZ0owdWRVZlR4Z19feUUwMQ",
+      "canonical_ids": [
+        "CBMijAFBVV95cUxQRmVVdnlMSVJkTW0yWkJIRjE2MUh1VGhlUlh2d2ttQmc1aUxORko2Vm95N3BaaVVEaWg2OVpFUS1PajJUeTBRaDdYWGlDYkFkSjVUMjVUUGFaVHJ3TUdDbzRWUFdJUUtoOXhBSmNNa3hQOGRmWnI3aVVUU2puZ0owdWRVZlR4Z19feUUwMQ"
+      ],
+      "url": "https://cybermagazine.com/news/agentic-ai-security-teleport-ceo-on-agent-swarm-risks",
+      "urls": [
+        "https://cybermagazine.com/news/agentic-ai-security-teleport-ceo-on-agent-swarm-risks"
+      ],
+      "title": "Agentic AI Security: Teleport CEO on Agent Swarm Risks",
+      "source": "AI Security & Policy Advisories (Cyber Magazine)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "CBMiO0FVX3lxTE5BMDBPOUx5UEphSTFQYjlaSHo1VVduTHR1Rjl1YlFJMi1HQ0cxZ0FTM1hJWEgxVTVyOHkw",
+      "canonical_ids": [
+        "CBMiO0FVX3lxTE5BMDBPOUx5UEphSTFQYjlaSHo1VVduTHR1Rjl1YlFJMi1HQ0cxZ0FTM1hJWEgxVTVyOHkw"
+      ],
+      "url": "https://t.co/ammMOnz844",
+      "urls": [
+        "https://t.co/ammMOnz844"
+      ],
+      "title": "Burnham Takes Frontier AI Safety Push to Miami G20 Summit",
+      "source": "AI Security & Policy Advisories (Howl.Link)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261213/p5#a261213p5",
+      "canonical_ids": [
+        "https://www.techmeme.com/261213/p5#a261213p5",
+        "url:https://wsj.com/finance/currencies/ai-fears-push-bitcoins-rebels-into-an-unlikely-alliance-with-wall-street-ab217947?reflink=desktopwebshare_permalink&st=JMuUvw"
+      ],
+      "url": "https://techmeme.com/261213/p5",
+      "urls": [
+        "https://techmeme.com/261213/p5",
+        "https://wsj.com/finance/currencies/ai-fears-push-bitcoins-rebels-into-an-unlikely-alliance-with-wall-street-ab217947?reflink=desktopwebshare_permalink&st=JMuUvw"
+      ],
+      "title": "Big funds like BlackRock and Fidelity joining efforts to shore up Bitcoin's security amid AI encryption fears risk a clash with ideological Bitcoin hardliners (Wall Street Journal)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261213/p3#a261213p3",
+      "canonical_ids": [
+        "https://www.techmeme.com/261213/p3#a261213p3",
+        "url:https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a?reflink=desktopwebshare_permalink&st=d3ck8v"
+      ],
+      "url": "https://techmeme.com/261213/p3",
+      "urls": [
+        "https://techmeme.com/261213/p3",
+        "https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a?reflink=desktopwebshare_permalink&st=d3ck8v"
+      ],
+      "title": "Sources: Xi Jinping was unsatisfied with Shanghai's AI industry progress, which played a role in the ouster of the city's former party chief Chen Jining (Lingling Wei/Wall Street Journal)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "CBMingFBVV95cUxPRUVDVEdtMTZpSVpMdFl2M1ZHNXBrR3lVWFByQVpEbjVLRWZrUGx3VlVoZHJ0Yjh0WC1OZzZndi01Y1FDQ3FVUE04NkIxS0hpQ2VZQkNUb1hlbmMyX2VXQlpPQmpDMEt4cWVlN2FneS1iN240dUpVNVVIOHJibi1Tc2U2UmhMOTVZYk9VREpmaFhkLWNQWXBDTEJMaXgzUQ",
+      "canonical_ids": [
+        "CBMingFBVV95cUxPRUVDVEdtMTZpSVpMdFl2M1ZHNXBrR3lVWFByQVpEbjVLRWZrUGx3VlVoZHJ0Yjh0WC1OZzZndi01Y1FDQ3FVUE04NkIxS0hpQ2VZQkNUb1hlbmMyX2VXQlpPQmpDMEt4cWVlN2FneS1iN240dUpVNVVIOHJibi1Tc2U2UmhMOTVZYk9VREpmaFhkLWNQWXBDTEJMaXgzUQ"
+      ],
+      "url": "https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a",
+      "urls": [
+        "https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a"
+      ],
+      "title": "Exclusive | Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy",
+      "source": "AI Security & Policy Advisories (WSJ)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261213/p12#a261213p12",
+      "canonical_ids": [
+        "https://www.techmeme.com/261213/p12#a261213p12",
+        "url:https://wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?reflink=desktopwebshare_permalink&st=Ty6jQA"
+      ],
+      "url": "https://techmeme.com/261213/p12",
+      "urls": [
+        "https://techmeme.com/261213/p12",
+        "https://wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?reflink=desktopwebshare_permalink&st=Ty6jQA"
+      ],
+      "title": "Harvard's Math 55, dubbed the world's hardest math class and whose alumni include Levent Alpöge, sees record enrollment of 70 students as AI transforms math (Ben Cohen/Wall Street Journal)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T13:16:55.302603+00:00"
     }
   ]
 }
