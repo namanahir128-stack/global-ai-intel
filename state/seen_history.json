@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-12T13:17:12.076024+00:00",
+  "last_updated": "2026-12-13T02:14:43.356322+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -9091,6 +9091,264 @@
       "source": "AI Security & Policy Advisories (Minot Daily News)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-12T13:17:12.076024+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/2a6b9bc6-aaff-49a1-bec8-1aa28eb8abe6",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/2a6b9bc6-aaff-49a1-bec8-1aa28eb8abe6"
+      ],
+      "url": "https://alphasignal.ai/model/lm-studio-brings-alibaba-s-qwen4-35b-to-mac-with-850k-downloads",
+      "urls": [
+        "https://alphasignal.ai/model/lm-studio-brings-alibaba-s-qwen4-35b-to-mac-with-850k-downloads"
+      ],
+      "title": "LM Studio Brings Alibaba's Qwen4-35B to Mac With 850K Downloads",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:baarai/artex",
+      "canonical_ids": [
+        "gh-repo:baarai/artex",
+        "gh-trending:BaaRai/ARTEX:2026-12-13"
+      ],
+      "url": "https://github.com/BaaRai/ARTEX",
+      "urls": [
+        "https://github.com/BaaRai/ARTEX"
+      ],
+      "title": "BaaRai/ARTEX — ARTEX: AI autonomous penetration testing system.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:all-hands-ai/openhands",
+      "canonical_ids": [
+        "gh-rel:All-Hands-AI/OpenHands:v1.54.0",
+        "gh-rel:openhands/openhands:v1.54.0"
+      ],
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
+      "urls": [
+        "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0"
+      ],
+      "title": "All-Hands-AI/OpenHands v1.54.0",
+      "source": "GitHub Release (All-Hands-AI/OpenHands)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout"
+      ],
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/79f364f2-4455-43b8-874c-66974d5d240d",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/79f364f2-4455-43b8-874c-66974d5d240d"
+      ],
+      "url": "https://alphasignal.ai/model/marqo-s-tiny-5-6m-parameter-model-screens-nsfw-images-without-api-fees",
+      "urls": [
+        "https://alphasignal.ai/model/marqo-s-tiny-5-6m-parameter-model-screens-nsfw-images-without-api-fees"
+      ],
+      "title": "Marqo's Tiny 5.6M-Parameter Model Screens NSFW Images Without API Fees",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:datasette/datasette-auth-atproto",
+      "canonical_ids": [
+        "gh-repo:datasette/datasette-auth-atproto",
+        "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto",
+      "urls": [
+        "https://github.com/datasette/datasette-auth-atproto",
+        "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto"
+      ],
+      "title": "datasette-auth-atproto 0.1",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/2f793997-fd6c-47cb-bd75-99275ef28232",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/2f793997-fd6c-47cb-bd75-99275ef28232"
+      ],
+      "url": "https://alphasignal.ai/paper/cornell-s-be-precise-forces-diffusion-models-to-obey-exact-medical-values",
+      "urls": [
+        "https://alphasignal.ai/paper/cornell-s-be-precise-forces-diffusion-models-to-obey-exact-medical-values"
+      ],
+      "title": "Cornell's Be Precise Forces Diffusion Models to Obey Exact Medical Values",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "CBMi7gFBVV95cUxQX3BvaWU5YmVNYkdTTEpzRkZ2SU1zV1JGNm50anl2MnNuV215eGNHY0dRS3FtMTY1NTdSOUdFTmtIRTNMOHc2QXBpUTc0TDFUMGtrM0Zsc2xDaEhnSUdHQ2tWekdVcl9pSEdmNV9XY29NQjdtempUOUZsRDR5SVZoaG4zdEZ0UWhGQlhNVFlSWE1vRHFKTGtKcm80OGZQRDg1UG0xemNvQ25ibnZGaHJRZEtlUGt1Mlh0SDVyRDlwMTc2UUNRRlB6VzRYMnBDTDd4Y3d4bzFOWkhCZF9WdTZ3eXFfNkZHa3RNNUlpbWp30gG-AUFVX3lxTE0yZGdTNWFFdHRGLWprOVAtN2otbmhXR0lBemRhVmM2RmhqbWEtSmtHemMxVHdfaFJvSEhIM0NKV3BqbWV0N0tnT0ZKZ1lLZXZzbHNfd0VlbWwwR0hjZkhwSFZDT0FENEM2QnVlbjB2dGtQTWMybzQ1dDhPeDhhOTFNWnhvRU9jY3ZoVklSeUV4ZDFfSU9zaDBJbC0yZHlhVFhYdHZmNzVKUDd0Q3h0cnF2eTFJb1Rva1p5RkIyS0E",
+      "canonical_ids": [
+        "CBMi7gFBVV95cUxQX3BvaWU5YmVNYkdTTEpzRkZ2SU1zV1JGNm50anl2MnNuV215eGNHY0dRS3FtMTY1NTdSOUdFTmtIRTNMOHc2QXBpUTc0TDFUMGtrM0Zsc2xDaEhnSUdHQ2tWekdVcl9pSEdmNV9XY29NQjdtempUOUZsRDR5SVZoaG4zdEZ0UWhGQlhNVFlSWE1vRHFKTGtKcm80OGZQRDg1UG0xemNvQ25ibnZGaHJRZEtlUGt1Mlh0SDVyRDlwMTc2UUNRRlB6VzRYMnBDTDd4Y3d4bzFOWkhCZF9WdTZ3eXFfNkZHa3RNNUlpbWp30gG-AUFVX3lxTE0yZGdTNWFFdHRGLWprOVAtN2otbmhXR0lBemRhVmM2RmhqbWEtSmtHemMxVHdfaFJvSEhIM0NKV3BqbWV0N0tnT0ZKZ1lLZXZzbHNfd0VlbWwwR0hjZkhwSFZDT0FENEM2QnVlbjB2dGtQTWMybzQ1dDhPeDhhOTFNWnhvRU9jY3ZoVklSeUV4ZDFfSU9zaDBJbC0yZHlhVFhYdHZmNzVKUDd0Q3h0cnF2eTFJb1Rva1p5RkIyS0E"
+      ],
+      "url": "https://techgig.com/news/industry/goldman-sachs-report-flags-india-ai-adoption-and-value-capture-challenges/136682336",
+      "urls": [
+        "https://techgig.com/news/industry/goldman-sachs-report-flags-india-ai-adoption-and-value-capture-challenges/136682336"
+      ],
+      "title": "Goldman Sachs report flags India AI adoption and value capture challenges",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3198263",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3198263"
+      ],
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown",
+      "urls": [
+        "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown"
+      ],
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/75662930-13a4-4766-8144-8745b4d59342",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/75662930-13a4-4766-8144-8745b4d59342"
+      ],
+      "url": "https://alphasignal.ai/repo/editkin-opens-its-ai-video-editor-source-to-agent-developers",
+      "urls": [
+        "https://alphasignal.ai/repo/editkin-opens-its-ai-video-editor-source-to-agent-developers"
+      ],
+      "title": "Editkin Opens Its AI Video Editor Source to Agent Developers",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3198274",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3198274"
+      ],
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor",
+      "urls": [
+        "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"
+      ],
+      "title": "Google may have paused its work with data labeling startup Mercor",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/31914e40-9fe9-4e16-ab41-3020468362ab",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/31914e40-9fe9-4e16-ab41-3020468362ab"
+      ],
+      "url": "https://alphasignal.ai/paper/osaka-university-splits-ai-prompts-to-boost-lung-cancer-detection-by-10",
+      "urls": [
+        "https://alphasignal.ai/paper/osaka-university-splits-ai-prompts-to-boost-lung-cancer-detection-by-10"
+      ],
+      "title": "Osaka University Splits AI Prompts to Boost Lung Cancer Detection by 10%",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "CBMipAFBVV95cUxQN1pMNGpQVnE5OC1qczNCeG9CWjl5cVg5emVzb2p3cFFRT0xrODNTNnZEZEd5QlBkNXhmTUo3UFhzT2lzOFZrNHA2dkxLaTM0UjB2YXN1RDBtNlh6dU41TEhSLTY1ZjlNNkdna0toYzMtMGhlYnREWUhodnJoN0ZFVXBoS082TTR4dkpVa3d3SmNHeTN3bWpUSWQ5RjQweE1OOEk5OA",
+      "canonical_ids": [
+        "CBMipAFBVV95cUxQN1pMNGpQVnE5OC1qczNCeG9CWjl5cVg5emVzb2p3cFFRT0xrODNTNnZEZEd5QlBkNXhmTUo3UFhzT2lzOFZrNHA2dkxLaTM0UjB2YXN1RDBtNlh6dU41TEhSLTY1ZjlNNkdna0toYzMtMGhlYnREWUhodnJoN0ZFVXBoS082TTR4dkpVa3d3SmNHeTN3bWpUSWQ5RjQweE1OOEk5OA"
+      ],
+      "url": "https://scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims",
+      "urls": [
+        "https://scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims"
+      ],
+      "title": "Math war erupts as OpenAI undercuts Anthropic proof claims",
+      "source": "Frontier Labs Radar (Google News) (Scientific American)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "CBMiXEFVX3lxTE96UDFGVngxQ2pGRnRoQWdOZEpfTGNlZmJrYnNNRjYwVy1ROTVCNGxlRFFacG1zUVRoaFppT29vSjlUenpKRkVOb0xRZWVOTEwydU9sbFBKeUZvZzh3",
+      "canonical_ids": [
+        "CBMiXEFVX3lxTE96UDFGVngxQ2pGRnRoQWdOZEpfTGNlZmJrYnNNRjYwVy1ROTVCNGxlRFFacG1zUVRoaFppT29vSjlUenpKRkVOb0xRZWVOTEwydU9sbFBKeUZvZzh3"
+      ],
+      "url": "https://alignment.anthropic.com/2026/hhh-robots",
+      "urls": [
+        "https://alignment.anthropic.com/2026/hhh-robots"
+      ],
+      "title": "Helpful, Honest, and Harmless Robots",
+      "source": "Frontier Labs Radar (Google News) (Anthropic Alignment Science Blog)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/c5ae6944-c21b-4c7f-a370-77b10b48da7a",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/c5ae6944-c21b-4c7f-a370-77b10b48da7a"
+      ],
+      "url": "https://alphasignal.ai/paper/beijing-researchers-fuse-six-body-sensors-with-video-to-capture-3d-motion",
+      "urls": [
+        "https://alphasignal.ai/paper/beijing-researchers-fuse-six-body-sensors-with-video-to-capture-3d-motion"
+      ],
+      "title": "Beijing Researchers Fuse Six Body Sensors With Video to Capture 3D Motion Anywhere",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "CBMinwFBVV95cUxQWjA3XzBfdFBBOTFtc3hXZFNMeG13V3QwZVR1dC00Nmppa1o4aG5STFZPUldQX0E2R09wTmZEUEhITUcwR2tOR19ZeDZUQkNEN3pRamhienNGSHJsX09fS1JZTVM1SkR1ZzlqaUtPU3pxZERYc1E0engwSDV0SW5Qd05jSTNCeS04VkNYN0RvdS1HV2c2Z3FHOE9lTGRiMUk",
+      "canonical_ids": [
+        "CBMinwFBVV95cUxQWjA3XzBfdFBBOTFtc3hXZFNMeG13V3QwZVR1dC00Nmppa1o4aG5STFZPUldQX0E2R09wTmZEUEhITUcwR2tOR19ZeDZUQkNEN3pRamhienNGSHJsX09fS1JZTVM1SkR1ZzlqaUtPU3pxZERYc1E0engwSDV0SW5Qd05jSTNCeS04VkNYN0RvdS1HV2c2Z3FHOE9lTGRiMUk"
+      ],
+      "url": "https://euperspectives.eu/2026/12/mistral-warns-brussels-against-growing-big-tech-dominance-in-ai",
+      "urls": [
+        "https://euperspectives.eu/2026/12/mistral-warns-brussels-against-growing-big-tech-dominance-in-ai"
+      ],
+      "title": "‘No leverage’: Mistral warns Europe against relying on imported AI",
+      "source": "Frontier Labs Radar (Google News) (EU Perspectives)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261212/p17#a261212p17",
+      "canonical_ids": [
+        "https://www.techmeme.com/261212/p17#a261212p17",
+        "url:https://reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11"
+      ],
+      "url": "https://techmeme.com/261212/p17",
+      "urls": [
+        "https://reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11",
+        "https://techmeme.com/261212/p17"
+      ],
+      "title": "Character.AI has collected data on 190M users since 2021, and 100M+ of them may be under 18, according to a bankruptcy court-appointed privacy watchdog (Dietrich Knauth/Reuters)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
+    },
+    {
+      "canonical_id": "CBMivAFBVV95cUxPQ2NYMS1Kd3V1UG40Vjk3RkNDZFpxelhrUTJwLXg2RElzQkdDNUhyNnRQcVdXdDd0bTY4ckZsOVZYRnlwZHdaRGxkWTJJakhDWEdNUGhmZngxQVE3QjByRFNqaTR4ZVBFdnJ5TGt0SXA2OTlyb3dKNGFNVzNfMFp5TEgteVZNUjRYTXRqcXVJWExQSmVYSmwxdVZYamJKS0JXVnowUDYxdkhUWm80LVQtYjZhbm1UaGRwa2dtMg",
+      "canonical_ids": [
+        "CBMivAFBVV95cUxPQ2NYMS1Kd3V1UG40Vjk3RkNDZFpxelhrUTJwLXg2RElzQkdDNUhyNnRQcVdXdDd0bTY4ckZsOVZYRnlwZHdaRGxkWTJJakhDWEdNUGhmZngxQVE3QjByRFNqaTR4ZVBFdnJ5TGt0SXA2OTlyb3dKNGFNVzNfMFp5TEgteVZNUjRYTXRqcXVJWExQSmVYSmwxdVZYamJKS0JXVnowUDYxdkhUWm80LVQtYjZhbm1UaGRwa2dtMg"
+      ],
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+      "urls": [
+        "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers"
+      ],
+      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "source": "Frontier Labs Radar (Google News) (TechCrunch)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-13T02:14:43.356322+00:00"
     }
   ]
 }
