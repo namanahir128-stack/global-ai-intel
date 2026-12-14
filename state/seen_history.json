@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-13T13:16:55.302603+00:00",
+  "last_updated": "2026-12-14T02:14:33.466582+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -9583,6 +9583,428 @@
       "source": "Techmeme",
       "category": "GLOBAL_LABS",
       "seen_at": "2026-12-13T13:16:55.302603+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/zero-likes",
+      "canonical_ids": [
+        "gh-repo:simonw/zero-likes",
+        "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast",
+      "urls": [
+        "https://github.com/simonw/zero-likes",
+        "https://simonwillison.net/2026/Dec/13/astra-is-a-beast"
+      ],
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMiYkFVX3lxTE5MQWhZLXZhQTJiQ0JLbmdOVjJSUmVRTkFuYTJrTGFLeDMxM2VQVkU5MkVMLUsyYVdwcUM3Y1FtUUdXaU9ObjNXTG5wcEkwUFQ2c1l4cWoyenlzUUgzZXY0QkNR",
+      "canonical_ids": [
+        "CBMiYkFVX3lxTE5MQWhZLXZhQTJiQ0JLbmdOVjJSUmVRTkFuYTJrTGFLeDMxM2VQVkU5MkVMLUsyYVdwcUM3Y1FtUUdXaU9ObjNXTG5wcEkwUFQ2c1l4cWoyenlzUUgzZXY0QkNR"
+      ],
+      "url": "https://globaltimes.cn/page/202612/1376156.shtml",
+      "urls": [
+        "https://globaltimes.cn/page/202612/1376156.shtml"
+      ],
+      "title": "Hong Kong steps up cybersecurity as nearly 600 firms seek AI security scans amid surge in attacks",
+      "source": "AI Security & Policy Advisories (Global Times)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/2019f67e-0829-4112-a1aa-71dd137ad632",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/2019f67e-0829-4112-a1aa-71dd137ad632"
+      ],
+      "url": "https://alphasignal.ai/model/qwen4-gets-a-coding-brain-trained-on-400-debugging-traces",
+      "urls": [
+        "https://alphasignal.ai/model/qwen4-gets-a-coding-brain-trained-on-400-debugging-traces"
+      ],
+      "title": "Qwen4 Gets a Coding Brain Trained on 400 Debugging Traces",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "hn:50879862",
+      "canonical_ids": [
+        "hn:50879862",
+        "url:https://sid.ai/research/llm-output-vs-human-text"
+      ],
+      "url": "https://sid.ai/research/llm-output-vs-human-text",
+      "urls": [
+        "https://sid.ai/research/llm-output-vs-human-text"
+      ],
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMi1wFBVV95cUxORWpxalZ3TVY3Y1pzRGpNX2VsQXJQblgtQ2RvbkVON1JGbGpnZ1JIVW5oQVMwWlpsRWktYktRX2lSUFloSkNHZXlNVDdIZzJBMnhHSVpFMmcwd25sb0JrcHdoVzcyYlhQaVZXM1lHQ2hGcU8wbTV0ejlDdGhQZ016OVMxWHlxRmZDdnV1SzhGaGtpX1J4UG1WR19JcUc1dDRqVm1tMkhhelgwb2NUbE1sTFVsaUFZdkFHM0pUX1gwVkVaVDBhZEliazdUWE1IZzY3SHRxTHRhWdIBpwFBVV95cUxNZ3FpUjgxMDVsMlc4M2RPRkdkdG1ESU4ybEd1OG9aX2ZmZmRhX1JiX2k3LWxCS0g4OGdEcllWNENzZ1hJTGgxcVJydVVtQWR6WUdUbWNZVnRMQkNMcGVLQkNOVlBCR25nVGM3V3d4YlJ4cVJyNmlzYVZYUllzNjZObGpaclk2dXhJM2Q4c0NMLUNlOGJtNVZBT19rWGQzUWJxMjk3cGpQQQ",
+      "canonical_ids": [
+        "CBMi1wFBVV95cUxORWpxalZ3TVY3Y1pzRGpNX2VsQXJQblgtQ2RvbkVON1JGbGpnZ1JIVW5oQVMwWlpsRWktYktRX2lSUFloSkNHZXlNVDdIZzJBMnhHSVpFMmcwd25sb0JrcHdoVzcyYlhQaVZXM1lHQ2hGcU8wbTV0ejlDdGhQZ016OVMxWHlxRmZDdnV1SzhGaGtpX1J4UG1WR19JcUc1dDRqVm1tMkhhelgwb2NUbE1sTFVsaUFZdkFHM0pUX1gwVkVaVDBhZEliazdUWE1IZzY3SHRxTHRhWdIBpwFBVV95cUxNZ3FpUjgxMDVsMlc4M2RPRkdkdG1ESU4ybEd1OG9aX2ZmZmRhX1JiX2k3LWxCS0g4OGdEcllWNENzZ1hJTGgxcVJydVVtQWR6WUdUbWNZVnRMQkNMcGVLQkNOVlBCR25nVGM3V3d4YlJ4cVJyNmlzYVZYUllzNjZObGpaclk2dXhJM2Q4c0NMLUNlOGJtNVZBT19rWGQzUWJxMjk3cGpQQQ"
+      ],
+      "url": "https://techgig.com/news/industry/huawei-shipped-over-1-million-ascend-ai-products-in-2026/136713098",
+      "urls": [
+        "https://techgig.com/news/industry/huawei-shipped-over-1-million-ascend-ai-products-in-2026/136713098"
+      ],
+      "title": "Huawei shipped over 1 million Ascend AI products in 2026",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:rokartur/rscode",
+      "canonical_ids": [
+        "gh-repo:rokartur/rscode",
+        "hn:50872936"
+      ],
+      "url": "https://github.com/rokartur/rscode",
+      "urls": [
+        "https://github.com/rokartur/rscode"
+      ],
+      "title": "RScode: A VSCode Clone in Rust",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMi0gFBVV95cUxOR2U4N3FNd1pxTkNYSTVqbnV2WFV5Q0VzeVE2RExFbGFkbDl0dk5xcUd6Q25JcFFCRWZQdHpRWTJwcmoyRXItRkZXYjJpcjcxdnVYTGVNc0NNbmp3VzhKRUtfNGVWMnhELWhfNDVoLURpVV9vXy1SdzlxUFYyeGItSGhaV1hDcTZackNlRDdWWEF4bGRWWDZ2a3hNT2FBUzhDTzVXZXRKcWpuLVBZS0h1MjJNYVVHbDNOUDhYVWIzMjZFaEJjd1V3NlZqenBmMjhMamfSAaIBQVVfeXFMTi14eWh6NlZucktsb29waWZ1elA2cHhmRHF6anhYSlNScWRFNkJBOXVXekU0R0FBd1lXVzBKWkRIYmdPN2RnaEpKWGFQSkFmOV9PMTBXa3N4bURqcnVOVl9iUTV5RWNHNHFpQnROWG9DNjV0WTBVSkt3OUZLYU9XMG9oVHBUWnctYXFHVDFPSkpyS29ybGltQWpWWnh6cUZIVFlB",
+      "canonical_ids": [
+        "CBMi0gFBVV95cUxOR2U4N3FNd1pxTkNYSTVqbnV2WFV5Q0VzeVE2RExFbGFkbDl0dk5xcUd6Q25JcFFCRWZQdHpRWTJwcmoyRXItRkZXYjJpcjcxdnVYTGVNc0NNbmp3VzhKRUtfNGVWMnhELWhfNDVoLURpVV9vXy1SdzlxUFYyeGItSGhaV1hDcTZackNlRDdWWEF4bGRWWDZ2a3hNT2FBUzhDTzVXZXRKcWpuLVBZS0h1MjJNYVVHbDNOUDhYVWIzMjZFaEJjd1V3NlZqenBmMjhMamfSAaIBQVVfeXFMTi14eWh6NlZucktsb29waWZ1elA2cHhmRHF6anhYSlNScWRFNkJBOXVXekU0R0FBd1lXVzBKWkRIYmdPN2RnaEpKWGFQSkFmOV9PMTBXa3N4bURqcnVOVl9iUTV5RWNHNHFpQnROWG9DNjV0WTBVSkt3OUZLYU9XMG9oVHBUWnctYXFHVDFPSkpyS29ybGltQWpWWnh6cUZIVFlB"
+      ],
+      "url": "https://techgig.com/news/ai/tracebit-tests-video-game-lures-to-disrupt-ai-cyberattacks/136712376",
+      "urls": [
+        "https://techgig.com/news/ai/tracebit-tests-video-game-lures-to-disrupt-ai-cyberattacks/136712376"
+      ],
+      "title": "Tracebit tests video game lures to disrupt AI cyberattacks",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/13/shot-scraper-video"
+      ],
+      "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/9b57c066-a207-4544-9454-15f4071b6692",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/9b57c066-a207-4544-9454-15f4071b6692"
+      ],
+      "url": "https://alphasignal.ai/model/doperef-fixes-minimax-h3-s-fast-motion-glitches-with-a-3-95gb-patch",
+      "urls": [
+        "https://alphasignal.ai/model/doperef-fixes-minimax-h3-s-fast-motion-glitches-with-a-3-95gb-patch"
+      ],
+      "title": "DopeRef Fixes MiniMax H3's Fast-Motion Glitches With a 3.95GB Patch",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMi8gFBVV95cUxPREFPVXZER0tZNzFFQlBVVXZpdnA5MVJYbnMtNTNHQmJxR0VMS2YxaXlhZkN2MFEyT1I2NzNBdnhJRmRhZlNmcWd1ZlJtMFAwUklKZ0lxYnlCc3o0NHBJZWVtY2liUmctRllsYTlTQVBHUWRTaHoxamUwLVVWR2dTYVQ3NjJHd3kxNEpQTkxTV3JHSmRmT1REVEV1VEdnWGMtMXA0bWlRQ0xYU016dUt3VTNUQ3lWUHBzOTZFcDA2MXg0Q2xvTzZpQ0J6aFhZM2NJOGk0akhXSFZFZE4yQ0h1YlhqZEM0Nm1aVXc3WFd2dElJUdIB9wFBVV95cUxPa3poWHNPTUxJbHlVdlFMYnY2d2tGMmlrUmUxbjcyUE5rWGE3ZHB3TTBoOEZkekY5ZGx4S294U2RiRjJYSDFmWlotSGxCX2JPdVNhdGZ3dUd0THJONUJnWTVXbTF2ZnRsS2NWczlQUDdHQzlfcDVqZ1ljMERWS3kxM0tka01uXzY1U0M4WjhDRnduMWhkTjVjTlZCcjl2R1hpTkRPbzFGX1VxSmRUUU96QklyVTZhcjlZMmdERHhlOTV0cG9qZkxkVE1IdlBydlNuSVhsQzJxT053azBNdXczSXVlUDdjQjlyRVBPZ1ZmMW01QlpIYzdZ",
+      "canonical_ids": [
+        "CBMi8gFBVV95cUxPREFPVXZER0tZNzFFQlBVVXZpdnA5MVJYbnMtNTNHQmJxR0VMS2YxaXlhZkN2MFEyT1I2NzNBdnhJRmRhZlNmcWd1ZlJtMFAwUklKZ0lxYnlCc3o0NHBJZWVtY2liUmctRllsYTlTQVBHUWRTaHoxamUwLVVWR2dTYVQ3NjJHd3kxNEpQTkxTV3JHSmRmT1REVEV1VEdnWGMtMXA0bWlRQ0xYU016dUt3VTNUQ3lWUHBzOTZFcDA2MXg0Q2xvTzZpQ0J6aFhZM2NJOGk0akhXSFZFZE4yQ0h1YlhqZEM0Nm1aVXc3WFd2dElJUdIB9wFBVV95cUxPa3poWHNPTUxJbHlVdlFMYnY2d2tGMmlrUmUxbjcyUE5rWGE3ZHB3TTBoOEZkekY5ZGx4S294U2RiRjJYSDFmWlotSGxCX2JPdVNhdGZ3dUd0THJONUJnWTVXbTF2ZnRsS2NWczlQUDdHQzlfcDVqZ1ljMERWS3kxM0tka01uXzY1U0M4WjhDRnduMWhkTjVjTlZCcjl2R1hpTkRPbzFGX1VxSmRUUU96QklyVTZhcjlZMmdERHhlOTV0cG9qZkxkVE1IdlBydlNuSVhsQzJxT053azBNdXczSXVlUDdjQjlyRVBPZ1ZmMW01QlpIYzdZ"
+      ],
+      "url": "https://wccftech.com/developer-boots-alibabas-qwen-ai-straight-from-a-16-gb-usb-stick-on-an-rtx-3090-at-105-tokens-per-second-no-windows-linux-or-cuda-required",
+      "urls": [
+        "https://wccftech.com/developer-boots-alibabas-qwen-ai-straight-from-a-16-gb-usb-stick-on-an-rtx-3090-at-105-tokens-per-second-no-windows-linux-or-cuda-required"
+      ],
+      "title": "Developer Boots Alibaba’s Qwen AI Straight From A 16 GB USB Stick On An RTX 3090 At 105 Tokens Per Second, No Windows, Linux, Or CUDA Required",
+      "source": "Frontier Labs Radar (Google News) (Wccftech)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261213/p21#a261213p21",
+      "canonical_ids": [
+        "https://www.techmeme.com/261213/p21#a261213p21",
+        "url:https://unemploymentlabs.com/checkpoint-forensics-2"
+      ],
+      "url": "https://techmeme.com/261213/p21",
+      "urls": [
+        "https://techmeme.com/261213/p21",
+        "https://unemploymentlabs.com/checkpoint-forensics-2"
+      ],
+      "title": "Analysis: Tencent and Alibaba models carry fingerprints of Blackwell GPUs, bringing the total to six Chinese AI labs; Alibaba logs point to Ulanqab and Shanghai (Will DePue/Unemployment Labs)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261213/p19#a261213p19",
+      "canonical_ids": [
+        "https://www.techmeme.com/261213/p19#a261213p19",
+        "url:https://en.yna.co.kr/view/AEN20261213001800320"
+      ],
+      "url": "https://techmeme.com/261213/p19",
+      "urls": [
+        "https://en.yna.co.kr/view/AEN20261213001800320",
+        "https://techmeme.com/261213/p19"
+      ],
+      "title": "Sources: Samsung is considering a ~$226M investment in South Korean AI chip startup Rebellions via its US subsidiary, expected to lift its valuation to ~$3.8B (Kang Yoon-seung/Yonhap News Agency)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261213/p20#a261213p20",
+      "canonical_ids": [
+        "https://www.techmeme.com/261213/p20#a261213p20",
+        "url:https://businessinsider.com/openai-math-solutions-list-2026-12"
+      ],
+      "url": "https://techmeme.com/261213/p20",
+      "urls": [
+        "https://businessinsider.com/openai-math-solutions-list-2026-12",
+        "https://techmeme.com/261213/p20"
+      ],
+      "title": "OpenAI releases twelve manuscripts claiming solutions to long-standing math problems, including the abc and Schanuel conjectures, some with Lean-verified proofs (Truman Dickerson/Business Insider)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "hn:50879674",
+      "canonical_ids": [
+        "hn:50879674",
+        "url:https://air.security/blog-posts/ai-hulud"
+      ],
+      "url": "https://air.security/blog-posts/ai-hulud",
+      "urls": [
+        "https://air.security/blog-posts/ai-hulud"
+      ],
+      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+      "source": "Hacker News (story)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/2cf46a72-b585-439c-b105-1dcf56006c38",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/2cf46a72-b585-439c-b105-1dcf56006c38"
+      ],
+      "url": "https://alphasignal.ai/repo/flowhmr-windows-turns-any-single-camera-video-into-rigged-3d-animation",
+      "urls": [
+        "https://alphasignal.ai/repo/flowhmr-windows-turns-any-single-camera-video-into-rigged-3d-animation"
+      ],
+      "title": "FlowHMR-Windows Turns Any Single-Camera Video Into Rigged 3D Animation",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMiqwFBVV95cUxNUE9qZ2FNQnllWjBGdkJxbDhwYWdnS1FTeDAzU2dyeXZ3dDdzTHZqcko1aGJsV01BTmJIZW10cmZaWmt0eGVrWFhaWjFPaV9hMGpVdnE0d1FIYjZmMzdpZGdDdmZQYkFCUndFWnluQjJwR0hHZXV3Z2V5WnMtMC12MnFxajg0YVFkeFRMQllpUDlGZ1h4bVoxSmJtd0gzS2c5MXVaNlVVREdIUUE",
+      "canonical_ids": [
+        "CBMiqwFBVV95cUxNUE9qZ2FNQnllWjBGdkJxbDhwYWdnS1FTeDAzU2dyeXZ3dDdzTHZqcko1aGJsV01BTmJIZW10cmZaWmt0eGVrWFhaWjFPaV9hMGpVdnE0d1FIYjZmMzdpZGdDdmZQYkFCUndFWnluQjJwR0hHZXV3Z2V5WnMtMC12MnFxajg0YVFkeFRMQllpUDlGZ1h4bVoxSmJtd0gzS2c5MXVaNlVVREdIUUE"
+      ],
+      "url": "https://cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript",
+      "urls": [
+        "https://cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript"
+      ],
+      "title": "60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI",
+      "source": "AI Leaders Radar (Google News) (CBS News)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMi2AFBVV95cUxNMmxzNkdJaEpHaU96aU00OGpZVFpMRHM0N1dxUURaMFVDbDRObFJsWDAxOHU5dHhPN3BZcFBsdzRQQnJNWHdPRU5iWU82R3MtaGR4c01wRDE3ZFBPWEZ4Q1ZnaFhGOWo0UExDYXA4VklJQ0xnUENnRFBQOUVJWjFaNU44ZE5DNk9yYUo2Z3BpZnMyZFRUb0tCS0JmUlRrSTE0RXVLQ2IxV2lPNExQZG5HOWtBT1lYclpYbEpNZENqZE5kaVFaVkFWVkFKQ1BzN0lrQnVreEpUMi0",
+      "canonical_ids": [
+        "CBMi2AFBVV95cUxNMmxzNkdJaEpHaU96aU00OGpZVFpMRHM0N1dxUURaMFVDbDRObFJsWDAxOHU5dHhPN3BZcFBsdzRQQnJNWHdPRU5iWU82R3MtaGR4c01wRDE3ZFBPWEZ4Q1ZnaFhGOWo0UExDYXA4VklJQ0xnUENnRFBQOUVJWjFaNU44ZE5DNk9yYUo2Z3BpZnMyZFRUb0tCS0JmUlRrSTE0RXVLQ2IxV2lPNExQZG5HOWtBT1lYclpYbEpNZENqZE5kaVFaVkFWVkFKQ1BzN0lrQnVreEpUMi0"
+      ],
+      "url": "https://tikr.com/blog/broadcoms-mystery-ai-chip-customer-perhaps-the-fifth-is-xai-per-susquehanna-thats-a-warning-for-nvidia",
+      "urls": [
+        "https://tikr.com/blog/broadcoms-mystery-ai-chip-customer-perhaps-the-fifth-is-xai-per-susquehanna-thats-a-warning-for-nvidia"
+      ],
+      "title": "Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is xAI,” per Susquehanna. That’s a Warning for Nvidia",
+      "source": "Frontier Labs Radar (Google News) (TIKR.com)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/0748b814-aab8-4192-9286-c98f188d49f2",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/0748b814-aab8-4192-9286-c98f188d49f2"
+      ],
+      "url": "https://alphasignal.ai/paper/funasp-runs-12-faster-by-adding-real-functions-to-clingo",
+      "urls": [
+        "https://alphasignal.ai/paper/funasp-runs-12-faster-by-adding-real-functions-to-clingo"
+      ],
+      "title": "funasp Runs 12% Faster by Adding Real Functions to clingo",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/e90ca164-bb42-4944-9de2-2ff32813b8ef",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/e90ca164-bb42-4944-9de2-2ff32813b8ef"
+      ],
+      "url": "https://alphasignal.ai/paper/berkeley-s-harp-teaches-robot-cars-to-learn-from-their-own-mistakes",
+      "urls": [
+        "https://alphasignal.ai/paper/berkeley-s-harp-teaches-robot-cars-to-learn-from-their-own-mistakes"
+      ],
+      "title": "Berkeley's HARP Teaches Robot Cars to Learn From Their Own Mistakes",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/b8dac658-1266-451f-9078-7e7b28086e39",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/b8dac658-1266-451f-9078-7e7b28086e39"
+      ],
+      "url": "https://alphasignal.ai/paper/waterloo-trains-a-humanoid-robot-to-land-four-skateboard-tricks-in-a-row",
+      "urls": [
+        "https://alphasignal.ai/paper/waterloo-trains-a-humanoid-robot-to-land-four-skateboard-tricks-in-a-row"
+      ],
+      "title": "Waterloo Trains a Humanoid Robot to Land Four Skateboard Tricks in a Row",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "hn:50877748",
+      "canonical_ids": [
+        "hn:50877748",
+        "url:https://jyn.dev/rust-needs-to-decentralize"
+      ],
+      "url": "https://jyn.dev/rust-needs-to-decentralize",
+      "urls": [
+        "https://jyn.dev/rust-needs-to-decentralize"
+      ],
+      "title": "Rust Needs to Decentralize",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3198302",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3198302"
+      ],
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety",
+      "urls": [
+        "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety"
+      ],
+      "title": "Claude users’ biggest request is AI safety",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMipAFBVV95cUxPcnFXUEM1OHZBYkk5NV9FSGlxQUtkNzlFeW9QNVRhV3ByOXlvYS1GOVgydXZ3cVZzM2k0ZklGOEg2Nk5EYkhobUt4WGNzZjZEZXJjSVhpYVR3NFI5aWV5alNJYmZMRndPM2NvN05aa19Qem02M0pzQ3l6dTRKLXFTR1F0UU9FS2R5TU5NaC1pVlUyM0xScVJtNTFJWUUxUVdpVlpyaw",
+      "canonical_ids": [
+        "CBMipAFBVV95cUxPcnFXUEM1OHZBYkk5NV9FSGlxQUtkNzlFeW9QNVRhV3ByOXlvYS1GOVgydXZ3cVZzM2k0ZklGOEg2Nk5EYkhobUt4WGNzZjZEZXJjSVhpYVR3NFI5aWV5alNJYmZMRndPM2NvN05aa19Qem02M0pzQ3l6dTRKLXFTR1F0UU9FS2R5TU5NaC1pVlUyM0xScVJtNTFJWUUxUVdpVlpyaw"
+      ],
+      "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds",
+      "urls": [
+        "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds"
+      ],
+      "title": "People worry they'll forget how to think for themselves, Anthropic survey finds",
+      "source": "Frontier Labs Radar (Google News) (The Decoder)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/guardrails-will-build-confidence-around-ai-agents-salesforce-south-asia-ceo",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/guardrails-will-build-confidence-around-ai-agents-salesforce-south-asia-ceo"
+      ],
+      "url": "https://yourstory.com/2026/12/guardrails-will-build-confidence-around-ai-agents-salesforce-south-asia-ceo",
+      "urls": [
+        "https://yourstory.com/2026/12/guardrails-will-build-confidence-around-ai-agents-salesforce-south-asia-ceo"
+      ],
+      "title": "Guardrails will build confidence around AI agents: Salesforce South Asia CEO",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:victorcarrico/oiapeda",
+      "canonical_ids": [
+        "gh-repo:victorcarrico/oiapeda",
+        "hn:50868442"
+      ],
+      "url": "https://github.com/victorcarrico/oiapeda",
+      "urls": [
+        "https://github.com/victorcarrico/oiapeda"
+      ],
+      "title": "Show HN: OiaPeda, a tiny jukebox on your home WiFi",
+      "source": "Hacker News (show_hn)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "CBMivgFBVV95cUxPRjlJRDRUUjJQUUpMX3NKeUJoeEV5bHFDU20zMkZra3JfNS1wb3NYdXE5a0E5V1FFTW9UZDdwdWp3S2FDMnF2cWlIc0NqQm1VTGptS2MzQ2FadGh1VFkxWl85TWwwemRlUmg0dHdOcnNvQng4ek1XMjRDN0Q2Y0RJTE4ycW81bzdsSWhnd0lQcFNlVHF1VnQ1a3h4QkV1SmxmbkNuQkpDalB4R2xUNEN4MEJ5ZVAyMTZ4TUNFVU5R",
+      "canonical_ids": [
+        "CBMivgFBVV95cUxPRjlJRDRUUjJQUUpMX3NKeUJoeEV5bHFDU20zMkZra3JfNS1wb3NYdXE5a0E5V1FFTW9UZDdwdWp3S2FDMnF2cWlIc0NqQm1VTGptS2MzQ2FadGh1VFkxWl85TWwwemRlUmg0dHdOcnNvQng4ek1XMjRDN0Q2Y0RJTE4ycW81bzdsSWhnd0lQcFNlVHF1VnQ1a3h4QkV1SmxmbkNuQkpDalB4R2xUNEN4MEJ5ZVAyMTZ4TUNFVU5R"
+      ],
+      "url": "https://cbsnews.com/news/anthropic-ceo-dario-amodei-says-ai-extinction-risk-is-much-lower-than-10-percent-60-minutes",
+      "urls": [
+        "https://cbsnews.com/news/anthropic-ceo-dario-amodei-says-ai-extinction-risk-is-much-lower-than-10-percent-60-minutes"
+      ],
+      "title": "Anthropic CEO Dario Amodei says AI extinction risk is \"much lower\" than 10%",
+      "source": "Frontier Labs Radar (Google News) (CBS News)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "hn:50867755",
+      "canonical_ids": [
+        "hn:50867755",
+        "url:https://veeragoni.github.io/hackernews-powertools"
+      ],
+      "url": "https://veeragoni.github.io/hackernews-powertools",
+      "urls": [
+        "https://veeragoni.github.io/hackernews-powertools"
+      ],
+      "title": "Show HN: Hacker News Power Tools",
+      "source": "Hacker News (show_hn)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1357136",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1357136"
+      ],
+      "url": "https://producthunt.com/products/free-ai-mastering",
+      "urls": [
+        "https://producthunt.com/products/free-ai-mastering"
+      ],
+      "title": "Free AI Mastering",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
+    },
+    {
+      "canonical_id": "lobsters:6cvngk",
+      "canonical_ids": [
+        "lobsters:6cvngk",
+        "url:https://lobste.rs/s/6cvngk/we_can_do_better_than_realloc"
+      ],
+      "url": "https://belkadan.com/blog/2026/12/realloc",
+      "urls": [
+        "https://belkadan.com/blog/2026/12/realloc",
+        "https://lobste.rs/s/6cvngk/we_can_do_better_than_realloc"
+      ],
+      "title": "We can do better than realloc",
+      "source": "Lobsters Hottest",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-14T02:14:33.466582+00:00"
     }
   ]
 }
