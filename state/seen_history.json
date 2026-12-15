@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-14T13:17:17.601417+00:00",
+  "last_updated": "2026-12-15T02:14:43.869045+00:00",
   "items": [
     {
       "canonical_id": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -10490,6 +10490,584 @@
       "source": "Product Hunt",
       "category": "TOOLS_WORKFLOWS",
       "seen_at": "2026-12-14T13:17:17.601417+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anthropics/anthropic-sdk-python",
+      "canonical_ids": [
+        "gh-rel:anthropics/anthropic-sdk-python:v2.21.0"
+      ],
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
+      "urls": [
+        "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0"
+      ],
+      "title": "anthropics/anthropic-sdk-python v2.21.0",
+      "source": "GitHub Release (anthropics/anthropic-sdk-python)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://blogs.nvidia.com/?p=100562",
+      "canonical_ids": [
+        "https://blogs.nvidia.com/?p=100562"
+      ],
+      "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better",
+      "urls": [
+        "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better"
+      ],
+      "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+      "source": "NVIDIA Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "canonical_ids": [
+        "https://huggingface.co/blog/ibm-research/programmatic-inference"
+      ],
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "urls": [
+        "https://huggingface.co/blog/ibm-research/programmatic-inference"
+      ],
+      "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/meet-skydive",
+      "canonical_ids": [
+        "https://openai.com/index/meet-skydive"
+      ],
+      "url": "https://openai.com/index/meet-skydive",
+      "urls": [
+        "https://openai.com/index/meet-skydive"
+      ],
+      "title": "Meet Skydive",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "CBMi4gFBVV95cUxPV0ZheldTOUJKclNYZ080ZnQyMDNpLXR2czlYeWswdnZHUlRnejRwNzE1d3FqM2N1OERQNW1YUm03WmFfbmtWa20yZHF6NGJQQ0pCOVVhRmlJSUJpcWRPTHhNVnppNll0Y0xrOVE4WVhvcUQzR0w4VjdWWkJXelg2NGVqSnN0VXc4Qk82ZXYxVjBSZGoyRU1nTXl5dmpPQ2JpdV85T0tsMnVuSUNGZ1VmYmVrU1BEeUVPa203MmpLZEtjTWktVmZzaWNTdF85eUw4WFlhVnpoQ2VHSXlhWFBBNkpn0gGyAUFVX3lxTE9KbGZDVWFmWm83anFocFBrdGgySEQ2VmVZVlZZUkU5aWt1MzFONmVaYmQtbW1OcEJaQlhQTGhGU3J1TnlVc2FadXBsaGhyTVhrTS1YNmoyN2hBOXVwVU1pVGZMNFhZYjZNeDFnRF9SZERuUmFWUTYyUExjZ1BzWE9tYUVseHk4VlBjeFhVWFdSNkpjZFFydHNzeFVTZzltaHVDNlRWYWhQUTVTeFhKSVFGcXc",
+      "canonical_ids": [
+        "CBMi4gFBVV95cUxPV0ZheldTOUJKclNYZ080ZnQyMDNpLXR2czlYeWswdnZHUlRnejRwNzE1d3FqM2N1OERQNW1YUm03WmFfbmtWa20yZHF6NGJQQ0pCOVVhRmlJSUJpcWRPTHhNVnppNll0Y0xrOVE4WVhvcUQzR0w4VjdWWkJXelg2NGVqSnN0VXc4Qk82ZXYxVjBSZGoyRU1nTXl5dmpPQ2JpdV85T0tsMnVuSUNGZ1VmYmVrU1BEeUVPa203MmpLZEtjTWktVmZzaWNTdF85eUw4WFlhVnpoQ2VHSXlhWFBBNkpn0gGyAUFVX3lxTE9KbGZDVWFmWm83anFocFBrdGgySEQ2VmVZVlZZUkU5aWt1MzFONmVaYmQtbW1OcEJaQlhQTGhGU3J1TnlVc2FadXBsaGhyTVhrTS1YNmoyN2hBOXVwVU1pVGZMNFhZYjZNeDFnRF9SZERuUmFWUTYyUExjZ1BzWE9tYUVseHk4VlBjeFhVWFdSNkpjZFFydHNzeFVTZzltaHVDNlRWYWhQUTVTeFhKSVFGcXc"
+      ],
+      "url": "https://techgig.com/news/industry/kara-raises-8-2-million-seed-round-to-cool-ai-chips-with-diamond/136743111",
+      "urls": [
+        "https://techgig.com/news/industry/kara-raises-8-2-million-seed-round-to-cool-ai-chips-with-diamond/136743111"
+      ],
+      "title": "Kara raises $8.2 million seed round to cool AI chips with diamond",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:abhinavxd/libredesk",
+      "canonical_ids": [
+        "gh-repo:abhinavxd/libredesk",
+        "gh-trending:abhinavxd/libredesk:2026-12-15"
+      ],
+      "url": "https://github.com/abhinavxd/libredesk",
+      "urls": [
+        "https://github.com/abhinavxd/libredesk"
+      ],
+      "title": "abhinavxd/libredesk — Open-source, self-hosted customer support desk in a single binary.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "hn:50893169",
+      "canonical_ids": [
+        "hn:50893169",
+        "url:https://gemini.google/overview/agent"
+      ],
+      "url": "https://gemini.google/overview/agent",
+      "urls": [
+        "https://gemini.google/overview/agent"
+      ],
+      "title": "Gemini Agent",
+      "source": "Hacker News (story)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=585134",
+      "canonical_ids": [
+        "https://inc42.com/?p=585134"
+      ],
+      "url": "https://inc42.com/buzz/nvidia-to-pick-up-14-stake-in-lts-ai-infra-arm-for-%e2%82%b9219-cr",
+      "urls": [
+        "https://inc42.com/buzz/nvidia-to-pick-up-14-stake-in-lts-ai-infra-arm-for-%e2%82%b9219-cr"
+      ],
+      "title": "NVIDIA To Pick Up 14% Stake In L&T’s AI Infra Arm For ₹219 Cr",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2608.17202",
+      "canonical_ids": [
+        "arxiv:2608.17202",
+        "https://www.microsoft.com/en-us/research/?p=1194866"
+      ],
+      "url": "https://microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists",
+      "urls": [
+        "https://arxiv.org/abs/2608.17202",
+        "https://microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists"
+      ],
+      "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "source": "Microsoft Research",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:gradiated/grad",
+      "canonical_ids": [
+        "gh-repo:gradiated/grad",
+        "hn:50893397"
+      ],
+      "url": "https://github.com/gradiated/grad",
+      "urls": [
+        "https://github.com/gradiated/grad"
+      ],
+      "title": "Show HN: Grad – open-source post-training stack for developers",
+      "source": "Hacker News (show_hn)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/auto-model-router",
+      "canonical_ids": [
+        "https://claude.com/blog/auto-model-router"
+      ],
+      "url": "https://claude.com/resources/articles/auto-model-router",
+      "urls": [
+        "https://claude.com/resources/articles/auto-model-router"
+      ],
+      "title": "Introducing a model router for Claude Enterprise",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/fac5d0c9-9f4a-4688-9f2d-5914c9ff7c1f",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/fac5d0c9-9f4a-4688-9f2d-5914c9ff7c1f"
+      ],
+      "url": "https://alphasignal.ai/news/anthropic-s-claude-code-now-mines-git-history-to-benchmark-ai-code-reviews",
+      "urls": [
+        "https://alphasignal.ai/news/anthropic-s-claude-code-now-mines-git-history-to-benchmark-ai-code-reviews"
+      ],
+      "title": "Anthropic's Claude Code Now Mines Git History to Benchmark AI Code Reviews",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/61fdf5bb-ae7d-4d74-b735-6806b753924b",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/61fdf5bb-ae7d-4d74-b735-6806b753924b"
+      ],
+      "url": "https://alphasignal.ai/model/ace-music-v1-flash-runs-10-minute-songs-on-an-8-gb-gpu",
+      "urls": [
+        "https://alphasignal.ai/model/ace-music-v1-flash-runs-10-minute-songs-on-an-8-gb-gpu"
+      ],
+      "title": "ACE Music V1 Flash Runs 10-Minute Songs on an 8 GB GPU",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/dcd68650-4b3f-421d-b3dd-7b2e6e4ee175",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/dcd68650-4b3f-421d-b3dd-7b2e6e4ee175"
+      ],
+      "url": "https://alphasignal.ai/news/thinking-machines-makes-kl0-the-default-to-catch-hidden-rl-training-bugs",
+      "urls": [
+        "https://alphasignal.ai/news/thinking-machines-makes-kl0-the-default-to-catch-hidden-rl-training-bugs"
+      ],
+      "title": "Thinking Machines Makes KL0 the Default to Catch Hidden RL Training Bugs",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+      "canonical_ids": [
+        "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
+      ],
+      "url": "https://interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+      "urls": [
+        "https://interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
+      ],
+      "title": "Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty",
+      "source": "Interconnects.ai",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/make-widgets",
+      "canonical_ids": [
+        "https://claude.com/blog/make-widgets"
+      ],
+      "url": "https://claude.com/resources/articles/make-widgets",
+      "urls": [
+        "https://claude.com/resources/articles/make-widgets"
+      ],
+      "title": "Make your own phone widgets with Claude",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+      "canonical_ids": [
+        "https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
+      ],
+      "url": "https://darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents",
+      "urls": [
+        "https://darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents"
+      ],
+      "title": "Shai-Hulud Returns, This Time Targeting AI Agents",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:horizon-rust/horizon",
+      "canonical_ids": [
+        "gh-repo:horizon-rust/horizon",
+        "gh-trending:horizon-rust/horizon:2026-12-15"
+      ],
+      "url": "https://github.com/horizon-rust/horizon",
+      "urls": [
+        "https://github.com/horizon-rust/horizon"
+      ],
+      "title": "horizon-rust/horizon — Minecraft 26.3 rewritten in Rust.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
+      "canonical_ids": [
+        "https://www.darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks"
+      ],
+      "url": "https://darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
+      "urls": [
+        "https://darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks"
+      ],
+      "title": "US Government Agencies Hit by AI-Driven NemesIIS Attacks",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2306.09346",
+      "canonical_ids": [
+        "arxiv:2306.09346",
+        "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/"
+      ],
+      "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling",
+      "urls": [
+        "https://arxiv.org/abs/2306.09346",
+        "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling"
+      ],
+      "title": "Scaling Laws for Rosetta Neurons: Universality, Superposition, and Specialization",
+      "source": "BAIR Blog",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "lobsters:noud6m",
+      "canonical_ids": [
+        "lobsters:noud6m",
+        "url:https://lobste.rs/s/noud6m/rustsec_2026_0675_ecdsa_p_521_prehash"
+      ],
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html",
+      "urls": [
+        "https://lobste.rs/s/noud6m/rustsec_2026_0675_ecdsa_p_521_prehash",
+        "https://rustsec.org/advisories/RUSTSEC-2026-0675.html"
+      ],
+      "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
+      "source": "Lobsters Hottest",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/aa1bd76e-acd8-418f-8276-68ee5c4f6b3a",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/aa1bd76e-acd8-418f-8276-68ee5c4f6b3a"
+      ],
+      "url": "https://alphasignal.ai/paper/stanford-s-ai100-report-says-bigger-models-are-hitting-a-wall",
+      "urls": [
+        "https://alphasignal.ai/paper/stanford-s-ai100-report-says-bigger-models-are-hitting-a-wall"
+      ],
+      "title": "Stanford's AI100 Report Says Bigger Models Are Hitting a Wall",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3198614",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3198614"
+      ],
+      "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out",
+      "urls": [
+        "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out"
+      ],
+      "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build out",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2406.02507",
+      "canonical_ids": [
+        "arxiv:2406.02507",
+        "https://bair.berkeley.edu/blog/2026/12/13/fdfo/"
+      ],
+      "url": "https://bair.berkeley.edu/blog/2026/12/13/fdfo",
+      "urls": [
+        "https://arxiv.org/abs/2406.02507",
+        "https://bair.berkeley.edu/blog/2026/12/13/fdfo"
+      ],
+      "title": "Finite Difference Flow Optimization: RL Post-Training for Flow-Based Image Generators",
+      "source": "BAIR Blog",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://engineering.fb.com/?p=25265",
+      "canonical_ids": [
+        "https://engineering.fb.com/?p=25265"
+      ],
+      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery",
+      "urls": [
+        "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery"
+      ],
+      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+      "source": "Meta Engineering ML",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "CBMi0wFBVV95cUxPYVFfQmszdGE4M3dFQW9MWUo5NVVfWDRrV0FIV1ZQQWhya3RFSVlPQWJLc2NQd1ZDdERnWVZLWno4YTdzRC1KLWJHZm9icVVHeXFNVFdOcDQ5TWkwSlRLR1B3M1drR1RrLVloNXhiVDQ4RjB5TXRmcG9wc2JsU2gzU1c2dGVjakNOYmRLSlQzY0dCZnFDY3JtdXdvQVJxU1E1T3hIbmFsc0lGR0pOZzZ4ZGxWeUdZS1RMdUV6dGszMWZkY01fOU1vZW03bXZuSkdZSDNZ0gHYAUFVX3lxTE9wcGZ1eG5aV0pJNUVhRDEwcHlqMGNZTEd2Mm5RZkpQY2tXMnlQdHRGVUd4Y2tpUHVKR3Fsa0RQMmdQb29UeGZQd2k2SEVBdzRPcGN5TXJrQkVvdzNnN29pWW9XRE95ajNFcTZUVHhEQ184MDYxRnpSMDVEMU1iMG8wVmRfVE5KZGJ2SWNGbUdPRkhmRzZObHRuN3lBZGFjbFRZdzh5VVh1WUpBXzlQZDd1MEZ1RmhaS29QUlZ3TlFHQjl5eHppS1ByZVpPdFZEMTVLV1BQbzRVcw",
+      "canonical_ids": [
+        "CBMi0wFBVV95cUxPYVFfQmszdGE4M3dFQW9MWUo5NVVfWDRrV0FIV1ZQQWhya3RFSVlPQWJLc2NQd1ZDdERnWVZLWno4YTdzRC1KLWJHZm9icVVHeXFNVFdOcDQ5TWkwSlRLR1B3M1drR1RrLVloNXhiVDQ4RjB5TXRmcG9wc2JsU2gzU1c2dGVjakNOYmRLSlQzY0dCZnFDY3JtdXdvQVJxU1E1T3hIbmFsc0lGR0pOZzZ4ZGxWeUdZS1RMdUV6dGszMWZkY01fOU1vZW03bXZuSkdZSDNZ0gHYAUFVX3lxTE9wcGZ1eG5aV0pJNUVhRDEwcHlqMGNZTEd2Mm5RZkpQY2tXMnlQdHRGVUd4Y2tpUHVKR3Fsa0RQMmdQb29UeGZQd2k2SEVBdzRPcGN5TXJrQkVvdzNnN29pWW9XRE95ajNFcTZUVHhEQ184MDYxRnpSMDVEMU1iMG8wVmRfVE5KZGJ2SWNGbUdPRkhmRzZObHRuN3lBZGFjbFRZdzh5VVh1WUpBXzlQZDd1MEZ1RmhaS29QUlZ3TlFHQjl5eHppS1ByZVpPdFZEMTVLV1BQbzRVcw"
+      ],
+      "url": "https://techgig.com/news/industry/clear-ai-guardrails-build-enterprise-confidence-rather-than-slow-adoption-says-salesforce-ceo/136715731",
+      "urls": [
+        "https://techgig.com/news/industry/clear-ai-guardrails-build-enterprise-confidence-rather-than-slow-adoption-says-salesforce-ceo/136715731"
+      ],
+      "title": "Clear AI guardrails build enterprise confidence rather than slow adoption, says Salesforce CEO",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/norad-tracks-santa-2026",
+      "canonical_ids": [
+        "https://openai.com/index/norad-tracks-santa-2026"
+      ],
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "urls": [
+        "https://openai.com/index/norad-tracks-santa-2026"
+      ],
+      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/is-insurance-the-answer",
+      "canonical_ids": [
+        "https://openai.com/index/is-insurance-the-answer"
+      ],
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "urls": [
+        "https://openai.com/index/is-insurance-the-answer"
+      ],
+      "title": "Is insurance the answer?",
+      "source": "OpenAI News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/dont-let-infrastructure-slow-down-your-agent-build",
+      "canonical_ids": [
+        "https://claude.com/blog/dont-let-infrastructure-slow-down-your-agent-build"
+      ],
+      "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "urls": [
+        "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build"
+      ],
+      "title": "Don't let infrastructure slow down your agent build",
+      "source": "Claude Blog",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/introducing-reseller-program",
+      "canonical_ids": [
+        "https://claude.com/blog/introducing-reseller-program"
+      ],
+      "url": "https://claude.com/resources/articles/introducing-reseller-program",
+      "urls": [
+        "https://claude.com/resources/articles/introducing-reseller-program"
+      ],
+      "title": "Introducing the reseller program for the Claude Partner Network",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "CBMiqgFBVV95cUxNQzQzQ2w0SUs1aVpab0ZraEdoYTk0b2ZNeUQ1UUlLUmd1bW5SMHZnTFE1WjhlRGJNVU9RRUo3Z0FYOG5YRWl1OTlpUkprMzRUa2VWVXhHTjlxdHFhdXFXNGVGOEJnVzFyODVHNVYwYWZBQlFDNGlET043dE9tQ1RHSFBqR3NmMkFLZDg1OWpTRUhGV3BhQzBQRXFhZlJFMVljUFV3RU4xTWRTUQ",
+      "canonical_ids": [
+        "CBMiqgFBVV95cUxNQzQzQ2w0SUs1aVpab0ZraEdoYTk0b2ZNeUQ1UUlLUmd1bW5SMHZnTFE1WjhlRGJNVU9RRUo3Z0FYOG5YRWl1OTlpUkprMzRUa2VWVXhHTjlxdHFhdXFXNGVGOEJnVzFyODVHNVYwYWZBQlFDNGlET043dE9tQ1RHSFBqR3NmMkFLZDg1OWpTRUhGV3BhQzBQRXFhZlJFMVljUFV3RU4xTWRTUQ"
+      ],
+      "url": "https://flashpoint.io/blog/how-public-research-tools-and-communities-fuel-prompt-injection-and-ai-attacks",
+      "urls": [
+        "https://flashpoint.io/blog/how-public-research-tools-and-communities-fuel-prompt-injection-and-ai-attacks"
+      ],
+      "title": "Lowering the Bar: How Public Research, Tools, and Communities Fuel Prompt Injection and AI Attacks",
+      "source": "AI Security & Policy Advisories (Flashpoint.io)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/preserving-human-understanding",
+      "canonical_ids": [
+        "https://openai.com/index/preserving-human-understanding"
+      ],
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "urls": [
+        "https://openai.com/index/preserving-human-understanding"
+      ],
+      "title": "Preserving human understanding in the age of superintelligence",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "hn:50891170",
+      "canonical_ids": [
+        "hn:50891170",
+        "url:https://bbodi.github.io/pomarlang"
+      ],
+      "url": "https://bbodi.github.io/pomarlang",
+      "urls": [
+        "https://bbodi.github.io/pomarlang"
+      ],
+      "title": "Show HN: Pomar – Small, fast compiling, system programming language",
+      "source": "Hacker News (show_hn)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "CBMidkFVX3lxTE9Icl9wZkJXVmFQdGFJRHFYbl8tWjVXMFQtUDdRV0I3V09xZzFGSk1IR1p0T3BmZ2ZKTTlBSFdvZXFrNW80TTA5TE5YSGVIVXpfVTgzS3l2bmZMUGFpSUF0dkNsb3NRdkJPVWZKYnVHUWlVNkFuQXc",
+      "canonical_ids": [
+        "CBMidkFVX3lxTE9Icl9wZkJXVmFQdGFJRHFYbl8tWjVXMFQtUDdRV0I3V09xZzFGSk1IR1p0T3BmZ2ZKTTlBSFdvZXFrNW80TTA5TE5YSGVIVXpfVTgzS3l2bmZMUGFpSUF0dkNsb3NRdkJPVWZKYnVHUWlVNkFuQXc"
+      ],
+      "url": "https://finance.biggo.com/news/acd01723-f675-4773-b37a-dfe0844c07d2",
+      "urls": [
+        "https://finance.biggo.com/news/acd01723-f675-4773-b37a-dfe0844c07d2"
+      ],
+      "title": "South Korea's Naver Expands AI Security Alliance with Theori, Moving Beyond Autonomous Penetration Testing to Joint Next-Gen Research",
+      "source": "AI Security & Policy Advisories (BigGo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://www.schneier.com/?p=73115",
+      "canonical_ids": [
+        "https://www.schneier.com/?p=73115"
+      ],
+      "url": "https://schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html",
+      "urls": [
+        "https://schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html"
+      ],
+      "title": "AI Solves J.O. Mauborgone’s 1915 Cipher",
+      "source": "Schneier on Security",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261214/p54#a261214p54",
+      "canonical_ids": [
+        "https://www.techmeme.com/261214/p54#a261214p54",
+        "url:https://nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html"
+      ],
+      "url": "https://techmeme.com/261214/p54",
+      "urls": [
+        "https://nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html",
+        "https://techmeme.com/261214/p54"
+      ],
+      "title": "Sources: as Trump pushed for Huang's return, DNI Clayton connected Nvidia's counsel to Vance's national security adviser, who said Huang was not a natsec threat (New York Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "lobsters:bbdwwj",
+      "canonical_ids": [
+        "lobsters:bbdwwj",
+        "url:https://lobste.rs/s/bbdwwj/utf_8_vs_ascii_validation_rust"
+      ],
+      "url": "https://gendx.dev/blog/2026/12/14/ascii-validation.html",
+      "urls": [
+        "https://gendx.dev/blog/2026/12/14/ascii-validation.html",
+        "https://lobste.rs/s/bbdwwj/utf_8_vs_ascii_validation_rust"
+      ],
+      "title": "UTF-8 vs. ASCII validation in Rust",
+      "source": "Lobsters Hottest",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "CBMisgFBVV95cUxOeDY1c0ZLal9kOXNnS3dOUEg0THVRVnY0aEVJRmZlbm1iWWNlZUlHN0tWall3NTNBZEdSbkZSQ3FQZGNVanFtVXJ5cHNJOXlGUzN2c210T0I3ZEhPRmZfOHI1WEduNzN1dFpKTmpVelhXR0VlUDVrbFN5UEpKRkZjRlJpUEgzZ0U1UFdnenlIR3lsMWo5ZVRjY2JrYy1OWlI3S24xZnpKTWFmUFN2U2FsS2pB",
+      "canonical_ids": [
+        "CBMisgFBVV95cUxOeDY1c0ZLal9kOXNnS3dOUEg0THVRVnY0aEVJRmZlbm1iWWNlZUlHN0tWall3NTNBZEdSbkZSQ3FQZGNVanFtVXJ5cHNJOXlGUzN2c210T0I3ZEhPRmZfOHI1WEduNzN1dFpKTmpVelhXR0VlUDVrbFN5UEpKRkZjRlJpUEgzZ0U1UFdnenlIR3lsMWo5ZVRjY2JrYy1OWlI3S24xZnpKTWFmUFN2U2FsS2pB"
+      ],
+      "url": "https://csoonline.com/article/4259891/why-blaming-ai-as-rogue-is-the-wrong-fix-for-ai-security-failures.html",
+      "urls": [
+        "https://csoonline.com/article/4259891/why-blaming-ai-as-rogue-is-the-wrong-fix-for-ai-security-failures.html"
+      ],
+      "title": "Why blaming AI as ‘rogue’ is the wrong fix for AI security failures",
+      "source": "AI Security & Policy Advisories (CSO Online)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.17566",
+      "canonical_ids": [
+        "arxiv:2612.17566",
+        "oai:arXiv.org:2612.17566v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.17566",
+      "urls": [
+        "https://arxiv.org/abs/2612.17566"
+      ],
+      "title": "Exposure timing ambiguity in GNSS-assisted self-calibrating UAV photogrammetry: invariances, identifiability, and timing without exposure feedback",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
+    },
+    {
+      "canonical_id": "CBMifkFVX3lxTE1qNEZ0OUZNZElCdFJxQ2FtbHB5WjAtTXdtTVk5YW5XM2RkVGJFR0pIUVEwalpfMkR0ZEJDWS1LX3FJMlRhaEJMRjhXYWs1NFJBaWZITDNiblFNdUE1Tm4xS2pVMmN5WGJxT25NWWh6VU41ZnJHX2ZocTlPaC1RUdIBgwFBVV95cUxPekF3eTJUbDRGbFkyOVFSdDlXLTM0cWJvOUZRbFBFb3lGd3hoN2tUUDEyajNtbVNoMU1ZV3pGeDZ2NlBEY1pVdndiREFxanBYWkluc3NvLVo5Yzl1OFU1SjhUWnd4RjYtMHJuLXBYcXgtaTlIME80RFlZYm43Mk9Sdy14SQ",
+      "canonical_ids": [
+        "CBMifkFVX3lxTE1qNEZ0OUZNZElCdFJxQ2FtbHB5WjAtTXdtTVk5YW5XM2RkVGJFR0pIUVEwalpfMkR0ZEJDWS1LX3FJMlRhaEJMRjhXYWs1NFJBaWZITDNiblFNdUE1Tm4xS2pVMmN5WGJxT25NWWh6VU41ZnJHX2ZocTlPaC1RUdIBgwFBVV95cUxPekF3eTJUbDRGbFkyOVFSdDlXLTM0cWJvOUZRbFBFb3lGd3hoN2tUUDEyajNtbVNoMU1ZV3pGeDZ2NlBEY1pVdndiREFxanBYWkluc3NvLVo5Yzl1OFU1SjhUWnd4RjYtMHJuLXBYcXgtaTlIME80RFlZYm43Mk9Sdy14SQ"
+      ],
+      "url": "https://newsnationnow.com/the-hill/etsy-seller-closes-shop-ai-policy",
+      "urls": [
+        "https://newsnationnow.com/the-hill/etsy-seller-closes-shop-ai-policy"
+      ],
+      "title": "Etsy seller closes online shop after 13 years due to AI policy",
+      "source": "AI Security & Policy Advisories (NewsNation)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-15T02:14:43.869045+00:00"
     }
   ]
 }
