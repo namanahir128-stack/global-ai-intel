@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-16T02:14:50.449679+00:00",
+  "last_updated": "2026-12-16T13:17:06.533603+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:openvinotoolkit/openvino",
@@ -11249,6 +11249,402 @@
       "source": "AI Security & Policy Advisories (goSkagit)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-16T02:14:50.449679+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:ggml-org/llama.cpp",
+      "canonical_ids": [
+        "gh-rel:ggml-org/llama.cpp:v1.2.0"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+      ],
+      "title": "ggml-org/llama.cpp v1.2.0",
+      "source": "GitHub Release (ggml-org/llama.cpp)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.22573",
+      "canonical_ids": [
+        "arxiv:2612.22573",
+        "hf:2612.22573"
+      ],
+      "url": "https://huggingface.co/papers/2612.22573",
+      "urls": [
+        "https://arxiv.org/abs/2612.22573",
+        "https://huggingface.co/papers/2612.22573"
+      ],
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:zaneris/passenger",
+      "canonical_ids": [
+        "gh-repo:zaneris/passenger",
+        "gh-trending:Zaneris/passenger:2026-12-16"
+      ],
+      "url": "https://github.com/Zaneris/passenger",
+      "urls": [
+        "https://github.com/Zaneris/passenger"
+      ],
+      "title": "Zaneris/passenger — An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=344398",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=344398"
+      ],
+      "url": "https://medianama.com/2026/12/223-uidai-aadhaar-authentication-post-quantum-encryption",
+      "urls": [
+        "https://medianama.com/2026/12/223-uidai-aadhaar-authentication-post-quantum-encryption"
+      ],
+      "title": "UIDAI directs Aadhaar authentication agencies to adopt post-quantum encryption by January 2027",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "CBMingFBVV95cUxOUDhPb2hfUmNRcW5aUVpYbklYXzdEc1N6aTc2YklTX0JiM1R0Yl9mNWI0QmVBVTFaRmU0Sml0VXd4MGEtWGxxWGpLQm1GUWlRbDRacU9EZEZsaVhhek9HSGU2ak53MHJSUmhwcjNybFA4dkx3Qlh4NDlBUk45UWNMbjRpRElkLXZBVS1JanM2ZXZ1aTB5dXl6YnFEYkNPd9IBowFBVV95cUxOUkVKRE5XaGRzeXZPTHhIUnBSNWZ5c29sdjIxS2JDWnBCSGRlWnBzZmtrTk5NTUZHcDJuSnNhQnBJRk16cU41bUxYVHRqdjNMYTA1RE5qX1hfZXZJaUpQWkNycmRZd3k5cVBHU2NYZ0xpbU1MQWUtUzlNVkpYVWw3VnhoNkdWNllZVXd1NG1GbU1ra25VRXgzcTJURjJTQlhwd2ZN",
+      "canonical_ids": [
+        "CBMingFBVV95cUxOUDhPb2hfUmNRcW5aUVpYbklYXzdEc1N6aTc2YklTX0JiM1R0Yl9mNWI0QmVBVTFaRmU0Sml0VXd4MGEtWGxxWGpLQm1GUWlRbDRacU9EZEZsaVhhek9HSGU2ak53MHJSUmhwcjNybFA4dkx3Qlh4NDlBUk45UWNMbjRpRElkLXZBVS1JanM2ZXZ1aTB5dXl6YnFEYkNPd9IBowFBVV95cUxOUkVKRE5XaGRzeXZPTHhIUnBSNWZ5c29sdjIxS2JDWnBCSGRlWnBzZmtrTk5NTUZHcDJuSnNhQnBJRk16cU41bUxYVHRqdjNMYTA1RE5qX1hfZXZJaUpQWkNycmRZd3k5cVBHU2NYZ0xpbU1MQWUtUzlNVkpYVWw3VnhoNkdWNllZVXd1NG1GbU1ra25VRXgzcTJURjJTQlhwd2ZN"
+      ],
+      "url": "https://theprint.in/tech/indias-ai-race-has-plenty-of-finishers-where-are-the-spectators/3125936",
+      "urls": [
+        "https://theprint.in/tech/indias-ai-race-has-plenty-of-finishers-where-are-the-spectators/3125936"
+      ],
+      "title": "India’s govt-funded AI race has plenty of finishers. But ‘Made-in-India’ models find few takers",
+      "source": "IndiaAI Updates (ThePrint)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.21257",
+      "canonical_ids": [
+        "arxiv:2612.21257",
+        "hf:2612.21257"
+      ],
+      "url": "https://huggingface.co/papers/2612.21257",
+      "urls": [
+        "https://arxiv.org/abs/2612.21257",
+        "https://huggingface.co/papers/2612.21257"
+      ],
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "CBMijAFBVV95cUxQSDAtcmFOTi1EemVGSzlEXzI0OTlLVklacUtYYV9uWDNZejZhQUNFdHpjRFJibzk4Rnl5WGt2bVBKbzBicGNjb1hzVmswa3NwUEhXcjFpNVRGUzc4YzVjbGltNlZONEUzS3lXUHNEcEx3MFgwSkVCeFJBelJqSExsc2ltZ0hDVUx0alVQaA",
+      "canonical_ids": [
+        "CBMijAFBVV95cUxQSDAtcmFOTi1EemVGSzlEXzI0OTlLVklacUtYYV9uWDNZejZhQUNFdHpjRFJibzk4Rnl5WGt2bVBKbzBicGNjb1hzVmswa3NwUEhXcjFpNVRGUzc4YzVjbGltNlZONEUzS3lXUHNEcEx3MFgwSkVCeFJBelJqSExsc2ltZ0hDVUx0alVQaA"
+      ],
+      "url": "https://helpnetsecurity.com/2026/12/16/0security-open-source-ai-security-agents",
+      "urls": [
+        "https://helpnetsecurity.com/2026/12/16/0security-open-source-ai-security-agents"
+      ],
+      "title": "0security: Open-source AI security agents",
+      "source": "AI Security & Policy Advisories (Help Net Security)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=344371",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=344371"
+      ],
+      "url": "https://medianama.com/2026/12/223-meta-muse-ai-agent-india-whatsapp-competition-concerns",
+      "urls": [
+        "https://medianama.com/2026/12/223-meta-muse-ai-agent-india-whatsapp-competition-concerns"
+      ],
+      "title": "Meta’s Muse AI agent launched in India: Why does it raise competition concerns on WhatsApp?",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "https://krebsonsecurity.com/?p=74668",
+      "canonical_ids": [
+        "https://krebsonsecurity.com/?p=74668"
+      ],
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt",
+      "urls": [
+        "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt"
+      ],
+      "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "source": "Krebs on Security",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks"
+      ],
+      "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.22951",
+      "canonical_ids": [
+        "arxiv:2612.22951",
+        "hf:2612.22951"
+      ],
+      "url": "https://huggingface.co/papers/2612.22951",
+      "urls": [
+        "https://arxiv.org/abs/2612.22951",
+        "https://huggingface.co/papers/2612.22951"
+      ],
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "CBMiekFVX3lxTE9FaE9iRUFfVDh4NEZGbXp3MWNmRDRRVVcwZXZPM2VUZXl5S2xBeDJ5V0dyemt3LUJ5VXJLeVlDdFBORUtwdWhLamJsdjZYeGJfeW5hckRsYnc3aWtSazA1TlRhX2l1Z0lZVUI1VzAxM0U1RzhBeHJXZ05n",
+      "canonical_ids": [
+        "CBMiekFVX3lxTE9FaE9iRUFfVDh4NEZGbXp3MWNmRDRRVVcwZXZPM2VUZXl5S2xBeDJ5V0dyemt3LUJ5VXJLeVlDdFBORUtwdWhLamJsdjZYeGJfeW5hckRsYnc3aWtSazA1TlRhX2l1Z0lZVUI1VzAxM0U1RzhBeHJXZ05n"
+      ],
+      "url": "https://urbanacres.in/indias-next-budget-faces-a-t-ua264cb3a3d4170efd",
+      "urls": [
+        "https://urbanacres.in/indias-next-budget-faces-a-t-ua264cb3a3d4170efd"
+      ],
+      "title": "IndiaAI Mission Faces Its Next Delivery Test",
+      "source": "IndiaAI Updates (urbanacres.in)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23078",
+      "canonical_ids": [
+        "arxiv:2612.23078",
+        "oai:arXiv.org:2612.23078v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.23078",
+      "urls": [
+        "https://arxiv.org/abs/2612.23078"
+      ],
+      "title": "PreGuard: Pre-LLM Guardrails for Implicit Malicious Detection",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "yt:WsdgTvE8N4A",
+      "canonical_ids": [
+        "yt:WsdgTvE8N4A"
+      ],
+      "url": "https://youtube.com/watch?v=WsdgTvE8N4A",
+      "urls": [
+        "https://youtube.com/watch?v=WsdgTvE8N4A"
+      ],
+      "title": "DeepSeek’s New AI: This Is Where It Gets Insane (Two Minute Papers)",
+      "source": "YouTube (Two Minute Papers)",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=344410",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=344410"
+      ],
+      "url": "https://medianama.com/2026/12/223-iff-cag-pran-trai-draft-ai-guidelines",
+      "urls": [
+        "https://medianama.com/2026/12/223-iff-cag-pran-trai-draft-ai-guidelines"
+      ],
+      "title": "Telecom users must be able to challenge AI decisions, civil society groups tell TRAI",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.22969",
+      "canonical_ids": [
+        "arxiv:2612.22969",
+        "oai:arXiv.org:2612.22969v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.22969",
+      "urls": [
+        "https://arxiv.org/abs/2612.22969"
+      ],
+      "title": "SkillRefiner: Offline Skill Refinement from Historical Agent Traces",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23082",
+      "canonical_ids": [
+        "arxiv:2612.23082",
+        "oai:arXiv.org:2612.23082v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.23082",
+      "urls": [
+        "https://arxiv.org/abs/2612.23082"
+      ],
+      "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.11004",
+      "canonical_ids": [
+        "arxiv:2612.11004",
+        "hf:2612.11004"
+      ],
+      "url": "https://huggingface.co/papers/2612.11004",
+      "urls": [
+        "https://arxiv.org/abs/2612.11004",
+        "https://huggingface.co/papers/2612.11004"
+      ],
+      "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.22966",
+      "canonical_ids": [
+        "arxiv:2612.22966",
+        "oai:arXiv.org:2612.22966v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.22966",
+      "urls": [
+        "https://arxiv.org/abs/2612.22966"
+      ],
+      "title": "An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23090",
+      "canonical_ids": [
+        "arxiv:2612.23090",
+        "oai:arXiv.org:2612.23090v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.23090",
+      "urls": [
+        "https://arxiv.org/abs/2612.23090"
+      ],
+      "title": "PACE: Progress-Aware Curriculum from Execution Feedback for Agentic Reinforcement Learning",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23039",
+      "canonical_ids": [
+        "arxiv:2612.23039",
+        "oai:arXiv.org:2612.23039v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.23039",
+      "urls": [
+        "https://arxiv.org/abs/2612.23039"
+      ],
+      "title": "MPMMine Leaderboard: a platform for systematic evaluation of Mathematical Programming model mining algorithms",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/what-takes-indian-ai-startups-build-foundation-models-compete-globally",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/what-takes-indian-ai-startups-build-foundation-models-compete-globally"
+      ],
+      "url": "https://yourstory.com/2026/12/what-takes-indian-ai-startups-build-foundation-models-compete-globally",
+      "urls": [
+        "https://yourstory.com/2026/12/what-takes-indian-ai-startups-build-foundation-models-compete-globally"
+      ],
+      "title": "What it takes for Indian AI startups to build foundation models and compete globally",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23060",
+      "canonical_ids": [
+        "arxiv:2612.23060",
+        "oai:arXiv.org:2612.23060v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.23060",
+      "urls": [
+        "https://arxiv.org/abs/2612.23060"
+      ],
+      "title": "From Undersampling to Latent Shifts: Characterizing Spatiotemporal Degradation Sensitivity of a Frozen V-JEPA Encoder in Accelerated Cardiac Cine MRI",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23052",
+      "canonical_ids": [
+        "arxiv:2612.23052",
+        "oai:arXiv.org:2612.23052v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.23052",
+      "urls": [
+        "https://arxiv.org/abs/2612.23052"
+      ],
+      "title": "Artificial Intelligence for Predicting Patient Reported Outcome Measures (PROMs) Scores from Free Text: A Proof-of-Concept Study with the EuroQol-5D-3L and Transformer Models",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "CBMiqwFBVV95cUxOOHJhUUFRV1psUWRVMS16bXRGWkQ2VVZwV1JJV2doalphMEZ1STRVUkgwLVhBdWdNci1mR3I1X1VoWjRINGUwYjVZOG16Wk1IUTFGRzhwWUdWbGwyMzNlZHVFbkdQM19lR3FQY2U3ZG5icmJ2WnRMbjBNSUlJNzhVNkhNRk9oZ2JnamNJbEpSYlZnX3ZCZkhRdzRMVk9pY0NIMmJlVlRJLXFreFk",
+      "canonical_ids": [
+        "CBMiqwFBVV95cUxOOHJhUUFRV1psUWRVMS16bXRGWkQ2VVZwV1JJV2doalphMEZ1STRVUkgwLVhBdWdNci1mR3I1X1VoWjRINGUwYjVZOG16Wk1IUTFGRzhwWUdWbGwyMzNlZHVFbkdQM19lR3FQY2U3ZG5icmJ2WnRMbjBNSUlJNzhVNkhNRk9oZ2JnamNJbEpSYlZnX3ZCZkhRdzRMVk9pY0NIMmJlVlRJLXFreFk"
+      ],
+      "url": "https://app.dealroom.co/news/note/zhenfund-backs-ai-security-startup-liquan-in-tens-of-millions-angel-round",
+      "urls": [
+        "https://app.dealroom.co/news/note/zhenfund-backs-ai-security-startup-liquan-in-tens-of-millions-angel-round"
+      ],
+      "title": "ZhenFund backs AI security startup Liquan in tens-of-millions angel round",
+      "source": "AI Security & Policy Advisories (Dealroom)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "CBMiqAFBVV95cUxPRklrNDNaZzJCUWUxTHI1cEFrajhkVmp2LWhKazM3bTJ4bnVBVDRweVNMZGhZb0hFZEQ1allwNzJIZDJVQTFrT0ZXdlVJS0NPRS1VOW9LRncwcFNzVC13X0c3RE1sNERvZUxzUU5XTm5yM0FMNWtzX0NrUjlrTU80eHk1ZmZJbEVrcENxdG9PVmhWWG9FbzJpWFFNMjllYjRLVGpjSkVaM2w",
+      "canonical_ids": [
+        "CBMiqAFBVV95cUxPRklrNDNaZzJCUWUxTHI1cEFrajhkVmp2LWhKazM3bTJ4bnVBVDRweVNMZGhZb0hFZEQ1allwNzJIZDJVQTFrT0ZXdlVJS0NPRS1VOW9LRncwcFNzVC13X0c3RE1sNERvZUxzUU5XTm5yM0FMNWtzX0NrUjlrTU80eHk1ZmZJbEVrcENxdG9PVmhWWG9FbzJpWFFNMjllYjRLVGpjSkVaM2w"
+      ],
+      "url": "https://cnbc.com/video/2026/12/16/ai-security-needs-containment-not-just-alignment-irregular-ceo.html",
+      "urls": [
+        "https://cnbc.com/video/2026/12/16/ai-security-needs-containment-not-just-alignment-irregular-ceo.html"
+      ],
+      "title": "AI security needs containment, not just alignment: Irregular CEO Dan Lahav",
+      "source": "AI Security & Policy Advisories (CNBC)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23027",
+      "canonical_ids": [
+        "arxiv:2612.23027",
+        "oai:arXiv.org:2612.23027v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.23027",
+      "urls": [
+        "https://arxiv.org/abs/2612.23027"
+      ],
+      "title": "Adaptation by design in piezoelectric architected materials",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-16T13:17:06.533603+00:00"
     }
   ]
 }
