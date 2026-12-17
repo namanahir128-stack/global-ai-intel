@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-17T02:40:03.107097+00:00",
+  "last_updated": "2026-12-17T13:17:16.155916+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:nvidia/kumo-engine",
@@ -10890,6 +10890,437 @@
       "source": "AI Security & Policy Advisories (KSN.com)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-17T02:40:03.107097+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:open-webui/open-webui",
+      "canonical_ids": [
+        "gh-rel:open-webui/open-webui:v0.14.1"
+      ],
+      "url": "https://github.com/open-webui/open-webui/releases/tag/v0.14.1",
+      "urls": [
+        "https://github.com/open-webui/open-webui/releases/tag/v0.14.1"
+      ],
+      "title": "open-webui/open-webui v0.14.1",
+      "source": "GitHub Release (open-webui/open-webui)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:v2.6.0"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+      ],
+      "title": "anomalyco/opencode v2.6.0",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.23913",
+      "canonical_ids": [
+        "arxiv:2612.23913",
+        "hf:2612.23913"
+      ],
+      "url": "https://huggingface.co/papers/2612.23913",
+      "urls": [
+        "https://arxiv.org/abs/2612.23913",
+        "https://huggingface.co/papers/2612.23913"
+      ],
+      "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:v2.6.1"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.1",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.6.1"
+      ],
+      "title": "anomalyco/opencode v2.6.1",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:google-gemini/gemini-skills",
+      "canonical_ids": [
+        "gh-repo:google-gemini/gemini-skills",
+        "gh-trending:google-gemini/gemini-skills:2026-12-17"
+      ],
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "urls": [
+        "https://github.com/google-gemini/gemini-skills"
+      ],
+      "title": "google-gemini/gemini-skills — Skills for the Gemini API, SDK and model/agent interactions",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25280",
+      "canonical_ids": [
+        "arxiv:2612.25280",
+        "oai:arXiv.org:2612.25280v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25280",
+      "urls": [
+        "https://arxiv.org/abs/2612.25280"
+      ],
+      "title": "Zero Entropy Speculative Decoding",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25958",
+      "canonical_ids": [
+        "arxiv:2612.25958",
+        "hf:2612.25958"
+      ],
+      "url": "https://huggingface.co/papers/2612.25958",
+      "urls": [
+        "https://arxiv.org/abs/2612.25958",
+        "https://huggingface.co/papers/2612.25958"
+      ],
+      "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.21769",
+      "canonical_ids": [
+        "arxiv:2612.21769",
+        "hf:2612.21769"
+      ],
+      "url": "https://huggingface.co/papers/2612.21769",
+      "urls": [
+        "https://arxiv.org/abs/2612.21769",
+        "https://huggingface.co/papers/2612.21769"
+      ],
+      "title": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25428",
+      "canonical_ids": [
+        "arxiv:2612.25428",
+        "oai:arXiv.org:2612.25428v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25428",
+      "urls": [
+        "https://arxiv.org/abs/2612.25428"
+      ],
+      "title": "CulTURLU: Learning Turkish Culture, Keeping General Skills",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.26190",
+      "canonical_ids": [
+        "arxiv:2612.26190",
+        "hf:2612.26190"
+      ],
+      "url": "https://huggingface.co/papers/2612.26190",
+      "urls": [
+        "https://arxiv.org/abs/2612.26190",
+        "https://huggingface.co/papers/2612.26190"
+      ],
+      "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "https://entrackr.com/snippets/incore-semiconductors-raises-series-a-round-from-enrission-india-capital-peak-xv-12917399",
+      "canonical_ids": [
+        "https://entrackr.com/snippets/incore-semiconductors-raises-series-a-round-from-enrission-india-capital-peak-xv-12917399"
+      ],
+      "url": "https://entrackr.com/snippets/incore-semiconductors-raises-series-a-round-from-enrission-india-capital-peak-xv-12917399",
+      "urls": [
+        "https://entrackr.com/snippets/incore-semiconductors-raises-series-a-round-from-enrission-india-capital-peak-xv-12917399"
+      ],
+      "title": "InCore Semiconductors raises Series A round from ENRISSION INDIA CAPITAL, Peak XV",
+      "source": "Entrackr",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=344476",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=344476"
+      ],
+      "url": "https://medianama.com/2026/12/223-vodafone-jio-airtel-trai-ai-guidelines",
+      "urls": [
+        "https://medianama.com/2026/12/223-vodafone-jio-airtel-trai-ai-guidelines"
+      ],
+      "title": "“Regulate the Harm, not the Tool!”: What telecom operators want from TRAI’s draft AI guidelines",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.26075",
+      "canonical_ids": [
+        "arxiv:2612.26075",
+        "hf:2612.26075"
+      ],
+      "url": "https://huggingface.co/papers/2612.26075",
+      "urls": [
+        "https://arxiv.org/abs/2612.26075",
+        "https://huggingface.co/papers/2612.26075"
+      ],
+      "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "CBMijAFBVV95cUxNalpOZWNHRW55WUpWbzBfcVdpcXRYYUN5Q096Z2Z5cW9lMUR0YzJEX3dBSm5yY3ZyWTZDQlE2VHRTWWtVQ2RkbXRRZHNYelJVSlQtMHhzRVU5QXRzSlRJNVhkb1o4NEdQakRzRUw3eVBfVWpSRXhqdzRfRUFGNmFWQlZ1Vno5SG81NUdlZg",
+      "canonical_ids": [
+        "CBMijAFBVV95cUxNalpOZWNHRW55WUpWbzBfcVdpcXRYYUN5Q096Z2Z5cW9lMUR0YzJEX3dBSm5yY3ZyWTZDQlE2VHRTWWtVQ2RkbXRRZHNYelJVSlQtMHhzRVU5QXRzSlRJNVhkb1o4NEdQakRzRUw3eVBfVWpSRXhqdzRfRUFGNmFWQlZ1Vno5SG81NUdlZg"
+      ],
+      "url": "https://securitybrief.co.uk/story/fior-launches-open-source-platform-for-ai-security",
+      "urls": [
+        "https://securitybrief.co.uk/story/fior-launches-open-source-platform-for-ai-security"
+      ],
+      "title": "FIOR launches open-source platform for AI security",
+      "source": "AI Security & Policy Advisories (SecurityBrief UK)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25288",
+      "canonical_ids": [
+        "arxiv:2612.25288",
+        "oai:arXiv.org:2612.25288v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25288",
+      "urls": [
+        "https://arxiv.org/abs/2612.25288"
+      ],
+      "title": "Agentic Programming of Articulated Motion for Video Authoring and Editing",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25271",
+      "canonical_ids": [
+        "arxiv:2612.25271",
+        "oai:arXiv.org:2612.25271v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25271",
+      "urls": [
+        "https://arxiv.org/abs/2612.25271"
+      ],
+      "title": "Inverse Grounding Under Attack: The Recurrent State of VLMs as a Security Surface",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/1a0a8153-ea42-4a2e-8780-26c64a678016",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/1a0a8153-ea42-4a2e-8780-26c64a678016"
+      ],
+      "url": "https://alphasignal.ai/repo/opensky-challenges-openai-s-skydive-with-open-source-desktop-agent-on-any-os",
+      "urls": [
+        "https://alphasignal.ai/repo/opensky-challenges-openai-s-skydive-with-open-source-desktop-agent-on-any-os"
+      ],
+      "title": "Opensky Challenges OpenAI's Skydive With Open-Source Desktop Agent on Any OS",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25377",
+      "canonical_ids": [
+        "arxiv:2612.25377",
+        "oai:arXiv.org:2612.25377v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25377",
+      "urls": [
+        "https://arxiv.org/abs/2612.25377"
+      ],
+      "title": "Complementary Internal Responses for Input-Level Backdoor Detection in Text-to-Image Diffusion Models",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.26709",
+      "canonical_ids": [
+        "arxiv:2612.26709",
+        "hf:2612.26709"
+      ],
+      "url": "https://huggingface.co/papers/2612.26709",
+      "urls": [
+        "https://arxiv.org/abs/2612.26709",
+        "https://huggingface.co/papers/2612.26709"
+      ],
+      "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25263",
+      "canonical_ids": [
+        "arxiv:2612.25263",
+        "oai:arXiv.org:2612.25263v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25263",
+      "urls": [
+        "https://arxiv.org/abs/2612.25263"
+      ],
+      "title": "Think harder, not hotter? Temperature and reasoning effort in LLM unit test generation",
+      "source": "arXiv cs.SE",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25259",
+      "canonical_ids": [
+        "arxiv:2612.25259",
+        "oai:arXiv.org:2612.25259v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25259",
+      "urls": [
+        "https://arxiv.org/abs/2612.25259"
+      ],
+      "title": "TRIDENT: Post-Selection Evidence Accountability for Token-Efficient RAG",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "https://entrackr.com/snippets/peak-xv-leads-371-mn-seed-round-in-ai-recruiting-startup-kello-12913511",
+      "canonical_ids": [
+        "https://entrackr.com/snippets/peak-xv-leads-371-mn-seed-round-in-ai-recruiting-startup-kello-12913511"
+      ],
+      "url": "https://entrackr.com/snippets/peak-xv-leads-371-mn-seed-round-in-ai-recruiting-startup-kello-12913511",
+      "urls": [
+        "https://entrackr.com/snippets/peak-xv-leads-371-mn-seed-round-in-ai-recruiting-startup-kello-12913511"
+      ],
+      "title": "Peak XV leads $3.71 Mn seed round in AI recruiting startup Kello",
+      "source": "Entrackr",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25152",
+      "canonical_ids": [
+        "arxiv:2612.25152",
+        "oai:arXiv.org:2612.25152v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25152",
+      "urls": [
+        "https://arxiv.org/abs/2612.25152"
+      ],
+      "title": "RSIGraph: A Recursively Self-Improving Planner for Scalable Graph Reasoning",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "CBMi0gFBVV95cUxNWkw2cVhER0pOYnR3Y3A1LTlSMEwtb3I4UGxtZDl3V0dTa1UzWFIwcXpiOG9FSFN0TE45SWZlQi1oYlRSWUYzNTNjSEJSOUgxZ3c0MWJxSzBCOVJzMkZsX09lU29vVzY4STI1RF94Mjd6Tlp0TVR1WHI4eG5pdEJrbFM3Ti1aUXhrTlY1SHQxdG81OWZIYUQzeEg3MUUxeTdIVjRRMElDWDl4UGp3WjFFTXkxMldPbEsxZ2FYUzRBdWtIOFlzQV9XdTQyS1N0WldVcUE",
+      "canonical_ids": [
+        "CBMi0gFBVV95cUxNWkw2cVhER0pOYnR3Y3A1LTlSMEwtb3I4UGxtZDl3V0dTa1UzWFIwcXpiOG9FSFN0TE45SWZlQi1oYlRSWUYzNTNjSEJSOUgxZ3c0MWJxSzBCOVJzMkZsX09lU29vVzY4STI1RF94Mjd6Tlp0TVR1WHI4eG5pdEJrbFM3Ti1aUXhrTlY1SHQxdG81OWZIYUQzeEg3MUUxeTdIVjRRMElDWDl4UGp3WjFFTXkxMldPbEsxZ2FYUzRBdWtIOFlzQV9XdTQyS1N0WldVcUE"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWkw2cVhER0pOYnR3Y3A1LTlSMEwtb3I4UGxtZDl3V0dTa1UzWFIwcXpiOG9FSFN0TE45SWZlQi1oYlRSWUYzNTNjSEJSOUgxZ3c0MWJxSzBCOVJzMkZsX09lU29vVzY4STI1RF94Mjd6Tlp0TVR1WHI4eG5pdEJrbFM3Ti1aUXhrTlY1SHQxdG81OWZIYUQzeEg3MUUxeTdIVjRRMElDWDl4UGp3WjFFTXkxMldPbEsxZ2FYUzRBdWtIOFlzQV9XdTQyS1N0WldVcUE?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNWkw2cVhER0pOYnR3Y3A1LTlSMEwtb3I4UGxtZDl3V0dTa1UzWFIwcXpiOG9FSFN0TE45SWZlQi1oYlRSWUYzNTNjSEJSOUgxZ3c0MWJxSzBCOVJzMkZsX09lU29vVzY4STI1RF94Mjd6Tlp0TVR1WHI4eG5pdEJrbFM3Ti1aUXhrTlY1SHQxdG81OWZIYUQzeEg3MUUxeTdIVjRRMElDWDl4UGp3WjFFTXkxMldPbEsxZ2FYUzRBdWtIOFlzQV9XdTQyS1N0WldVcUE?oc=5"
+      ],
+      "title": "CData Launches Connect AI Policy Engine to Govern AI Access Across Enterprise Data Systems",
+      "source": "AI Security & Policy Advisories (StorageNewsletter)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25160",
+      "canonical_ids": [
+        "arxiv:2612.25160",
+        "oai:arXiv.org:2612.25160v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25160",
+      "urls": [
+        "https://arxiv.org/abs/2612.25160"
+      ],
+      "title": "Calibrating Agentic LLMs for Clinical Prediction",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "CBMingFBVV95cUxONVBHOVJxaEVmQUowSGdFWDcwTnYwVGRfRTIzdTRzY2pJNTZpZ0JOZmNWb2Q2YThaYl9BR09pci1wdy1jdFVjMGFTNXRqWHNvS1hGSVF1aWdkSWJtU3Uwd2NsTzNldkdLRXVuUkpXVE40YWZaMnVCSm9pd3pzemFDMlZFZHhQNXN0R0VpYkdpd05JTC1lY0pzOHFtN2VQQQ",
+      "canonical_ids": [
+        "CBMingFBVV95cUxONVBHOVJxaEVmQUowSGdFWDcwTnYwVGRfRTIzdTRzY2pJNTZpZ0JOZmNWb2Q2YThaYl9BR09pci1wdy1jdFVjMGFTNXRqWHNvS1hGSVF1aWdkSWJtU3Uwd2NsTzNldkdLRXVuUkpXVE40YWZaMnVCSm9pd3pzemFDMlZFZHhQNXN0R0VpYkdpd05JTC1lY0pzOHFtN2VQQQ"
+      ],
+      "url": "https://orcarouter.ai/blog/prompt-injection-now-in-61-us-annual-reports-up-from-4-fourweekmba",
+      "urls": [
+        "https://orcarouter.ai/blog/prompt-injection-now-in-61-us-annual-reports-up-from-4-fourweekmba"
+      ],
+      "title": "Prompt Injection Now in 61 US Annual Reports, Up From 4",
+      "source": "AI Security & Policy Advisories (OrcaRouter)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "canonical_ids": [
+        "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+      ],
+      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "urls": [
+        "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+      ],
+      "title": "Hugging Face Memo Series",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.25162",
+      "canonical_ids": [
+        "arxiv:2612.25162",
+        "oai:arXiv.org:2612.25162v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.25162",
+      "urls": [
+        "https://arxiv.org/abs/2612.25162"
+      ],
+      "title": "Geometry and collective bubble response govern force generation in bubble-driven acoustic robots",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261217/p29#a261217p29",
+      "canonical_ids": [
+        "https://www.techmeme.com/261217/p29#a261217p29",
+        "url:https://reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17"
+      ],
+      "url": "https://techmeme.com/261217/p29",
+      "urls": [
+        "https://reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17",
+        "https://techmeme.com/261217/p29"
+      ],
+      "title": "US Senate aide: the Banking Committee will ask Nvidia Chair Harvey Jones, three directors, Tim Teter, and US official Jeffrey Kessler to testify in public (Courtney Rozen/Reuters)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-17T13:17:16.155916+00:00"
     }
   ]
 }
