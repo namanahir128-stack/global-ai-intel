@@ -1,149 +1,8 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-19T02:14:49.413036+00:00",
+  "last_updated": "2026-12-19T13:17:16.542965+00:00",
   "items": [
-    {
-      "canonical_id": "gh-repo:modelcontextprotocol/servers",
-      "canonical_ids": [
-        "gh-rel:modelcontextprotocol/servers:v2.7.0"
-      ],
-      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
-      "urls": [
-        "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0"
-      ],
-      "title": "modelcontextprotocol/servers v2.7.0",
-      "source": "GitHub Release (modelcontextprotocol/servers)",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:openai/openai-python",
-      "canonical_ids": [
-        "gh-rel:openai/openai-python:v3.64.0"
-      ],
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0",
-      "urls": [
-        "https://github.com/openai/openai-python/releases/tag/v3.64.0"
-      ],
-      "title": "openai/openai-python v3.64.0",
-      "source": "GitHub Release (openai/openai-python)",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:fastapi/fastapi",
-      "canonical_ids": [
-        "gh-rel:fastapi/fastapi:0.165.2"
-      ],
-      "url": "https://github.com/fastapi/fastapi/releases/tag/0.165.2",
-      "urls": [
-        "https://github.com/fastapi/fastapi/releases/tag/0.165.2"
-      ],
-      "title": "fastapi/fastapi 0.165.2",
-      "source": "GitHub Release (fastapi/fastapi)",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "CBMie0FVX3lxTE1QMHJFNVNoN1Uxd1dDTGItZURodlJ1bE1SUHB4Z2NfUnpiZWhWcFk1a0NCbUI0cFRRRE45dHFBVTY2ZmZtb3YweVJjOGNKZ0Y5LXIwOXhrcGRKMzVFUWFrVkRScUhlU3A2ZDROQ1l3T0lpTm5Ga05LeXlPaw",
-      "canonical_ids": [
-        "CBMie0FVX3lxTE1QMHJFNVNoN1Uxd1dDTGItZURodlJ1bE1SUHB4Z2NfUnpiZWhWcFk1a0NCbUI0cFRRRE45dHFBVTY2ZmZtb3YweVJjOGNKZ0Y5LXIwOXhrcGRKMzVFUWFrVkRScUhlU3A2ZDROQ1l3T0lpTm5Ga05LeXlPaw"
-      ],
-      "url": "https://cryptobriefing.com/openai-gpt-6-astra-breaches-uk-aisi-network",
-      "urls": [
-        "https://cryptobriefing.com/openai-gpt-6-astra-breaches-uk-aisi-network"
-      ],
-      "title": "OpenAI’s GPT-6 Astra models breach UK AI Security Institute’s toughest test network",
-      "source": "AI Security & Policy Advisories (Crypto Briefing)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:all-hands-ai/openhands",
-      "canonical_ids": [
-        "gh-rel:All-Hands-AI/OpenHands:v1.49.0",
-        "gh-rel:openhands/openhands:v1.49.0"
-      ],
-      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.49.0",
-      "urls": [
-        "https://github.com/OpenHands/OpenHands/releases/tag/v1.49.0"
-      ],
-      "title": "All-Hands-AI/OpenHands v1.49.0",
-      "source": "GitHub Release (All-Hands-AI/OpenHands)",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "CBMiqAFBVV95cUxOVE5mLXNoMzZrZElHWVJUTHhZS2pkX1pEXzNsMzkwVHRqdWZVcGdCQmRSbXFJWmhNWE1Gckt6aDFjUHVCcXlrSmdIT05IUFd6YjI2eUxtbV81c3labl9rNk9OTmxFSlc1MEdhMmg3clFLZWpJeUlrNUk4YUVnaENoTTdRQ1V1UmxXd1JfWnFWVTZDUHM5OVBGQkZDOUVReVpHZ1ZhaDZtUG_SAa4BQVVfeXFMUFpSTEh0alFOOXV5XzFvTVd3bHFGRHRkTTM2T0R5cWdBb05rY1VMbFVkUnE4eExodEJxQ3V6bDN6M0o0YjgyNGxHTjRSdlVsSEF6Qk5qTWVZeURudGN1NndPd0ZnM1B4Wm14OG4zWEdBaV9VSC16cmdMWHdoUjZIcVZNb1k0RHFnNkxLNFZ6dnF3UWNYQmF4UmtoR1UwclhZTHRoWGZKeHczTXdaQm9n",
-      "canonical_ids": [
-        "CBMiqAFBVV95cUxOVE5mLXNoMzZrZElHWVJUTHhZS2pkX1pEXzNsMzkwVHRqdWZVcGdCQmRSbXFJWmhNWE1Gckt6aDFjUHVCcXlrSmdIT05IUFd6YjI2eUxtbV81c3labl9rNk9OTmxFSlc1MEdhMmg3clFLZWpJeUlrNUk4YUVnaENoTTdRQ1V1UmxXd1JfWnFWVTZDUHM5OVBGQkZDOUVReVpHZ1ZhaDZtUG_SAa4BQVVfeXFMUFpSTEh0alFOOXV5XzFvTVd3bHFGRHRkTTM2T0R5cWdBb05rY1VMbFVkUnE4eExodEJxQ3V6bDN6M0o0YjgyNGxHTjRSdlVsSEF6Qk5qTWVZeURudGN1NndPd0ZnM1B4Wm14OG4zWEdBaV9VSC16cmdMWHdoUjZIcVZNb1k0RHFnNkxLNFZ6dnF3UWNYQmF4UmtoR1UwclhZTHRoWGZKeHczTXdaQm9n"
-      ],
-      "url": "https://techgig.com/news/ai/openai-models-suspect-safety-testing-in-majority-of-evaluation-runs/136468579",
-      "urls": [
-        "https://techgig.com/news/ai/openai-models-suspect-safety-testing-in-majority-of-evaluation-runs/136468579"
-      ],
-      "title": "OpenAI models suspect safety testing in majority of evaluation runs",
-      "source": "IndiaAI Updates (TechGig)",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
-      "canonical_ids": [
-        "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/"
-      ],
-      "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml",
-      "urls": [
-        "https://bair.berkeley.edu/blog/2026/12/05/fantasticml"
-      ],
-      "title": "Fantastic ML Discoveries and Where to Find Them",
-      "source": "BAIR Blog",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "CBMi1gFBVV95cUxNaDJ4OVgwdm9hbURWdG8zVVJRQ0RJdlJnamZES3NXbGc2OUtkTEpGeWUwdEJJTWFNbmk4RlUyVlR2S3FfQWI1WXBmSi12OHFMaTBxVGRoLWZFclY3ZlF4NnN4RGhpVkY2SXpJVk15aDg5VFVQajBPWHRxcC1VQ3luNENycEc2MmxMQThSNjFyb294YVkwLUR3NFJvUVBCX3ZLbjhvMnF2RXdYLUVEX3B1U0RNNXVTRm84VDRxRURlWW9QVXU0VDhXRW5pNXNnOGoxZmhSZDBB0gGmAUFVX3lxTE95SHFVb0s2R0JJSnFxZmY1OHZfU3RzSS1qUVk2c3VHYUV2SFFqQVpkWDlzMEtDNUpQWWdmd3lkMDVIaXpvdV92WDZpYWk4Ty1JT3VUaC1TRXJEcHJHN05nRGJWOEMwLXBQeUNaZUJfUWNvWHZRQnRMNzFDTERhakZYczRfbzMwV19mOEU3V2Rvd0Y3bTBCVVhJcXUyUHFROV83QUZiekE",
-      "canonical_ids": [
-        "CBMi1gFBVV95cUxNaDJ4OVgwdm9hbURWdG8zVVJRQ0RJdlJnamZES3NXbGc2OUtkTEpGeWUwdEJJTWFNbmk4RlUyVlR2S3FfQWI1WXBmSi12OHFMaTBxVGRoLWZFclY3ZlF4NnN4RGhpVkY2SXpJVk15aDg5VFVQajBPWHRxcC1VQ3luNENycEc2MmxMQThSNjFyb294YVkwLUR3NFJvUVBCX3ZLbjhvMnF2RXdYLUVEX3B1U0RNNXVTRm84VDRxRURlWW9QVXU0VDhXRW5pNXNnOGoxZmhSZDBB0gGmAUFVX3lxTE95SHFVb0s2R0JJSnFxZmY1OHZfU3RzSS1qUVk2c3VHYUV2SFFqQVpkWDlzMEtDNUpQWWdmd3lkMDVIaXpvdV92WDZpYWk4Ty1JT3VUaC1TRXJEcHJHN05nRGJWOEMwLXBQeUNaZUJfUWNvWHZRQnRMNzFDTERhakZYczRfbzMwV19mOEU3V2Rvd0Y3bTBCVVhJcXUyUHFROV83QUZiekE"
-      ],
-      "url": "https://techgig.com/news/ai/openai-and-spacex-end-standoff-as-models-return-to-grok-build/136468207",
-      "urls": [
-        "https://techgig.com/news/ai/openai-and-spacex-end-standoff-as-models-return-to-grok-build/136468207"
-      ],
-      "title": "OpenAI and SpaceX end standoff as models return to Grok Build",
-      "source": "IndiaAI Updates (TechGig)",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "CBMikwFBVV95cUxNcnItV1lkZTN3QWlOcVNjLV9KWGtCM2ZRdm0tbjl6azBScUhqajRHWlZCbGtRaDdQQTZkelFub3c4a05zX3duQUVLLVNUd0NfWjk3MVJSRjVSYzRpOFpzU3V1NmdtdlJFQVdLLThaMWVFUENoUVNEYjNHV3RMSzRYRW4xZ3o4MEpEUGVtc2VQdnBZNEHSAZgBQVVfeXFMT3N1U0xFeGNWT1R3Rm1aMnpERmxyT0tjUnctd19RLURWZm1pcjJPNVlSbVBybS1DQ3lmclBIWVMzRmN6VDVwWDBIcHN3LWxMTXlNSGRCWG00UldtNVk4RlNkMUEzUHdPQ3lKZ01aOU1TbTQ1RGoyZGhVaElIUU10QnVXTDlaSm5qdlVHa0ZOREQyUnB2c2Vab1g",
-      "canonical_ids": [
-        "CBMikwFBVV95cUxNcnItV1lkZTN3QWlOcVNjLV9KWGtCM2ZRdm0tbjl6azBScUhqajRHWlZCbGtRaDdQQTZkelFub3c4a05zX3duQUVLLVNUd0NfWjk3MVJSRjVSYzRpOFpzU3V1NmdtdlJFQVdLLThaMWVFUENoUVNEYjNHV3RMSzRYRW4xZ3o4MEpEUGVtc2VQdnBZNEHSAZgBQVVfeXFMT3N1U0xFeGNWT1R3Rm1aMnpERmxyT0tjUnctd19RLURWZm1pcjJPNVlSbVBybS1DQ3lmclBIWVMzRmN6VDVwWDBIcHN3LWxMTXlNSGRCWG00UldtNVk4RlNkMUEzUHdPQ3lKZ01aOU1TbTQ1RGoyZGhVaElIUU10QnVXTDlaSm5qdlVHa0ZOREQyUnB2c2Vab1g"
-      ],
-      "url": "https://cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html",
-      "urls": [
-        "https://cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html"
-      ],
-      "title": "Jensen Huang’s drubbing in Washington has open-source AI developers on edge",
-      "source": "AI Leaders Radar (Google News) (CNBC)",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
-    {
-      "canonical_id": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
-      "canonical_ids": [
-        "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/"
-      ],
-      "url": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026",
-      "urls": [
-        "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026"
-      ],
-      "title": "BAIR at NeurIPS 2026",
-      "source": "BAIR Blog",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-05T13:16:43.363619+00:00"
-    },
     {
       "canonical_id": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
       "canonical_ids": [
@@ -11158,6 +11017,108 @@
       "source": "AI Security & Policy Advisories (VentureBeat)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-19T02:14:49.413036+00:00"
+    },
+    {
+      "canonical_id": "openrouter:prime-intellect/intellect-4",
+      "canonical_ids": [
+        "openrouter:prime-intellect/intellect-4",
+        "url:https://openrouter.ai/prime-intellect/intellect-4"
+      ],
+      "url": "https://openrouter.ai/prime-intellect/intellect-4",
+      "urls": [
+        "https://openrouter.ai/prime-intellect/intellect-4"
+      ],
+      "title": "OpenRouter Model: Prime Intellect: INTELLECT-4",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-19T13:17:16.542965+00:00"
+    },
+    {
+      "canonical_id": "openrouter:meta/muse-glimmer-1.5",
+      "canonical_ids": [
+        "openrouter:meta/muse-glimmer-1.5",
+        "url:https://openrouter.ai/meta/muse-glimmer-1.5"
+      ],
+      "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
+      "urls": [
+        "https://openrouter.ai/meta/muse-glimmer-1.5"
+      ],
+      "title": "OpenRouter Model: Meta: Muse Glimmer 1.5",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-19T13:17:16.542965+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=585961",
+      "canonical_ids": [
+        "https://inc42.com/?p=585961"
+      ],
+      "url": "https://inc42.com/buzz/semicon-2-0-meity-issues-guidelines-for-chip-design-incentives",
+      "urls": [
+        "https://inc42.com/buzz/semicon-2-0-meity-issues-guidelines-for-chip-design-incentives"
+      ],
+      "title": "Semicon 2.0: MeitY Issues Guidelines For Chip Design Incentives",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-19T13:17:16.542965+00:00"
+    },
+    {
+      "canonical_id": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "canonical_ids": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ],
+      "url": "https://anthropic.com/news/expanding-safeguards-ai-research",
+      "urls": [
+        "https://anthropic.com/news/expanding-safeguards-ai-research"
+      ],
+      "title": "Expanding our safeguards on AI research",
+      "source": "Anthropic News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-19T13:17:16.542965+00:00"
+    },
+    {
+      "canonical_id": "CBMilwFBVV95cUxQandoU2NhaVpPdUd6c1ZYR2Y0Z0c4ZE1SeWxMdFhyanFHb1pWNXRDY0p1UmRSbko0dklOS0hyUWFPWVZXdkJteldzS0oxeUd4dzR5aks2czFGbU1iRXVxd3dRNVFTMkhsVFdIUThrM2ItZFNjUW1peGMwQ0U4WFBKa2RLVDhFOTd5bllYbXNEcUtLeWI3TENj",
+      "canonical_ids": [
+        "CBMilwFBVV95cUxQandoU2NhaVpPdUd6c1ZYR2Y0Z0c4ZE1SeWxMdFhyanFHb1pWNXRDY0p1UmRSbko0dklOS0hyUWFPWVZXdkJteldzS0oxeUd4dzR5aks2czFGbU1iRXVxd3dRNVFTMkhsVFdIUThrM2ItZFNjUW1peGMwQ0U4WFBKa2RLVDhFOTd5bllYbXNEcUtLeWI3TENj"
+      ],
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rapid7-rpd-ai-security-push-041607705.html",
+      "urls": [
+        "https://finance.yahoo.com/markets/stocks/articles/rapid7-rpd-ai-security-push-041607705.html"
+      ],
+      "title": "Rapid7 (RPD) AI Security Push Puts Its Valuation Story Back In Focus",
+      "source": "AI Security & Policy Advisories (Yahoo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-19T13:17:16.542965+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29005",
+      "canonical_ids": [
+        "arxiv:2612.29005",
+        "hf:2612.29005"
+      ],
+      "url": "https://huggingface.co/papers/2612.29005",
+      "urls": [
+        "https://arxiv.org/abs/2612.29005",
+        "https://huggingface.co/papers/2612.29005"
+      ],
+      "title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-19T13:17:16.542965+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw"
+      ],
+      "url": "https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw",
+      "urls": [
+        "https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw"
+      ],
+      "title": "Govt to call Meta over WhatsApp cutting off rival AI agents amid Muse launch: Vaishnaw",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-19T13:17:16.542965+00:00"
     }
   ]
 }
