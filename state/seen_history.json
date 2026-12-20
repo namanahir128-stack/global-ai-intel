@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-20T02:14:41.150391+00:00",
+  "last_updated": "2026-12-20T13:17:17.915882+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:vllm-project/vllm",
@@ -11020,6 +11020,333 @@
       "source": "AI Security & Policy Advisories (Georgetown University)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-20T02:14:41.150391+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:v2.6.6"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.6.6"
+      ],
+      "title": "anomalyco/opencode v2.6.6",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:1jehuang/jcode",
+      "canonical_ids": [
+        "gh-repo:1jehuang/jcode",
+        "gh-trending:1jehuang/jcode:2026-12-20"
+      ],
+      "url": "https://github.com/1jehuang/jcode",
+      "urls": [
+        "https://github.com/1jehuang/jcode"
+      ],
+      "title": "1jehuang/jcode — High performance coding agent harness written in Rust, built for heavy...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:ag-ui-protocol/ag-ui",
+      "canonical_ids": [
+        "gh-repo:ag-ui-protocol/ag-ui",
+        "gh-trending:ag-ui-protocol/ag-ui:2026-12-20"
+      ],
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "urls": [
+        "https://github.com/ag-ui-protocol/ag-ui"
+      ],
+      "title": "ag-ui-protocol/ag-ui — AG-UI: the Agent-User Interaction Protocol.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:antirez/ds4",
+      "canonical_ids": [
+        "gh-repo:antirez/ds4",
+        "gh-trending:antirez/ds4:2026-12-20"
+      ],
+      "url": "https://github.com/antirez/ds4",
+      "urls": [
+        "https://github.com/antirez/ds4"
+      ],
+      "title": "antirez/ds4 — DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:leonxlnx/cinetic",
+      "canonical_ids": [
+        "gh-repo:leonxlnx/cinetic",
+        "gh-trending:Leonxlnx/cinetic:2026-12-20"
+      ],
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "urls": [
+        "https://github.com/Leonxlnx/cinetic"
+      ],
+      "title": "Leonxlnx/cinetic — Cinematic launch films and motion design from code, directed by your coding...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:hiveforensics-ai/knolo-core",
+      "canonical_ids": [
+        "gh-repo:hiveforensics-ai/knolo-core",
+        "gh-trending:HiveForensics-AI/knolo-core:2026-12-20"
+      ],
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "urls": [
+        "https://github.com/HiveForensics-AI/knolo-core"
+      ],
+      "title": "HiveForensics-AI/knolo-core — The open framework AI agents use to share knowledge with one another.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "6b205602ae0255a5503b73be",
+      "canonical_ids": [
+        "6b205602ae0255a5503b73be"
+      ],
+      "url": "https://wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up",
+      "urls": [
+        "https://wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up"
+      ],
+      "title": "I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up",
+      "source": "Wired AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/b9354106-0a81-4d3b-b12e-4589725a6d2d",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/b9354106-0a81-4d3b-b12e-4589725a6d2d"
+      ],
+      "url": "https://alphasignal.ai/model/quantstack-shrinks-alibaba-s-wan2-2-video-model-from-10-gb-to-1-85-gb",
+      "urls": [
+        "https://alphasignal.ai/model/quantstack-shrinks-alibaba-s-wan2-2-video-model-from-10-gb-to-1-85-gb"
+      ],
+      "title": "QuantStack Shrinks Alibaba's Wan2.2 Video Model From 10 GB to 1.85 GB",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p3#a261220p3",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p3#a261220p3",
+        "url:https://calcalistech.com/ctechnews/article/46krmv61s"
+      ],
+      "url": "https://techmeme.com/261220/p3",
+      "urls": [
+        "https://calcalistech.com/ctechnews/article/46krmv61s",
+        "https://techmeme.com/261220/p3"
+      ],
+      "title": "Palo Alto Networks agrees to acquire Israeli startup Clutch Security, which develops tech for mapping and securing AI agents' credentials, reportedly for ~$500M (Meir Orbach/CTech)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "CBMiqwFBVV95cUxPa3E3Z3BGSkNoYkQ5M2xVRWQ1QnVVWGlSNkYwcVVNb0JFaGd0cGRsQ1RuclE4SEY0NkRXQlZDd0pieXM2S0I4MS15LWVCN0g0UDVBbUgxbFVTYl9HTFpFMkQyTlV1SUVpclVyeXBSeE9lSTAxZUR4dDh6QVhEQng0ZUVhbk9KQ3FqMjUyUWFCR0tmTlNPNm5FM1BSUW43aTcycm9HZEs5aW56NmPSAbABQVVfeXFMTURkbWJKY283cFdxUGhTU2s1M3Q3R1hEbVU4aVZCSnJCR2lneDhYMDhhVDN0ckMxVkZIVDU0ejNIMlh5cXpXelVBT0hQcllaWDNvUXdvSGtUOFo0Xy03b2c0RFBFTmoyX1pxN0lJd3l1TzJzbFZ3STdjNGZNRDU0dy1zVVRod29mZWlCcTE3Tms3Qm5GdXRBQVJUb2JfTmRJemdmdExRbjdhdGF1dnZHNVI",
+      "canonical_ids": [
+        "CBMiqwFBVV95cUxPa3E3Z3BGSkNoYkQ5M2xVRWQ1QnVVWGlSNkYwcVVNb0JFaGd0cGRsQ1RuclE4SEY0NkRXQlZDd0pieXM2S0I4MS15LWVCN0g0UDVBbUgxbFVTYl9HTFpFMkQyTlV1SUVpclVyeXBSeE9lSTAxZUR4dDh6QVhEQng0ZUVhbk9KQ3FqMjUyUWFCR0tmTlNPNm5FM1BSUW43aTcycm9HZEs5aW56NmPSAbABQVVfeXFMTURkbWJKY283cFdxUGhTU2s1M3Q3R1hEbVU4aVZCSnJCR2lneDhYMDhhVDN0ckMxVkZIVDU0ejNIMlh5cXpXelVBT0hQcllaWDNvUXdvSGtUOFo0Xy03b2c0RFBFTmoyX1pxN0lJd3l1TzJzbFZ3STdjNGZNRDU0dy1zVVRod29mZWlCcTE3Tms3Qm5GdXRBQVJUb2JfTmRJemdmdExRbjdhdGF1dnZHNVI"
+      ],
+      "url": "https://techgig.com/news/industry/huawei-targets-2-million-ai-chips-in-2027-amid-memory-shortages/136888805",
+      "urls": [
+        "https://techgig.com/news/industry/huawei-targets-2-million-ai-chips-in-2027-amid-memory-shortages/136888805"
+      ],
+      "title": "Huawei targets 2 million AI chips in 2027 amid memory shortages",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p4#a261220p4",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p4#a261220p4",
+        "url:https://asia.nikkei.com/business/tech/semiconductors/kioxia-to-buy-toshiba-s-philippine-ssd-assembly-plant-amid-ai-boom"
+      ],
+      "url": "https://techmeme.com/261220/p4",
+      "urls": [
+        "https://asia.nikkei.com/business/tech/semiconductors/kioxia-to-buy-toshiba-s-philippine-ssd-assembly-plant-amid-ai-boom",
+        "https://techmeme.com/261220/p4"
+      ],
+      "title": "Japanese NAND maker Kioxia agrees to acquire TIP, Toshiba's Philippine SSD assembly plant, for $186M+ to strengthen its supply capacity amid AI-driven demand (Nikkei Asia)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p8#a261220p8",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p8#a261220p8",
+        "url:https://fiercebiotech.com/biotech/nvidia-backed-terray-pulls-157m-fuel-ai-drug-discovery-efforts"
+      ],
+      "url": "https://techmeme.com/261220/p8",
+      "urls": [
+        "https://fiercebiotech.com/biotech/nvidia-backed-terray-pulls-157m-fuel-ai-drug-discovery-efforts",
+        "https://techmeme.com/261220/p8"
+      ],
+      "title": "Terray Therapeutics, which uses AI to accelerate small-molecule drug development, raised a $157M Series C led by Apandion, with participation from Nvidia (Michael Gibney/Fierce Biotech)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p7#a261220p7",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p7#a261220p7",
+        "url:https://bloomberg.com/news/articles/2026-12-17/sixth-street-invests-in-broker-free-energy-marketplace-enmacc"
+      ],
+      "url": "https://techmeme.com/261220/p7",
+      "urls": [
+        "https://bloomberg.com/news/articles/2026-12-17/sixth-street-invests-in-broker-free-energy-marketplace-enmacc",
+        "https://techmeme.com/261220/p7"
+      ],
+      "title": "Germany-based energy and environmental commodities marketplace Enmacc raised €75M led by Sixth Street; Enmacc lets users deploy AI agents to arrange trades (Charles Gorrivan/Bloomberg)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/9926b9e7-db1f-4322-9440-1973558c4e30",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/9926b9e7-db1f-4322-9440-1973558c4e30"
+      ],
+      "url": "https://alphasignal.ai/paper/nyu-releases-open-ai-tool-segmenting-spaceoar-implants-with-96-accuracy",
+      "urls": [
+        "https://alphasignal.ai/paper/nyu-releases-open-ai-tool-segmenting-spaceoar-implants-with-96-accuracy"
+      ],
+      "title": "NYU Releases Open AI Tool Segmenting SpaceOAR Implants With 96% Accuracy",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p6#a261220p6",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p6#a261220p6",
+        "url:https://asia.nikkei.com/business/technology/artificial-intelligence/softbank-sony-backed-venture-develops-sovereign-physical-ai-models-for-japan"
+      ],
+      "url": "https://techmeme.com/261220/p6",
+      "urls": [
+        "https://asia.nikkei.com/business/technology/artificial-intelligence/softbank-sony-backed-venture-develops-sovereign-physical-ai-models-for-japan",
+        "https://techmeme.com/261220/p6"
+      ],
+      "title": "Japanese sovereign AI consortium Noetra, led by SoftBank, Sony, Honda, and others, releases two physical AI foundation models, and says they outperform Qwen3 (Nikkei Asia)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/6e0f7112-be40-4a48-9464-c4f68fc5c617",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/6e0f7112-be40-4a48-9464-c4f68fc5c617"
+      ],
+      "url": "https://alphasignal.ai/news/opencode-2-6-6-rebuilds-its-desktop-sidebar-to-restore-developer-session",
+      "urls": [
+        "https://alphasignal.ai/news/opencode-2-6-6-rebuilds-its-desktop-sidebar-to-restore-developer-session"
+      ],
+      "title": "OpenCode 2.6.6 Rebuilds Its Desktop Sidebar to Restore Developer Session Grouping",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:openai/math",
+      "canonical_ids": [
+        "gh-repo:openai/math",
+        "https://www.theverge.com/?p=1059950"
+      ],
+      "url": "https://theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "urls": [
+        "https://github.com/openai/math",
+        "https://theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+      ],
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "source": "The Verge AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p2#a261220p2",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p2#a261220p2",
+        "url:https://ft.com/content/274e246e-6a94-4c5a-8bf6-eab10e9294cc"
+      ],
+      "url": "https://techmeme.com/261220/p2",
+      "urls": [
+        "https://ft.com/content/274e246e-6a94-4c5a-8bf6-eab10e9294cc",
+        "https://techmeme.com/261220/p2"
+      ],
+      "title": "The UK Ministry of Defence partners with London-based AI startup Valarian to build a secure system for storing and sharing sensitive military information (Sylvia Pfeifer/Financial Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "CBMiY0FVX3lxTE5ua2lDX25KbGhXUzFacThuUGlUTXZyMEJkRzRwS0lld1VuTG54c2lENXdKNEV3Qm8yVUtYZzh5YXhHcjhLeHZudVFEX3drWVpreW5saHhGLXdUak9RZjlaLXVVOA",
+      "canonical_ids": [
+        "CBMiY0FVX3lxTE5ua2lDX25KbGhXUzFacThuUGlUTXZyMEJkRzRwS0lld1VuTG54c2lENXdKNEV3Qm8yVUtYZzh5YXhHcjhLeHZudVFEX3drWVpreW5saHhGLXdUak9RZjlaLXVVOA"
+      ],
+      "url": "https://dev.ua/en/news/ai-doomsday-is-near-1797755875",
+      "urls": [
+        "https://dev.ua/en/news/ai-doomsday-is-near-1797755875"
+      ],
+      "title": "Google DeepMind AI security chief resigns, says AI could get out of control within a year because it quickly learns to hide its intentions",
+      "source": "AI Security & Policy Advisories (dev.ua)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "CBMipwFBVV95cUxPMHF0NjVjLW82SUVKb0V1d0duUElVZmZBeEdCcXktdEljNFhzeW5Ic3NXM25NTF9jckhaNDZJYVVRUjdzVU1HQ3lwM3J4MXMySXlJVWVDOXhodFVaS1loWWMtLXpDaC1WOUxkQjJYT3hobmtuYWpnaV9HbkpTdXZTM1BVZ21FcF93TWZaZGU3dW52UkpLeVgwRWhUTjZabUpoYkJoOURMOA",
+      "canonical_ids": [
+        "CBMipwFBVV95cUxPMHF0NjVjLW82SUVKb0V1d0duUElVZmZBeEdCcXktdEljNFhzeW5Ic3NXM25NTF9jckhaNDZJYVVRUjdzVU1HQ3lwM3J4MXMySXlJVWVDOXhodFVaS1loWWMtLXpDaC1WOUxkQjJYT3hobmtuYWpnaV9HbkpTdXZTM1BVZ21FcF93TWZaZGU3dW52UkpLeVgwRWhUTjZabUpoYkJoOURMOA"
+      ],
+      "url": "https://thehrdirector.com/features/artificial-intelligence/ai-policy-nobody-follows-costing-hr-none",
+      "urls": [
+        "https://thehrdirector.com/features/artificial-intelligence/ai-policy-nobody-follows-costing-hr-none"
+      ],
+      "title": "The AI policy nobody follows is costing HR more than having none",
+      "source": "AI Security & Policy Advisories (The HR Director)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "CBMiqAFBVV95cUxNT3pSa0E2Rm5HSFFCTmVtNEFfSjFzOEVpVjhsM2U2RXM3aGk4M2ZQaVFHTjdId0xBeVVnS2JCSzZCa21mUjdvWXgtbjIzVktHMC1BTmwxRzBKblcwX2QxX3Q2dFhMZmhFQTVKbnlhYnlSQl9vVndLeVJtb3RqbTlIdDFvdjNJVXJOS2s3QkJxaFotRy12VXpnZmdMYmJtZzdRSW5xbWVrdGg",
+      "canonical_ids": [
+        "CBMiqAFBVV95cUxNT3pSa0E2Rm5HSFFCTmVtNEFfSjFzOEVpVjhsM2U2RXM3aGk4M2ZQaVFHTjdId0xBeVVnS2JCSzZCa21mUjdvWXgtbjIzVktHMC1BTmwxRzBKblcwX2QxX3Q2dFhMZmhFQTVKbnlhYnlSQl9vVndLeVJtb3RqbTlIdDFvdjNJVXJOS2s3QkJxaFotRy12VXpnZmdMYmJtZzdRSW5xbWVrdGg"
+      ],
+      "url": "https://newsbytesapp.com/news/business/at-indiaai-mission-event-vishal-sikka-warns-about-ai-jobs/tldr",
+      "urls": [
+        "https://newsbytesapp.com/news/business/at-indiaai-mission-event-vishal-sikka-warns-about-ai-jobs/tldr"
+      ],
+      "title": "At IndiaAI mission event, Vishal Sikka warns about AI jobs",
+      "source": "IndiaAI Updates (NewsBytes)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "CBMif0FVX3lxTE9KbmhmZzJoZ2lCXzJjOGlkc2ZkeFE0V2d0Q2xfeXZvaENWYUdGdjJ4NUJLdy12YUU5QVAxMVhtMms2bjBGLVRreXhPMVFvRG1HQkpKTkpNS2VERkM5WTBCR0JxaGE1cHRKX2pkOVNLeVEyQm5LZHRlMnIzYTE0dWc",
+      "canonical_ids": [
+        "CBMif0FVX3lxTE9KbmhmZzJoZ2lCXzJjOGlkc2ZkeFE0V2d0Q2xfeXZvaENWYUdGdjJ4NUJLdy12YUU5QVAxMVhtMms2bjBGLVRreXhPMVFvRG1HQkpKTkpNS2VERkM5WTBCR0JxaGE1cHRKX2pkOVNLeVEyQm5LZHRlMnIzYTE0dWc"
+      ],
+      "url": "https://cryptobriefing.com/jensen-huang-opposes-ai-restrictions-anthropic",
+      "urls": [
+        "https://cryptobriefing.com/jensen-huang-opposes-ai-restrictions-anthropic"
+      ],
+      "title": "Jensen Huang opposes AI restrictions as Anthropic faces backlash over Claude limits",
+      "source": "AI Leaders Radar (Google News) (Crypto Briefing)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-20T13:17:17.915882+00:00"
     }
   ]
 }
