@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-21T02:14:49.817689+00:00",
+  "last_updated": "2026-12-21T13:17:13.790420+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:vllm-project/vllm",
@@ -11757,6 +11757,613 @@
       "source": "Lobsters Hottest",
       "category": "TOOLS_WORKFLOWS",
       "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=586156",
+      "canonical_ids": [
+        "https://inc42.com/?p=586156"
+      ],
+      "url": "https://inc42.com/buzz/lymph-labs-raises-%e2%82%b938-cr-from-upgrad-to-build-ai-platform-for-doctors",
+      "urls": [
+        "https://inc42.com/buzz/lymph-labs-raises-%e2%82%b938-cr-from-upgrad-to-build-ai-platform-for-doctors"
+      ],
+      "title": "Lymph Labs Raises ₹38 Cr From upGrad To Build AI Platform For Doctors",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-core%3D%3D1.9.6",
+        "gh-rel:langchain-ai/langchain:langchain-core==1.9.6"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.6",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.6"
+      ],
+      "title": "langchain-ai/langchain langchain-core==1.9.6",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain%3D%3D1.7.1",
+        "gh-rel:langchain-ai/langchain:langchain==1.7.1"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.1"
+      ],
+      "title": "langchain-ai/langchain langchain==1.7.1",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-anthropic%3D%3D1.9.2",
+        "gh-rel:langchain-ai/langchain:langchain-anthropic==1.9.2"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.2",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.2"
+      ],
+      "title": "langchain-ai/langchain langchain-anthropic==1.9.2",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29567",
+      "canonical_ids": [
+        "arxiv:2612.29567",
+        "oai:arXiv.org:2612.29567v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29567",
+      "urls": [
+        "https://arxiv.org/abs/2612.29567"
+      ],
+      "title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "hn:50984048",
+      "canonical_ids": [
+        "hn:50984048",
+        "url:https://cnbc.com/2026/12/20/anthropic-ai-claude.html"
+      ],
+      "url": "https://cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "urls": [
+        "https://cnbc.com/2026/12/20/anthropic-ai-claude.html"
+      ],
+      "title": "Anthropic to block Claude from being used to pretrain new AI models",
+      "source": "Hacker News (story)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:fastrepl/anarlog",
+      "canonical_ids": [
+        "gh-repo:fastrepl/anarlog",
+        "gh-trending:fastrepl/anarlog:2026-12-21"
+      ],
+      "url": "https://github.com/fastrepl/anarlog",
+      "urls": [
+        "https://github.com/fastrepl/anarlog"
+      ],
+      "title": "fastrepl/anarlog — Open-source, local-first AI notepad for private meetings.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langchain-ai/langchain",
+      "canonical_ids": [
+        "gh-rel:langchain-ai/langchain:langchain-openrouter%3D%3D0.3.1",
+        "gh-rel:langchain-ai/langchain:langchain-openrouter==0.3.1"
+      ],
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openrouter%3D%3D0.3.1",
+      "urls": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-openrouter%3D%3D0.3.1"
+      ],
+      "title": "langchain-ai/langchain langchain-openrouter==0.3.1",
+      "source": "GitHub Release (langchain-ai/langchain)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:debpalash/voicestudio",
+      "canonical_ids": [
+        "gh-repo:debpalash/voicestudio",
+        "gh-trending:debpalash/VoiceStudio:2026-12-21"
+      ],
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "urls": [
+        "https://github.com/debpalash/VoiceStudio"
+      ],
+      "title": "debpalash/VoiceStudio — VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+      ],
+      "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "CBMixgFBVV95cUxNWUdaQ2RBSklNMVJ5WGdMQ1h5WDd3NW1lb1RmNElsLVF5V1Z0ZUxFSm9lMllKY2dVMVlMcmJYLThVdkthZS1RQ2NaUEk5WFpSdDA0NFBqWXpfaUdkTU1GNm41TGlzWHAzcERNOE12bFI3YjhNYmRuaHhWM0VfN05GN29aV05WWGxZcjdJVlVCMzd5WS1mTzlsaU42eWJFWE1XTW9pdUMwcW1fZ3FNUEpZLU1nb20xc2hLZkFkNmFLTXZfdzV2Z2fSAcsBQVVfeXFMTk1Ea2V1THNDWU8yNFRlZzA2T1JERGZBdmNvdVRCb2tMSHJ5ZjM5RkNiZ3l6alRNTDZxeDlVT0dldnlaWHZaNDRYOXNkQW9UcnA2cWgtUmNjSjFnSlZuSHRVMUdwS1FrUUsxZmpoY1RlT3hYQ2dialhvb2pYcHNlbDE3V0Y5VE00czVjYVRndzR5dzJvUGZVbHJ3NmFRSGdyRkZLSWFkSkZWQzlmLUctYi0yMmE2TERhUGpGa09TLTF3R0ZZdU16Rlh6T28",
+      "canonical_ids": [
+        "CBMixgFBVV95cUxNWUdaQ2RBSklNMVJ5WGdMQ1h5WDd3NW1lb1RmNElsLVF5V1Z0ZUxFSm9lMllKY2dVMVlMcmJYLThVdkthZS1RQ2NaUEk5WFpSdDA0NFBqWXpfaUdkTU1GNm41TGlzWHAzcERNOE12bFI3YjhNYmRuaHhWM0VfN05GN29aV05WWGxZcjdJVlVCMzd5WS1mTzlsaU42eWJFWE1XTW9pdUMwcW1fZ3FNUEpZLU1nb20xc2hLZkFkNmFLTXZfdzV2Z2fSAcsBQVVfeXFMTk1Ea2V1THNDWU8yNFRlZzA2T1JERGZBdmNvdVRCb2tMSHJ5ZjM5RkNiZ3l6alRNTDZxeDlVT0dldnlaWHZaNDRYOXNkQW9UcnA2cWgtUmNjSjFnSlZuSHRVMUdwS1FrUUsxZmpoY1RlT3hYQ2dialhvb2pYcHNlbDE3V0Y5VE00czVjYVRndzR5dzJvUGZVbHJ3NmFRSGdyRkZLSWFkSkZWQzlmLUctYi0yMmE2TERhUGpGa09TLTF3R0ZZdU16Rlh6T28"
+      ],
+      "url": "https://techgig.com/news/cloud-infrastructure/deloitte-india-launches-nvidia-powered-digital-twin-for-ai-data-centres/136910576",
+      "urls": [
+        "https://techgig.com/news/cloud-infrastructure/deloitte-india-launches-nvidia-powered-digital-twin-for-ai-data-centres/136910576"
+      ],
+      "title": "Deloitte India launches NVIDIA-powered digital twin for AI data centres",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/nvidia-open-source-ai-models-developers-devsparks-delhi",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/nvidia-open-source-ai-models-developers-devsparks-delhi"
+      ],
+      "url": "https://yourstory.com/2026/12/nvidia-open-source-ai-models-developers-devsparks-delhi",
+      "urls": [
+        "https://yourstory.com/2026/12/nvidia-open-source-ai-models-developers-devsparks-delhi"
+      ],
+      "title": "Own your intelligence: Nvidia’s Megh Makwana on why developers should build on open models",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=344621",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=344621"
+      ],
+      "url": "https://medianama.com/2026/12/223-truecaller-taskgenie-acquisition",
+      "urls": [
+        "https://medianama.com/2026/12/223-truecaller-taskgenie-acquisition"
+      ],
+      "title": "Truecaller forays into agentic voice AI with TaskGenie acquisition",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:openhackai/openhack",
+      "canonical_ids": [
+        "gh-repo:openhackai/openhack",
+        "gh-trending:openhackai/OpenHack:2026-12-21"
+      ],
+      "url": "https://github.com/openhackai/OpenHack",
+      "urls": [
+        "https://github.com/openhackai/OpenHack"
+      ],
+      "title": "openhackai/OpenHack — The #1 Open Source Pentest Harness",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:hkuds/vibe-trading",
+      "canonical_ids": [
+        "gh-repo:hkuds/vibe-trading",
+        "gh-trending:HKUDS/Vibe-Trading:2026-12-21"
+      ],
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "urls": [
+        "https://github.com/HKUDS/Vibe-Trading"
+      ],
+      "title": "HKUDS/Vibe-Trading — \"Vibe-Trading: Your Personal Trading Agent\"",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29452",
+      "canonical_ids": [
+        "arxiv:2612.29452",
+        "oai:arXiv.org:2612.29452v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29452",
+      "urls": [
+        "https://arxiv.org/abs/2612.29452"
+      ],
+      "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29504",
+      "canonical_ids": [
+        "arxiv:2612.29504",
+        "oai:arXiv.org:2612.29504v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29504",
+      "urls": [
+        "https://arxiv.org/abs/2612.29504"
+      ],
+      "title": "FLiTo: Fast High-Fidelity 3D Generation via Image Supervision",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29645",
+      "canonical_ids": [
+        "arxiv:2612.29645",
+        "oai:arXiv.org:2612.29645v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29645",
+      "urls": [
+        "https://arxiv.org/abs/2612.29645"
+      ],
+      "title": "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "CBMipwFBVV95cUxOZW9GTm1lMmpVYWdJNjlCQ2NKOS1tM2FmWVpXWmstX0Z0YUZnNzZTVlpyamxPZURzcXdVQzYxNEh1UE9xd2xEZmlQZTZJLUI1cXZLdVF5MmlJTU5IdWpxUzM4dk1TMGpIaG5IMGRENE5TVldYck1IX2RrbU1fM1kyQ2dUTDlTUDBhYlI4NmRrRUdNTG9XVmZJbGVjRDVYSHZBSURVOGZtNNIBrAFBVV95cUxQQThzZ3REYS1rVVFZam5KVHQtcHd4MHdIYlJQNlI2R0E5WlhadXhOVlBud19PeHJ6djd5U2VyT3VzZE9fQlpxMU4zRFNKcjN0SURBa1NzUjJjVXV4UVQxOE4zZGZfajE0dVF3Y2dFX3Z3QkZZVUk3WmhNbHd3ZXphUWZWUm11NWREa1U0cV9CNXlOV3pITHBxMDNXWmE5alZfNnhIdzhweDZUeGx2",
+      "canonical_ids": [
+        "CBMipwFBVV95cUxOZW9GTm1lMmpVYWdJNjlCQ2NKOS1tM2FmWVpXWmstX0Z0YUZnNzZTVlpyamxPZURzcXdVQzYxNEh1UE9xd2xEZmlQZTZJLUI1cXZLdVF5MmlJTU5IdWpxUzM4dk1TMGpIaG5IMGRENE5TVldYck1IX2RrbU1fM1kyQ2dUTDlTUDBhYlI4NmRrRUdNTG9XVmZJbGVjRDVYSHZBSURVOGZtNNIBrAFBVV95cUxQQThzZ3REYS1rVVFZam5KVHQtcHd4MHdIYlJQNlI2R0E5WlhadXhOVlBud19PeHJ6djd5U2VyT3VzZE9fQlpxMU4zRFNKcjN0SURBa1NzUjJjVXV4UVQxOE4zZGZfajE0dVF3Y2dFX3Z3QkZZVUk3WmhNbHd3ZXphUWZWUm11NWREa1U0cV9CNXlOV3pITHBxMDNXWmE5alZfNnhIdzhweDZUeGx2"
+      ],
+      "url": "https://securityweek.com/openai-agents-went-off-script-as-anthropic-limits-ai-research-capabilities",
+      "urls": [
+        "https://securityweek.com/openai-agents-went-off-script-as-anthropic-limits-ai-research-capabilities"
+      ],
+      "title": "OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities",
+      "source": "Frontier Labs Radar (Google News) (SecurityWeek)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "hn:50984133",
+      "canonical_ids": [
+        "hn:50984133",
+        "url:https://reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21"
+      ],
+      "url": "https://reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21",
+      "urls": [
+        "https://reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21"
+      ],
+      "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+      "source": "Hacker News (story)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29581",
+      "canonical_ids": [
+        "arxiv:2612.29581",
+        "oai:arXiv.org:2612.29581v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29581",
+      "urls": [
+        "https://arxiv.org/abs/2612.29581"
+      ],
+      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "CBMipwFBVV95cUxNOEhFZkdJTzdHSXdiMUUwU1JLTXFHY0NtUDFSeE9XRGdSSVBxQ2E0VEhQeVVfT1dDLVhiMkFfZGQyVUJEY0FoYjdnLXAyRTR3UXZGTkpnSmtrSVRjWVpUT0lXRmdlQXpZem9JSTNDSkF5MmtVaVpySHcydWs4UUNFWjE4SS1FbElOSGtlSldkXzdqSjNkZVFzcURJNm9uVUYzajRPSzRMQdIBrAFBVV95cUxOQ1A3eUJITDlGRnV2Nk9Lc1RLYUdJa1VpT0V5T0laQVVhTVFGTktycktfZ3QtdnJCajNiVWNZa2x6UlM3U2FQM1ZwTTlZdWNPSlF3ZTZHUm5mangza19WZWZMd2ZDS2NRbTJxM19FWVgwbU45bExQaHlqUjBhSXZweTZYQVh3alprQ1doakZrZWRZZHNfaU03WHRuTHVBd1M3ZWRvTW9hUWwwSjRn",
+      "canonical_ids": [
+        "CBMipwFBVV95cUxNOEhFZkdJTzdHSXdiMUUwU1JLTXFHY0NtUDFSeE9XRGdSSVBxQ2E0VEhQeVVfT1dDLVhiMkFfZGQyVUJEY0FoYjdnLXAyRTR3UXZGTkpnSmtrSVRjWVpUT0lXRmdlQXpZem9JSTNDSkF5MmtVaVpySHcydWs4UUNFWjE4SS1FbElOSGtlSldkXzdqSjNkZVFzcURJNm9uVUYzajRPSzRMQdIBrAFBVV95cUxOQ1A3eUJITDlGRnV2Nk9Lc1RLYUdJa1VpT0V5T0laQVVhTVFGTktycktfZ3QtdnJCajNiVWNZa2x6UlM3U2FQM1ZwTTlZdWNPSlF3ZTZHUm5mangza19WZWZMd2ZDS2NRbTJxM19FWVgwbU45bExQaHlqUjBhSXZweTZYQVh3alprQ1doakZrZWRZZHNfaU03WHRuTHVBd1M3ZWRvTW9hUWwwSjRn"
+      ],
+      "url": "https://techgig.com/news/industry/us-senate-passes-ai-chip-export-controls-ahead-of-house-vote/136908497",
+      "urls": [
+        "https://techgig.com/news/industry/us-senate-passes-ai-chip-export-controls-ahead-of-house-vote/136908497"
+      ],
+      "title": "US Senate passes AI chip export controls ahead of House vote",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.schneier.com/?p=73193",
+      "canonical_ids": [
+        "https://www.schneier.com/?p=73193"
+      ],
+      "url": "https://schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html",
+      "urls": [
+        "https://schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html"
+      ],
+      "title": "Meta Spies on Muse Conversations",
+      "source": "Schneier on Security",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29563",
+      "canonical_ids": [
+        "arxiv:2612.29563",
+        "oai:arXiv.org:2612.29563v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29563",
+      "urls": [
+        "https://arxiv.org/abs/2612.29563"
+      ],
+      "title": "SNARKUNSAT: Verifiable UNSAT at Scale",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "hn:50983657",
+      "canonical_ids": [
+        "hn:50983657",
+        "url:https://danclark.org/blog/anthropic-verified-ai-guardrails"
+      ],
+      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+      "urls": [
+        "https://danclark.org/blog/anthropic-verified-ai-guardrails"
+      ],
+      "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+      "source": "Hacker News (story)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=344675",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=344675"
+      ],
+      "url": "https://medianama.com/2026/12/223-bombay-hc-restrains-unauthorised-ai-shreya-ghoshals",
+      "urls": [
+        "https://medianama.com/2026/12/223-bombay-hc-restrains-unauthorised-ai-shreya-ghoshals"
+      ],
+      "title": "Bombay HC restrains unauthorised AI use of Shreya Ghoshal’s voice, name and likeness",
+      "source": "Medianama",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29455",
+      "canonical_ids": [
+        "arxiv:2612.29455",
+        "oai:arXiv.org:2612.29455v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29455",
+      "urls": [
+        "https://arxiv.org/abs/2612.29455"
+      ],
+      "title": "Dependencies Discovered During Work: Evidence from Public Jira Histories and a Replay of Declared, Readiness-Aware Development Paths",
+      "source": "arXiv cs.SE",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261221/p15#a261221p15",
+      "canonical_ids": [
+        "https://www.techmeme.com/261221/p15#a261221p15",
+        "url:https://pcmag.com/news/epic-games-updates-terms-to-curb-ai-training-on-its-game-data"
+      ],
+      "url": "https://techmeme.com/261221/p15",
+      "urls": [
+        "https://pcmag.com/news/epic-games-updates-terms-to-curb-ai-training-on-its-game-data",
+        "https://techmeme.com/261221/p15"
+      ],
+      "title": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content in AI training effective January 21; Epic is \"all in on AI\" (Jibin Joseph/PCMag)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "CBMiwgFBVV95cUxNWDFWZDlMcVJfeGJzM21zWEt6dFJyOHQ3WXN6VnNnbFpZN3lDOVNDMnhpVWNrWUNGRldJeVpvU2d0NTBjdDFmRUVYNmt6dGNaUUxqMXhqdi1jWnRaekcxY3ZTRF9oU1l4Z3BVUWd0R0VudGo3bzcyTDNOZUcwZXQtdWNRaDVHalVISHJOLS1Ob0JTdk84b0RMUy1TTFBkdFFJdzVmSnlpRVlqYWFkeTdmZ0dFZ2g2Z0ZMQ1luaGFMNUxqQdIBxwFBVV95cUxQRFEtYkxJVXMwZ0FmSDkyM2lLSEZrVjJocGFTZG9nMWdldWswekk5cVJxVDJOWHhUdG43LWoxZlU2TE1kc2lFcHFmUlBuNy0yMkxxRjRNU2t4UnBLNS1FT0dERTEwTDh1WmpVRVByR1pYMGliQjFzZEp0NHM0emtjSE1qSjlIWm1KV1RtbWxPREJ4aGNmNlFRWmEzZjdwR0pwSEVsdG50ZnNyVjZ4bVUzWjhwWnJ2MFc0djZwOVVuM1psTlFsOXlB",
+      "canonical_ids": [
+        "CBMiwgFBVV95cUxNWDFWZDlMcVJfeGJzM21zWEt6dFJyOHQ3WXN6VnNnbFpZN3lDOVNDMnhpVWNrWUNGRldJeVpvU2d0NTBjdDFmRUVYNmt6dGNaUUxqMXhqdi1jWnRaekcxY3ZTRF9oU1l4Z3BVUWd0R0VudGo3bzcyTDNOZUcwZXQtdWNRaDVHalVISHJOLS1Ob0JTdk84b0RMUy1TTFBkdFFJdzVmSnlpRVlqYWFkeTdmZ0dFZ2g2Z0ZMQ1luaGFMNUxqQdIBxwFBVV95cUxQRFEtYkxJVXMwZ0FmSDkyM2lLSEZrVjJocGFTZG9nMWdldWswekk5cVJxVDJOWHhUdG43LWoxZlU2TE1kc2lFcHFmUlBuNy0yMkxxRjRNU2t4UnBLNS1FT0dERTEwTDh1WmpVRVByR1pYMGliQjFzZEp0NHM0emtjSE1qSjlIWm1KV1RtbWxPREJ4aGNmNlFRWmEzZjdwR0pwSEVsdG50ZnNyVjZ4bVUzWjhwWnJ2MFc0djZwOVVuM1psTlFsOXlB"
+      ],
+      "url": "https://techgig.com/news/industry/microsoft-ai-ceo-mustafa-suleyman-calls-for-higher-taxes-to-offset-ai-job-losses/136907736",
+      "urls": [
+        "https://techgig.com/news/industry/microsoft-ai-ceo-mustafa-suleyman-calls-for-higher-taxes-to-offset-ai-job-losses/136907736"
+      ],
+      "title": "Microsoft AI CEO Mustafa Suleyman calls for higher taxes to offset AI job losses",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29497",
+      "canonical_ids": [
+        "arxiv:2612.29497",
+        "oai:arXiv.org:2612.29497v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29497",
+      "urls": [
+        "https://arxiv.org/abs/2612.29497"
+      ],
+      "title": "Targeted Reinforcement Learning via Agentic Programmatic Exploration",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29571",
+      "canonical_ids": [
+        "arxiv:2612.29571",
+        "oai:arXiv.org:2612.29571v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29571",
+      "urls": [
+        "https://arxiv.org/abs/2612.29571"
+      ],
+      "title": "LLMs Judge You Harshly When You Speak Figuratively",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.29582",
+      "canonical_ids": [
+        "arxiv:2612.29582",
+        "oai:arXiv.org:2612.29582v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.29582",
+      "urls": [
+        "https://arxiv.org/abs/2612.29582"
+      ],
+      "title": "MultiProbe: A family-centric multi-role active probing approach for IoT C2 server detection",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "CBMidkFVX3lxTE10WU10bzh1MjZRUFktOEdmT0ZHWnNTbHRrSzFvUEhKQzQwS054eU5zVVRuOC1HLXpPNTZ0ZENDUXJiYkllYUNnekVMcUtSV0lyc09CMUMwcnBwbkFFM2dpbDg1Y1YwLTROdUpST3FpY2YwQmV4WkE",
+      "canonical_ids": [
+        "CBMidkFVX3lxTE10WU10bzh1MjZRUFktOEdmT0ZHWnNTbHRrSzFvUEhKQzQwS054eU5zVVRuOC1HLXpPNTZ0ZENDUXJiYkllYUNnekVMcUtSV0lyc09CMUMwcnBwbkFFM2dpbDg1Y1YwLTROdUpST3FpY2YwQmV4WkE"
+      ],
+      "url": "https://finance.biggo.com/news/ca49af78-125a-4178-9b17-21fb093e3600",
+      "urls": [
+        "https://finance.biggo.com/news/ca49af78-125a-4178-9b17-21fb093e3600"
+      ],
+      "title": "AI Security Demand Ignites China A-Shares: Multiple Cybersecurity Stocks Hit Limit-Up; Microsoft Moves Post-Quantum Cryptography Migration Up to 2027",
+      "source": "AI Security & Policy Advisories (BigGo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cybersecurity-operations/rik-turner-on-ai-s-double-edged-impact-on-cybersecurity-and-2027-risks",
+      "canonical_ids": [
+        "https://www.darkreading.com/cybersecurity-operations/rik-turner-on-ai-s-double-edged-impact-on-cybersecurity-and-2027-risks"
+      ],
+      "url": "https://darkreading.com/cybersecurity-operations/rik-turner-on-ai-s-double-edged-impact-on-cybersecurity-and-2027-risks",
+      "urls": [
+        "https://darkreading.com/cybersecurity-operations/rik-turner-on-ai-s-double-edged-impact-on-cybersecurity-and-2027-risks"
+      ],
+      "title": "Rik Turner on AI's double-edged impact on cybersecurity and 2027 risks",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261221/p13#a261221p13",
+      "canonical_ids": [
+        "https://www.techmeme.com/261221/p13#a261221p13",
+        "url:https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai"
+      ],
+      "url": "https://techmeme.com/261221/p13",
+      "urls": [
+        "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai",
+        "https://techmeme.com/261221/p13"
+      ],
+      "title": "Sensor Tower: astrology app downloads rose 100%+ YoY to 190M+ in India in 2026 to November, above dating apps for the first time, as AI-powered apps fuel growth (Jagmeet Singh/TechCrunch)",
+      "source": "Techmeme",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cybersecurity-operations/theresa-lanowitz-on-ai-driven-offensive-security-and-cyber-resilience",
+      "canonical_ids": [
+        "https://www.darkreading.com/cybersecurity-operations/theresa-lanowitz-on-ai-driven-offensive-security-and-cyber-resilience"
+      ],
+      "url": "https://darkreading.com/cybersecurity-operations/theresa-lanowitz-on-ai-driven-offensive-security-and-cyber-resilience",
+      "urls": [
+        "https://darkreading.com/cybersecurity-operations/theresa-lanowitz-on-ai-driven-offensive-security-and-cyber-resilience"
+      ],
+      "title": "Theresa Lanowitz on AI-driven offensive security and cyber resilience",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261221/p19#a261221p19",
+      "canonical_ids": [
+        "https://www.techmeme.com/261221/p19#a261221p19",
+        "url:https://bloomberg.com/news/articles/2026-12-21/amazon-nvidia-among-tech-firms-competing-to-hire-energy-experts-for-ai-boom"
+      ],
+      "url": "https://techmeme.com/261221/p19",
+      "urls": [
+        "https://bloomberg.com/news/articles/2026-12-21/amazon-nvidia-among-tech-firms-competing-to-hire-energy-experts-for-ai-boom",
+        "https://techmeme.com/261221/p19"
+      ],
+      "title": "Nvidia, Oracle, Anthropic, OpenAI, Alphabet, Amazon, and Microsoft are hiring energy traders, negotiators, and engineers to power the AI infrastructure boom (Bloomberg)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261221/p16#a261221p16",
+      "canonical_ids": [
+        "https://www.techmeme.com/261221/p16#a261221p16",
+        "url:https://nbcnews.com/politics/congress/democrats-praise-timothee-chalamets-plea-ai-guardrails-snl-rcna615716"
+      ],
+      "url": "https://techmeme.com/261221/p16",
+      "urls": [
+        "https://nbcnews.com/politics/congress/democrats-praise-timothee-chalamets-plea-ai-guardrails-snl-rcna615716",
+        "https://techmeme.com/261221/p16"
+      ],
+      "title": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI \"guardrails\"; Chuck Schumer, Elizabeth Warren, and other Democrats endorse the idea on X (Raquel Coronell Uribe/NBC News)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261221/p17#a261221p17",
+      "canonical_ids": [
+        "https://www.techmeme.com/261221/p17#a261221p17",
+        "url:https://bloomberg.com/news/articles/2026-12-21/china-warns-of-silicon-curtain-as-us-moves-on-export-controls"
+      ],
+      "url": "https://techmeme.com/261221/p17",
+      "urls": [
+        "https://bloomberg.com/news/articles/2026-12-21/china-warns-of-silicon-curtain-as-us-moves-on-export-controls",
+        "https://techmeme.com/261221/p17"
+      ],
+      "title": "After the US Senate passed new chip curbs, Chinese Foreign Minister Wang Yi warns of a \"silicon curtain\" over AI, among the most senior officials to do so (Grady McGregor/Bloomberg)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261221/p12#a261221p12",
+      "canonical_ids": [
+        "https://www.techmeme.com/261221/p12#a261221p12",
+        "url:https://ft.com/content/24659e1c-618d-406c-94f8-df24e8de44bd"
+      ],
+      "url": "https://techmeme.com/261221/p12",
+      "urls": [
+        "https://ft.com/content/24659e1c-618d-406c-94f8-df24e8de44bd",
+        "https://techmeme.com/261221/p12"
+      ],
+      "title": "Gloom grips China's AI industry as the model performance gap widens after US chip and distillation curbs; Z.ai and MiniMax shares fell ~80% from their peaks (Eleanor Olcott/Financial Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "CBMiyAFBVV95cUxNcVZpenpPT1ZFM25fLVd2bGE3RkwtOC1tek1DWkJZNjdEcEtzRzNRZDNsNDNjSDE3encxNVU5dk12UW9HWjR4UC1SYllmY2RmdkxCdEl3aXBoYVZ6VzJaN0c2YnZuM1ZPWXJtOWhrQnBYZVJ6S2ZQNk1STkVFZWt4OVhJbGxQN21TQTRJOUU5LWZtYnFXSS1pR1ppR3NabFE2d016WXhocFNpSXk1TDFtWjJTYjk3SWRXazRQSHN1WmZ6Rnhmb1ZNWg",
+      "canonical_ids": [
+        "CBMiyAFBVV95cUxNcVZpenpPT1ZFM25fLVd2bGE3RkwtOC1tek1DWkJZNjdEcEtzRzNRZDNsNDNjSDE3encxNVU5dk12UW9HWjR4UC1SYllmY2RmdkxCdEl3aXBoYVZ6VzJaN0c2YnZuM1ZPWXJtOWhrQnBYZVJ6S2ZQNk1STkVFZWt4OVhJbGxQN21TQTRJOUU5LWZtYnFXSS1pR1ppR3NabFE2d016WXhocFNpSXk1TDFtWjJTYjk3SWRXazRQSHN1WmZ6Rnhmb1ZNWg"
+      ],
+      "url": "https://newschannel5.com/news/hendersonville-high-schooler-helps-shape-citys-ai-policy-through-revived-youth-advisory-council",
+      "urls": [
+        "https://newschannel5.com/news/hendersonville-high-schooler-helps-shape-citys-ai-policy-through-revived-youth-advisory-council"
+      ],
+      "title": "Hendersonville high schooler helps shape city's AI policy through revived Youth Advisory Council",
+      "source": "AI Security & Policy Advisories (News Channel 5 Nashville)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T13:17:13.790420+00:00"
     }
   ]
 }
