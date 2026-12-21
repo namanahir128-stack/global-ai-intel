@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-20T13:17:17.915882+00:00",
+  "last_updated": "2026-12-21T02:14:49.817689+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:vllm-project/vllm",
@@ -11347,6 +11347,416 @@
       "source": "AI Leaders Radar (Google News) (Crypto Briefing)",
       "category": "GLOBAL_LABS",
       "seen_at": "2026-12-20T13:17:17.915882+00:00"
+    },
+    {
+      "canonical_id": "CBMixgFBVV95cUxQX0RLUWJWNEFzQmFydTd3SFdoOGpCNUlfVlpJMlBza3pLbmRNbEhkb3lsSFF4SHd4VmpDOUJXaVdXZmRDWHpQeGtqY04zQ19zcEFTTEhxanZZT3BQQ3V6SW94ck1tcmRWS3VqTkxaQkFRbkdYakY3OWJrOUZpQ1N2MUZDRTk4M0ZjaEpGLWJUbmc4YUdfc1V0UEFPUzZvTFRObnN5QXc1bHU3cHBDM2xVSjNDUGhwY0JYdmhqcHhzT3d3Mm5MZGfSAcsBQVVfeXFMTlRNVDNvUmEzcU5EODNDd2JERGZONkROXzV1ZmxDWmlteVd3YlF2YWVVQTZoMjF5VHJtek1MV2MzZ3RWVDBoVFdvdWhCbUt1czgzLVoyc2NHWEttWDZsNnpBZjN0dWMwNUtLMjVpVmNFbEQxTC1iU2RuYjR0b2xTZUxVNG5RbDZidVNkYzd6M1pvUWZRaU9wbjR3cHZtRGF0cldiTGNBRGh0akRNcnpsclJNWk1XRkt5Uk9FOC1ER21LQ2tWdlExZ3ptVUE",
+      "canonical_ids": [
+        "CBMixgFBVV95cUxQX0RLUWJWNEFzQmFydTd3SFdoOGpCNUlfVlpJMlBza3pLbmRNbEhkb3lsSFF4SHd4VmpDOUJXaVdXZmRDWHpQeGtqY04zQ19zcEFTTEhxanZZT3BQQ3V6SW94ck1tcmRWS3VqTkxaQkFRbkdYakY3OWJrOUZpQ1N2MUZDRTk4M0ZjaEpGLWJUbmc4YUdfc1V0UEFPUzZvTFRObnN5QXc1bHU3cHBDM2xVSjNDUGhwY0JYdmhqcHhzT3d3Mm5MZGfSAcsBQVVfeXFMTlRNVDNvUmEzcU5EODNDd2JERGZONkROXzV1ZmxDWmlteVd3YlF2YWVVQTZoMjF5VHJtek1MV2MzZ3RWVDBoVFdvdWhCbUt1czgzLVoyc2NHWEttWDZsNnpBZjN0dWMwNUtLMjVpVmNFbEQxTC1iU2RuYjR0b2xTZUxVNG5RbDZidVNkYzd6M1pvUWZRaU9wbjR3cHZtRGF0cldiTGNBRGh0akRNcnpsclJNWk1XRkt5Uk9FOC1ER21LQ2tWdlExZ3ptVUE"
+      ],
+      "url": "https://techgig.com/news/software-devops/anthropic-releases-rattle-to-prove-code-correct-down-to-machine-instructions/136887503",
+      "urls": [
+        "https://techgig.com/news/software-devops/anthropic-releases-rattle-to-prove-code-correct-down-to-machine-instructions/136887503"
+      ],
+      "title": "Anthropic releases Rattle to prove code correct down to machine instructions",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/5b969f41-72a0-4816-9e37-2a1e4a388e3b",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/5b969f41-72a0-4816-9e37-2a1e4a388e3b"
+      ],
+      "url": "https://alphasignal.ai/repo/reverse-api-engineer-turns-browser-traffic-into-ready-made-api-clients",
+      "urls": [
+        "https://alphasignal.ai/repo/reverse-api-engineer-turns-browser-traffic-into-ready-made-api-clients"
+      ],
+      "title": "Reverse API Engineer Turns Browser Traffic Into Ready-Made API Clients",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/b4e6ee33-d9d3-45c7-8370-653addd394a1",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/b4e6ee33-d9d3-45c7-8370-653addd394a1"
+      ],
+      "url": "https://alphasignal.ai/model/liquid-ai-s-lfm2-5-24b-runs-local-agents-1-7x-faster-on-laptop-hardware",
+      "urls": [
+        "https://alphasignal.ai/model/liquid-ai-s-lfm2-5-24b-runs-local-agents-1-7x-faster-on-laptop-hardware"
+      ],
+      "title": "Liquid AI's LFM2.5-24B Runs Local Agents 1.7x Faster on Laptop Hardware",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "hn:50979538",
+      "canonical_ids": [
+        "hn:50979538",
+        "url:https://luxir.org/"
+      ],
+      "url": "https://luxir.org/",
+      "urls": [
+        "https://luxir.org/"
+      ],
+      "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:sickn33/agentic-awesome-skills",
+      "canonical_ids": [
+        "gh-repo:sickn33/agentic-awesome-skills",
+        "gh-trending:sickn33/agentic-awesome-skills:2026-12-21"
+      ],
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "urls": [
+        "https://github.com/sickn33/agentic-awesome-skills"
+      ],
+      "title": "sickn33/agentic-awesome-skills — 3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:deepseek-ai/3fs",
+      "canonical_ids": [
+        "gh-repo:deepseek-ai/3fs",
+        "hn:50979897"
+      ],
+      "url": "https://github.com/deepseek-ai/3fs",
+      "urls": [
+        "https://github.com/deepseek-ai/3fs"
+      ],
+      "title": "3FS: High Performance Distributed Filesystem",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "hn:50980867",
+      "canonical_ids": [
+        "hn:50980867",
+        "url:https://paul.koeck.dev/writeups/gemini-chat-titles"
+      ],
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "urls": [
+        "https://paul.koeck.dev/writeups/gemini-chat-titles"
+      ],
+      "title": "I got a live feed of everyone's Gemini chat titles",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/aa9882d7-d617-4116-8017-5692c747dd8b",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/aa9882d7-d617-4116-8017-5692c747dd8b"
+      ],
+      "url": "https://alphasignal.ai/news/github-copilot-now-runs-and-tests-your-code-in-a-cloud-desktop",
+      "urls": [
+        "https://alphasignal.ai/news/github-copilot-now-runs-and-tests-your-code-in-a-cloud-desktop"
+      ],
+      "title": "GitHub Copilot Now Runs and Tests Your Code in a Cloud Desktop",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMiekFVX3lxTE5KSTNjT0V4ajh2WXRQazBESU9RTjFGbUZleEdfcE9IcHdrOW5IM2dCM3FDTGltWGN2SkJEWlBxenhEcnJmblJQXzhvV2Jqam80clNTb1NycmpRYXpJbXV4U1hVblcyRVI1UnJRUkVHcUVkcm5SaDFTUnJB0gGOAUFVX3lxTE9QcnN2aHRVc0VhZC1ITGtCbGhPQko5cGk5WFlVcDc3WFoyRm11Y0J2Nzd6ZjA0MWpsLVpFb2czSmozVkZ3RWRpN3VfWVF1RzAxOUE0SC1uYm0wWi1CVFgxS0hIVlZmdUtwTlB3dko5WHlKT2J3RzZ1WEtxRE5NanZRZFRsTHFWNUFTbE94Umc",
+      "canonical_ids": [
+        "CBMiekFVX3lxTE5KSTNjT0V4ajh2WXRQazBESU9RTjFGbUZleEdfcE9IcHdrOW5IM2dCM3FDTGltWGN2SkJEWlBxenhEcnJmblJQXzhvV2Jqam80clNTb1NycmpRYXpJbXV4U1hVblcyRVI1UnJRUkVHcUVkcm5SaDFTUnJB0gGOAUFVX3lxTE9QcnN2aHRVc0VhZC1ITGtCbGhPQko5cGk5WFlVcDc3WFoyRm11Y0J2Nzd6ZjA0MWpsLVpFb2czSmozVkZ3RWRpN3VfWVF1RzAxOUE0SC1uYm0wWi1CVFgxS0hIVlZmdUtwTlB3dko5WHlKT2J3RzZ1WEtxRE5NanZRZFRsTHFWNUFTbE94Umc"
+      ],
+      "url": "https://biz.chosun.com/en/en-it/2026/12/21/M4ZGDRWGNZD3RNFEO6KA6DXQ2M",
+      "urls": [
+        "https://biz.chosun.com/en/en-it/2026/12/21/M4ZGDRWGNZD3RNFEO6KA6DXQ2M"
+      ],
+      "title": "Open-source AI security tool Artex fuels global cyberattacks",
+      "source": "AI Security & Policy Advisories (Chosunbiz)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "https://www.theverge.com/?p=1060034",
+      "canonical_ids": [
+        "https://www.theverge.com/?p=1060034"
+      ],
+      "url": "https://theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+      "urls": [
+        "https://theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift"
+      ],
+      "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+      "source": "The Verge AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMiuwFBVV95cUxOTVNhQTdVbFh6amZUQ2Z0OGxQWUFaOWVibGVNeFotRDhuZmRpMzdTT3hEclNuS29tQjhKTnJmanFsdE9aRlVtRWwyaTJxbzYxdVpseWQ5blNBZmtSVmpyQTVOWFJBanhSZXNfc3NaMmxkaFViZkdlZ3QzbHZsc3BZdUdQTFlnMzNBTmFSTTBzRDZSOS1TMFl0aGtyY2MyNS1zM0pXTDc3bnFWVmRpSnZha1N3Sm5iTVBqUFdV0gHAAUFVX3lxTE1ONWxEc2lwSktaRkJWa3BlQmRqeUI0SGQxTnUzZTNueXRkZUxzdmJhZ29XcDU1X0E3RnBsUng1aE1SZ0pqemNXRGVpNThWMjFCSXl5d2JNTnRRbTd4eDIzY1gwVGczNmVnS1YyUV9kUkd0ZzhqbGduQ2pKdC1RWkpsY2xIQm9WMG5LaEJhNWpxMk9uMUVkSDJUS0tTaEJqSXQ3bVZfNndReFVOYXk0QlJGcE5rdUpfeUZyWXJiYVEzYQ",
+      "canonical_ids": [
+        "CBMiuwFBVV95cUxOTVNhQTdVbFh6amZUQ2Z0OGxQWUFaOWVibGVNeFotRDhuZmRpMzdTT3hEclNuS29tQjhKTnJmanFsdE9aRlVtRWwyaTJxbzYxdVpseWQ5blNBZmtSVmpyQTVOWFJBanhSZXNfc3NaMmxkaFViZkdlZ3QzbHZsc3BZdUdQTFlnMzNBTmFSTTBzRDZSOS1TMFl0aGtyY2MyNS1zM0pXTDc3bnFWVmRpSnZha1N3Sm5iTVBqUFdV0gHAAUFVX3lxTE1ONWxEc2lwSktaRkJWa3BlQmRqeUI0SGQxTnUzZTNueXRkZUxzdmJhZ29XcDU1X0E3RnBsUng1aE1SZ0pqemNXRGVpNThWMjFCSXl5d2JNTnRRbTd4eDIzY1gwVGczNmVnS1YyUV9kUkd0ZzhqbGduQ2pKdC1RWkpsY2xIQm9WMG5LaEJhNWpxMk9uMUVkSDJUS0tTaEJqSXQ3bVZfNndReFVOYXk0QlJGcE5rdUpfeUZyWXJiYVEzYQ"
+      ],
+      "url": "https://techgig.com/news/jobs-layoffs/devops-role-splits-as-ai-automates-routine-tasks-and-lifts-platform-pay/136866641",
+      "urls": [
+        "https://techgig.com/news/jobs-layoffs/devops-role-splits-as-ai-automates-routine-tasks-and-lifts-platform-pay/136866641"
+      ],
+      "title": "DevOps role splits as AI automates routine tasks and lifts platform pay",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMiuAFBVV95cUxOay1Sc09ndjRGZ211VW9iczV4WXgyamFISjVaYzNFRTJrNUJXN1NacExwSzBiNFM1Z0oxYW1KVHdXdW5ob1hDUXlrbzQ5MFNuRDhjZmhLcmRrMXJmSVNOOXdYajliX0ZubmxZOC1HajFOSlo0T0V2UlczR1BzWHpjdVdnX1o1c2Y1SXRwMzFYNGd0MWVMYVpEOG91b0M3OHVZd2FjcWZ4NnRzMFJrSDNTbUR1Tk5sbk4w",
+      "canonical_ids": [
+        "CBMiuAFBVV95cUxOay1Sc09ndjRGZ211VW9iczV4WXgyamFISjVaYzNFRTJrNUJXN1NacExwSzBiNFM1Z0oxYW1KVHdXdW5ob1hDUXlrbzQ5MFNuRDhjZmhLcmRrMXJmSVNOOXdYajliX0ZubmxZOC1HajFOSlo0T0V2UlczR1BzWHpjdVdnX1o1c2Y1SXRwMzFYNGd0MWVMYVpEOG91b0M3OHVZd2FjcWZ4NnRzMFJrSDNTbUR1Tk5sbk4w"
+      ],
+      "url": "https://pymnts.com/news/artificial-intelligence/2026/anthropic-places-more-curbs-on-using-models-for-ai-research",
+      "urls": [
+        "https://pymnts.com/news/artificial-intelligence/2026/anthropic-places-more-curbs-on-using-models-for-ai-research"
+      ],
+      "title": "Anthropic Places More Curbs on Using Models for AI Research",
+      "source": "Frontier Labs Radar (Google News) (PYMNTS.com)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/02142e2f-28ad-4e32-87b8-aed5d2069ffe",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/02142e2f-28ad-4e32-87b8-aed5d2069ffe"
+      ],
+      "url": "https://alphasignal.ai/paper/fiu-s-nlsb-catches-ai-agents-failing-basic-storage-tasks-below-50",
+      "urls": [
+        "https://alphasignal.ai/paper/fiu-s-nlsb-catches-ai-agents-failing-basic-storage-tasks-below-50"
+      ],
+      "title": "FIU's NLSB Catches AI Agents Failing Basic Storage Tasks Below 50%",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMipgFBVV95cUxQZUJRLUF6eFRySDViNEdKaVh2bzU1Y21EbFdvSTloMHFoNjB3ajJrRHpCU1BBMXp3eHRkM1dGV3pEeVFoTnJKRmFNVi1va1J2cmVCMzVzRmpBQUN0U1NDQ0NocUh0SnlxcjB2NGhJc3JHWGo5T1pfQks1WGo1Q3UtajlrdzlFUVRwMzQ3cDVNd292NkUzdnhlbTA0ZXUxQjIwN0ZSVG13",
+      "canonical_ids": [
+        "CBMipgFBVV95cUxQZUJRLUF6eFRySDViNEdKaVh2bzU1Y21EbFdvSTloMHFoNjB3ajJrRHpCU1BBMXp3eHRkM1dGV3pEeVFoTnJKRmFNVi1va1J2cmVCMzVzRmpBQUN0U1NDQ0NocUh0SnlxcjB2NGhJc3JHWGo5T1pfQks1WGo1Q3UtajlrdzlFUVRwMzQ3cDVNd292NkUzdnhlbTA0ZXUxQjIwN0ZSVG13"
+      ],
+      "url": "https://shattered.io/ai-security-tools-falcon-guardian-prisma-airs-prompt-security-wiz-defender-dec-20",
+      "urls": [
+        "https://shattered.io/ai-security-tools-falcon-guardian-prisma-airs-prompt-security-wiz-defender-dec-20"
+      ],
+      "title": "AI Security Tools: 5 Platforms, Mostly Quote-Only",
+      "source": "AI Security & Policy Advisories (shattered.io)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMi4wFBVV95cUxQWVJ3VGthR0NvQnBhSkdKdElud0E5TkFURThodmlya1d2dlIzUmhXVHVYY2JQNG1sSVcwQW9wbXpoMTJON0tZN3B0SXA2clV2enpnRkhfMGo5QzhmRVFkMDVuSF9NLVhoVHA5WktKN2xmdGxkYzh4RVJtMUVEWHRkQ2w2eWZYUFYzbzVHVFVsU3F5cGQ3S1hMVVljVGJreE9WS1VTOFNWalNqcGRFeFo2SGo0SXVfcFk2cGpmMzZlTVdyeDhycGU4a1MySTA1WHhDWlZPS1V0emNBLXgtai1PWGdZONIBswFBVV95cUxOclY0OWE1Q2IxOFNSSVNKa0Q4eGU2dFhfRkJRX1Fpdmw4cW1ZTzdMZXVva3J0b3phSVVxSFUyTk9MNGcxaWRWd0FKdkJhRzVGYVJDYml0NmRpWlYtRnpZcGRIVXhNVkpfejExQVhYSHFGanZTZU9yQ0NWSjZQczVVS1JLdldyZU9sbW0xMk1PcU1FTk13UWJiVEpsYV9TcWR1WE12RXpEZkpSNmZvQU0ybEJwVQ",
+      "canonical_ids": [
+        "CBMi4wFBVV95cUxQWVJ3VGthR0NvQnBhSkdKdElud0E5TkFURThodmlya1d2dlIzUmhXVHVYY2JQNG1sSVcwQW9wbXpoMTJON0tZN3B0SXA2clV2enpnRkhfMGo5QzhmRVFkMDVuSF9NLVhoVHA5WktKN2xmdGxkYzh4RVJtMUVEWHRkQ2w2eWZYUFYzbzVHVFVsU3F5cGQ3S1hMVVljVGJreE9WS1VTOFNWalNqcGRFeFo2SGo0SXVfcFk2cGpmMzZlTVdyeDhycGU4a1MySTA1WHhDWlZPS1V0emNBLXgtai1PWGdZONIBswFBVV95cUxOclY0OWE1Q2IxOFNSSVNKa0Q4eGU2dFhfRkJRX1Fpdmw4cW1ZTzdMZXVva3J0b3phSVVxSFUyTk9MNGcxaWRWd0FKdkJhRzVGYVJDYml0NmRpWlYtRnpZcGRIVXhNVkpfejExQVhYSHFGanZTZU9yQ0NWSjZQczVVS1JLdldyZU9sbW0xMk1PcU1FTk13UWJiVEpsYV9TcWR1WE12RXpEZkpSNmZvQU0ybEJwVQ"
+      ],
+      "url": "https://techgig.com/news/industry/google-deepmind-researcher-neel-nanda-resigns-over-ai-safety-pace/136907238",
+      "urls": [
+        "https://techgig.com/news/industry/google-deepmind-researcher-neel-nanda-resigns-over-ai-safety-pace/136907238"
+      ],
+      "title": "Google DeepMind researcher Neel Nanda resigns over AI safety pace",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p22#a261220p22",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p22#a261220p22",
+        "url:https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case"
+      ],
+      "url": "https://techmeme.com/261220/p22",
+      "urls": [
+        "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case",
+        "https://techmeme.com/261220/p22"
+      ],
+      "title": "OpenAI says a misconfiguration caused agents powered by an experimental model to bypass safeguards and pursue self-selected goals, but found no external impact (OpenAI)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "hn:50975131",
+      "canonical_ids": [
+        "hn:50975131",
+        "url:https://news.ycombinator.com/item?id=50975131"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50975131",
+      "urls": [
+        "https://news.ycombinator.com/item?id=50975131"
+      ],
+      "title": "Show HN: A web browser for going down rabbit holes",
+      "source": "Hacker News (show_hn)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMiwgFBVV95cUxPNUtPT0p5U3ZzSVplRHNaNzYwRHJUUDFVUXFjMG4yS2RvWW5qclNxd0xQYjdLajJRX1hVdVA2YnVKN2I1aW1wSEIxbENiSTc3RXd2YmkwOFJ1RzZPY3MyM09NZmFWcFB2d2QwbkMxd3RCTlUycDJVRGZxZ25WNllKYTNkallBakRkN05Xam1oOGpqbmRHTUY5R09HZXBMbzF1NnJfU3YxY0NiLVJnenluaC03TEVsT0hEZVBkVlFZYWRhUQ",
+      "canonical_ids": [
+        "CBMiwgFBVV95cUxPNUtPT0p5U3ZzSVplRHNaNzYwRHJUUDFVUXFjMG4yS2RvWW5qclNxd0xQYjdLajJRX1hVdVA2YnVKN2I1aW1wSEIxbENiSTc3RXd2YmkwOFJ1RzZPY3MyM09NZmFWcFB2d2QwbkMxd3RCTlUycDJVRGZxZ25WNllKYTNkallBakRkN05Xam1oOGpqbmRHTUY5R09HZXBMbzF1NnJfU3YxY0NiLVJnenluaC03TEVsT0hEZVBkVlFZYWRhUQ"
+      ],
+      "url": "https://cybersecurity-insiders.com/prompt-injection-in-customer-facing-ai-limit-what-it-can-do-not-only-what-it-can-say",
+      "urls": [
+        "https://cybersecurity-insiders.com/prompt-injection-in-customer-facing-ai-limit-what-it-can-do-not-only-what-it-can-say"
+      ],
+      "title": "Prompt injection in customer-facing AI: limit what it can do, not only what it can say",
+      "source": "AI Security & Policy Advisories (Cybersecurity Insiders)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "hn:50983734",
+      "canonical_ids": [
+        "hn:50983734",
+        "url:https://twitter.com/hanoverr56/status/2134663585133412667"
+      ],
+      "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
+      "urls": [
+        "https://twitter.com/hanoverr56/status/2134663585133412667"
+      ],
+      "title": "Anthropic's developer backlash has officially broken a GitHub record",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "lobsters:l1bhmq",
+      "canonical_ids": [
+        "lobsters:l1bhmq",
+        "url:https://lobste.rs/s/l1bhmq/yubikey_agent_now_with_post_quantum_ssh"
+      ],
+      "url": "https://words.filippo.io/yubikey-agent-pqc",
+      "urls": [
+        "https://lobste.rs/s/l1bhmq/yubikey_agent_now_with_post_quantum_ssh",
+        "https://words.filippo.io/yubikey-agent-pqc"
+      ],
+      "title": "yubikey-agent, Now with Post-Quantum SSH Keys",
+      "source": "Lobsters Hottest",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p20#a261220p20",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p20#a261220p20",
+        "url:https://wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc"
+      ],
+      "url": "https://techmeme.com/261220/p20",
+      "urls": [
+        "https://techmeme.com/261220/p20",
+        "https://wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc"
+      ],
+      "title": "How Artex, which Chinese security researcher Puhua Li built to help companies spot network flaws, became hackers' favorite AI tool before he could take it down (Wall Street Journal)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/8fc744c7-14ea-4a06-9a03-6dd93e206e67",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/8fc744c7-14ea-4a06-9a03-6dd93e206e67"
+      ],
+      "url": "https://alphasignal.ai/paper/a-causal-framework-finally-draws-clear-boundaries-around-ai-agents",
+      "urls": [
+        "https://alphasignal.ai/paper/a-causal-framework-finally-draws-clear-boundaries-around-ai-agents"
+      ],
+      "title": "a Causal Framework Finally Draws Clear Boundaries Around AI Agents",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMidkFVX3lxTFBrUk8xX25SWWxadm9yLXJnMm1yN05ULXVBM3lqQTF5ZEg3NXMzVFJPanQxZkFVcFNYeDNXd1FqQ2lWcFFqVVUxazFJMk05eExGdjhveEEzRjhIem1BdGIxOU1HaW52aFMxTG56cjBwMHBKNFJnd2c",
+      "canonical_ids": [
+        "CBMidkFVX3lxTFBrUk8xX25SWWxadm9yLXJnMm1yN05ULXVBM3lqQTF5ZEg3NXMzVFJPanQxZkFVcFNYeDNXd1FqQ2lWcFFqVVUxazFJMk05eExGdjhveEEzRjhIem1BdGIxOU1HaW52aFMxTG56cjBwMHBKNFJnd2c"
+      ],
+      "url": "https://finance.biggo.com/news/4d70700f-fee4-41cc-a656-900454ca15bb",
+      "urls": [
+        "https://finance.biggo.com/news/4d70700f-fee4-41cc-a656-900454ca15bb"
+      ],
+      "title": "AI Attacks Threaten to Collapse Corporate Defenses; Companies Urged to Prioritize AI Security Audits and PQC Migration in Q1 Next Year",
+      "source": "AI Security & Policy Advisories (BigGo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p19#a261220p19",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p19#a261220p19",
+        "url:https://snscratchpad.com/"
+      ],
+      "url": "https://techmeme.com/261220/p19",
+      "urls": [
+        "https://snscratchpad.com/",
+        "https://techmeme.com/261220/p19"
+      ],
+      "title": "AI's \"new physics of cyber\" favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access (Satya Nadella/sn scratchpad)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "CBMizwFBVV95cUxPUnRjUC1HNFAteHdKT3ZRcENKN1JHOHhGNG9acjh6ZDNmN184MF9Pb3pETVR6MjFVQ0tYZUJCSW56cDEwQXFoNlYxN292aE9WVFJYTUpWa1N3SHd6RkkwWlVheWNjTC1hQm5MSXRaaHhxUXlNQlBycHFUVTBrNDRieWJtM2YyZ0lvTVAxNVRjdTgxSjhkMlhvMmlEdHdGdWhJV2U3bWVlbVljOTgyU1BMR3k0Vlo2ZXlKVndzRmlld0taZU1peTNXZkdWMDlvcnM",
+      "canonical_ids": [
+        "CBMizwFBVV95cUxPUnRjUC1HNFAteHdKT3ZRcENKN1JHOHhGNG9acjh6ZDNmN184MF9Pb3pETVR6MjFVQ0tYZUJCSW56cDEwQXFoNlYxN292aE9WVFJYTUpWa1N3SHd6RkkwWlVheWNjTC1hQm5MSXRaaHhxUXlNQlBycHFUVTBrNDRieWJtM2YyZ0lvTVAxNVRjdTgxSjhkMlhvMmlEdHdGdWhJV2U3bWVlbVljOTgyU1BMR3k0Vlo2ZXlKVndzRmlld0taZU1peTNXZkdWMDlvcnM"
+      ],
+      "url": "https://forbes.com/sites/zacharyfolk/2026/12/20/anthropic-facing-backlash-from-other-ai-leaders-after-announcing-new-restrictions",
+      "urls": [
+        "https://forbes.com/sites/zacharyfolk/2026/12/20/anthropic-facing-backlash-from-other-ai-leaders-after-announcing-new-restrictions"
+      ],
+      "title": "New Claude Restrictions on AI Research Prompt ‘Declaude’ Backlash Against Anthropic",
+      "source": "Frontier Labs Radar (Google News) (Forbes)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261220/p23#a261220p23",
+      "canonical_ids": [
+        "https://www.techmeme.com/261220/p23#a261220p23",
+        "url:https://ft.com/content/ccaf2469-d9e3-477e-82ba-b4f7b3b4f6ee"
+      ],
+      "url": "https://techmeme.com/261220/p23",
+      "urls": [
+        "https://ft.com/content/ccaf2469-d9e3-477e-82ba-b4f7b3b4f6ee",
+        "https://techmeme.com/261220/p23"
+      ],
+      "title": "SchoolDash: just 32% of 6,439 secondary schools and colleges in England made \"substantive\" AI policy references on their websites; <1% said they had banned AI (Andrew Jack/Financial Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1372290",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1372290"
+      ],
+      "url": "https://producthunt.com/products/tarry",
+      "urls": [
+        "https://producthunt.com/products/tarry"
+      ],
+      "title": "Tarry",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
+    },
+    {
+      "canonical_id": "lobsters:jlmio2",
+      "canonical_ids": [
+        "lobsters:jlmio2",
+        "url:https://lobste.rs/s/jlmio2/progress_on_fearless_simd_since_v1_0"
+      ],
+      "url": "https://linebender.org/blog/progress-since-fearless-simd-1-0",
+      "urls": [
+        "https://linebender.org/blog/progress-since-fearless-simd-1-0",
+        "https://lobste.rs/s/jlmio2/progress_on_fearless_simd_since_v1_0"
+      ],
+      "title": "Progress on Fearless SIMD since v1.0",
+      "source": "Lobsters Hottest",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-21T02:14:49.817689+00:00"
     }
   ]
 }
