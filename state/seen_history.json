@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-21T13:17:13.790420+00:00",
+  "last_updated": "2026-12-22T02:14:58.446819+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:vllm-project/vllm",
@@ -12364,6 +12364,485 @@
       "source": "AI Security & Policy Advisories (News Channel 5 Nashville)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-21T13:17:13.790420+00:00"
+    },
+    {
+      "canonical_id": "openrouter:anthropic/claude-opus-5.6",
+      "canonical_ids": [
+        "openrouter:anthropic/claude-opus-5.6",
+        "url:https://openrouter.ai/anthropic/claude-opus-5.6"
+      ],
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "urls": [
+        "https://openrouter.ai/anthropic/claude-opus-5.6"
+      ],
+      "title": "OpenRouter Model: Anthropic: Claude Opus 5.6",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "openrouter:anthropic/claude-sonnet-5.6",
+      "canonical_ids": [
+        "openrouter:anthropic/claude-sonnet-5.6",
+        "url:https://openrouter.ai/anthropic/claude-sonnet-5.6"
+      ],
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "urls": [
+        "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+      ],
+      "title": "OpenRouter Model: Anthropic: Claude Sonnet 5.6",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:the-shop/mitnc",
+      "canonical_ids": [
+        "gh-repo:the-shop/mitnc",
+        "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6",
+      "urls": [
+        "https://github.com/the-shop/mitnc",
+        "https://simonwillison.net/2026/Dec/21/claude-5-6"
+      ],
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "openrouter:openai/gpt-6.2-cyber",
+      "canonical_ids": [
+        "openrouter:openai/gpt-6.2-cyber",
+        "url:https://openrouter.ai/openai/gpt-6.2-cyber"
+      ],
+      "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
+      "urls": [
+        "https://openrouter.ai/openai/gpt-6.2-cyber"
+      ],
+      "title": "OpenRouter Model: OpenAI: GPT-6.2 Cyber",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "openrouter:subquadratic/subq-savant-1.5",
+      "canonical_ids": [
+        "openrouter:subquadratic/subq-savant-1.5",
+        "url:https://openrouter.ai/subquadratic/subq-savant-1.5"
+      ],
+      "url": "https://openrouter.ai/subquadratic/subq-savant-1.5",
+      "urls": [
+        "https://openrouter.ai/subquadratic/subq-savant-1.5"
+      ],
+      "title": "OpenRouter Model: Subquadratic: SubQ Savant 1.5",
+      "source": "OpenRouter Models",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "canonical_ids": [
+        "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+      ],
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "urls": [
+        "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+      ],
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:fastapi/fastapi",
+      "canonical_ids": [
+        "gh-rel:fastapi/fastapi:0.168.4"
+      ],
+      "url": "https://github.com/fastapi/fastapi/releases/tag/0.168.4",
+      "urls": [
+        "https://github.com/fastapi/fastapi/releases/tag/0.168.4"
+      ],
+      "title": "fastapi/fastapi 0.168.4",
+      "source": "GitHub Release (fastapi/fastapi)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "canonical_ids": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber"
+      ],
+      "title": "Introducing GPT‐6.2 Cyber and cyber-critical models in Daybreak",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "canonical_ids": [
+        "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+      ],
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "urls": [
+        "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+      ],
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "source": "Hugging Face Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/210ab8aa-7065-4847-a125-374abdb8616f",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/210ab8aa-7065-4847-a125-374abdb8616f"
+      ],
+      "url": "https://alphasignal.ai/model/nemochonk-95b-squeezes-into-12gb-vram-by-storing-experts-in-ram",
+      "urls": [
+        "https://alphasignal.ai/model/nemochonk-95b-squeezes-into-12gb-vram-by-storing-experts-in-ram"
+      ],
+      "title": "NemoChonk 95B Squeezes Into 12GB VRAM by Storing Experts in RAM",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2509.24372",
+      "canonical_ids": [
+        "arxiv:2509.24372",
+        "https://bair.berkeley.edu/blog/2026/12/21/population-serving/"
+      ],
+      "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving",
+      "urls": [
+        "https://arxiv.org/abs/2509.24372",
+        "https://bair.berkeley.edu/blog/2026/12/21/population-serving"
+      ],
+      "title": "Learning Continually from Inference Compute",
+      "source": "BAIR Blog",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:all-hands-ai/openhands",
+      "canonical_ids": [
+        "gh-rel:All-Hands-AI/OpenHands:v1.58.0",
+        "gh-rel:openhands/openhands:v1.58.0"
+      ],
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0",
+      "urls": [
+        "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0"
+      ],
+      "title": "All-Hands-AI/OpenHands v1.58.0",
+      "source": "GitHub Release (All-Hands-AI/OpenHands)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/21/artificial-analysis"
+      ],
+      "title": "Quoting Artificial Analysis",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "CBMisgFBVV95cUxOdkllQ0pBaUlxaTBTZENPUFpsOUxpeU1jbTFzaWdVLXQ0Mmc2bFFWRW4wWHRxSGFhY2NZcHFKT010QVlVMm80czNnRG42c3NldDU5U3NRaDZfc0IwWldrbXM0QlE2Sjl3UFdLbjhNcDdIdVFLbEdrZ3ZiSFpUbWRqTkdJOVFmRmRtRVFaTldObE5XZHpBYndHTFloNE56Wm1TYXIyNHFzWUpMMzk3SVEweFB3",
+      "canonical_ids": [
+        "CBMisgFBVV95cUxOdkllQ0pBaUlxaTBTZENPUFpsOUxpeU1jbTFzaWdVLXQ0Mmc2bFFWRW4wWHRxSGFhY2NZcHFKT010QVlVMm80czNnRG42c3NldDU5U3NRaDZfc0IwWldrbXM0QlE2Sjl3UFdLbjhNcDdIdVFLbEdrZ3ZiSFpUbWRqTkdJOVFmRmRtRVFaTldObE5XZHpBYndHTFloNE56Wm1TYXIyNHFzWUpMMzk3SVEweFB3"
+      ],
+      "url": "https://aa.com.tr/en/world/anthropic-unveils-2-new-claude-ai-models-after-delay-over-bioweapon-risks/4166668",
+      "urls": [
+        "https://aa.com.tr/en/world/anthropic-unveils-2-new-claude-ai-models-after-delay-over-bioweapon-risks/4166668"
+      ],
+      "title": "Anthropic unveils 2 new Claude AI models after delay over bioweapon risks",
+      "source": "Frontier Labs Radar (Google News) (Anadolu Ajansı)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "urn:latent-space:post:post_76871f1a-0f3f-4456-a9a1-19e82e0fba6a",
+      "canonical_ids": [
+        "urn:latent-space:post:post_76871f1a-0f3f-4456-a9a1-19e82e0fba6a"
+      ],
+      "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator",
+      "urls": [
+        "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator"
+      ],
+      "title": "How Y Combinator Reinvented Itself for AI",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies"
+      ],
+      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://claude.com/blog/claude-3d-builds",
+      "canonical_ids": [
+        "https://claude.com/blog/claude-3d-builds"
+      ],
+      "url": "https://claude.com/resources/articles/claude-3d-builds",
+      "urls": [
+        "https://claude.com/resources/articles/claude-3d-builds"
+      ],
+      "title": "Turn ideas into physical objects with Claude 3D Builds",
+      "source": "Claude Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2510.04374",
+      "canonical_ids": [
+        "arxiv:2510.04374",
+        "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"
+      ],
+      "url": "https://oneusefulthing.org/p/machines-i-built-in-my-sleep",
+      "urls": [
+        "https://arxiv.org/abs/2510.04374",
+        "https://oneusefulthing.org/p/machines-i-built-in-my-sleep"
+      ],
+      "title": "Machines I Built in My Sleep",
+      "source": "One Useful Thing (Ethan Mollick)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/5ce84aa1-e9a7-4c22-8612-fb3dcc0896f2",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/5ce84aa1-e9a7-4c22-8612-fb3dcc0896f2"
+      ],
+      "url": "https://alphasignal.ai/paper/boundary-blocks-144-of-144-attacks-where-prompt-only-ai-agents-failed",
+      "urls": [
+        "https://alphasignal.ai/paper/boundary-blocks-144-of-144-attacks-where-prompt-only-ai-agents-failed"
+      ],
+      "title": "Boundary Blocks 144 of 144 Attacks Where Prompt-Only AI Agents Failed",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "CBMiygFBVV95cUxPMTY3ZkY5eG5mQ2NzaThVNGl1UlR0RWt4MnUyaHZFQlF6OHoyLXctTmU2YUNmNWhwUndQQi1CTThvZnVKU1NLRkdYaXNpdXl5SlU2MTd1bVY5ZkxfUzdnNzdpRFJuSUs1Mk5qWlN2YzlKZUhKUkFhRERKMmljcHY0YVd2THdPdEJMU1doUU5PRkQxRVVlR01xekhnamh3RVdpOVhwTmsyNldtMlZVRXdtTUpaVmhfaWVkdDI1b0FOanREeE1FVzJfMld30gHGAUFVX3lxTFB1YUhrbUlOMDJrdUwzQlZBOFY4MTN6TXFOcC11Y003ZkFyMVNfY3gzamlOU05DbFRwREdYb1R0QnlUZ19IVzdiZ2ZnSnVKNmcxRjljY1lOaGlBOGpDMXc4akYxM2hmaWhWZXFoTHhIbS1OcDZGOHhYeHI4NWxueFBhNDhIRDg1djFnSktvdUJsOFEyQ29rMUZlNm5FalBDbDNGQy0xVERxS0UxSG84RmdtcGJUNk5DX1dXVE9TM2dTVklDRnFHdw",
+      "canonical_ids": [
+        "CBMiygFBVV95cUxPMTY3ZkY5eG5mQ2NzaThVNGl1UlR0RWt4MnUyaHZFQlF6OHoyLXctTmU2YUNmNWhwUndQQi1CTThvZnVKU1NLRkdYaXNpdXl5SlU2MTd1bVY5ZkxfUzdnNzdpRFJuSUs1Mk5qWlN2YzlKZUhKUkFhRERKMmljcHY0YVd2THdPdEJMU1doUU5PRkQxRVVlR01xekhnamh3RVdpOVhwTmsyNldtMlZVRXdtTUpaVmhfaWVkdDI1b0FOanREeE1FVzJfMld30gHGAUFVX3lxTFB1YUhrbUlOMDJrdUwzQlZBOFY4MTN6TXFOcC11Y003ZkFyMVNfY3gzamlOU05DbFRwREdYb1R0QnlUZ19IVzdiZ2ZnSnVKNmcxRjljY1lOaGlBOGpDMXc4akYxM2hmaWhWZXFoTHhIbS1OcDZGOHhYeHI4NWxueFBhNDhIRDg1djFnSktvdUJsOFEyQ29rMUZlNm5FalBDbDNGQy0xVERxS0UxSG84RmdtcGJUNk5DX1dXVE9TM2dTVklDRnFHdw"
+      ],
+      "url": "https://techgig.com/news/cybersecurity/github-repository-offers-configurations-to-block-anthropic-source-networks/136910569?next=1",
+      "urls": [
+        "https://techgig.com/news/cybersecurity/github-repository-offers-configurations-to-block-anthropic-source-networks/136910569?next=1"
+      ],
+      "title": "GitHub repository offers configurations to block Anthropic source networks",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:datasette/datasette-files",
+      "canonical_ids": [
+        "gh-repo:datasette/datasette-files",
+        "https://simonwillison.net/2026/Dec/21/datasette-files/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/21/datasette-files",
+      "urls": [
+        "https://github.com/datasette/datasette-files",
+        "https://simonwillison.net/2026/Dec/21/datasette-files"
+      ],
+      "title": "Datasette Files (Datasette Advent Day 21)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/next-generation-game-development",
+      "canonical_ids": [
+        "https://openai.com/index/next-generation-game-development"
+      ],
+      "url": "https://openai.com/index/next-generation-game-development",
+      "urls": [
+        "https://openai.com/index/next-generation-game-development"
+      ],
+      "title": "The next generation of game development",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding"
+      ],
+      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/2f7ab8ac-7a5a-434b-8947-595dbb675ee4",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/2f7ab8ac-7a5a-434b-8947-595dbb675ee4"
+      ],
+      "url": "https://alphasignal.ai/model/community-merges-two-minimax-h3-fine-tunes-into-one-plug-and-play-video-model",
+      "urls": [
+        "https://alphasignal.ai/model/community-merges-two-minimax-h3-fine-tunes-into-one-plug-and-play-video-model"
+      ],
+      "title": "Community Merges Two MiniMax-H3 Fine-Tunes Into One Plug-and-Play Video Model",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2610.27621",
+      "canonical_ids": [
+        "arxiv:2610.27621",
+        "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/"
+      ],
+      "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence",
+      "urls": [
+        "https://arxiv.org/abs/2610.27621",
+        "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence"
+      ],
+      "title": "Hardening Neural Networks for Space",
+      "source": "BAIR Blog",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/voyager",
+      "canonical_ids": [
+        "https://openai.com/index/voyager"
+      ],
+      "url": "https://openai.com/index/voyager",
+      "urls": [
+        "https://openai.com/index/voyager"
+      ],
+      "title": "Introducing OpenAI Voyager",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/gpt-ada-physics",
+      "canonical_ids": [
+        "https://openai.com/index/gpt-ada-physics"
+      ],
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "urls": [
+        "https://openai.com/index/gpt-ada-physics"
+      ],
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261221/p47#a261221p47",
+      "canonical_ids": [
+        "https://www.techmeme.com/261221/p47#a261221p47",
+        "url:https://thenextweb.com/news/antigravity-mobile-app-android-ios-europe"
+      ],
+      "url": "https://techmeme.com/261221/p47",
+      "urls": [
+        "https://techmeme.com/261221/p47",
+        "https://thenextweb.com/news/antigravity-mobile-app-android-ios-europe"
+      ],
+      "title": "Google launches Antigravity apps for Android and iOS; they're not currently available in the European Economic Area, the UK, or Switzerland (Ana Maria Constantin/The Next Web)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "CBMilAFBVV95cUxOOFNYMjNaWUtGa1JtSVI0VW1OeEZyUWZPU1VYTDRoQTJ0Q2dfQ3FXTmtzVzg1NXZxTVktREVuYldab1E3Skh5NlFwV2lrT3c4OW1pVjJLUWcwU3hRZVhOR3Z2Q3A1d2txdnlocDNHajJiRFZzU0dRMnhXazIzdjhpYjdUdXlueXhhNWFORDBPaG5iUFFq",
+      "canonical_ids": [
+        "CBMilAFBVV95cUxOOFNYMjNaWUtGa1JtSVI0VW1OeEZyUWZPU1VYTDRoQTJ0Q2dfQ3FXTmtzVzg1NXZxTVktREVuYldab1E3Skh5NlFwV2lrT3c4OW1pVjJLUWcwU3hRZVhOR3Z2Q3A1d2txdnlocDNHajJiRFZzU0dRMnhXazIzdjhpYjdUdXlueXhhNWFORDBPaG5iUFFq"
+      ],
+      "url": "https://linkedin.com/pulse/owasp-expands-generative-ai-security-guidance-address-dsd9e",
+      "urls": [
+        "https://linkedin.com/pulse/owasp-expands-generative-ai-security-guidance-address-dsd9e"
+      ],
+      "title": "OWASP Expands Generative AI Security Guidance To Address AI Agents and Enterprise Data Protection",
+      "source": "AI Security & Policy Advisories (LinkedIn)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "canonical_ids": [
+        "https://www.anthropic.com/news/piloting-a-speed-limit"
+      ],
+      "url": "https://anthropic.com/news/piloting-a-speed-limit",
+      "urls": [
+        "https://anthropic.com/news/piloting-a-speed-limit"
+      ],
+      "title": "Piloting a speed limit on AI self-improvement",
+      "source": "Anthropic News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "CBMirAFBVV95cUxQTVdDN3pkVG94ME9VVkZ1VHM0SlJqS0NycVpxN0x2TzN0d3d2RUJLdkdyR0E0MjJyUWJjLVY1ekpfem5fSWFiV1YzVnlST1JabDItLW0xRF9NQ0JZYUlCOWxRY2YzVGNlMVlSUWxzanhzYjBWMml6VnRwWXFBcF96ajNSeV96TzI5NXFzTm1rOVlGRTNQS2JnelBhZXFwa1JCdHhFeUpwVFE4RE1J",
+      "canonical_ids": [
+        "CBMirAFBVV95cUxQTVdDN3pkVG94ME9VVkZ1VHM0SlJqS0NycVpxN0x2TzN0d3d2RUJLdkdyR0E0MjJyUWJjLVY1ekpfem5fSWFiV1YzVnlST1JabDItLW0xRF9NQ0JZYUlCOWxRY2YzVGNlMVlSUWxzanhzYjBWMml6VnRwWXFBcF96ajNSeV96TzI5NXFzTm1rOVlGRTNQS2JnelBhZXFwa1JCdHhFeUpwVFE4RE1J"
+      ],
+      "url": "https://securitytoday.com/articles/2026/12/21/ai-security-market-forecast-to-exceed-one-billion-dollars.aspx",
+      "urls": [
+        "https://securitytoday.com/articles/2026/12/21/ai-security-market-forecast-to-exceed-one-billion-dollars.aspx"
+      ],
+      "title": "AI Security Market Forecast to Exceed One Billion Dollars",
+      "source": "AI Security & Policy Advisories (Security Today)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=92068",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=92068"
+      ],
+      "url": "https://cyberscoop.com/ai-powered-cyberattacks-artex-cyberstrike-ai-xalgorix-security-hygiene",
+      "urls": [
+        "https://cyberscoop.com/ai-powered-cyberattacks-artex-cyberstrike-ai-xalgorix-security-hygiene"
+      ],
+      "title": "The AI-powered attack wave is real, but it’s built on old mistakes",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
+    },
+    {
+      "canonical_id": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "canonical_ids": [
+        "https://www.anthropic.com/news/updating-claudes-constitution"
+      ],
+      "url": "https://anthropic.com/news/updating-claudes-constitution",
+      "urls": [
+        "https://anthropic.com/news/updating-claudes-constitution"
+      ],
+      "title": "Updating Claude’s constitution",
+      "source": "Anthropic News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-22T02:14:58.446819+00:00"
     }
   ]
 }
