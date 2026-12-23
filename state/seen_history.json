@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-22T13:17:27.623478+00:00",
+  "last_updated": "2026-12-23T02:14:46.168757+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:pydantic/pydantic-ai",
@@ -12503,6 +12503,412 @@
       "source": "Ahead of AI (Sebastian Raschka)",
       "category": "RESEARCH_PAPERS",
       "seen_at": "2026-12-22T13:17:27.623478+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:pydantic/pydantic-ai",
+      "canonical_ids": [
+        "gh-rel:pydantic/pydantic-ai:v2.84.0"
+      ],
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0",
+      "urls": [
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0"
+      ],
+      "title": "pydantic/pydantic-ai v2.84.0 (2026-12-22)",
+      "source": "GitHub Release (pydantic/pydantic-ai)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+      ],
+      "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/llm-anthropic",
+      "canonical_ids": [
+        "gh-repo:simonw/llm-anthropic",
+        "https://simonwillison.net/2026/Dec/22/llm-anthropic/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic",
+      "urls": [
+        "https://github.com/simonw/llm-anthropic",
+        "https://simonwillison.net/2026/Dec/22/llm-anthropic"
+      ],
+      "title": "llm-anthropic 0.32",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=92086",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=92086"
+      ],
+      "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup",
+      "urls": [
+        "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup"
+      ],
+      "title": "Apple patches iPhone flaws, including one suspected in targeted attacks",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://mistral.ai/news/mistral-discovery/",
+      "canonical_ids": [
+        "https://mistral.ai/news/mistral-discovery/"
+      ],
+      "url": "https://mistral.ai/news/mistral-discovery",
+      "urls": [
+        "https://mistral.ai/news/mistral-discovery"
+      ],
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "source": "Mistral AI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials"
+      ],
+      "title": "Vercel removes 9,100 malicious AI skills stealing Windows credentials",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/chatgpt-financial-services-updates",
+      "canonical_ids": [
+        "https://openai.com/index/chatgpt-financial-services-updates"
+      ],
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates"
+      ],
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:datasette/datasette-export-database",
+      "canonical_ids": [
+        "gh-repo:datasette/datasette-export-database",
+        "https://simonwillison.net/2026/Dec/22/datasette-export-database/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database",
+      "urls": [
+        "https://github.com/datasette/datasette-export-database",
+        "https://simonwillison.net/2026/Dec/22/datasette-export-database"
+      ],
+      "title": "datasette-export-database 0.3a3",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+      "canonical_ids": [
+        "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+      ],
+      "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping",
+      "urls": [
+        "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping"
+      ],
+      "title": "Embedding-free topic discovery in Google Shopping",
+      "source": "Google Research Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "canonical_ids": [
+        "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+      ],
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
+      "urls": [
+        "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents"
+      ],
+      "title": "Bringing real-time security oversight to AI agents",
+      "source": "Google DeepMind Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/asgi-gzip",
+      "canonical_ids": [
+        "gh-repo:simonw/asgi-gzip",
+        "https://simonwillison.net/2026/Dec/22/asgi-gzip/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/22/asgi-gzip",
+      "urls": [
+        "https://github.com/simonw/asgi-gzip",
+        "https://simonwillison.net/2026/Dec/22/asgi-gzip"
+      ],
+      "title": "asgi-gzip 0.4",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/fc978ca7-4867-4df5-8072-a87623a14bc9",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/fc978ca7-4867-4df5-8072-a87623a14bc9"
+      ],
+      "url": "https://alphasignal.ai/model/caramel-2-brings-expressive-open-source-voice-ai-to-your-macbook",
+      "urls": [
+        "https://alphasignal.ai/model/caramel-2-brings-expressive-open-source-voice-ai-to-your-macbook"
+      ],
+      "title": "Caramel-2 Brings Expressive Open-Source Voice AI to Your MacBook",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.35428",
+      "canonical_ids": [
+        "arxiv:2612.35428",
+        "hf:2612.35428"
+      ],
+      "url": "https://huggingface.co/papers/2612.35428",
+      "urls": [
+        "https://arxiv.org/abs/2612.35428",
+        "https://huggingface.co/papers/2612.35428"
+      ],
+      "title": "Intellect-4",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/a3fd6d52-2858-4226-9a83-bcfe6e8fd983",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/a3fd6d52-2858-4226-9a83-bcfe6e8fd983"
+      ],
+      "url": "https://alphasignal.ai/repo/posthog-s-tastelab-forces-coding-agents-to-stop-and-get-human-approval",
+      "urls": [
+        "https://alphasignal.ai/repo/posthog-s-tastelab-forces-coding-agents-to-stop-and-get-human-approval"
+      ],
+      "title": "PostHog's TasteLab Forces Coding Agents to Stop and Get Human Approval",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=92083",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=92083"
+      ],
+      "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429",
+      "urls": [
+        "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429"
+      ],
+      "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/openai-safety-cases-update",
+      "canonical_ids": [
+        "https://openai.com/index/openai-safety-cases-update"
+      ],
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "urls": [
+        "https://openai.com/index/openai-safety-cases-update"
+      ],
+      "title": "An update on OpenAI’s approach to safety cases",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/"
+      ],
+      "url": "https://bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform",
+      "urls": [
+        "https://bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform"
+      ],
+      "title": "German police investigate teen behind AI-built Prime Market drug platform",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://www.theverge.com/?p=1061790",
+      "canonical_ids": [
+        "https://www.theverge.com/?p=1061790"
+      ],
+      "url": "https://theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "urls": [
+        "https://theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+      ],
+      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+      "source": "The Verge AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/055bcdf0-9f62-4f36-89b9-8e8b55bbef08",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/055bcdf0-9f62-4f36-89b9-8e8b55bbef08"
+      ],
+      "url": "https://alphasignal.ai/paper/prism-ds-beats-top-ai-data-science-agents-by-17-points-on-kaggle",
+      "urls": [
+        "https://alphasignal.ai/paper/prism-ds-beats-top-ai-data-science-agents-by-17-points-on-kaggle"
+      ],
+      "title": "PRISM-DS Beats Top AI Data Science Agents by 17 Points on Kaggle",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=92095",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=92095"
+      ],
+      "url": "https://statescoop.com/ai-agents-are-accelerating-cyberattacks-against-states-can-they-keep-up",
+      "urls": [
+        "https://statescoop.com/ai-agents-are-accelerating-cyberattacks-against-states-can-they-keep-up"
+      ],
+      "title": "AI agents are accelerating cyberattacks against states. Can they keep up?",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/research",
+      "canonical_ids": [
+        "gh-repo:simonw/research",
+        "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation",
+      "urls": [
+        "https://github.com/simonw/research",
+        "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation"
+      ],
+      "title": "Fetching and streaming user-provided URLs with safehttpx",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "canonical_ids": [
+        "https://openai.com/index/opening-an-openai-office-in-canada"
+      ],
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "urls": [
+        "https://openai.com/index/opening-an-openai-office-in-canada"
+      ],
+      "title": "Opening an OpenAI Office in Canada",
+      "source": "OpenAI News",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
+      "urls": [
+        "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026"
+      ],
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "CBMiiwFBVV95cUxNVFZzZXN6SURXSHp2a1B6MklEdktMdHVOZlY0RGdQdXZiNUpTZ3QzSW91c0o3QURrcU9OTW80NG1OSy1KZGhhWk01S2pYVHR3amFLWWxVSVJhLVRiekRSMmhHOGF2a2VrSTM4a21lQm1vVWVqODUySWh2UjV3TzJ2VlhKR3RzejRyNGEw",
+      "canonical_ids": [
+        "CBMiiwFBVV95cUxNVFZzZXN6SURXSHp2a1B6MklEdktMdHVOZlY0RGdQdXZiNUpTZ3QzSW91c0o3QURrcU9OTW80NG1OSy1KZGhhWk01S2pYVHR3amFLWWxVSVJhLVRiekRSMmhHOGF2a2VrSTM4a21lQm1vVWVqODUySWh2UjV3TzJ2VlhKR3RzejRyNGEw"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVFZzZXN6SURXSHp2a1B6MklEdktMdHVOZlY0RGdQdXZiNUpTZ3QzSW91c0o3QURrcU9OTW80NG1OSy1KZGhhWk01S2pYVHR3amFLWWxVSVJhLVRiekRSMmhHOGF2a2VrSTM4a21lQm1vVWVqODUySWh2UjV3TzJ2VlhKR3RzejRyNGEw?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVFZzZXN6SURXSHp2a1B6MklEdktMdHVOZlY0RGdQdXZiNUpTZ3QzSW91c0o3QURrcU9OTW80NG1OSy1KZGhhWk01S2pYVHR3amFLWWxVSVJhLVRiekRSMmhHOGF2a2VrSTM4a21lQm1vVWVqODUySWh2UjV3TzJ2VlhKR3RzejRyNGEw?oc=5"
+      ],
+      "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
+      "source": "Frontier Labs Radar (Google News) (The Guardian)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=344738",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=344738"
+      ],
+      "url": "https://medianama.com/2026/12/223-ai-student-data-privacy-india-schools",
+      "urls": [
+        "https://medianama.com/2026/12/223-ai-student-data-privacy-india-schools"
+      ],
+      "title": "Asked about AI and student privacy, Govt cites plagiarism checks and rules not yet in force",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "CBMiiAFBVV95cUxPc2lId051bWNrT3pmZlBrTFNMei1NQjdRcDVWR01ua3hldGtHMkVUWVJ6Zk5oMkFmUl8tZXZCazBCU0VZeGhaRUc0alRjaWNlRTVFaFFBZHFScjlIQWJ4VHE4ZEdFMDczb0VXY2ZucE1QWkw1MVIxTnBBVnBjcWpoM3VRZnItdUZq",
+      "canonical_ids": [
+        "CBMiiAFBVV95cUxPc2lId051bWNrT3pmZlBrTFNMei1NQjdRcDVWR01ua3hldGtHMkVUWVJ6Zk5oMkFmUl8tZXZCazBCU0VZeGhaRUc0alRjaWNlRTVFaFFBZHFScjlIQWJ4VHE4ZEdFMDczb0VXY2ZucE1QWkw1MVIxTnBBVnBjcWpoM3VRZnItdUZq"
+      ],
+      "url": "https://au.finance.yahoo.com/news/anthropic-ceo-dario-amodei-named-005600974.html",
+      "urls": [
+        "https://au.finance.yahoo.com/news/anthropic-ceo-dario-amodei-named-005600974.html"
+      ],
+      "title": "Anthropic CEO Dario Amodei named Time’s Person of the Year as AI race intensifies",
+      "source": "AI Leaders Radar (Google News) (Yahoo Finance Australia)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261222/p46#a261222p46",
+      "canonical_ids": [
+        "https://www.techmeme.com/261222/p46#a261222p46",
+        "url:https://wsj.com/tech/ai/oracle-says-its-fully-funded-it-needs-openai-to-do-the-same-67456bf4?reflink=desktopwebshare_permalink&st=WTBVGi"
+      ],
+      "url": "https://techmeme.com/261222/p46",
+      "urls": [
+        "https://techmeme.com/261222/p46",
+        "https://wsj.com/tech/ai/oracle-says-its-fully-funded-it-needs-openai-to-do-the-same-67456bf4?reflink=desktopwebshare_permalink&st=WTBVGi"
+      ],
+      "title": "OpenAI's funding issues raise questions about whether Oracle's top AI customer can pay for capacity, even as Oracle says its buildout is funded through FY 2030 (Sebastian Pellejero/Wall Street Journal)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261222/p45#a261222p45",
+      "canonical_ids": [
+        "https://www.techmeme.com/261222/p45#a261222p45",
+        "url:https://politico.com/news/2026/12/22/trump-leaves-world-guessing-on-chip-crackdown-spurred-by-nvidia-01224631"
+      ],
+      "url": "https://techmeme.com/261222/p45",
+      "urls": [
+        "https://politico.com/news/2026/12/22/trump-leaves-world-guessing-on-chip-crackdown-spurred-by-nvidia-01224631",
+        "https://techmeme.com/261222/p45"
+      ],
+      "title": "Trump leaves world guessing on chip crackdown spurred by Nvidia (Politico)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-23T02:14:46.168757+00:00"
     }
   ]
 }
