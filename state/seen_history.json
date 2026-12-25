@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-25T02:14:50.680851+00:00",
+  "last_updated": "2026-12-25T13:16:59.076579+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:modelcontextprotocol/servers",
@@ -12406,6 +12406,574 @@
       "source": "Lobsters ML",
       "category": "TOOLS_WORKFLOWS",
       "seen_at": "2026-12-25T02:14:50.680851+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:langgenius/dify",
+      "canonical_ids": [
+        "gh-rel:langgenius/dify:1.21.1"
+      ],
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+      "urls": [
+        "https://github.com/langgenius/dify/releases/tag/1.21.1"
+      ],
+      "title": "langgenius/dify v1.21.1",
+      "source": "GitHub Release (langgenius/dify)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:alibaba/open-code-review",
+      "canonical_ids": [
+        "gh-repo:alibaba/open-code-review",
+        "gh-trending:alibaba/open-code-review:2026-12-25"
+      ],
+      "url": "https://github.com/alibaba/open-code-review",
+      "urls": [
+        "https://github.com/alibaba/open-code-review"
+      ],
+      "title": "alibaba/open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:ccch1mneyyy/dsh-go",
+      "canonical_ids": [
+        "gh-repo:ccch1mneyyy/dsh-go",
+        "gh-trending:ccch1mneyyy/dsh-Go:2026-12-25"
+      ],
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "urls": [
+        "https://github.com/ccch1mneyyy/dsh-Go"
+      ],
+      "title": "ccch1mneyyy/dsh-Go — dsh-go — DeepSeek Harness Claude Code Codex...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "CBMimgFBVV95cUxPalZUQ29zdHFXbHItSXhlU2xEWmRGVmFmdlpKQ044MFZaSFY3a2JTTlZwemthU1NEYjdiNzJXTVFJNXdkZDU3WFo5c1Z3WlZhY2NiLUtVRE9IbFd0eVhsVi1OWjItdmdFckJGZWpZMTdqTGJPS09sU0dYX0h3OUUwdVBKS2dKRC12QW03b0tLUE5OT0ZiZ1ZNczd30gGnAUFVX3lxTE5xZFl6VjhiNTlPQldFb2FvNHBZUEFJMHpWR2F5c1I5U3lKc2t2MjdCbF85RnRZM0VIRmZJc0NYY3EzQ2M0cTlJT05lSkU0eVoxaExLaHB3ZDJpd1hfMzVPVTN0WkxFYVFYdlBMcHNzRGl2UFpqbVhpTkR3SFFwU1hHVVFwcVJyRnRMT01YYUgzdDRGNFlfN1BCV0ZqZnJDLVl6d0c4SzJB",
+      "canonical_ids": [
+        "CBMimgFBVV95cUxPalZUQ29zdHFXbHItSXhlU2xEWmRGVmFmdlpKQ044MFZaSFY3a2JTTlZwemthU1NEYjdiNzJXTVFJNXdkZDU3WFo5c1Z3WlZhY2NiLUtVRE9IbFd0eVhsVi1OWjItdmdFckJGZWpZMTdqTGJPS09sU0dYX0h3OUUwdVBKS2dKRC12QW03b0tLUE5OT0ZiZ1ZNczd30gGnAUFVX3lxTE5xZFl6VjhiNTlPQldFb2FvNHBZUEFJMHpWR2F5c1I5U3lKc2t2MjdCbF85RnRZM0VIRmZJc0NYY3EzQ2M0cTlJT05lSkU0eVoxaExLaHB3ZDJpd1hfMzVPVTN0WkxFYVFYdlBMcHNzRGl2UFpqbVhpTkR3SFFwU1hHVVFwcVJyRnRMT01YYUgzdDRGNFlfN1BCV0ZqZnJDLVl6d0c4SzJB"
+      ],
+      "url": "https://edexlive.com/news/only-27-of-244-indiaai-labs-operational-across-23-states-and-uts",
+      "urls": [
+        "https://edexlive.com/news/only-27-of-244-indiaai-labs-operational-across-23-states-and-uts"
+      ],
+      "title": "Only 27 of 244 IndiaAI labs operational across 23 states and UTs",
+      "source": "IndiaAI Updates (EdexLive)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39819",
+      "canonical_ids": [
+        "arxiv:2612.39819",
+        "oai:arXiv.org:2612.39819v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39819",
+      "urls": [
+        "https://arxiv.org/abs/2612.39819"
+      ],
+      "title": "SSPARC: Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.38897",
+      "canonical_ids": [
+        "arxiv:2612.38897",
+        "hf:2612.38897"
+      ],
+      "url": "https://huggingface.co/papers/2612.38897",
+      "urls": [
+        "https://arxiv.org/abs/2612.38897",
+        "https://huggingface.co/papers/2612.38897"
+      ],
+      "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/ea94da1d-8e6c-4cd9-8280-9a52394f40c6",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/ea94da1d-8e6c-4cd9-8280-9a52394f40c6"
+      ],
+      "url": "https://alphasignal.ai/repo/hybrid-cls-v2-serves-128k-tokens-using-just-27-mib-of-memory",
+      "urls": [
+        "https://alphasignal.ai/repo/hybrid-cls-v2-serves-128k-tokens-using-just-27-mib-of-memory"
+      ],
+      "title": "Hybrid CLS-v2 Serves 128k Tokens Using Just 27 MiB of Memory",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/b2d370d9-3549-47ae-a650-3ccecefbedaa",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/b2d370d9-3549-47ae-a650-3ccecefbedaa"
+      ],
+      "url": "https://alphasignal.ai/news/alibaba-s-qwen-audio-3-1-flash-scores-84-7-at-the-lowest-price",
+      "urls": [
+        "https://alphasignal.ai/news/alibaba-s-qwen-audio-3-1-flash-scores-84-7-at-the-lowest-price"
+      ],
+      "title": "Alibaba's Qwen Audio 3.1 Flash Scores 84.7 at the Lowest Price",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/cad8fd56-9d67-4ee2-a502-f107ec2719e6",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/cad8fd56-9d67-4ee2-a502-f107ec2719e6"
+      ],
+      "url": "https://alphasignal.ai/news/bytedance-s-seed-asr-2-5-tops-speech-accuracy-charts-at-1-59-error-rate",
+      "urls": [
+        "https://alphasignal.ai/news/bytedance-s-seed-asr-2-5-tops-speech-accuracy-charts-at-1-59-error-rate"
+      ],
+      "title": "ByteDance's Seed ASR 2.5 Tops Speech Accuracy Charts at 1.59% Error Rate",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/72c4b171-8375-47ca-8075-d3a61dc56ea2",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/72c4b171-8375-47ca-8075-d3a61dc56ea2"
+      ],
+      "url": "https://alphasignal.ai/paper/baidu-s-omegaloop-slashes-transformer-decoding-costs-by-2-8x-with-one-checkpoint",
+      "urls": [
+        "https://alphasignal.ai/paper/baidu-s-omegaloop-slashes-transformer-decoding-costs-by-2-8x-with-one-checkpoint"
+      ],
+      "title": "Baidu's OmegaLoop Slashes Transformer Decoding Costs by 2.8x With One Checkpoint",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/8f79c0b3-4150-47d6-ac2a-388815212323",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/8f79c0b3-4150-47d6-ac2a-388815212323"
+      ],
+      "url": "https://alphasignal.ai/paper/baker-lab-s-sarp-trains-protein-design-10x-faster-without-sacrificing-accuracy",
+      "urls": [
+        "https://alphasignal.ai/paper/baker-lab-s-sarp-trains-protein-design-10x-faster-without-sacrificing-accuracy"
+      ],
+      "title": "Baker Lab's SARP Trains Protein Design 10x Faster Without Sacrificing Accuracy",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.41368",
+      "canonical_ids": [
+        "arxiv:2612.41368",
+        "hf:2612.41368"
+      ],
+      "url": "https://huggingface.co/papers/2612.41368",
+      "urls": [
+        "https://arxiv.org/abs/2612.41368",
+        "https://huggingface.co/papers/2612.41368"
+      ],
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39578",
+      "canonical_ids": [
+        "arxiv:2612.39578",
+        "hf:2612.39578"
+      ],
+      "url": "https://huggingface.co/papers/2612.39578",
+      "urls": [
+        "https://arxiv.org/abs/2612.39578",
+        "https://huggingface.co/papers/2612.39578"
+      ],
+      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261225/p6#a261225p6",
+      "canonical_ids": [
+        "https://www.techmeme.com/261225/p6#a261225p6",
+        "url:https://inc.com/aaron-mok/this-note-taking-startup-is-eyeing-560-million-in-sales-its-biggest-hurdle-is-a-social-taboo/91435180"
+      ],
+      "url": "https://techmeme.com/261225/p6",
+      "urls": [
+        "https://inc.com/aaron-mok/this-note-taking-startup-is-eyeing-560-million-in-sales-its-biggest-hurdle-is-a-social-taboo/91435180",
+        "https://techmeme.com/261225/p6"
+      ],
+      "title": "AI recording device maker Plaud raised a $73M Series A from investors including Vertex and Carbide at a $1B valuation; it has 3M users and 8K business customers (Aaron Mok/Inc)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39779",
+      "canonical_ids": [
+        "arxiv:2612.39779",
+        "oai:arXiv.org:2612.39779v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39779",
+      "urls": [
+        "https://arxiv.org/abs/2612.39779"
+      ],
+      "title": "PeerEval: An Open Toolkit and Leaderboard for Ranking LLMs by Peer Review",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39883",
+      "canonical_ids": [
+        "arxiv:2612.39883",
+        "oai:arXiv.org:2612.39883v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39883",
+      "urls": [
+        "https://arxiv.org/abs/2612.39883"
+      ],
+      "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39353",
+      "canonical_ids": [
+        "arxiv:2612.39353",
+        "hf:2612.39353"
+      ],
+      "url": "https://huggingface.co/papers/2612.39353",
+      "urls": [
+        "https://arxiv.org/abs/2612.39353",
+        "https://huggingface.co/papers/2612.39353"
+      ],
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39844",
+      "canonical_ids": [
+        "arxiv:2612.39844",
+        "oai:arXiv.org:2612.39844v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39844",
+      "urls": [
+        "https://arxiv.org/abs/2612.39844"
+      ],
+      "title": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses",
+      "source": "arXiv cs.SE",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "CBMidkFVX3lxTE41VjhMUjdWYVVid2VycUhYZzRWRWpMN2ZXUlFZU282SlljUURpbDZiQTJJbXItaXlidnN4WVZkWUJjMy1Ga0pvRFZjSno0cjBKYkxJc3ljRmdCQVh1M19yWWRiSE1WbkttcmlNNms5M29HLXBoNmc",
+      "canonical_ids": [
+        "CBMidkFVX3lxTE41VjhMUjdWYVVid2VycUhYZzRWRWpMN2ZXUlFZU282SlljUURpbDZiQTJJbXItaXlidnN4WVZkWUJjMy1Ga0pvRFZjSno0cjBKYkxJc3ljRmdCQVh1M19yWWRiSE1WbkttcmlNNms5M29HLXBoNmc"
+      ],
+      "url": "https://appdevelopermagazine.com/mistral-discovery-ai-science-team",
+      "urls": [
+        "https://appdevelopermagazine.com/mistral-discovery-ai-science-team"
+      ],
+      "title": "Mistral Discovery AI Science Team",
+      "source": "Frontier Labs Radar (Google News) (App Developer Magazine)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39825",
+      "canonical_ids": [
+        "arxiv:2612.39825",
+        "oai:arXiv.org:2612.39825v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39825",
+      "urls": [
+        "https://arxiv.org/abs/2612.39825"
+      ],
+      "title": "HandyMem: A Live Conversational Memory System for Edge Devices",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261225/p5#a261225p5",
+      "canonical_ids": [
+        "https://www.techmeme.com/261225/p5#a261225p5",
+        "url:https://reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25"
+      ],
+      "url": "https://techmeme.com/261225/p5",
+      "urls": [
+        "https://reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25",
+        "https://techmeme.com/261225/p5"
+      ],
+      "title": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people (Reuters)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/d7d478a4-4c2c-4a52-b763-fec7776d4356",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/d7d478a4-4c2c-4a52-b763-fec7776d4356"
+      ],
+      "url": "https://alphasignal.ai/news/google-s-antigravity-coding-platform-expands-to-30-languages-worldwide",
+      "urls": [
+        "https://alphasignal.ai/news/google-s-antigravity-coding-platform-expands-to-30-languages-worldwide"
+      ],
+      "title": "Google's Antigravity Coding Platform Expands to 30 Languages Worldwide",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anthod0/fast-prompt-guard",
+      "canonical_ids": [
+        "gh-repo:anthod0/fast-prompt-guard",
+        "hn:51039292"
+      ],
+      "url": "https://github.com/anthod0/fast-prompt-guard",
+      "urls": [
+        "https://github.com/anthod0/fast-prompt-guard"
+      ],
+      "title": "Show HN: A 1.15 MB prompt injection model in TypeScript that runs in 0.15ms",
+      "source": "Hacker News (show_hn)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/datasette-plugin",
+      "canonical_ids": [
+        "gh-repo:simonw/datasette-plugin",
+        "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins",
+      "urls": [
+        "https://github.com/simonw/datasette-plugin",
+        "https://simonwillison.net/2026/Dec/25/building-datasette-plugins"
+      ],
+      "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.41291",
+      "canonical_ids": [
+        "arxiv:2612.41291",
+        "hf:2612.41291"
+      ],
+      "url": "https://huggingface.co/papers/2612.41291",
+      "urls": [
+        "https://arxiv.org/abs/2612.41291",
+        "https://huggingface.co/papers/2612.41291"
+      ],
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39772",
+      "canonical_ids": [
+        "arxiv:2612.39772",
+        "oai:arXiv.org:2612.39772v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39772",
+      "urls": [
+        "https://arxiv.org/abs/2612.39772"
+      ],
+      "title": "Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.31967",
+      "canonical_ids": [
+        "arxiv:2612.31967",
+        "hf:2612.31967"
+      ],
+      "url": "https://huggingface.co/papers/2612.31967",
+      "urls": [
+        "https://arxiv.org/abs/2612.31967",
+        "https://huggingface.co/papers/2612.31967"
+      ],
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39780",
+      "canonical_ids": [
+        "arxiv:2612.39780",
+        "oai:arXiv.org:2612.39780v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39780",
+      "urls": [
+        "https://arxiv.org/abs/2612.39780"
+      ],
+      "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "CBMilwFBVV95cUxNNFlxMDRScWRmT2dvZlNwdklvaDJMRUJZLXktRmlwSENaZmhsczlBSjVJVXRReHZ4ZFdLSUJwbjdidVZmQjluZzNlWlNIeGpZU3ZncV9sbHF5RnhjQkxCSFdZQlE0TENyQmZEd1lVWTJzbjlJMXRqUnJYdVpCNUZ4QW9oTDRNQTFDVm5YT1hTb3dMWm1ib3ZJ",
+      "canonical_ids": [
+        "CBMilwFBVV95cUxNNFlxMDRScWRmT2dvZlNwdklvaDJMRUJZLXktRmlwSENaZmhsczlBSjVJVXRReHZ4ZFdLSUJwbjdidVZmQjluZzNlWlNIeGpZU3ZncV9sbHF5RnhjQkxCSFdZQlE0TENyQmZEd1lVWTJzbjlJMXRqUnJYdVpCNUZ4QW9oTDRNQTFDVm5YT1hTb3dMWm1ib3ZJ"
+      ],
+      "url": "https://tech.yahoo.com/ai/claude/articles/anthropic-expects-ai-improve-itself-085433966.html",
+      "urls": [
+        "https://tech.yahoo.com/ai/claude/articles/anthropic-expects-ai-improve-itself-085433966.html"
+      ],
+      "title": "Anthropic expects AI that can improve itself by next summer, and its CEO wants a speed limit",
+      "source": "Frontier Labs Radar (Google News) (Yahoo Tech)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1381076",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1381076"
+      ],
+      "url": "https://producthunt.com/products/bun-4",
+      "urls": [
+        "https://producthunt.com/products/bun-4"
+      ],
+      "title": "Bun 1.5",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39800",
+      "canonical_ids": [
+        "arxiv:2612.39800",
+        "oai:arXiv.org:2612.39800v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39800",
+      "urls": [
+        "https://arxiv.org/abs/2612.39800"
+      ],
+      "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "hn:51048456",
+      "canonical_ids": [
+        "hn:51048456",
+        "url:https://pixelart.studio/"
+      ],
+      "url": "https://pixelart.studio/",
+      "urls": [
+        "https://pixelart.studio/"
+      ],
+      "title": "Show HN: Open-source Pixel Art games harness",
+      "source": "Hacker News (show_hn)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39815",
+      "canonical_ids": [
+        "arxiv:2612.39815",
+        "oai:arXiv.org:2612.39815v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39815",
+      "urls": [
+        "https://arxiv.org/abs/2612.39815"
+      ],
+      "title": "Safe Automated Research",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261225/p7#a261225p7",
+      "canonical_ids": [
+        "https://www.techmeme.com/261225/p7#a261225p7",
+        "url:https://theinformation.com/articles/anthropic-rivals-building-quasi-safety-regulator-white-house"
+      ],
+      "url": "https://techmeme.com/261225/p7",
+      "urls": [
+        "https://techmeme.com/261225/p7",
+        "https://theinformation.com/articles/anthropic-rivals-building-quasi-safety-regulator-white-house"
+      ],
+      "title": "Sources: the Frontier Model Forum is coordinating AI firms' compliance with Trump's voluntary safety accord, retaining outside counsel to formalize its work (The Information)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261225/p3#a261225p3",
+      "canonical_ids": [
+        "https://www.techmeme.com/261225/p3#a261225p3",
+        "url:https://nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?smid=nytcore-ios-share&unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I"
+      ],
+      "url": "https://techmeme.com/261225/p3",
+      "urls": [
+        "https://nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?smid=nytcore-ios-share&unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I",
+        "https://techmeme.com/261225/p3"
+      ],
+      "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit (Zeyi Yang/New York Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1381025",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1381025"
+      ],
+      "url": "https://producthunt.com/products/vercel",
+      "urls": [
+        "https://producthunt.com/products/vercel"
+      ],
+      "title": "Vercel Drives",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.39922",
+      "canonical_ids": [
+        "arxiv:2612.39922",
+        "oai:arXiv.org:2612.39922v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.39922",
+      "urls": [
+        "https://arxiv.org/abs/2612.39922"
+      ],
+      "title": "Differential Privacy for Antennas (DPA): A Physical Layer Privacy Metric for Secure Communication",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1381362",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1381362"
+      ],
+      "url": "https://producthunt.com/products/hey-mint",
+      "urls": [
+        "https://producthunt.com/products/hey-mint"
+      ],
+      "title": "Hey Mint",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-25T13:16:59.076579+00:00"
     }
   ]
 }
