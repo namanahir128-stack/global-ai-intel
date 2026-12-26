@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-26T02:14:58.097832+00:00",
+  "last_updated": "2026-12-26T13:17:01.698338+00:00",
   "items": [
     {
       "canonical_id": "gh-repo:zed-industries/gpui",
@@ -12401,6 +12401,322 @@
       "source": "Lobsters AI",
       "category": "TOOLS_WORKFLOWS",
       "seen_at": "2026-12-26T02:14:58.097832+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:anomalyco/opencode",
+      "canonical_ids": [
+        "gh-rel:anomalyco/opencode:cli-rs-v0.1.0-preview.10"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10"
+      ],
+      "title": "opencode-native 0.1.0-preview.10",
+      "source": "GitHub Release (anomalyco/opencode)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:modelcontextprotocol/servers",
+      "canonical_ids": [
+        "gh-rel:modelcontextprotocol/servers:v2.10.0"
+      ],
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+      "urls": [
+        "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0"
+      ],
+      "title": "modelcontextprotocol/servers v2.10.0",
+      "source": "GitHub Release (modelcontextprotocol/servers)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "hn:51056347",
+      "canonical_ids": [
+        "hn:51056347",
+        "url:https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+      ],
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "urls": [
+        "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+      ],
+      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+      "source": "Hacker News (story)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/eaea41c5-1d1e-42f8-a0cb-bf69d47f5e5b",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/eaea41c5-1d1e-42f8-a0cb-bf69d47f5e5b"
+      ],
+      "url": "https://alphasignal.ai/repo/tsinghua-s-multi-agent-cad-turns-text-briefs-into-editable-3d-parts-for-13x-less",
+      "urls": [
+        "https://alphasignal.ai/repo/tsinghua-s-multi-agent-cad-turns-text-briefs-into-editable-3d-parts-for-13x-less"
+      ],
+      "title": "Tsinghua's Multi-Agent CAD Turns Text Briefs Into Editable 3D Parts for 13x Less",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "CBMivwFBVV95cUxQRVpQZ0QzazdrX1ZvRlA5YXFFc3pBNjdsRHlvaWNSb0NBU3VYT2RKaHpyMlE2dHkxTDRRWmpDTkFLQjFPVGhUSloxbHhaT0F1bm8yZ2RpYVdTeWdHMlR1Rk1EN003dEZLLTlOZkZLRGh5ZjZHSXU0RDZPbWtzUENHMnFBX1YxUkd6TGJJSDZIeFhDLTNBeFhVOWRNTXA5Y0Q3Q215UThTQ1NjbEtELV9iVTBIUkdabW9mN0U1Z25vSQ",
+      "canonical_ids": [
+        "CBMivwFBVV95cUxQRVpQZ0QzazdrX1ZvRlA5YXFFc3pBNjdsRHlvaWNSb0NBU3VYT2RKaHpyMlE2dHkxTDRRWmpDTkFLQjFPVGhUSloxbHhaT0F1bm8yZ2RpYVdTeWdHMlR1Rk1EN003dEZLLTlOZkZLRGh5ZjZHSXU0RDZPbWtzUENHMnFBX1YxUkd6TGJJSDZIeFhDLTNBeFhVOWRNTXA5Y0Q3Q215UThTQ1NjbEtELV9iVTBIUkdabW9mN0U1Z25vSQ"
+      ],
+      "url": "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact",
+      "urls": [
+        "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact"
+      ],
+      "title": "Researchers strip 97% of neurons from Alibaba's Qwen model and find its reasoning core still intact",
+      "source": "Frontier Labs Radar (Google News) (The Decoder)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/53bbe91e-2852-4230-bb93-ce368b663df8",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/53bbe91e-2852-4230-bb93-ce368b663df8"
+      ],
+      "url": "https://alphasignal.ai/paper/singapore-researchers-prove-waiting-for-a-better-ai-model-beats-starting-now",
+      "urls": [
+        "https://alphasignal.ai/paper/singapore-researchers-prove-waiting-for-a-better-ai-model-beats-starting-now"
+      ],
+      "title": "Singapore Researchers Prove Waiting for a Better AI Model Beats Starting Now",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/d3c05040-ae81-4ca3-a725-2d57c6ae2550",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/d3c05040-ae81-4ca3-a725-2d57c6ae2550"
+      ],
+      "url": "https://alphasignal.ai/repo/gakonst-s-open-source-nanocode-unifies-claude-codex-and-antigravity-agents",
+      "urls": [
+        "https://alphasignal.ai/repo/gakonst-s-open-source-nanocode-unifies-claude-codex-and-antigravity-agents"
+      ],
+      "title": "gakonst's Open-Source Nanocode Unifies Claude, Codex, and Antigravity Agents",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:0x0funky/agent-sprite-forge",
+      "canonical_ids": [
+        "gh-repo:0x0funky/agent-sprite-forge",
+        "gh-trending:0x0funky/agent-sprite-forge:2026-12-26"
+      ],
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "urls": [
+        "https://github.com/0x0funky/agent-sprite-forge"
+      ],
+      "title": "0x0funky/agent-sprite-forge — Agent skills that turn a request into 2D game art: characters, moves, maps...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "6b2079662b4f72f4b90bcb23",
+      "canonical_ids": [
+        "6b2079662b4f72f4b90bcb23"
+      ],
+      "url": "https://wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use",
+      "urls": [
+        "https://wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use"
+      ],
+      "title": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
+      "source": "Wired AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261226/p3#a261226p3",
+      "canonical_ids": [
+        "https://www.techmeme.com/261226/p3#a261226p3",
+        "url:https://businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12"
+      ],
+      "url": "https://techmeme.com/261226/p3",
+      "urls": [
+        "https://businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
+        "https://techmeme.com/261226/p3"
+      ],
+      "title": "Filing: Meta spends \"somewhere north of $100M in an annual run rate\" for news content, including an October 2024 deal worth $11.2M/year for \"real-time AI use\" (Lara O'Reilly/Business Insider)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/d8c9e49d-e400-4f8f-9543-a49354e03adb",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/d8c9e49d-e400-4f8f-9543-a49354e03adb"
+      ],
+      "url": "https://alphasignal.ai/repo/open-source-kazusa-drops-a-persistent-world-where-ai-characters-live-and",
+      "urls": [
+        "https://alphasignal.ai/repo/open-source-kazusa-drops-a-persistent-world-where-ai-characters-live-and"
+      ],
+      "title": "Open-Source Kazusa Drops a Persistent World Where AI Characters Live and Remember",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "hn:51053961",
+      "canonical_ids": [
+        "hn:51053961",
+        "url:https://aaryan1524.github.io/Visualize"
+      ],
+      "url": "https://aaryan1524.github.io/Visualize",
+      "urls": [
+        "https://aaryan1524.github.io/Visualize"
+      ],
+      "title": "/visualize (open-source skill to visualize anything)",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/26/sholto-douglas/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/26/sholto-douglas"
+      ],
+      "title": "Quoting Sholto Douglas, Anthropic",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "hn:51055600",
+      "canonical_ids": [
+        "hn:51055600",
+        "url:https://ytimesy.com/blog/bash-only"
+      ],
+      "url": "https://ytimesy.com/blog/bash-only",
+      "urls": [
+        "https://ytimesy.com/blog/bash-only"
+      ],
+      "title": "Bash is the only tool a coding agent needs",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "6b1ae0ceb6f3bcdfc936334a",
+      "canonical_ids": [
+        "6b1ae0ceb6f3bcdfc936334a"
+      ],
+      "url": "https://wired.com/story/youll-need-to-update-your-phone-more-often-now",
+      "urls": [
+        "https://wired.com/story/youll-need-to-update-your-phone-more-often-now"
+      ],
+      "title": "You’ll Need to Update Your Phone More Often Now",
+      "source": "Wired AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "CBMilAFBVV95cUxONUtSZU95a2p3a0tTbm5CbmxMME9ZSUd5ZjQ5aThfRkNiWG1GNlhEcXduYUgyX3k1RXZvakRYRVlMazdpa2FEVjJac0ZfQTZzXzJ1a0dKTENFd2RvNkM1UzFpU3Z3TzA0SEtTa3Y2LWZiYnV5MmN2d3cwNjJBSEk4cjhWZGx0QWx5dHdOVWFpZ2I2a2Ru",
+      "canonical_ids": [
+        "CBMilAFBVV95cUxONUtSZU95a2p3a0tTbm5CbmxMME9ZSUd5ZjQ5aThfRkNiWG1GNlhEcXduYUgyX3k1RXZvakRYRVlMazdpa2FEVjJac0ZfQTZzXzJ1a0dKTENFd2RvNkM1UzFpU3Z3TzA0SEtTa3Y2LWZiYnV5MmN2d3cwNjJBSEk4cjhWZGx0QWx5dHdOVWFpZ2I2a2Ru"
+      ],
+      "url": "https://business-reporter.co.uk/technology/why-an-ai-policy-document-is-not-governance",
+      "urls": [
+        "https://business-reporter.co.uk/technology/why-an-ai-policy-document-is-not-governance"
+      ],
+      "title": "Technology - Why an AI policy document is not governance",
+      "source": "AI Security & Policy Advisories (Business Reporter)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "CBMirgFBVV95cUxPSGZ5Ty1xenN3d25PazUzSEZsZTdsdFROM2VNLWhtbENpSkljeTBTMk5ZZUNSWndFUFNiWlAyYnZnbGF4aEJibHVVc2ZfZldtWjZ5cUU3TF80RmtrTkZDY3lLNDlBUUJ5ZGZZTG4zYVZRX3JzdUx5eWZEY2tobU5RTjBnTUdsTDBuTS10RlJXbGtVVjJjcEFadHJOVUszUUVPbEw4ajJNaFVsZHdnaWc",
+      "canonical_ids": [
+        "CBMirgFBVV95cUxPSGZ5Ty1xenN3d25PazUzSEZsZTdsdFROM2VNLWhtbENpSkljeTBTMk5ZZUNSWndFUFNiWlAyYnZnbGF4aEJibHVVc2ZfZldtWjZ5cUU3TF80RmtrTkZDY3lLNDlBUUJ5ZGZZTG4zYVZRX3JzdUx5eWZEY2tobU5RTjBnTUdsTDBuTS10RlJXbGtVVjJjcEFadHJOVUszUUVPbEw4ajJNaFVsZHdnaWc"
+      ],
+      "url": "https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
+      "urls": [
+        "https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729"
+      ],
+      "title": "Anthropic Researcher Says AI Found a Nuclear Test in Old Apollo 8 Photos",
+      "source": "Frontier Labs Radar (Google News) (Gizmodo)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "CBMiyAFBVV95cUxQRWZnN0xGdVg2czFtTWtSRThOR3M0Vk9uRFJTWE9PbFFsQ2tBX2pNMkU1WjRyd3RRNDBjYzViMS1hbG5UeEdaMzhWQlFpRVdtRmdNTWUzdXc1Ty1oQkhtenlyQ0VRRUd6UXhlbElVUDFwTmc0ZW85U1ZVRDQycGZzU1EzeDRteVdEdHM3V2dVclBqQ3l6MmFselJJVmJ4QW5fME0yQ1pDb3pDWDR5YzExcEJoVjhVVDBDaGs3Q2ljZmpVY1o2Q3NBcdIBzgFBVV95cUxPMi11c1NOMkZkTUk2dXBkZFg4dVFqVDVxUFlUN0NoVy1aTkFJM0pIYWhpd1ZMdjNwR3d6eXB2MV9xckJ0b1IzUHpBNGhEeG55MDdCRnIxVEVVQjhwb2pCNzUzanZKX3pBemZ4RXRoV3NTUkdoeFBCcFN5RnUzb3RZZ21CWUowTG94S1NwU1llZVZhTnF5RWQ3Zi13N0dGT1hmNFlmMXRINFNpc0JLQ2VJMXV3SjNvYUpiRzlpd01ZRmRYTm9xaWtiSDRVNVhIUQ",
+      "canonical_ids": [
+        "CBMiyAFBVV95cUxQRWZnN0xGdVg2czFtTWtSRThOR3M0Vk9uRFJTWE9PbFFsQ2tBX2pNMkU1WjRyd3RRNDBjYzViMS1hbG5UeEdaMzhWQlFpRVdtRmdNTWUzdXc1Ty1oQkhtenlyQ0VRRUd6UXhlbElVUDFwTmc0ZW85U1ZVRDQycGZzU1EzeDRteVdEdHM3V2dVclBqQ3l6MmFselJJVmJ4QW5fME0yQ1pDb3pDWDR5YzExcEJoVjhVVDBDaGs3Q2ljZmpVY1o2Q3NBcdIBzgFBVV95cUxPMi11c1NOMkZkTUk2dXBkZFg4dVFqVDVxUFlUN0NoVy1aTkFJM0pIYWhpd1ZMdjNwR3d6eXB2MV9xckJ0b1IzUHpBNGhEeG55MDdCRnIxVEVVQjhwb2pCNzUzanZKX3pBemZ4RXRoV3NTUkdoeFBCcFN5RnUzb3RZZ21CWUowTG94S1NwU1llZVZhTnF5RWQ3Zi13N0dGT1hmNFlmMXRINFNpc0JLQ2VJMXV3SjNvYUpiRzlpd01ZRmRYTm9xaWtiSDRVNVhIUQ"
+      ],
+      "url": "https://techgig.com/news/governance-policy/meity-proposes-regulatory-framework-and-safeguards-for-ai-agent-transactions/137030590",
+      "urls": [
+        "https://techgig.com/news/governance-policy/meity-proposes-regulatory-framework-and-safeguards-for-ai-agent-transactions/137030590"
+      ],
+      "title": "MeitY proposes regulatory framework and safeguards for AI agent transactions",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261226/p2#a261226p2",
+      "canonical_ids": [
+        "https://www.techmeme.com/261226/p2#a261226p2",
+        "url:https://bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports"
+      ],
+      "url": "https://techmeme.com/261226/p2",
+      "urls": [
+        "https://bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+        "https://techmeme.com/261226/p2"
+      ],
+      "title": "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference (Bloomberg)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1381680",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1381680"
+      ],
+      "url": "https://producthunt.com/products/solidcraft",
+      "urls": [
+        "https://producthunt.com/products/solidcraft"
+      ],
+      "title": "SolidCraft",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "CBMinAFBVV95cUxPZkZpMDlpNzFkZEtpYUhmM0FYWHpyLWFmOGVrdnVpLVJJd1RXdWlUWkRaS3Q3VmVRamppWDkxVHNVNXdjRGg2N2tzdnpsalU4WENLZjNBT2FfQmlPU1BwVFVMYWxLT0ctV2dWOHBTS3NCdGg1NDdWVU1XUVYybHdMc0txUERvYWN2SlRlV05ZNmVockpnQmhiSXlnMlI",
+      "canonical_ids": [
+        "CBMinAFBVV95cUxPZkZpMDlpNzFkZEtpYUhmM0FYWHpyLWFmOGVrdnVpLVJJd1RXdWlUWkRaS3Q3VmVRamppWDkxVHNVNXdjRGg2N2tzdnpsalU4WENLZjNBT2FfQmlPU1BwVFVMYWxLT0ctV2dWOHBTS3NCdGg1NDdWVU1XUVYybHdMc0txUERvYWN2SlRlV05ZNmVockpnQmhiSXlnMlI"
+      ],
+      "url": "https://scworld.com/brief/researchers-explore-human-centric-alignment-to-improve-ai-security",
+      "urls": [
+        "https://scworld.com/brief/researchers-explore-human-centric-alignment-to-improve-ai-security"
+      ],
+      "title": "Researchers explore human-centric alignment to improve AI security",
+      "source": "AI Security & Policy Advisories (SC Media)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1382296",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1382296"
+      ],
+      "url": "https://producthunt.com/products/google-flow",
+      "urls": [
+        "https://producthunt.com/products/google-flow"
+      ],
+      "title": "Google Flow Agent",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-26T13:17:01.698338+00:00"
     }
   ]
 }
