@@ -1,242 +1,8 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-27T02:15:00.228593+00:00",
+  "last_updated": "2026-12-27T13:17:24.093344+00:00",
   "items": [
-    {
-      "canonical_id": "gh-repo:keygraphhq/shannon",
-      "canonical_ids": [
-        "gh-repo:keygraphhq/shannon",
-        "gh-trending:KeygraphHQ/shannon:2026-12-13"
-      ],
-      "url": "https://github.com/KeygraphHQ/shannon",
-      "urls": [
-        "https://github.com/KeygraphHQ/shannon"
-      ],
-      "title": "KeygraphHQ/shannon — Shannon is an AI pentester for web applications and APIs.",
-      "source": "GitHub Trending",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:dietrichgebert/ponytail",
-      "canonical_ids": [
-        "gh-repo:dietrichgebert/ponytail",
-        "gh-trending:DietrichGebert/ponytail:2026-12-13"
-      ],
-      "url": "https://github.com/DietrichGebert/ponytail",
-      "urls": [
-        "https://github.com/DietrichGebert/ponytail"
-      ],
-      "title": "DietrichGebert/ponytail — Makes your AI agent think like the laziest senior dev in the room.",
-      "source": "GitHub Trending",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "6b1b75b9f7afdbffc0efb20d",
-      "canonical_ids": [
-        "6b1b75b9f7afdbffc0efb20d"
-      ],
-      "url": "https://wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here",
-      "urls": [
-        "https://wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here"
-      ],
-      "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here",
-      "source": "Wired AI",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "tag:alphasignal.ai,2026:story/0fe02831-676a-49e2-9c31-a4e6fa68130f",
-      "canonical_ids": [
-        "tag:alphasignal.ai,2026:story/0fe02831-676a-49e2-9c31-a4e6fa68130f"
-      ],
-      "url": "https://alphasignal.ai/model/comfy-org-ships-direct3d-v3-to-preserve-tiny-3d-details-latent-diffusion",
-      "urls": [
-        "https://alphasignal.ai/model/comfy-org-ships-direct3d-v3-to-preserve-tiny-3d-details-latent-diffusion"
-      ],
-      "title": "Comfy-Org Ships Direct3D-V3 to Preserve Tiny 3D Details Latent Diffusion Destroys",
-      "source": "AlphaSignal",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "tag:alphasignal.ai,2026:story/b1d76707-c2ed-428b-9940-2457d5f5dea8",
-      "canonical_ids": [
-        "tag:alphasignal.ai,2026:story/b1d76707-c2ed-428b-9940-2457d5f5dea8"
-      ],
-      "url": "https://alphasignal.ai/repo/google-releases-mecari-to-fix-japanese-pitch-accent-in-open-source-speech-tools",
-      "urls": [
-        "https://alphasignal.ai/repo/google-releases-mecari-to-fix-japanese-pitch-accent-in-open-source-speech-tools"
-      ],
-      "title": "Google Releases Mecari to Fix Japanese Pitch Accent in Open-Source Speech Tools",
-      "source": "AlphaSignal",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "https://www.techmeme.com/261213/p9#a261213p9",
-      "canonical_ids": [
-        "https://www.techmeme.com/261213/p9#a261213p9",
-        "url:https://technode.com/2026/12/08/ai-materials-startup-kairos-materials-raises-nearly-100-million-in-pre-a-funding"
-      ],
-      "url": "https://techmeme.com/261213/p9",
-      "urls": [
-        "https://techmeme.com/261213/p9",
-        "https://technode.com/2026/12/08/ai-materials-startup-kairos-materials-raises-nearly-100-million-in-pre-a-funding"
-      ],
-      "title": "China-based Kairos Materials, which develops AI tools that combine with lab experiments and engineering for materials discovery, raised a ~$100M pre-Series A (TechNode)",
-      "source": "Techmeme",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "tag:alphasignal.ai,2026:story/8c03f632-c4b7-45bc-94f2-8b0a79c3cc07",
-      "canonical_ids": [
-        "tag:alphasignal.ai,2026:story/8c03f632-c4b7-45bc-94f2-8b0a79c3cc07"
-      ],
-      "url": "https://alphasignal.ai/paper/tsinghua-s-dbcooker-beats-claude-code-by-28-points-on-database-coding",
-      "urls": [
-        "https://alphasignal.ai/paper/tsinghua-s-dbcooker-beats-claude-code-by-28-points-on-database-coding"
-      ],
-      "title": "Tsinghua's DBCooker Beats Claude Code by 28 Points on Database Coding",
-      "source": "AlphaSignal",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "CBMilwFBVV95cUxNWjhsTFBhdVJiOWM4Mzcxb21Ia2VSSnZZekFWY0hUZWJwZVN6WE5lY3d0aGYteEpfWnhDR3pRcTh0Tlk3RXJkcThydnJwSGdaNlE5NG9hbGFYel81b3kzTWdISEROM0lfZXNBcUtfdHU0SUdxY2lGd2JZT0VPVkpfRkVpNkVIU0ZucXdHYVVMWTFFdXRLZnY4",
-      "canonical_ids": [
-        "CBMilwFBVV95cUxNWjhsTFBhdVJiOWM4Mzcxb21Ia2VSSnZZekFWY0hUZWJwZVN6WE5lY3d0aGYteEpfWnhDR3pRcTh0Tlk3RXJkcThydnJwSGdaNlE5NG9hbGFYel81b3kzTWdISEROM0lfZXNBcUtfdHU0SUdxY2lGd2JZT0VPVkpfRkVpNkVIU0ZucXdHYVVMWTFFdXRLZnY4"
-      ],
-      "url": "https://tech.yahoo.com/ai/claude/articles/anthropic-explore-page-turns-claude-052410905.html",
-      "urls": [
-        "https://tech.yahoo.com/ai/claude/articles/anthropic-explore-page-turns-claude-052410905.html"
-      ],
-      "title": "Anthropic’s new Explore page turns Claude into a showroom for homemade AI apps",
-      "source": "Frontier Labs Radar (Google News) (Yahoo Tech)",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "CBMi2gFBVV95cUxQQjFFSUFXSHZjVnh6bEVyQjJpbUthcVpCcHM1LWlVNGd2WC1adWZhR0cyYjNkLUFHWmstWjQ5d1RNbmRvV29EeEp0aHdQNzVTRTVJbkJoQVZhSlF1bXhGX3ExTXF0VDl4emc4aDNrNlc3Y21aclF0Z09rd2pUejBWZmxqSnd3OUJGZ1BjXzc0MUl5TnBlcjBnb09GLXZseTZNMWtOQnpYUkJLS2J0ZVFfOXJzVFl6SU9zdVpFdFZsU2Q3WVMwdmhfRUJEM0kxZkpPTF96OGpzclNOQQ",
-      "canonical_ids": [
-        "CBMi2gFBVV95cUxQQjFFSUFXSHZjVnh6bEVyQjJpbUthcVpCcHM1LWlVNGd2WC1adWZhR0cyYjNkLUFHWmstWjQ5d1RNbmRvV29EeEp0aHdQNzVTRTVJbkJoQVZhSlF1bXhGX3ExTXF0VDl4emc4aDNrNlc3Y21aclF0Z09rd2pUejBWZmxqSnd3OUJGZ1BjXzc0MUl5TnBlcjBnb09GLXZseTZNMWtOQnpYUkJLS2J0ZVFfOXJzVFl6SU9zdVpFdFZsU2Q3WVMwdmhfRUJEM0kxZkpPTF96OGpzclNOQQ"
-      ],
-      "url": "https://thestandard.com.hk/news/article/351228/Almost-600-firms-apply-for-AI-security-scans-as-departments-build-cryptographic-inventories",
-      "urls": [
-        "https://thestandard.com.hk/news/article/351228/Almost-600-firms-apply-for-AI-security-scans-as-departments-build-cryptographic-inventories"
-      ],
-      "title": "Almost 600 firms apply for AI security scans as departments build cryptographic inventories",
-      "source": "AI Security & Policy Advisories (The Standard (HK))",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "CBMiywFBVV95cUxON1NxQUtZU0ZXd3ZCc1ZCUjE1R1NhbXpHbHlGZ1pud0tjSUZpUGtfc0dpUjZ0MFVBT25nWU0tcERxSkJTYmoyRWlvUDlucFJwcW5pTzFReVlXM0xSbmk1ZUpmWE5HdERkZGI3RzlYTzJsdk95eTQyTDdVc1VpRGVJWk84MXBuZlJnT2VNdXZvVGVENlRKVWhaOEI2aGZ1Y0x0aUh5Y2doTDRDbzRxTWFUcjRCRWZodTd0ODlLNDl0Z0pHMFVJMExoblJHYw",
-      "canonical_ids": [
-        "CBMiywFBVV95cUxON1NxQUtZU0ZXd3ZCc1ZCUjE1R1NhbXpHbHlGZ1pud0tjSUZpUGtfc0dpUjZ0MFVBT25nWU0tcERxSkJTYmoyRWlvUDlucFJwcW5pTzFReVlXM0xSbmk1ZUpmWE5HdERkZGI3RzlYTzJsdk95eTQyTDdVc1VpRGVJWk84MXBuZlJnT2VNdXZvVGVENlRKVWhaOEI2aGZ1Y0x0aUh5Y2doTDRDbzRxTWFUcjRCRWZodTd0ODlLNDl0Z0pHMFVJMExoblJHYw"
-      ],
-      "url": "https://rfi.fr/en/international/20261213-ai-security-fears-drive-a-push-to-overhaul-how-personal-data-is-protected-cryptography",
-      "urls": [
-        "https://rfi.fr/en/international/20261213-ai-security-fears-drive-a-push-to-overhaul-how-personal-data-is-protected-cryptography"
-      ],
-      "title": "AI security fears drive push to overhaul how personal data is protected",
-      "source": "AI Security & Policy Advisories (RFI)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "CBMijAFBVV95cUxQRmVVdnlMSVJkTW0yWkJIRjE2MUh1VGhlUlh2d2ttQmc1aUxORko2Vm95N3BaaVVEaWg2OVpFUS1PajJUeTBRaDdYWGlDYkFkSjVUMjVUUGFaVHJ3TUdDbzRWUFdJUUtoOXhBSmNNa3hQOGRmWnI3aVVUU2puZ0owdWRVZlR4Z19feUUwMQ",
-      "canonical_ids": [
-        "CBMijAFBVV95cUxQRmVVdnlMSVJkTW0yWkJIRjE2MUh1VGhlUlh2d2ttQmc1aUxORko2Vm95N3BaaVVEaWg2OVpFUS1PajJUeTBRaDdYWGlDYkFkSjVUMjVUUGFaVHJ3TUdDbzRWUFdJUUtoOXhBSmNNa3hQOGRmWnI3aVVUU2puZ0owdWRVZlR4Z19feUUwMQ"
-      ],
-      "url": "https://cybermagazine.com/news/agentic-ai-security-teleport-ceo-on-agent-swarm-risks",
-      "urls": [
-        "https://cybermagazine.com/news/agentic-ai-security-teleport-ceo-on-agent-swarm-risks"
-      ],
-      "title": "Agentic AI Security: Teleport CEO on Agent Swarm Risks",
-      "source": "AI Security & Policy Advisories (Cyber Magazine)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "CBMiO0FVX3lxTE5BMDBPOUx5UEphSTFQYjlaSHo1VVduTHR1Rjl1YlFJMi1HQ0cxZ0FTM1hJWEgxVTVyOHkw",
-      "canonical_ids": [
-        "CBMiO0FVX3lxTE5BMDBPOUx5UEphSTFQYjlaSHo1VVduTHR1Rjl1YlFJMi1HQ0cxZ0FTM1hJWEgxVTVyOHkw"
-      ],
-      "url": "https://t.co/ammMOnz844",
-      "urls": [
-        "https://t.co/ammMOnz844"
-      ],
-      "title": "Burnham Takes Frontier AI Safety Push to Miami G20 Summit",
-      "source": "AI Security & Policy Advisories (Howl.Link)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "https://www.techmeme.com/261213/p5#a261213p5",
-      "canonical_ids": [
-        "https://www.techmeme.com/261213/p5#a261213p5",
-        "url:https://wsj.com/finance/currencies/ai-fears-push-bitcoins-rebels-into-an-unlikely-alliance-with-wall-street-ab217947?reflink=desktopwebshare_permalink&st=JMuUvw"
-      ],
-      "url": "https://techmeme.com/261213/p5",
-      "urls": [
-        "https://techmeme.com/261213/p5",
-        "https://wsj.com/finance/currencies/ai-fears-push-bitcoins-rebels-into-an-unlikely-alliance-with-wall-street-ab217947?reflink=desktopwebshare_permalink&st=JMuUvw"
-      ],
-      "title": "Big funds like BlackRock and Fidelity joining efforts to shore up Bitcoin's security amid AI encryption fears risk a clash with ideological Bitcoin hardliners (Wall Street Journal)",
-      "source": "Techmeme",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "https://www.techmeme.com/261213/p3#a261213p3",
-      "canonical_ids": [
-        "https://www.techmeme.com/261213/p3#a261213p3",
-        "url:https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a?reflink=desktopwebshare_permalink&st=d3ck8v"
-      ],
-      "url": "https://techmeme.com/261213/p3",
-      "urls": [
-        "https://techmeme.com/261213/p3",
-        "https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a?reflink=desktopwebshare_permalink&st=d3ck8v"
-      ],
-      "title": "Sources: Xi Jinping was unsatisfied with Shanghai's AI industry progress, which played a role in the ouster of the city's former party chief Chen Jining (Lingling Wei/Wall Street Journal)",
-      "source": "Techmeme",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "CBMingFBVV95cUxPRUVDVEdtMTZpSVpMdFl2M1ZHNXBrR3lVWFByQVpEbjVLRWZrUGx3VlVoZHJ0Yjh0WC1OZzZndi01Y1FDQ3FVUE04NkIxS0hpQ2VZQkNUb1hlbmMyX2VXQlpPQmpDMEt4cWVlN2FneS1iN240dUpVNVVIOHJibi1Tc2U2UmhMOTVZYk9VREpmaFhkLWNQWXBDTEJMaXgzUQ",
-      "canonical_ids": [
-        "CBMingFBVV95cUxPRUVDVEdtMTZpSVpMdFl2M1ZHNXBrR3lVWFByQVpEbjVLRWZrUGx3VlVoZHJ0Yjh0WC1OZzZndi01Y1FDQ3FVUE04NkIxS0hpQ2VZQkNUb1hlbmMyX2VXQlpPQmpDMEt4cWVlN2FneS1iN240dUpVNVVIOHJibi1Tc2U2UmhMOTVZYk9VREpmaFhkLWNQWXBDTEJMaXgzUQ"
-      ],
-      "url": "https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a",
-      "urls": [
-        "https://wsj.com/world/china/behind-xis-purge-of-shanghai-boss-clashes-over-ai-policy-91450d8a"
-      ],
-      "title": "Exclusive | Behind Xi’s Purge of Shanghai Boss: Clashes Over AI Policy",
-      "source": "AI Security & Policy Advisories (WSJ)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
-    {
-      "canonical_id": "https://www.techmeme.com/261213/p12#a261213p12",
-      "canonical_ids": [
-        "https://www.techmeme.com/261213/p12#a261213p12",
-        "url:https://wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?reflink=desktopwebshare_permalink&st=Ty6jQA"
-      ],
-      "url": "https://techmeme.com/261213/p12",
-      "urls": [
-        "https://techmeme.com/261213/p12",
-        "https://wsj.com/tech/ai/harvard-math-class-ai-future-34aa87fa?reflink=desktopwebshare_permalink&st=Ty6jQA"
-      ],
-      "title": "Harvard's Math 55, dubbed the world's hardest math class and whose alumni include Levent Alpöge, sees record enrollment of 70 students as AI transforms math (Ben Cohen/Wall Street Journal)",
-      "source": "Techmeme",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-13T13:16:55.302603+00:00"
-    },
     {
       "canonical_id": "gh-repo:simonw/zero-likes",
       "canonical_ids": [
@@ -12558,6 +12324,255 @@
       "source": "AI Security & Policy Advisories (SMBtech)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-27T02:15:00.228593+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:panniantong/agent-reach",
+      "canonical_ids": [
+        "gh-repo:panniantong/agent-reach",
+        "gh-trending:Panniantong/Agent-Reach:2026-12-27"
+      ],
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "urls": [
+        "https://github.com/Panniantong/Agent-Reach"
+      ],
+      "title": "Panniantong/Agent-Reach — Give your AI agent eyes to see the entire internet.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:opendatalab/mineru",
+      "canonical_ids": [
+        "gh-repo:opendatalab/mineru",
+        "gh-trending:opendatalab/MinerU:2026-12-27"
+      ],
+      "url": "https://github.com/opendatalab/MinerU",
+      "urls": [
+        "https://github.com/opendatalab/MinerU"
+      ],
+      "title": "opendatalab/MinerU — Transforms complex documents like PDFs and Office docs into LLM-ready...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:sergebulaev/linkedin-skills",
+      "canonical_ids": [
+        "gh-repo:sergebulaev/linkedin-skills",
+        "gh-trending:sergebulaev/linkedin-skills:2026-12-27"
+      ],
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "urls": [
+        "https://github.com/sergebulaev/linkedin-skills"
+      ],
+      "title": "sergebulaev/linkedin-skills — Claude skills for LinkedIn. 12 Claude Code and Codex skills that write...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/582d3c9c-69df-4db2-aae0-538ed34b131e",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/582d3c9c-69df-4db2-aae0-538ed34b131e"
+      ],
+      "url": "https://alphasignal.ai/repo/agent-reach-gives-ai-agents-read-access-to-14-web-platforms-at-once",
+      "urls": [
+        "https://alphasignal.ai/repo/agent-reach-gives-ai-agents-read-access-to-14-web-platforms-at-once"
+      ],
+      "title": "Agent-Reach Gives AI Agents Read Access to 14 Web Platforms at Once",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/1841d8d4-a7dd-4e45-931e-0a738447637f",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/1841d8d4-a7dd-4e45-931e-0a738447637f"
+      ],
+      "url": "https://alphasignal.ai/repo/a-6-esp32-c6-secretly-decodes-starlink-satellites-through-a-window",
+      "urls": [
+        "https://alphasignal.ai/repo/a-6-esp32-c6-secretly-decodes-starlink-satellites-through-a-window"
+      ],
+      "title": "A $6 ESP32-C6 Secretly Decodes Starlink Satellites Through a Window",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "hn:51070142",
+      "canonical_ids": [
+        "hn:51070142",
+        "url:https://dither-lang.netlify.app/"
+      ],
+      "url": "https://dither-lang.netlify.app/",
+      "urls": [
+        "https://dither-lang.netlify.app/"
+      ],
+      "title": "Dither is a programming language for creative coding",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "CBMiYkFVX3lxTFBjRU1Wd0JFdGVOWnZidlNwNk9MVm5ZdG9ZMHBmRWI5Q1lOZnZyOXUxbjhIb2prRUNGUG9Cb2NhdlgzNklOaUJ4VVpLYXU3djFTTERQaTlFeGluVlA4d3NkYVNn",
+      "canonical_ids": [
+        "CBMiYkFVX3lxTFBjRU1Wd0JFdGVOWnZidlNwNk9MVm5ZdG9ZMHBmRWI5Q1lOZnZyOXUxbjhIb2prRUNGUG9Cb2NhdlgzNklOaUJ4VVpLYXU3djFTTERQaTlFeGluVlA4d3NkYVNn"
+      ],
+      "url": "https://globaltimes.cn/page/202612/1376962.shtml",
+      "urls": [
+        "https://globaltimes.cn/page/202612/1376962.shtml"
+      ],
+      "title": "Chinese firms block Anthropic from using their work amid global outcry over book destruction, AI ‘double standard’",
+      "source": "Frontier Labs Radar (Google News) (Global Times)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261227/p5#a261227p5",
+      "canonical_ids": [
+        "https://www.techmeme.com/261227/p5#a261227p5",
+        "url:https://bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin"
+      ],
+      "url": "https://techmeme.com/261227/p5",
+      "urls": [
+        "https://bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin",
+        "https://techmeme.com/261227/p5"
+      ],
+      "title": "Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payment institutions, with one company losing several million yuan (Bloomberg)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "hn:51070459",
+      "canonical_ids": [
+        "hn:51070459",
+        "url:https://intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html"
+      ],
+      "url": "https://intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "urls": [
+        "https://intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html"
+      ],
+      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/bf61d228-dcd8-403d-a4af-4545caf1e8c0",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/bf61d228-dcd8-403d-a4af-4545caf1e8c0"
+      ],
+      "url": "https://alphasignal.ai/paper/gemma-4-study-finds-the-last-ai-agent-s-persona-drives-creative-output",
+      "urls": [
+        "https://alphasignal.ai/paper/gemma-4-study-finds-the-last-ai-agent-s-persona-drives-creative-output"
+      ],
+      "title": "Gemma 4 Study Finds the Last AI Agent's Persona Drives Creative Output",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/27/git-repos-static/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/27/git-repos-static"
+      ],
+      "title": "Publishing Git repos with a static site generator",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "CBMixgFBVV95cUxONDgxQW9XbUk4ZUNuR1BQY1NuRzR2cDl3b1lGMmdVUFR3RFNqOXdGdjFrcEJZSFBHdU5HQU04Zm5IS1c0RjNNOEdpVFY2S2FNVHp5RFlLLUc4OU8zY1NRM0VDVHlSOTVha2dRYW9VQUN1VlZfTHRqaWM3QjRweVFsazVRNXM5d2FHRjhjMW9BNmlZQ0hDNkhSNUFzQk1nZ2tNdjMtVFBJRTFLbWNWWDZJdUp1T0ZfUUQ3emRoaWhBS1NkQ2lpNVHSAcYBQVVfeXFMTTVCYXJBV3loTWpRQmY0VXhHMmVmUXhMVGNkVGdQMElNZU15Z3JEcURWRHZCTVhRdTQwajRDR2Q5WS1qVXVaUHk2ZjZqTjRhTUk5TkpQaUFGTUVmUDlBaEx3UFZPejUtOUtURVlaVm92MzJxeGtmRElQR0NVc3g3ZTlrUmFRNWx2cld5RE92M244akdtckxNYzNXMnd2a19uMWpqZkRvaHNJc3dtTlFMaWNOQ1I3akYxMjVkMmNWSTRwVnZ1aFFR",
+      "canonical_ids": [
+        "CBMixgFBVV95cUxONDgxQW9XbUk4ZUNuR1BQY1NuRzR2cDl3b1lGMmdVUFR3RFNqOXdGdjFrcEJZSFBHdU5HQU04Zm5IS1c0RjNNOEdpVFY2S2FNVHp5RFlLLUc4OU8zY1NRM0VDVHlSOTVha2dRYW9VQUN1VlZfTHRqaWM3QjRweVFsazVRNXM5d2FHRjhjMW9BNmlZQ0hDNkhSNUFzQk1nZ2tNdjMtVFBJRTFLbWNWWDZJdUp1T0ZfUUQ3emRoaWhBS1NkQ2lpNVHSAcYBQVVfeXFMTTVCYXJBV3loTWpRQmY0VXhHMmVmUXhMVGNkVGdQMElNZU15Z3JEcURWRHZCTVhRdTQwajRDR2Q5WS1qVXVaUHk2ZjZqTjRhTUk5TkpQaUFGTUVmUDlBaEx3UFZPejUtOUtURVlaVm92MzJxeGtmRElQR0NVc3g3ZTlrUmFRNWx2cld5RE92M244akdtckxNYzNXMnd2a19uMWpqZkRvaHNJc3dtTlFMaWNOQ1I3akYxMjVkMmNWSTRwVnZ1aFFR"
+      ],
+      "url": "https://scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models",
+      "urls": [
+        "https://scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models"
+      ],
+      "title": "Ant Group AI team joins global backlash to block Anthropic from using its models",
+      "source": "Frontier Labs Radar (Google News) (South China Morning Post)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261227/p7#a261227p7",
+      "canonical_ids": [
+        "https://www.techmeme.com/261227/p7#a261227p7",
+        "url:https://ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b?accessToken=zwAAAaKw61vVkdObLRi6sXNLttOWCccbsCtTaw.MEQCICB7OsNxf7Gw1bazl9fsMyTgZSEc75D0wrPU5CTq-cSLAiBmhaMsb4OivWLh9sJqnpDxccKoYyZFVv989ogwYJjxuQ&sharetype=gift&token=f0fcb9a7-65ea-4d64-ab99-08365abb8eb2"
+      ],
+      "url": "https://techmeme.com/261227/p7",
+      "urls": [
+        "https://ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b?accessToken=zwAAAaKw61vVkdObLRi6sXNLttOWCccbsCtTaw.MEQCICB7OsNxf7Gw1bazl9fsMyTgZSEc75D0wrPU5CTq-cSLAiBmhaMsb4OivWLh9sJqnpDxccKoYyZFVv989ogwYJjxuQ&sharetype=gift&token=f0fcb9a7-65ea-4d64-ab99-08365abb8eb2",
+        "https://techmeme.com/261227/p7"
+      ],
+      "title": "Industry experts: cyber response groups like CrowdStrike are facing extreme workloads as banks battle AI-driven attacks; some banks are red teaming using ARTEX (Tabby Kinder/Financial Times)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "CBMi7wFBVV95cUxPdXJNR1RYbkVEQktvSzNyd0hhaWxOT2RRa2FHUTNwVjRxWHlOT280M1lBZURkSGFNX25UMFhMWDlqZG52Y0FrT250cGY2STJMU2Fib2NMcTBsSzNrMzRTWGo5TmR3WWwxczhISzVOVU5Zb1VHVXJaMnQ0clZjVTFGbndHWTc0OFhjdUQySU1GM2pVTk0xVnZHc04zcmZHNDhTaks4RS1fT3J3Skh4bHZYbXlSRVNKZU1hMk92Y25xeUxVd2pnMTd3dmttVTc4SDJjS2RkRXVlOXJhc3J0ZGxFVHdBalNVd1ppTW5pOGRmb9IBvwFBVV95cUxOWDJIMk9jTTFZcE9WVXVPYmRaWnI0U2lJRjVEdUdUc3BkaElWbEloaS1KczJFaENMRmNaYzItQTZ5bmVkV19WRHh4X1RWMWFzN3NMS2syejdyUXFnVW1RRzJqTExiTnJ3TXF2dXJ5WXBGLV9KQWo5Y2h4TG5XVjBPU1JUMDZydG5uRFJ5a0hiUkM4ejFicmJLeFF6eldPUElYQ1FKX0xlU1luTUVGMXJhUDZla05sYllZbl9FVGNUcw",
+      "canonical_ids": [
+        "CBMi7wFBVV95cUxPdXJNR1RYbkVEQktvSzNyd0hhaWxOT2RRa2FHUTNwVjRxWHlOT280M1lBZURkSGFNX25UMFhMWDlqZG52Y0FrT250cGY2STJMU2Fib2NMcTBsSzNrMzRTWGo5TmR3WWwxczhISzVOVU5Zb1VHVXJaMnQ0clZjVTFGbndHWTc0OFhjdUQySU1GM2pVTk0xVnZHc04zcmZHNDhTaks4RS1fT3J3Skh4bHZYbXlSRVNKZU1hMk92Y25xeUxVd2pnMTd3dmttVTc4SDJjS2RkRXVlOXJhc3J0ZGxFVHdBalNVd1ppTW5pOGRmb9IBvwFBVV95cUxOWDJIMk9jTTFZcE9WVXVPYmRaWnI0U2lJRjVEdUdUc3BkaElWbEloaS1KczJFaENMRmNaYzItQTZ5bmVkV19WRHh4X1RWMWFzN3NMS2syejdyUXFnVW1RRzJqTExiTnJ3TXF2dXJ5WXBGLV9KQWo5Y2h4TG5XVjBPU1JUMDZydG5uRFJ5a0hiUkM4ejFicmJLeFF6eldPUElYQ1FKX0xlU1luTUVGMXJhUDZla05sYllZbl9FVGNUcw"
+      ],
+      "url": "https://techgig.com/news/ai/onetrust-cto-dv-lamba-discusses-moving-agentic-governance-into-runtime-execution/137050929",
+      "urls": [
+        "https://techgig.com/news/ai/onetrust-cto-dv-lamba-discusses-moving-agentic-governance-into-runtime-execution/137050929"
+      ],
+      "title": "OneTrust CTO DV Lamba discusses moving agentic governance into runtime execution",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261227/p8#a261227p8",
+      "canonical_ids": [
+        "https://www.techmeme.com/261227/p8#a261227p8",
+        "url:https://nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html?smid=url-share&unlocked_article_code=1.a1E.QH9T.X-ciRtCp7t8Q"
+      ],
+      "url": "https://techmeme.com/261227/p8",
+      "urls": [
+        "https://nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html?smid=url-share&unlocked_article_code=1.a1E.QH9T.X-ciRtCp7t8Q",
+        "https://techmeme.com/261227/p8"
+      ],
+      "title": "Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face tighter US chip controls, threatening their AI ambitions (Humza Jilani/New York Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "CBMi6AFBVV95cUxNLXgwTXF3V2RTb0tZMHE5TXhGZ0NydWV1NFp1WEJCS1AwNzVJSjVRZ19LWmVCQUg5eERUNVhyLTZOdDR3bnhnQUFxNjBEaWJYVTJOOXAyTzBUNmRhUGdKWDZqZ3c2V0pSWVlHaW5PTHlOREtmNlFIZ3JHeVlqYnAzNTBKNHlrTGJVUkhaU1hhWDUxbEFQUFE1UGJvNHpoTXZBXy1VMDZ0X25KVk9XdFQ2cmdrWnA5Qnk5NFpCWnQ3SVI2eXBUNUJRaXRzYnhwc1ZudG9zT3k3d0hPZUFKQW1Yd0NLdWwzVGNy",
+      "canonical_ids": [
+        "CBMi6AFBVV95cUxNLXgwTXF3V2RTb0tZMHE5TXhGZ0NydWV1NFp1WEJCS1AwNzVJSjVRZ19LWmVCQUg5eERUNVhyLTZOdDR3bnhnQUFxNjBEaWJYVTJOOXAyTzBUNmRhUGdKWDZqZ3c2V0pSWVlHaW5PTHlOREtmNlFIZ3JHeVlqYnAzNTBKNHlrTGJVUkhaU1hhWDUxbEFQUFE1UGJvNHpoTXZBXy1VMDZ0X25KVk9XdFQ2cmdrWnA5Qnk5NFpCWnQ3SVI2eXBUNUJRaXRzYnhwc1ZudG9zT3k3d0hPZUFKQW1Yd0NLdWwzVGNy"
+      ],
+      "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bittensor-s-tao-rallies-on-token-burns-elon-musk-s-ai-nod-analyst-sees-200-upside/cNdAPhrRaBS",
+      "urls": [
+        "https://stocktwits.com/news-articles/markets/cryptocurrency/bittensor-s-tao-rallies-on-token-burns-elon-musk-s-ai-nod-analyst-sees-200-upside/cNdAPhrRaBS"
+      ],
+      "title": "Bittensor’s TAO Rallies On Token Burns, Elon Musk’s AI Nod — Analyst Sees 200% Upside Against Bitcoin",
+      "source": "AI Leaders Radar (Google News) (Stocktwits)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1384281",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1384281"
+      ],
+      "url": "https://producthunt.com/products/learning-loop-lab",
+      "urls": [
+        "https://producthunt.com/products/learning-loop-lab"
+      ],
+      "title": "Learning Loop Lab",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-27T13:17:24.093344+00:00"
     }
   ]
 }
