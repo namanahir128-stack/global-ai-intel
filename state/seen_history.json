@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-28T02:14:39.179172+00:00",
+  "last_updated": "2026-12-28T13:17:08.850778+00:00",
   "items": [
     {
       "canonical_id": "openrouter:deepseek/deepseek-v4.1-flash-1214",
@@ -12379,6 +12379,377 @@
       "source": "AI Security & Policy Advisories (Livingston Parish News)",
       "category": "SECURITY_POLICY",
       "seen_at": "2026-12-28T02:14:39.179172+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:lusor-ai/lusor",
+      "canonical_ids": [
+        "gh-repo:lusor-ai/lusor",
+        "gh-trending:lusor-ai/lusor:2026-12-28"
+      ],
+      "url": "https://github.com/lusor-ai/lusor",
+      "urls": [
+        "https://github.com/lusor-ai/lusor"
+      ],
+      "title": "lusor-ai/lusor — Bring agents to mobile. Deploy real iPhones and Android devices in the cloud...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:thisnick/agent-wechat",
+      "canonical_ids": [
+        "gh-repo:thisnick/agent-wechat",
+        "gh-trending:thisnick/agent-wechat:2026-12-28"
+      ],
+      "url": "https://github.com/thisnick/agent-wechat",
+      "urls": [
+        "https://github.com/thisnick/agent-wechat"
+      ],
+      "title": "thisnick/agent-wechat — Open source WeChat client alternative for desktop, CLI, API & AI agents...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:nvidia/warp",
+      "canonical_ids": [
+        "gh-repo:nvidia/warp",
+        "gh-trending:NVIDIA/warp:2026-12-28"
+      ],
+      "url": "https://github.com/NVIDIA/warp",
+      "urls": [
+        "https://github.com/NVIDIA/warp"
+      ],
+      "title": "NVIDIA/warp — A Python framework for GPU-accelerated simulation, robotics, and machine...",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:bittersecurity/decepticon",
+      "canonical_ids": [
+        "gh-repo:bittersecurity/decepticon",
+        "gh-trending:BitterSecurity/Decepticon:2026-12-28"
+      ],
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "urls": [
+        "https://github.com/BitterSecurity/Decepticon"
+      ],
+      "title": "BitterSecurity/Decepticon — Autonomous Hacking Agent for Red Team",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "CBMi5AFBVV95cUxPOXdFZk5LdnJMVmFTTlBvcjhENEhLZWZuN2toOERkeXQxUmM1UmpUVlRBMjZaM0hmcTFUWTRPSVpYbjVhQXNaTGwtYmdLNk5PTXo1blVHQnk5bW9vNWhBckxDV0s1VmJJOGVFNklOemlaaG9QMnFodVVVMHA0RUprcHlqSUR2RHM5YV9NSFN3RFc4N0JOeWxDcGc3YnRuTXk5S1UyazdudnJXTldGb3hWcnFWcENQSjhiSVBlU3lXT0VKTjVQQm40ek5YTWtFYmxhcDdITWprd01ySm1aU2hSZmZKOGbSAa4BQVVfeXFMUFhmS1dBY3J4SnRyUFg1V0d2Rk9OdVVoRVNRZzdhTE9iVFczQXR2Q215X2VtZHhVU3gzbmVHYmUwckpDWnNidmtvRXlzNGdsQl9FbWdNSkZTc3cyUzZ1b1pwRHRiTllKRno0NkxFdlBtV3Q2YVFuMGwtT3JoVkVHWTNoTEpGYzlsWVNXTWVwVVlkdW1lX2otbGZiRllNYmRmVFRKazBzZDctaEY4QmJB",
+      "canonical_ids": [
+        "CBMi5AFBVV95cUxPOXdFZk5LdnJMVmFTTlBvcjhENEhLZWZuN2toOERkeXQxUmM1UmpUVlRBMjZaM0hmcTFUWTRPSVpYbjVhQXNaTGwtYmdLNk5PTXo1blVHQnk5bW9vNWhBckxDV0s1VmJJOGVFNklOemlaaG9QMnFodVVVMHA0RUprcHlqSUR2RHM5YV9NSFN3RFc4N0JOeWxDcGc3YnRuTXk5S1UyazdudnJXTldGb3hWcnFWcENQSjhiSVBlU3lXT0VKTjVQQm40ek5YTWtFYmxhcDdITWprd01ySm1aU2hSZmZKOGbSAa4BQVVfeXFMUFhmS1dBY3J4SnRyUFg1V0d2Rk9OdVVoRVNRZzdhTE9iVFczQXR2Q215X2VtZHhVU3gzbmVHYmUwckpDWnNidmtvRXlzNGdsQl9FbWdNSkZTc3cyUzZ1b1pwRHRiTllKRno0NkxFdlBtV3Q2YVFuMGwtT3JoVkVHWTNoTEpGYzlsWVNXTWVwVVlkdW1lX2otbGZiRllNYmRmVFRKazBzZDctaEY4QmJB"
+      ],
+      "url": "https://techgig.com/news/ai/komodor-adds-agentic-ai-workflow-deployment-for-kubernetes-clusters/137107851",
+      "urls": [
+        "https://techgig.com/news/ai/komodor-adds-agentic-ai-workflow-deployment-for-kubernetes-clusters/137107851"
+      ],
+      "title": "Komodor adds agentic AI workflow deployment for Kubernetes clusters",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "CBMi2gFBVV95cUxNTmx3Rk5BRVBnb0xHN1d0anVER1cxY01lNVdTbE1LemctR0FtekNoY21xTVlWamVVeDVLOXhxSURqaXNSRHZIeC1SNGdMTjlfVE5Wd184WE83VUxxZ3oxSms3ZF9kNXdSbHNGemM3a2JOREdpeEZKWmRuRExpYjd2RUNTZEpzanlQYXY2UXN2bTVUUUR0OW5WYTlTQm9GLVdHYUNES0N6RjNycWNWcjh6YXE2Ql8zQktJaVM4eDVUbGJDZW9IUEZLcFV5c05OREl5czNVUXJHNkNJQdIBowFBVV95cUxPcm85S2hFdEdQcEwyeXJBLS00OE9EQWVFbW4zNkhSVmVxYUxfRTBpOGtUcGlGajlDV1lMQnpEX0pXMjJEWXdEQVNKRlpFVEdwWnBYdWZodGJqaWxLUVpmeDR1QlhFQ1A3RF83alo1RzNuQWxUOWdUTFRvaC15SXFFMWxla1lndjJjMXg2MTFnZU1CYUtkWFBIcktoZ1c2c0VKZHNj",
+      "canonical_ids": [
+        "CBMi2gFBVV95cUxNTmx3Rk5BRVBnb0xHN1d0anVER1cxY01lNVdTbE1LemctR0FtekNoY21xTVlWamVVeDVLOXhxSURqaXNSRHZIeC1SNGdMTjlfVE5Wd184WE83VUxxZ3oxSms3ZF9kNXdSbHNGemM3a2JOREdpeEZKWmRuRExpYjd2RUNTZEpzanlQYXY2UXN2bTVUUUR0OW5WYTlTQm9GLVdHYUNES0N6RjNycWNWcjh6YXE2Ql8zQktJaVM4eDVUbGJDZW9IUEZLcFV5c05OREl5czNVUXJHNkNJQdIBowFBVV95cUxPcm85S2hFdEdQcEwyeXJBLS00OE9EQWVFbW4zNkhSVmVxYUxfRTBpOGtUcGlGajlDV1lMQnpEX0pXMjJEWXdEQVNKRlpFVEdwWnBYdWZodGJqaWxLUVpmeDR1QlhFQ1A3RF83alo1RzNuQWxUOWdUTFRvaC15SXFFMWxla1lndjJjMXg2MTFnZU1CYUtkWFBIcktoZ1c2c0VKZHNj"
+      ],
+      "url": "https://techgig.com/news/ai/google-updates-gemini-policy-to-block-cryptanalysis-attacks/137107847",
+      "urls": [
+        "https://techgig.com/news/ai/google-updates-gemini-policy-to-block-cryptanalysis-attacks/137107847"
+      ],
+      "title": "Google updates Gemini policy to block cryptanalysis attacks",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/lam-research-gets-sez-approval-for-karnataka-manufacturing-plant",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/lam-research-gets-sez-approval-for-karnataka-manufacturing-plant"
+      ],
+      "url": "https://yourstory.com/2026/12/lam-research-gets-sez-approval-for-karnataka-manufacturing-plant",
+      "urls": [
+        "https://yourstory.com/2026/12/lam-research-gets-sez-approval-for-karnataka-manufacturing-plant"
+      ],
+      "title": "Lam Research gets SEZ approval for Karnataka manufacturing plant",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/bc42ce76-ee12-4e28-bc50-317a9c035076",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/bc42ce76-ee12-4e28-bc50-317a9c035076"
+      ],
+      "url": "https://alphasignal.ai/repo/liquid-ai-s-cookbook-turns-its-lfms-into-real-on-device-apps",
+      "urls": [
+        "https://alphasignal.ai/repo/liquid-ai-s-cookbook-turns-its-lfms-into-real-on-device-apps"
+      ],
+      "title": "Liquid AI's Cookbook Turns Its LFMs Into Real On-Device Apps",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/509d9487-1cd4-4496-bcdb-61599760fb0b",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/509d9487-1cd4-4496-bcdb-61599760fb0b"
+      ],
+      "url": "https://alphasignal.ai/news/unitree-opens-dex5-s-robot-hand-code-hitting-93-4-success-with-just-a-webcam",
+      "urls": [
+        "https://alphasignal.ai/news/unitree-opens-dex5-s-robot-hand-code-hitting-93-4-success-with-just-a-webcam"
+      ],
+      "title": "Unitree Opens Dex5-S Robot Hand Code Hitting 93.4% Success With Just a Webcam",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=345055",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=345055"
+      ],
+      "url": "https://medianama.com/2026/12/223-liable-harms-ai-agents-meity-ai-consultation-paper",
+      "urls": [
+        "https://medianama.com/2026/12/223-liable-harms-ai-agents-meity-ai-consultation-paper"
+      ],
+      "title": "Who is liable for harms caused by AI agents? Here’s what India’s AI consultation paper says",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=345105",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=345105"
+      ],
+      "url": "https://medianama.com/2026/12/223-meity-frontier-ai-safety-security-evaluations",
+      "urls": [
+        "https://medianama.com/2026/12/223-meity-frontier-ai-safety-security-evaluations"
+      ],
+      "title": "MeitY seeks views on mandatory pre-release safety and security evaluations for frontier AI models",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.medianama.com/?p=345067",
+      "canonical_ids": [
+        "https://www.medianama.com/?p=345067"
+      ],
+      "url": "https://medianama.com/2026/12/223-meity-ai-consultation-personal-data-consent-copyright",
+      "urls": [
+        "https://medianama.com/2026/12/223-meity-ai-consultation-personal-data-consent-copyright"
+      ],
+      "title": "MeitY’s AI Consultation Paper on personal data, consent, and copyright",
+      "source": "Medianama",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "CBMipAFBVV95cUxOdGo0VUp5bTZ6SFd5S3VyS19pMjdHclh4Ukw5MFhkZ2NyN0NOMnp0RnQ3OGowcTdDYmRfN1dQTndFTmxLSUUyaEVKS0QzME0ySzl0LWZHd1FwSEVTSkx6UFkyZUVxMmd4TC1FWlUyRTBhNE9kb0h0U3hrYi00dmpaVWNpZFRCMmw4WDI3a1VIdU9MWDZqWXg3bENwUXQ3a1NyMDM4Uw",
+      "canonical_ids": [
+        "CBMipAFBVV95cUxOdGo0VUp5bTZ6SFd5S3VyS19pMjdHclh4Ukw5MFhkZ2NyN0NOMnp0RnQ3OGowcTdDYmRfN1dQTndFTmxLSUUyaEVKS0QzME0ySzl0LWZHd1FwSEVTSkx6UFkyZUVxMmd4TC1FWlUyRTBhNE9kb0h0U3hrYi00dmpaVWNpZFRCMmw4WDI3a1VIdU9MWDZqWXg3bENwUXQ3a1NyMDM4Uw"
+      ],
+      "url": "https://varindia.com/news/google-deepmind-updates-ai-policy-to-address-cryptography-security-risks",
+      "urls": [
+        "https://varindia.com/news/google-deepmind-updates-ai-policy-to-address-cryptography-security-risks"
+      ],
+      "title": "Google DeepMind Updates AI Policy to Address Cryptography Security Risks",
+      "source": "AI Security & Policy Advisories (varindia)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "hn:51080837",
+      "canonical_ids": [
+        "hn:51080837",
+        "url:https://twitter.com/addyosmani/status/2137276318526148657"
+      ],
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "urls": [
+        "https://twitter.com/addyosmani/status/2137276318526148657"
+      ],
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=586999",
+      "canonical_ids": [
+        "https://inc42.com/?p=586999"
+      ],
+      "url": "https://inc42.com/buzz/ai-firms-are-service-providers-not-intermediaries-ashwini-vaishnaw",
+      "urls": [
+        "https://inc42.com/buzz/ai-firms-are-service-providers-not-intermediaries-ashwini-vaishnaw"
+      ],
+      "title": "AI Firms Are Service Providers, Not Intermediaries: Ashwini Vaishnaw",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261228/p8#a261228p8",
+      "canonical_ids": [
+        "https://www.techmeme.com/261228/p8#a261228p8",
+        "url:https://bloomberg.com/news/articles/2026-12-28/china-tightens-corporate-payment-controls-following-cyberattacks"
+      ],
+      "url": "https://techmeme.com/261228/p8",
+      "urls": [
+        "https://bloomberg.com/news/articles/2026-12-28/china-tightens-corporate-payment-controls-following-cyberattacks",
+        "https://techmeme.com/261228/p8"
+      ],
+      "title": "Sources: Chinese banks and companies are tightening payment controls, adding overnight transaction restrictions and more, after a wave of AI-aided cyberattacks (Bloomberg)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261228/p11#a261228p11",
+      "canonical_ids": [
+        "https://www.techmeme.com/261228/p11#a261228p11",
+        "url:https://businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12"
+      ],
+      "url": "https://techmeme.com/261228/p11",
+      "urls": [
+        "https://businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12",
+        "https://techmeme.com/261228/p11"
+      ],
+      "title": "Source: earlier this month, Nvidia restructured its System Level Test group, which tests chips to identify issues, as its AI chip designs grow more complex (Geoff Weiss/Business Insider)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261228/p7#a261228p7",
+      "canonical_ids": [
+        "https://www.techmeme.com/261228/p7#a261228p7",
+        "url:https://reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28"
+      ],
+      "url": "https://techmeme.com/261228/p7",
+      "urls": [
+        "https://reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28",
+        "https://techmeme.com/261228/p7"
+      ],
+      "title": "Sources: China's largest state-owned banks plan to increase their 2027 cybersecurity budgets by up to 15% to counter AI-assisted hacking and overhaul encryption (Reuters)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261228/p9#a261228p9",
+      "canonical_ids": [
+        "https://www.techmeme.com/261228/p9#a261228p9",
+        "url:https://theinformation.com/"
+      ],
+      "url": "https://techmeme.com/261228/p9",
+      "urls": [
+        "https://techmeme.com/261228/p9",
+        "https://theinformation.com/"
+      ],
+      "title": "Xinhua: China's top legislature will review a draft AI law this week; the bill sets up tiered AI governance and liability for failing to meet safety obligations (Claudia Chong/The Information)",
+      "source": "Techmeme",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261228/p6#a261228p6",
+      "canonical_ids": [
+        "https://www.techmeme.com/261228/p6#a261228p6",
+        "url:https://x.com/addyosmani"
+      ],
+      "url": "https://techmeme.com/261228/p6",
+      "urls": [
+        "https://techmeme.com/261228/p6",
+        "https://x.com/addyosmani"
+      ],
+      "title": "After users found a Claude Desktop module profiling PCs, Anthropic says it was a test to catch account farms and resellers, didn't read chats, and is now off (Addy Osmani/@addyosmani)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261228/p12#a261228p12",
+      "canonical_ids": [
+        "https://www.techmeme.com/261228/p12#a261228p12",
+        "url:https://washingtonpost.com/health/2026/12/26/how-doctors-ai-note-takers-can-generate-surprise-bills-patients?itid=gfta&pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk4MjYxMjAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk5NjQzNTk5LCJpYXQiOjE3OTgyNjEyMDAsImp0aSI6ImU4NDc0ZDQyLTVhNTYtNDM4Zi04ODRlLTVkMmYwODU5ZDlhZCIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9oZWFsdGgvMjAyNi8xMi8yNi9ob3ctZG9jdG9ycy1haS1ub3RlLXRha2Vycy1jYW4tZ2VuZXJhdGUtc3VycHJpc2UtYmlsbHMtcGF0aWVudHMvIn0.ZVkKslam_mWTenXhLf-OzB4ufyhcf0at7in8fjxpBbs"
+      ],
+      "url": "https://techmeme.com/261228/p12",
+      "urls": [
+        "https://techmeme.com/261228/p12",
+        "https://washingtonpost.com/health/2026/12/26/how-doctors-ai-note-takers-can-generate-surprise-bills-patients?itid=gfta&pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk4MjYxMjAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk5NjQzNTk5LCJpYXQiOjE3OTgyNjEyMDAsImp0aSI6ImU4NDc0ZDQyLTVhNTYtNDM4Zi04ODRlLTVkMmYwODU5ZDlhZCIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9oZWFsdGgvMjAyNi8xMi8yNi9ob3ctZG9jdG9ycy1haS1ub3RlLXRha2Vycy1jYW4tZ2VuZXJhdGUtc3VycHJpc2UtYmlsbHMtcGF0aWVudHMvIn0.ZVkKslam_mWTenXhLf-OzB4ufyhcf0at7in8fjxpBbs"
+      ],
+      "title": "A look at AI scribes, now used by about one-third of doctors, as patients report surprise bills and one study links them to $3,044/year extra billing per doctor (Elisabeth Rosenthal/Washington Post)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "lobsters:pcfvnq",
+      "canonical_ids": [
+        "lobsters:pcfvnq",
+        "url:https://lobste.rs/s/pcfvnq/cargo_portable_cross_compile_portable"
+      ],
+      "url": "https://cargo-portable.netlify.app/",
+      "urls": [
+        "https://cargo-portable.netlify.app/",
+        "https://lobste.rs/s/pcfvnq/cargo_portable_cross_compile_portable"
+      ],
+      "title": "cargo-portable: Cross-compile portable Rust binaries without Docker, gcc, or preinstalled cross-compiler sysroot",
+      "source": "Lobsters Hottest",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "hn:51079731",
+      "canonical_ids": [
+        "hn:51079731",
+        "url:https://zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes"
+      ],
+      "url": "https://zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
+      "urls": [
+        "https://zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes"
+      ],
+      "title": "Anthropic engineer argues Claude should have conditional lethal authority",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "hn:51080089",
+      "canonical_ids": [
+        "hn:51080089",
+        "url:https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
+      ],
+      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+      "urls": [
+        "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
+      ],
+      "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
+    },
+    {
+      "canonical_id": "CBMi6AFBVV95cUxNUUt5MTRVMVRBSGFDVnQ5cmFyLWdHa3lYa0kwWXl2MXZ1aU5OLW5qNEwycXdYNGk1WFlBRk5RajhBd1ZLNk5DRExZcEczZ3p4TTJRY0JxOEh6SHBTQjZILXF1SHA3ZlRlUGlXbFZ6SXlPcGtIcFpkZGg4Q2RrMjZ2ZFdOS1NJNmpWYlcwT2YwQ3JNM2Y2R19wWVlyZFBhVFlDLW1jSGVIbkNQLXZnVGRvcVJ2ak9oUS1VWDE2WXNFelJGWXZTVmk5QzJQNjc1STRuZ19ITzVqUjRqNmloVDZpVndFT2xnSTVk",
+      "canonical_ids": [
+        "CBMi6AFBVV95cUxNUUt5MTRVMVRBSGFDVnQ5cmFyLWdHa3lYa0kwWXl2MXZ1aU5OLW5qNEwycXdYNGk1WFlBRk5RajhBd1ZLNk5DRExZcEczZ3p4TTJRY0JxOEh6SHBTQjZILXF1SHA3ZlRlUGlXbFZ6SXlPcGtIcFpkZGg4Q2RrMjZ2ZFdOS1NJNmpWYlcwT2YwQ3JNM2Y2R19wWVlyZFBhVFlDLW1jSGVIbkNQLXZnVGRvcVJ2ak9oUS1VWDE2WXNFelJGWXZTVmk5QzJQNjc1STRuZ19ITzVqUjRqNmloVDZpVndFT2xnSTVk"
+      ],
+      "url": "https://weex.com/news/detail/more-tokens-for-ai-security-dont-necessarily-mean-more-earnings-for-a-share-cybersecurity-firms-oylwy2u5ak0c5vlyn4jcvdrf",
+      "urls": [
+        "https://weex.com/news/detail/more-tokens-for-ai-security-dont-necessarily-mean-more-earnings-for-a-share-cybersecurity-firms-oylwy2u5ak0c5vlyn4jcvdrf"
+      ],
+      "title": "More Tokens for AI Security Don’t Necessarily Mean More Earnings for A-Share Cybersecurity Firms",
+      "source": "AI Security & Policy Advisories (WEEX)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-28T13:17:08.850778+00:00"
     }
   ]
 }
