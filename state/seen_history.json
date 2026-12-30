@@ -1,629 +1,8 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-30T02:14:38.557425+00:00",
+  "last_updated": "2026-12-30T13:17:05.203021+00:00",
   "items": [
-    {
-      "canonical_id": "openrouter:qwen/qwen3.8-flash-next",
-      "canonical_ids": [
-        "openrouter:qwen/qwen3.8-flash-next",
-        "url:https://openrouter.ai/qwen/qwen3.8-flash-next"
-      ],
-      "url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
-      "urls": [
-        "https://openrouter.ai/qwen/qwen3.8-flash-next"
-      ],
-      "title": "OpenRouter Model: Qwen: Qwen3.8 Flash Next",
-      "source": "OpenRouter Models",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-      "canonical_ids": [
-        "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
-      ],
-      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-      "urls": [
-        "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
-      ],
-      "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-      "source": "Hugging Face Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "openrouter:google/lyria-4",
-      "canonical_ids": [
-        "openrouter:google/lyria-4",
-        "url:https://openrouter.ai/google/lyria-4"
-      ],
-      "url": "https://openrouter.ai/google/lyria-4",
-      "urls": [
-        "https://openrouter.ai/google/lyria-4"
-      ],
-      "title": "OpenRouter Model: Google: Lyria 4",
-      "source": "OpenRouter Models",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "openrouter:scaledown/toolcall-fast:free",
-      "canonical_ids": [
-        "openrouter:scaledown/toolcall-fast:free",
-        "url:https://openrouter.ai/scaledown/toolcall-fast:free"
-      ],
-      "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
-      "urls": [
-        "https://openrouter.ai/scaledown/toolcall-fast:free"
-      ],
-      "title": "OpenRouter Model: ScaleDown: Toolcall Fast (free)",
-      "source": "OpenRouter Models",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-      "canonical_ids": [
-        "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
-      ],
-      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
-      "urls": [
-        "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model"
-      ],
-      "title": "Gemini Decision 2: A frontier decision model",
-      "source": "Google DeepMind Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://openai.com/index/dynamic-weird-machine-programming",
-      "canonical_ids": [
-        "https://openai.com/index/dynamic-weird-machine-programming"
-      ],
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "urls": [
-        "https://openai.com/index/dynamic-weird-machine-programming"
-      ],
-      "title": "Dynamic Weird Machine Programming",
-      "source": "OpenAI News",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-      "canonical_ids": [
-        "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
-      ],
-      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
-      "urls": [
-        "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research"
-      ],
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "source": "Google DeepMind Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "urn:latent-space:post:pod_ep_01a27bac-5d03-7344-8dac-17249e984ae7",
-      "canonical_ids": [
-        "urn:latent-space:post:pod_ep_01a27bac-5d03-7344-8dac-17249e984ae7"
-      ],
-      "url": "https://latent.space/p/harbor",
-      "urls": [
-        "https://latent.space/p/harbor"
-      ],
-      "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-      "source": "Latent Space",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-      "canonical_ids": [
-        "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
-      ],
-      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-      "urls": [
-        "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
-      ],
-      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-      "source": "Hugging Face Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "openrouter:juice/juice-1",
-      "canonical_ids": [
-        "openrouter:juice/juice-1",
-        "url:https://openrouter.ai/juice/juice-1"
-      ],
-      "url": "https://openrouter.ai/juice/juice-1",
-      "urls": [
-        "https://openrouter.ai/juice/juice-1"
-      ],
-      "title": "OpenRouter Model: MagicPath: Juice 1",
-      "source": "OpenRouter Models",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:obra/superpowers",
-      "canonical_ids": [
-        "gh-repo:obra/superpowers",
-        "gh-trending:obra/superpowers:2026-12-16"
-      ],
-      "url": "https://github.com/obra/superpowers",
-      "urls": [
-        "https://github.com/obra/superpowers"
-      ],
-      "title": "obra/superpowers — An agentic skills framework & software development methodology that works.",
-      "source": "GitHub Trending",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://huggingface.co/blog/diffusersjs",
-      "canonical_ids": [
-        "https://huggingface.co/blog/diffusersjs"
-      ],
-      "url": "https://huggingface.co/blog/diffusersjs",
-      "urls": [
-        "https://huggingface.co/blog/diffusersjs"
-      ],
-      "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-      "source": "Hugging Face Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMigwJBVV95cUxNd09KNDNEZ3EteVhtanEwbThfakVCWUdpWGVNaEpaQnllbTNKNTdoMHhWMWl6SElSbU1NUWZzNzlXQlJsa2stWkRlY0dDMFA3MnlnLWhvdGJ5cUFtdlZtZ1N2b3pmTVR4cElzNHhqU1lsZ0FKbmlleWw5Q05fdzFxNzYzVlVndXFPV1ZqWE8xaVNYclNELUE5dUduQUpMM1JtYXpSSWVxU0p1MjZRV0V5WDdzekUyWkpaSnJ0ZzlvaFRZbmpYNFZ6Slg3d0RhbzRUUmo2Z01JVVAzRGxXMjdMTVNuM29lMFNfeWROSEFHcm5OekEtWnlwaEtrdnNyeHpDX3ow0gHTAUFVX3lxTE91SElUMXY4WGNtVm41OGs5ZEd5aUZSOUkxUThQY3NWNEZXN3N0Vkc3c3RSbTNrUFUzV0s1N3VQVHlObGJnd1VBUVVfNmwyMklPRHl4M0l5S1VjSEtJTDhvOVFIUHRxOGFsRlFCcjNYejd5QlQwQWJMZmtXQmRKc0p1ZXk0TldmZURGdFY5LVRHTWlwRVFqcTFON2hPWFpoNFRITW1naHdmaXFtN2hrNEsycmF0N3g5Q1lXeHVLeHdwU1BseU5fQXo2dWFWMng1eVFFaEE",
-      "canonical_ids": [
-        "CBMigwJBVV95cUxNd09KNDNEZ3EteVhtanEwbThfakVCWUdpWGVNaEpaQnllbTNKNTdoMHhWMWl6SElSbU1NUWZzNzlXQlJsa2stWkRlY0dDMFA3MnlnLWhvdGJ5cUFtdlZtZ1N2b3pmTVR4cElzNHhqU1lsZ0FKbmlleWw5Q05fdzFxNzYzVlVndXFPV1ZqWE8xaVNYclNELUE5dUduQUpMM1JtYXpSSWVxU0p1MjZRV0V5WDdzekUyWkpaSnJ0ZzlvaFRZbmpYNFZ6Slg3d0RhbzRUUmo2Z01JVVAzRGxXMjdMTVNuM29lMFNfeWROSEFHcm5OekEtWnlwaEtrdnNyeHpDX3ow0gHTAUFVX3lxTE91SElUMXY4WGNtVm41OGs5ZEd5aUZSOUkxUThQY3NWNEZXN3N0Vkc3c3RSbTNrUFUzV0s1N3VQVHlObGJnd1VBUVVfNmwyMklPRHl4M0l5S1VjSEtJTDhvOVFIUHRxOGFsRlFCcjNYejd5QlQwQWJMZmtXQmRKc0p1ZXk0TldmZURGdFY5LVRHTWlwRVFqcTFON2hPWFpoNFRITW1naHdmaXFtN2hrNEsycmF0N3g5Q1lXeHVLeHdwU1BseU5fQXo2dWFWMng1eVFFaEE"
-      ],
-      "url": "https://techgig.com/news/cloud-infrastructure/neuralwatt-launches-power-management-software-to-double-ai-inference-capacity/136774770",
-      "urls": [
-        "https://techgig.com/news/cloud-infrastructure/neuralwatt-launches-power-management-software-to-double-ai-inference-capacity/136774770"
-      ],
-      "title": "Neuralwatt launches power-management software to double AI inference capacity",
-      "source": "IndiaAI Updates (TechGig)",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://inc42.com/?p=585240",
-      "canonical_ids": [
-        "https://inc42.com/?p=585240"
-      ],
-      "url": "https://inc42.com/buzz/defence-tech-startup-astrm-raises-8-3-mn-to-build-battlefield-ai-platform",
-      "urls": [
-        "https://inc42.com/buzz/defence-tech-startup-astrm-raises-8-3-mn-to-build-battlefield-ai-platform"
-      ],
-      "title": "Defence Tech Startup ASTRM Raises $8.3 Mn To Build Battlefield AI Platform",
-      "source": "Inc42",
-      "category": "INDIA_AI",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:datasette/datasette-agent-sandbox-sprites",
-      "canonical_ids": [
-        "gh-repo:datasette/datasette-agent-sandbox-sprites",
-        "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/"
-      ],
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites",
-      "urls": [
-        "https://github.com/datasette/datasette-agent-sandbox-sprites",
-        "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites"
-      ],
-      "title": "datasette-agent-sandbox-sprites 0.1a0",
-      "source": "Simon Willison",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://huggingface.co/blog/phonon-small",
-      "canonical_ids": [
-        "https://huggingface.co/blog/phonon-small"
-      ],
-      "url": "https://huggingface.co/blog/phonon-small",
-      "urls": [
-        "https://huggingface.co/blog/phonon-small"
-      ],
-      "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-      "source": "Hugging Face Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:datasette/datasette-secrets",
-      "canonical_ids": [
-        "gh-repo:datasette/datasette-secrets",
-        "https://simonwillison.net/2026/Dec/15/datasette-secrets/"
-      ],
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-secrets",
-      "urls": [
-        "https://github.com/datasette/datasette-secrets",
-        "https://simonwillison.net/2026/Dec/15/datasette-secrets"
-      ],
-      "title": "datasette-secrets 0.3a1",
-      "source": "Simon Willison",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-      "canonical_ids": [
-        "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
-      ],
-      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
-      "urls": [
-        "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production"
-      ],
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "source": "Google DeepMind Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "canonical_ids": [
-        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
-      ],
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
-      "urls": [
-        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview"
-      ],
-      "title": "A more helpful creative agent in Google Flow",
-      "source": "Google AI Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
-      "canonical_ids": [
-        "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
-      ],
-      "url": "https://bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer",
-      "urls": [
-        "https://bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer"
-      ],
-      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
-      "source": "BleepingComputer",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://claude.com/blog/salesforce-in-claude",
-      "canonical_ids": [
-        "https://claude.com/blog/salesforce-in-claude"
-      ],
-      "url": "https://claude.com/resources/articles/salesforce-in-claude",
-      "urls": [
-        "https://claude.com/resources/articles/salesforce-in-claude"
-      ],
-      "title": "Bringing Salesforce into Claude",
-      "source": "Claude Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.22396",
-      "canonical_ids": [
-        "arxiv:2612.22396",
-        "hf:2612.22396"
-      ],
-      "url": "https://huggingface.co/papers/2612.22396",
-      "urls": [
-        "https://arxiv.org/abs/2612.22396",
-        "https://huggingface.co/papers/2612.22396"
-      ],
-      "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.21487",
-      "canonical_ids": [
-        "arxiv:2612.21487",
-        "hf:2612.21487"
-      ],
-      "url": "https://huggingface.co/papers/2612.21487",
-      "urls": [
-        "https://arxiv.org/abs/2612.21487",
-        "https://huggingface.co/papers/2612.21487"
-      ],
-      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-      "canonical_ids": [
-        "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
-      ],
-      "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
-      "urls": [
-        "https://anthropic.com/news/disrupting-deceptive-recruitment-russia"
-      ],
-      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
-      "source": "Anthropic News",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMinAFBVV95cUxPYW1Lc2plMGV0R3A1cUhYWDhSaThiTWVBSC1tOWpoZFEydlRaTUdZX2ZOZ2lMZHBCTG5kb01MdmM0WTNEczBBQ2lZWUhtT0pjc0VtX2Y2X0ZKb1lFUmZYTjY4alRvY2RLSUpxbW10Y19QWUwwU1dheFQ4VWQtRHdPMUo3aF95S19OeHFhZG9uc1ZubUV6aGRfVHBkbU0",
-      "canonical_ids": [
-        "CBMinAFBVV95cUxPYW1Lc2plMGV0R3A1cUhYWDhSaThiTWVBSC1tOWpoZFEydlRaTUdZX2ZOZ2lMZHBCTG5kb01MdmM0WTNEczBBQ2lZWUhtT0pjc0VtX2Y2X0ZKb1lFUmZYTjY4alRvY2RLSUpxbW10Y19QWUwwU1dheFQ4VWQtRHdPMUo3aF95S19OeHFhZG9uc1ZubUV6aGRfVHBkbU0"
-      ],
-      "url": "https://bankinfosecurity.com/aurascape-raises-55m-to-expand-ai-security-capabilities-a-33709",
-      "urls": [
-        "https://bankinfosecurity.com/aurascape-raises-55m-to-expand-ai-security-capabilities-a-33709"
-      ],
-      "title": "Aurascape Raises $55M to Expand AI Security Capabilities",
-      "source": "AI Security & Policy Advisories (BankInfoSecurity)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-      "canonical_ids": [
-        "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
-      ],
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026",
-      "urls": [
-        "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026"
-      ],
-      "title": "3 things we learned from 60 million AI interactions",
-      "source": "Google AI Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/",
-      "canonical_ids": [
-        "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/"
-      ],
-      "url": "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs",
-      "urls": [
-        "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs"
-      ],
-      "title": "Google Research 2026: Asking bold questions, accelerating breakthroughs",
-      "source": "Google Research Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://openai.com/index/enterprise-ai-in-2027",
-      "canonical_ids": [
-        "https://openai.com/index/enterprise-ai-in-2027"
-      ],
-      "url": "https://openai.com/index/enterprise-ai-in-2027",
-      "urls": [
-        "https://openai.com/index/enterprise-ai-in-2027"
-      ],
-      "title": "AI use is accelerating. So is the gap between companies.",
-      "source": "OpenAI News",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.21970",
-      "canonical_ids": [
-        "arxiv:2612.21970",
-        "hf:2612.21970"
-      ],
-      "url": "https://huggingface.co/papers/2612.21970",
-      "urls": [
-        "https://arxiv.org/abs/2612.21970",
-        "https://huggingface.co/papers/2612.21970"
-      ],
-      "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMisgFBVV95cUxQdWJZTmQwVUhLTzRXUWh0bGd0QTRfUVhjV0hGdTZjdjhtNW1Dek81dmJDRDBNOV90ZXNDUjZ2RE9FY3FpN1hacGtCT1BSWHZ5SHVQNGxpZEVuekxrZ0V4ZWR2a0dCU2V3T29YRngwSjVUSUJXSW1mNlRNMzJudHh2NmQtTDR0Vk1tR0xLaXVTWHFEQlJKVFZ6WHR6T2NHaElYbC1DblA1TjRITUtLMGt5dFNB",
-      "canonical_ids": [
-        "CBMisgFBVV95cUxQdWJZTmQwVUhLTzRXUWh0bGd0QTRfUVhjV0hGdTZjdjhtNW1Dek81dmJDRDBNOV90ZXNDUjZ2RE9FY3FpN1hacGtCT1BSWHZ5SHVQNGxpZEVuekxrZ0V4ZWR2a0dCU2V3T29YRngwSjVUSUJXSW1mNlRNMzJudHh2NmQtTDR0Vk1tR0xLaXVTWHFEQlJKVFZ6WHR6T2NHaElYbC1DblA1TjRITUtLMGt5dFNB"
-      ],
-      "url": "https://hpcwire.com/aiwire/2026/12/15/irregular-raises-200m-series-b-as-frontier-ai-security-enters-new-era",
-      "urls": [
-        "https://hpcwire.com/aiwire/2026/12/15/irregular-raises-200m-series-b-as-frontier-ai-security-enters-new-era"
-      ],
-      "title": "Irregular Raises $200M Series B as Frontier AI Security Enters New Era",
-      "source": "AI Security & Policy Advisories (HPCwire)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
-      "canonical_ids": [
-        "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain"
-      ],
-      "url": "https://darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain",
-      "urls": [
-        "https://darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain"
-      ],
-      "title": "Agentic Attack on German Engine Diagnostics Rapidly Infects Supply Chain",
-      "source": "Dark Reading",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:simonw/sqlite-utils",
-      "canonical_ids": [
-        "gh-repo:simonw/sqlite-utils",
-        "https://simonwillison.net/2026/Dec/14/sqlite-utils/"
-      ],
-      "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils",
-      "urls": [
-        "https://github.com/simonw/sqlite-utils",
-        "https://simonwillison.net/2026/Dec/14/sqlite-utils"
-      ],
-      "title": "sqlite-utils 4.4",
-      "source": "Simon Willison",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMi4wFBVV95cUxQbGlqQjlabkg3T3JVM1I2bWhFaTZSMURBTnBsVFFuNGRGM1pGX0t1YmxZaS15WnNnTmp4OGUzbEkwMXdxb3dhQThJV0tKM3h6dFNuVjFCU2pBZnR3RVRkR05RZFhid1BwektKSmhrNUxiM3FwR1U3ejQwUkNJQ3JiemJ0eUhZWGd6YkV3dU9XUFNOWUxFQXhWQXdSZzJvaVZMcFh5RmliZ09xSDNsMy1jb0hIcDRLY29uNFdEaGJoQ2ctVnA3OWhWT0l3N2NTNldVcThKeEVQVGUzSllGM0ZYMFljc9IB6AFBVV95cUxPVXVGZkVnSk82ejMtVTBNUWoyVk5mZUNjZHRTaTZIZHd6NGpralpSYklodXNuZzQzQk9hbk9TbHByRmRmWE1wQlhKeTJhQnBvSFVIVG5aanZXcUx3dnBHZTJMeTNISm1xS1NvRndLWlNWZ2NwMVFvS0VMR09NamVMOERENGFLVWh0bjllZzlfN1pJT01SS3pFOGhuRWl3aVZEalZkQ0ZmbC12WFpEWlRrRm1UbHNwLXI2eHBUWjRHRzF3U0hjd3FzV1dHTlpEa2gwY3dTZFFyNEVmcnBZQmFpUjVXanA3bkFt",
-      "canonical_ids": [
-        "CBMi4wFBVV95cUxQbGlqQjlabkg3T3JVM1I2bWhFaTZSMURBTnBsVFFuNGRGM1pGX0t1YmxZaS15WnNnTmp4OGUzbEkwMXdxb3dhQThJV0tKM3h6dFNuVjFCU2pBZnR3RVRkR05RZFhid1BwektKSmhrNUxiM3FwR1U3ejQwUkNJQ3JiemJ0eUhZWGd6YkV3dU9XUFNOWUxFQXhWQXdSZzJvaVZMcFh5RmliZ09xSDNsMy1jb0hIcDRLY29uNFdEaGJoQ2ctVnA3OWhWT0l3N2NTNldVcThKeEVQVGUzSllGM0ZYMFljc9IB6AFBVV95cUxPVXVGZkVnSk82ejMtVTBNUWoyVk5mZUNjZHRTaTZIZHd6NGpralpSYklodXNuZzQzQk9hbk9TbHByRmRmWE1wQlhKeTJhQnBvSFVIVG5aanZXcUx3dnBHZTJMeTNISm1xS1NvRndLWlNWZ2NwMVFvS0VMR09NamVMOERENGFLVWh0bjllZzlfN1pJT01SS3pFOGhuRWl3aVZEalZkQ0ZmbC12WFpEWlRrRm1UbHNwLXI2eHBUWjRHRzF3U0hjd3FzV1dHTlpEa2gwY3dTZFFyNEVmcnBZQmFpUjVXanA3bkFt"
-      ],
-      "url": "https://m.economictimes.com/tech/artificial-intelligence/c-dac-extends-its-key-ai-compute-tender-again-amid-demand-concerns/articleshow/136767523.cms",
-      "urls": [
-        "https://m.economictimes.com/tech/artificial-intelligence/c-dac-extends-its-key-ai-compute-tender-again-amid-demand-concerns/articleshow/136767523.cms"
-      ],
-      "title": "C-DAC extends its key AI compute tender again amid demand concerns",
-      "source": "IndiaAI Updates (The Economic Times)",
-      "category": "INDIA_AI",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://huggingface.co/blog/ibm-research/rad-tfm",
-      "canonical_ids": [
-        "https://huggingface.co/blog/ibm-research/rad-tfm"
-      ],
-      "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
-      "urls": [
-        "https://huggingface.co/blog/ibm-research/rad-tfm"
-      ],
-      "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-      "source": "Hugging Face Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://claude.com/blog/claude-science-easier-to-use-and-share",
-      "canonical_ids": [
-        "https://claude.com/blog/claude-science-easier-to-use-and-share"
-      ],
-      "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
-      "urls": [
-        "https://claude.com/resources/articles/claude-science-easier-to-use-and-share"
-      ],
-      "title": "Making Claude Science easier to use and share",
-      "source": "Claude Blog",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMirgFBVV95cUxNWnVZS2JSOTV3NEZndk1hZ2Z0bk1nXzlUbEZtd0NRX1JTVWJIRER0aUxrVWhGbVMteWwwV1BkNmZqOVphcDNCQTQ4NzloYVJ0cFA4OXN4Si1Db2pBZEZCaGpHVl83T08zc21Ib0dhaWFIaXBCVGFJUDJBTFFCYVJjUUpPb0ZVM0Q0a19Ba3czT1J2UjRxTG9DM3BacXpjOWw0X2U3WFlIQktKc0VZOXfSAb4BQVVfeXFMTVNJUTVSSnRiY05EbkpmRUZCbG9rSl94U3NpWFpueXZMekpkdW1UUHNLVlpBVk9TejJ4LXBSWHRqRlRJVGFHdHpudXM0S2JGSHo1OHNld001QjBELXE1Mk5lbXJUZnpJb3JURTJtSEp4SkUyZTdxTjEyQlp3amZRZXN4TUJKVGRRVFAwZ1ctRzlmT1Z1OG5xcTV1Z3lSaUxWMzdmVklHd0lBNXhzVTVpbXB5b3ZMbkl2eDhNZUlEQQ",
-      "canonical_ids": [
-        "CBMirgFBVV95cUxNWnVZS2JSOTV3NEZndk1hZ2Z0bk1nXzlUbEZtd0NRX1JTVWJIRER0aUxrVWhGbVMteWwwV1BkNmZqOVphcDNCQTQ4NzloYVJ0cFA4OXN4Si1Db2pBZEZCaGpHVl83T08zc21Ib0dhaWFIaXBCVGFJUDJBTFFCYVJjUUpPb0ZVM0Q0a19Ba3czT1J2UjRxTG9DM3BacXpjOWw0X2U3WFlIQktKc0VZOXfSAb4BQVVfeXFMTVNJUTVSSnRiY05EbkpmRUZCbG9rSl94U3NpWFpueXZMekpkdW1UUHNLVlpBVk9TejJ4LXBSWHRqRlRJVGFHdHpudXM0S2JGSHo1OHNld001QjBELXE1Mk5lbXJUZnpJb3JURTJtSEp4SkUyZTdxTjEyQlp3amZRZXN4TUJKVGRRVFAwZ1ctRzlmT1Z1OG5xcTV1Z3lSaUxWMzdmVklHd0lBNXhzVTVpbXB5b3ZMbkl2eDhNZUlEQQ"
-      ],
-      "url": "https://linuxfoundation.org/press/open-secure-ai-alliance-reaches-300-members-to-advance-open-ai-security",
-      "urls": [
-        "https://linuxfoundation.org/press/open-secure-ai-alliance-reaches-300-members-to-advance-open-ai-security"
-      ],
-      "title": "Open Secure AI Alliance Reaches 300+ Members to Advance Open AI Security",
-      "source": "AI Security & Policy Advisories (Linux Foundation)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.21946",
-      "canonical_ids": [
-        "arxiv:2612.21946",
-        "hf:2612.21946"
-      ],
-      "url": "https://huggingface.co/papers/2612.21946",
-      "urls": [
-        "https://arxiv.org/abs/2612.21946",
-        "https://huggingface.co/papers/2612.21946"
-      ],
-      "title": "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://openai.com/index/the-judgement-bubble",
-      "canonical_ids": [
-        "https://openai.com/index/the-judgement-bubble"
-      ],
-      "url": "https://openai.com/index/the-judgement-bubble",
-      "urls": [
-        "https://openai.com/index/the-judgement-bubble"
-      ],
-      "title": "The judgement bubble",
-      "source": "OpenAI News",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
-      "canonical_ids": [
-        "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
-      ],
-      "url": "https://anthropic.com/news/policy-principles-embedded-evaluators",
-      "urls": [
-        "https://anthropic.com/news/policy-principles-embedded-evaluators"
-      ],
-      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
-      "source": "Anthropic News",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMilwFBVV95cUxOWlkzRnlXUFBtX05NVHR3Q0JuMWMzUThLUzhBUndXeEtYUlpSMS04YjAzOG8tNVFyaDlWNkp5Snk2X29kLVhNY3JGWXFPblRzSUFRdDdyUUM4cXl5d3p5Rk1MRXpHUWhsaG0yU2tmUGNraUdlUFRpUm4wUXZjX0hoYVJXQkh3RDVPczZQSG54ejk1U2J1Snkw",
-      "canonical_ids": [
-        "CBMilwFBVV95cUxOWlkzRnlXUFBtX05NVHR3Q0JuMWMzUThLUzhBUndXeEtYUlpSMS04YjAzOG8tNVFyaDlWNkp5Snk2X29kLVhNY3JGWXFPblRzSUFRdDdyUUM4cXl5d3p5Rk1MRXpHUWhsaG0yU2tmUGNraUdlUFRpUm4wUXZjX0hoYVJXQkh3RDVPczZQSG54ejk1U2J1Snkw"
-      ],
-      "url": "https://homelandprepnews.com/stories/85219-legislation-introduced-to-strengthen-ai-security",
-      "urls": [
-        "https://homelandprepnews.com/stories/85219-legislation-introduced-to-strengthen-ai-security"
-      ],
-      "title": "Legislation introduced to strengthen AI security",
-      "source": "AI Security & Policy Advisories (Homeland Preparedness News)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "yt:OvlxQGTuwow",
-      "canonical_ids": [
-        "yt:OvlxQGTuwow"
-      ],
-      "url": "https://youtube.com/watch?v=OvlxQGTuwow",
-      "urls": [
-        "https://youtube.com/watch?v=OvlxQGTuwow"
-      ],
-      "title": "OpenAI’s GPT 6.3 Astra Is Getting Harder To Control (Two Minute Papers)",
-      "source": "YouTube (Two Minute Papers)",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMirwFBVV95cUxPRWdNMWJWQ2x3UjJvblZDNHFRR09XVVB6eFBINVhXV3p6a3RoSGE2RlE2a0RUbm1YT2pvYzl2eWpVT0hxWjhySVdqTjhjWTB5VGRsTFp2dVg3S1hmRXVEMlVNZWJzaVNyOHV0OXNHWERTSzUyNnRxM0YtX29RYWFVMlhWRmN0V2NOVzgwM3ZaTVJkVjZrRUp1bmY2OU15UzVzMmtuVHVnTXN4dlcyNFpZ",
-      "canonical_ids": [
-        "CBMirwFBVV95cUxPRWdNMWJWQ2x3UjJvblZDNHFRR09XVVB6eFBINVhXV3p6a3RoSGE2RlE2a0RUbm1YT2pvYzl2eWpVT0hxWjhySVdqTjhjWTB5VGRsTFp2dVg3S1hmRXVEMlVNZWJzaVNyOHV0OXNHWERTSzUyNnRxM0YtX29RYWFVMlhWRmN0V2NOVzgwM3ZaTVJkVjZrRUp1bmY2OU15UzVzMmtuVHVnTXN4dlcyNFpZ"
-      ],
-      "url": "https://newsbytesapp.com/news/science/c-dac-extends-indiaai-mission-ai-services-tender-deadline-again/tldr",
-      "urls": [
-        "https://newsbytesapp.com/news/science/c-dac-extends-indiaai-mission-ai-services-tender-deadline-again/tldr"
-      ],
-      "title": "C-DAC extends IndiaAI Mission AI services tender deadline again",
-      "source": "IndiaAI Updates (NewsBytes)",
-      "category": "INDIA_AI",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
-    {
-      "canonical_id": "CBMi8gFBVV95cUxNMTRNNlo1eEdiWlczWURNTWNUWVpWaE1KY2w4RC1CT2NWYUF4NHVEYmpvVXUyWklXNEprcXF6bnNHZ3BybU9yVFduQVE0eEVyS1pTZ0NaM2xXWUF5ZmsxZkRJSEZiZEk0MkhFOVpsZXVxWE9yd3ZGNF9nTnR5dWM3eHlzYi1wQmhkQXFDRnRXUlNSQWJjWmY2UXVfclhjYjB2am9qekM1d2xQcEVlQWNvamUwQ2d3Ujd0Mk51R3d4QzU0R1MzWl82WDV1ZGxMQnFZNHlZbjQ3azlmSmhhczYxaUFTd0ZGci1tSWFpWDhya05Bdw",
-      "canonical_ids": [
-        "CBMi8gFBVV95cUxNMTRNNlo1eEdiWlczWURNTWNUWVpWaE1KY2w4RC1CT2NWYUF4NHVEYmpvVXUyWklXNEprcXF6bnNHZ3BybU9yVFduQVE0eEVyS1pTZ0NaM2xXWUF5ZmsxZkRJSEZiZEk0MkhFOVpsZXVxWE9yd3ZGNF9nTnR5dWM3eHlzYi1wQmhkQXFDRnRXUlNSQWJjWmY2UXVfclhjYjB2am9qekM1d2xQcEVlQWNvamUwQ2d3Ujd0Mk51R3d4QzU0R1MzWl82WDV1ZGxMQnFZNHlZbjQ3azlmSmhhczYxaUFTd0ZGci1tSWFpWDhya05Bdw"
-      ],
-      "url": "https://goskagit.com/news/education/burlington-edison-school-board-welcomes-new-member-discusses-ai-policy/article_af47ea0b-3dcd-4968-ab60-42867464f47c.html",
-      "urls": [
-        "https://goskagit.com/news/education/burlington-edison-school-board-welcomes-new-member-discusses-ai-policy/article_af47ea0b-3dcd-4968-ab60-42867464f47c.html"
-      ],
-      "title": "Burlington-Edison School Board welcomes new member, discusses AI policy",
-      "source": "AI Security & Policy Advisories (goSkagit)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-16T02:14:50.449679+00:00"
-    },
     {
       "canonical_id": "gh-repo:ggml-org/llama.cpp",
       "canonical_ids": [
@@ -12503,6 +11882,561 @@
       "source": "Lobsters AI",
       "category": "TOOLS_WORKFLOWS",
       "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.44245",
+      "canonical_ids": [
+        "arxiv:2612.44245",
+        "hf:2612.44245"
+      ],
+      "url": "https://huggingface.co/papers/2612.44245",
+      "urls": [
+        "https://arxiv.org/abs/2612.44245",
+        "https://huggingface.co/papers/2612.44245"
+      ],
+      "title": "When Agents Can Rewrite Model Weights",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261230/p19#a261230p19",
+      "canonical_ids": [
+        "https://www.techmeme.com/261230/p19#a261230p19",
+        "url:https://qwen.ai/blog?id=qwen-image-3.5"
+      ],
+      "url": "https://techmeme.com/261230/p19",
+      "urls": [
+        "https://qwen.ai/blog?id=qwen-image-3.5",
+        "https://techmeme.com/261230/p19"
+      ],
+      "title": "Alibaba unveils Qwen-Image-3.5, an image generation and editing model it says keeps details intact across 100+ edits and natively generates transparent images (Qwen)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/b4d9fcb0-be18-43ad-9762-607567f0a512",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/b4d9fcb0-be18-43ad-9762-607567f0a512"
+      ],
+      "url": "https://alphasignal.ai/news/alibaba-s-qwen-image-3-5-jumps-from-no-31-to-no-5-while-cutting-prices-70",
+      "urls": [
+        "https://alphasignal.ai/news/alibaba-s-qwen-image-3-5-jumps-from-no-31-to-no-5-while-cutting-prices-70"
+      ],
+      "title": "Alibaba's Qwen-Image-3.5 Jumps From No. 31 to No. 5 While Cutting Prices 70%",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:pbakaus/impeccable",
+      "canonical_ids": [
+        "gh-repo:pbakaus/impeccable",
+        "gh-trending:pbakaus/impeccable:2026-12-30"
+      ],
+      "url": "https://github.com/pbakaus/impeccable",
+      "urls": [
+        "https://github.com/pbakaus/impeccable"
+      ],
+      "title": "pbakaus/impeccable — The design vocabulary for your coding agent.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:mattpocock/skills",
+      "canonical_ids": [
+        "gh-repo:mattpocock/skills",
+        "gh-trending:mattpocock/skills:2026-12-30"
+      ],
+      "url": "https://github.com/mattpocock/skills",
+      "urls": [
+        "https://github.com/mattpocock/skills"
+      ],
+      "title": "mattpocock/skills — Skills for Real Engineers. Straight from my .agents directory.",
+      "source": "GitHub Trending",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45409",
+      "canonical_ids": [
+        "arxiv:2612.45409",
+        "hf:2612.45409"
+      ],
+      "url": "https://huggingface.co/papers/2612.45409",
+      "urls": [
+        "https://arxiv.org/abs/2612.45409",
+        "https://huggingface.co/papers/2612.45409"
+      ],
+      "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.43893",
+      "canonical_ids": [
+        "arxiv:2612.43893",
+        "hf:2612.43893"
+      ],
+      "url": "https://huggingface.co/papers/2612.43893",
+      "urls": [
+        "https://arxiv.org/abs/2612.43893",
+        "https://huggingface.co/papers/2612.43893"
+      ],
+      "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "canonical_ids": [
+        "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
+      "urls": [
+        "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026"
+      ],
+      "title": "The latest AI news we announced in December 2026",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "canonical_ids": [
+        "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+      ],
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "urls": [
+        "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+      ],
+      "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "source": "The Hacker News",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/0c2c183d-be24-472a-890a-437fbc6dfe16",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/0c2c183d-be24-472a-890a-437fbc6dfe16"
+      ],
+      "url": "https://alphasignal.ai/repo/unsloth-turns-its-fine-tuning-library-into-a-full-desktop-app",
+      "urls": [
+        "https://alphasignal.ai/repo/unsloth-turns-its-fine-tuning-library-into-a-full-desktop-app"
+      ],
+      "title": "Unsloth Turns Its Fine-Tuning Library Into a Full Desktop App",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "CBMi3wFBVV95cUxPTzliSkloWWcyV005eGpQbkFwMHY0Y0toVTFIR3lQb1RZVmtHMjk5dVphMXA5cENiN2tudUpJeUp2TGlPYWFKZGNEMV9vS0Zpd0RnM1Iwbm52dGt4ZkFKbHFFdXdnN19DNTljUnFiNW9BY1hzSTNld0dsbGZRazU1SldSTjVDUDVNZEh4VFgtdkJ0YmlvUFptRFlCUGxldC0tMW93LWdFN01OeVl6dy1kSVhSRmNIcHliMy1wRHdOTTk2NXVvbVpRSGw3el9NNUsxTFlUVEpvb281YVE5QVA00gHfAUFVX3lxTE9POWJKSWhZZzJXTTl4alBuQXAwdjRjS2hVMUhHeVBvVFlWa0cyOTl1WmExcDlwQ2I3a251Skl5SnZMaU9hYUpkY0QxX29LRml3RGczUjBubnZ0a3hmQUpscUV1d2c3X0M1OWNScWI1b0FjWHNJM2V3R2xsZlFrNTVKV1JONUNQNU1kSHhUWC12QnRiaW9QWm1EWUJQbGV0LS0xb3ctZ0U3TU55WXp3LWRJWFJGY0hweWIzLXBEd05NOTY1dW9tWlFIbDd6X001SzFMWVRUSm9vbzVhUTlBUDQ",
+      "canonical_ids": [
+        "CBMi3wFBVV95cUxPTzliSkloWWcyV005eGpQbkFwMHY0Y0toVTFIR3lQb1RZVmtHMjk5dVphMXA5cENiN2tudUpJeUp2TGlPYWFKZGNEMV9vS0Zpd0RnM1Iwbm52dGt4ZkFKbHFFdXdnN19DNTljUnFiNW9BY1hzSTNld0dsbGZRazU1SldSTjVDUDVNZEh4VFgtdkJ0YmlvUFptRFlCUGxldC0tMW93LWdFN01OeVl6dy1kSVhSRmNIcHliMy1wRHdOTTk2NXVvbVpRSGw3el9NNUsxTFlUVEpvb281YVE5QVA00gHfAUFVX3lxTE9POWJKSWhZZzJXTTl4alBuQXAwdjRjS2hVMUhHeVBvVFlWa0cyOTl1WmExcDlwQ2I3a251Skl5SnZMaU9hYUpkY0QxX29LRml3RGczUjBubnZ0a3hmQUpscUV1d2c3X0M1OWNScWI1b0FjWHNJM2V3R2xsZlFrNTVKV1JONUNQNU1kSHhUWC12QnRiaW9QWm1EWUJQbGV0LS0xb3ctZ0U3TU55WXp3LWRJWFJGY0hweWIzLXBEd05NOTY1dW9tWlFIbDd6X001SzFMWVRUSm9vbzVhUTlBUDQ"
+      ],
+      "url": "https://dailyexcelsior.com/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity/amp",
+      "urls": [
+        "https://dailyexcelsior.com/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity/amp"
+      ],
+      "title": "Govt Bars Sensitive Data Uploads To Unapproved AI Platforms, Permits Indigenous Models On Secure Networks: MeitY",
+      "source": "IndiaAI Updates (Daily Excelsior)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45348",
+      "canonical_ids": [
+        "arxiv:2612.45348",
+        "hf:2612.45348"
+      ],
+      "url": "https://huggingface.co/papers/2612.45348",
+      "urls": [
+        "https://arxiv.org/abs/2612.45348",
+        "https://huggingface.co/papers/2612.45348"
+      ],
+      "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45397",
+      "canonical_ids": [
+        "arxiv:2612.45397",
+        "oai:arXiv.org:2612.45397v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45397",
+      "urls": [
+        "https://arxiv.org/abs/2612.45397"
+      ],
+      "title": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
+      "source": "arXiv cs.LG",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261230/p13#a261230p13",
+      "canonical_ids": [
+        "https://www.techmeme.com/261230/p13#a261230p13",
+        "url:https://bloomberg.com/news/articles/2026-12-30/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear"
+      ],
+      "url": "https://techmeme.com/261230/p13",
+      "urls": [
+        "https://bloomberg.com/news/articles/2026-12-30/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear",
+        "https://techmeme.com/261230/p13"
+      ],
+      "title": "Filing: SK Hynix plans to spend ~$7B over two years on ASML's DUV lithography equipment, paying per machine acquired to boost AI chip production in 2027 (Mark Anderson/Bloomberg)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45408",
+      "canonical_ids": [
+        "arxiv:2612.45408",
+        "hf:2612.45408"
+      ],
+      "url": "https://huggingface.co/papers/2612.45408",
+      "urls": [
+        "https://arxiv.org/abs/2612.45408",
+        "https://huggingface.co/papers/2612.45408"
+      ],
+      "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45443",
+      "canonical_ids": [
+        "arxiv:2612.45443",
+        "hf:2612.45443"
+      ],
+      "url": "https://huggingface.co/papers/2612.45443",
+      "urls": [
+        "https://arxiv.org/abs/2612.45443",
+        "https://huggingface.co/papers/2612.45443"
+      ],
+      "title": "HandCrafter: Monocular 3D Hand Motion Reconstruction with Multi-View Video Diffusion Priors",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "CBMiU0FVX3lxTE5id2MwVTZjZVRxX0V0UGlqZERvVmswRGhyM1c1R3R1dk52dTMtazlGWjhweThpaHo3YTE2RXIyQTRUcGhESFNJdTZubmtIcVNqMnhn",
+      "canonical_ids": [
+        "CBMiU0FVX3lxTE5id2MwVTZjZVRxX0V0UGlqZERvVmswRGhyM1c1R3R1dk52dTMtazlGWjhweThpaHo3YTE2RXIyQTRUcGhESFNJdTZubmtIcVNqMnhn"
+      ],
+      "url": "https://eu.36kr.com/en/p/4127052791945984",
+      "urls": [
+        "https://eu.36kr.com/en/p/4127052791945984"
+      ],
+      "title": "Junlu Technology | Leading Enterprise AI Security Gateway for Advanced AI-Powered Network Protection",
+      "source": "AI Security & Policy Advisories (36Kr)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45520",
+      "canonical_ids": [
+        "arxiv:2612.45520",
+        "oai:arXiv.org:2612.45520v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45520",
+      "urls": [
+        "https://arxiv.org/abs/2612.45520"
+      ],
+      "title": "Gifted Education for Capable LLMs: What Sparse Teaching Improves When Every Answer Is Right",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45484",
+      "canonical_ids": [
+        "arxiv:2612.45484",
+        "oai:arXiv.org:2612.45484v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45484",
+      "urls": [
+        "https://arxiv.org/abs/2612.45484"
+      ],
+      "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility",
+      "canonical_ids": [
+        "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility"
+      ],
+      "url": "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility",
+      "urls": [
+        "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility"
+      ],
+      "title": "Rigetti's largest operational quantum computer goes live at C-DAC’s Bengaluru facility",
+      "source": "YourStory",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "CBMidkFVX3lxTFBUNDRjQmJZd2FLcHNHV2U1cUhIUnc1dmZmYjY4RVFHT0ZidnI2N2VVblFOa0ZFT1B6dk1ld2plVzczdklVc2dTYjBDNEtiOXdlR0JHMVlKaDhFbUlKUWVMWmpzSk1BbG9FMmZFM0p6ZTJCTXRNMXc",
+      "canonical_ids": [
+        "CBMidkFVX3lxTFBUNDRjQmJZd2FLcHNHV2U1cUhIUnc1dmZmYjY4RVFHT0ZidnI2N2VVblFOa0ZFT1B6dk1ld2plVzczdklVc2dTYjBDNEtiOXdlR0JHMVlKaDhFbUlKUWVMWmpzSk1BbG9FMmZFM0p6ZTJCTXRNMXc"
+      ],
+      "url": "https://finance.biggo.com/news/b2f632cc-a953-4788-9d97-9c126784b12f",
+      "urls": [
+        "https://finance.biggo.com/news/b2f632cc-a953-4788-9d97-9c126784b12f"
+      ],
+      "title": "Goldman Sachs Forecasts AI Security Spending May Grow at Annual Rate of 50%, Global Cybersecurity Market to Top $430 Billion by 2029",
+      "source": "AI Security & Policy Advisories (BigGo Finance)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45559",
+      "canonical_ids": [
+        "arxiv:2612.45559",
+        "oai:arXiv.org:2612.45559v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45559",
+      "urls": [
+        "https://arxiv.org/abs/2612.45559"
+      ],
+      "title": "Dynamic Identifier Reconfiguration for Automotive CAN Cybersecurity: A Reproducible Evaluation of Synchronization Reliability",
+      "source": "arXiv cs.CR",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45494",
+      "canonical_ids": [
+        "arxiv:2612.45494",
+        "oai:arXiv.org:2612.45494v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45494",
+      "urls": [
+        "https://arxiv.org/abs/2612.45494"
+      ],
+      "title": "Mapping REST API Parameters to Entity Sets for Referential-Validity Audits",
+      "source": "arXiv cs.SE",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45557",
+      "canonical_ids": [
+        "arxiv:2612.45557",
+        "oai:arXiv.org:2612.45557v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45557",
+      "urls": [
+        "https://arxiv.org/abs/2612.45557"
+      ],
+      "title": "Steering with a Single Token Can Change a Language Model's Choice of Strategy",
+      "source": "arXiv cs.CL",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261230/p15#a261230p15",
+      "canonical_ids": [
+        "https://www.techmeme.com/261230/p15#a261230p15",
+        "url:https://theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+      ],
+      "url": "https://techmeme.com/261230/p15",
+      "urls": [
+        "https://techmeme.com/261230/p15",
+        "https://theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+      ],
+      "title": "University of Oxford scientists and others develop an AI tool that spots hidden heart inflammation in routine scans years before it can cause a heart attack (Andrew Gregory/The Guardian)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45407",
+      "canonical_ids": [
+        "arxiv:2612.45407",
+        "oai:arXiv.org:2612.45407v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45407",
+      "urls": [
+        "https://arxiv.org/abs/2612.45407"
+      ],
+      "title": "Cut-Free Piecewise Resampling: Object Integrity, Not Magnification, Governs Budgeted Small-Object Detection",
+      "source": "arXiv cs.CV",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "CBMitwFBVV95cUxOWnM5NlQ4ZXNZeld1c240djdFVUhjVTNONVNPRlUwSUlUTjBwZGczNkQ2RXZXLUpmaDJMeG1xVDd3eTFEZkllUHg4MnlmaW1rNFR0TWtsU2VlVll0TDl4cUNRdkNaTlloRndibzJWV2NLN19uV0kwZHN4ODZBMnR1ekgyd2xSd3RQUVdfdWo1aWdMSFYtaXpHTWtfd05hX2pSRkZMZjhwNkVJWjJQYXdoVTlMbjh0OWc",
+      "canonical_ids": [
+        "CBMitwFBVV95cUxOWnM5NlQ4ZXNZeld1c240djdFVUhjVTNONVNPRlUwSUlUTjBwZGczNkQ2RXZXLUpmaDJMeG1xVDd3eTFEZkllUHg4MnlmaW1rNFR0TWtsU2VlVll0TDl4cUNRdkNaTlloRndibzJWV2NLN19uV0kwZHN4ODZBMnR1ekgyd2xSd3RQUVdfdWo1aWdMSFYtaXpHTWtfd05hX2pSRkZMZjhwNkVJWjJQYXdoVTlMbjh0OWc"
+      ],
+      "url": "https://247wallst.com/investing/2026/12/30/musk-altman-zuckerberg-pichai-and-amodei-are-headed-to-congress-together",
+      "urls": [
+        "https://247wallst.com/investing/2026/12/30/musk-altman-zuckerberg-pichai-and-amodei-are-headed-to-congress-together"
+      ],
+      "title": "Musk, Altman, Zuckerberg, Pichai and Amodei Are Headed to Congress Together",
+      "source": "AI Leaders Radar (Google News) (24/7 Wall St.)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45470",
+      "canonical_ids": [
+        "arxiv:2612.45470",
+        "oai:arXiv.org:2612.45470v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45470",
+      "urls": [
+        "https://arxiv.org/abs/2612.45470"
+      ],
+      "title": "Data, Training Duration and Repeatability: Real-Trained SO-101 Policies Evaluated in a Digital Twin",
+      "source": "arXiv cs.RO",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://www.theverge.com/?p=1063485",
+      "canonical_ids": [
+        "https://www.theverge.com/?p=1063485"
+      ],
+      "url": "https://theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "urls": [
+        "https://theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+      ],
+      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "source": "The Verge AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/30/helen-toner/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/30/helen-toner",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/30/helen-toner"
+      ],
+      "title": "Quoting Helen Toner",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45468",
+      "canonical_ids": [
+        "arxiv:2612.45468",
+        "oai:arXiv.org:2612.45468v1"
+      ],
+      "url": "https://arxiv.org/abs/2612.45468",
+      "urls": [
+        "https://arxiv.org/abs/2612.45468"
+      ],
+      "title": "Preference elicitation without a fixed method: inferring a multi-criteria method and its parameters with a prior-data fitted network",
+      "source": "arXiv cs.AI",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261230/p18#a261230p18",
+      "canonical_ids": [
+        "https://www.techmeme.com/261230/p18#a261230p18",
+        "url:https://redwoodresearch.org/blog/could-chinese-ip-theft-destroy-the"
+      ],
+      "url": "https://techmeme.com/261230/p18",
+      "urls": [
+        "https://redwoodresearch.org/blog/could-chinese-ip-theft-destroy-the",
+        "https://techmeme.com/261230/p18"
+      ],
+      "title": "US AI labs remain vulnerable to IP exfiltration, including algorithmic secrets, codebases, and training pipelines, and such thefts might help China catch up (Redwood Research)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "6b1b2a13affb0d29523b9f6b",
+      "canonical_ids": [
+        "6b1b2a13affb0d29523b9f6b"
+      ],
+      "url": "https://wired.com/story/expired-tired-wired-ai-agents-privacy",
+      "urls": [
+        "https://wired.com/story/expired-tired-wired-ai-agents-privacy"
+      ],
+      "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+      "source": "Wired AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261230/p12#a261230p12",
+      "canonical_ids": [
+        "https://www.techmeme.com/261230/p12#a261230p12",
+        "url:https://x.com/mustafasuleyman"
+      ],
+      "url": "https://techmeme.com/261230/p12",
+      "urls": [
+        "https://techmeme.com/261230/p12",
+        "https://x.com/mustafasuleyman"
+      ],
+      "title": "AI predictions for 2027: frontier labs pull ahead with 100x more compute, RSI causes an \"intelligence takeoff,\" open-weight models fall behind, and more (Mustafa Suleyman/@mustafasuleyman)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "tag:www.producthunt.com,2005:Post/1390787",
+      "canonical_ids": [
+        "tag:www.producthunt.com,2005:Post/1390787"
+      ],
+      "url": "https://producthunt.com/products/minicpm-4-0",
+      "urls": [
+        "https://producthunt.com/products/minicpm-4-0"
+      ],
+      "title": "CPM-o Desktop",
+      "source": "Product Hunt",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261230/p14#a261230p14",
+      "canonical_ids": [
+        "https://www.techmeme.com/261230/p14#a261230p14",
+        "url:https://wsj.com/articles/ai-math-problems-2026-openai-anthropic-d1c8b313?reflink=desktopwebshare_permalink&st=Yf7uYN"
+      ],
+      "url": "https://techmeme.com/261230/p14",
+      "urls": [
+        "https://techmeme.com/261230/p14",
+        "https://wsj.com/articles/ai-math-problems-2026-openai-anthropic-d1c8b313?reflink=desktopwebshare_permalink&st=Yf7uYN"
+      ],
+      "title": "Math professor Ermelinda DeLaViña received ~200 proofs for her collection of 500+ graph theory conjectures in 2026, up from one or two per year, driven by AI (Ben Cohen/Wall Street Journal)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:simonw/datasette-graphql",
+      "canonical_ids": [
+        "gh-repo:simonw/datasette-graphql",
+        "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective",
+      "urls": [
+        "https://github.com/simonw/datasette-graphql",
+        "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective"
+      ],
+      "title": "Datasette video advent calendar retrospective",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T13:17:05.203021+00:00"
     }
   ]
 }
