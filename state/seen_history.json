@@ -1,614 +1,8 @@
 {
   "version": 1,
   "retention_days": 14,
-  "last_updated": "2026-12-29T13:17:08.564266+00:00",
+  "last_updated": "2026-12-30T02:14:38.557425+00:00",
   "items": [
-    {
-      "canonical_id": "gh-repo:mxxm-t/mx-llama.cpp",
-      "canonical_ids": [
-        "gh-repo:mxxm-t/mx-llama.cpp",
-        "urn:latent-space:post:post_0e995492-33e0-404a-86df-4f14a17de875"
-      ],
-      "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89",
-      "urls": [
-        "https://github.com/mxxm-t/mx-llama.cpp",
-        "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89"
-      ],
-      "title": "[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use",
-      "source": "Latent Space",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-      "canonical_ids": [
-        "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
-      ],
-      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-      "urls": [
-        "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
-      ],
-      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
-      "source": "The Hacker News",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.20507",
-      "canonical_ids": [
-        "arxiv:2612.20507",
-        "hf:2612.20507"
-      ],
-      "url": "https://huggingface.co/papers/2612.20507",
-      "urls": [
-        "https://arxiv.org/abs/2612.20507",
-        "https://huggingface.co/papers/2612.20507"
-      ],
-      "title": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "CBMickFVX3lxTE1wWl9ENEd5M1lCa0Vna3pjZ21QT0pDSHZRRDVBM2ZwaUxhZllkUlpkcEtqdmdNWFJxalY1TXROV1hYMFA4RUxGdUxyRjFIY0dMWWREU1ptNkhxRklBb01EdExUY3JVWjJGdzFVUkdrYlBzdw",
-      "canonical_ids": [
-        "CBMickFVX3lxTE1wWl9ENEd5M1lCa0Vna3pjZ21QT0pDSHZRRDVBM2ZwaUxhZllkUlpkcEtqdmdNWFJxalY1TXROV1hYMFA4RUxGdUxyRjFIY0dMWWREU1ptNkhxRklBb01EdExUY3JVWjJGdzFVUkdrYlBzdw"
-      ],
-      "url": "https://livechennai.com/detailnews.asp?catid=76&newsid=84863",
-      "urls": [
-        "https://livechennai.com/detailnews.asp?catid=76&newsid=84863"
-      ],
-      "title": "Bajaj Finserv Invests $2 Million in Indian AI Startup Soket AI",
-      "source": "IndiaAI Updates (LiveChennai)",
-      "category": "INDIA_AI",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://techcrunch.com/?p=3198723",
-      "canonical_ids": [
-        "https://techcrunch.com/?p=3198723"
-      ],
-      "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android",
-      "urls": [
-        "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android"
-      ],
-      "title": "Claude now lets you create widgets on iOS and Android",
-      "source": "TechCrunch AI",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.20551",
-      "canonical_ids": [
-        "arxiv:2612.20551",
-        "hf:2612.20551"
-      ],
-      "url": "https://huggingface.co/papers/2612.20551",
-      "urls": [
-        "https://arxiv.org/abs/2612.20551",
-        "https://huggingface.co/papers/2612.20551"
-      ],
-      "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "CBMijAJBVV95cUxNdTJlUUx5dng1Nk13LThPOWN1bUVsNkhWZndKQjRmUDM1NlUwTm9UcjFpVy1DXzUtZkxoTjRhWnhqQjJMMFk0OWM0dlE3NG9yNEQ3TlBWZk01ZkVjQlFoR2RHVjFuU0lfX0FUWXpRc2M3b2xhTUczTXZpMmFPS1ktREU1c2lCSXl4Rm1HNDhSZTNKbE1zemR2dkUwdXJaaWVJT0ttTldDM29FMHplNUg1RUlMekZkTm1qVnlNb1ByVzBuTkg4NzgzNnRueVVhZ0NnVkV2UXNsMzBqS250a2xvUVpxWHV1VlRQY2ZfaElSTTF6SXZ2NlFXYm5tRGhsemlFaDNqVmctVDdXdmlo0gHcAUFVX3lxTE4yRExQUXVBejd3M3k3U05WaUU1bFRlYkVKa25qZlJYWXUta3lvWHZOME9xQjdoMzRrUV9iYkJHV1N5LS1qWjZSR0hQNWpxSW9MMGpqVkh2R1RvZi1Nd2pDdjRCa3dtS3Zsb1FvalFXcXE3UkJfUWRESmgybzVQOGMwNm9sMVdfSkJiQ0pQNmJPdHVLTnlZUnZrNGNmUzRBU21ieFExbVpFYTI5eF9JS1B5aUFBQ0RQTHR2WkRtOWNqSEZkV0tlS3VqZnRQOGUwdXJKMkMtQnI1ekJZTnM",
-      "canonical_ids": [
-        "CBMijAJBVV95cUxNdTJlUUx5dng1Nk13LThPOWN1bUVsNkhWZndKQjRmUDM1NlUwTm9UcjFpVy1DXzUtZkxoTjRhWnhqQjJMMFk0OWM0dlE3NG9yNEQ3TlBWZk01ZkVjQlFoR2RHVjFuU0lfX0FUWXpRc2M3b2xhTUczTXZpMmFPS1ktREU1c2lCSXl4Rm1HNDhSZTNKbE1zemR2dkUwdXJaaWVJT0ttTldDM29FMHplNUg1RUlMekZkTm1qVnlNb1ByVzBuTkg4NzgzNnRueVVhZ0NnVkV2UXNsMzBqS250a2xvUVpxWHV1VlRQY2ZfaElSTTF6SXZ2NlFXYm5tRGhsemlFaDNqVmctVDdXdmlo0gHcAUFVX3lxTE4yRExQUXVBejd3M3k3U05WaUU1bFRlYkVKa25qZlJYWXUta3lvWHZOME9xQjdoMzRrUV9iYkJHV1N5LS1qWjZSR0hQNWpxSW9MMGpqVkh2R1RvZi1Nd2pDdjRCa3dtS3Zsb1FvalFXcXE3UkJfUWRESmgybzVQOGMwNm9sMVdfSkJiQ0pQNmJPdHVLTnlZUnZrNGNmUzRBU21ieFExbVpFYTI5eF9JS1B5aUFBQ0RQTHR2WkRtOWNqSEZkV0tlS3VqZnRQOGUwdXJKMkMtQnI1ekJZTnM"
-      ],
-      "url": "https://techgig.com/news/cloud-infrastructure/opensearch-executive-director-bianca-lewis-discusses-agentic-ai-and-security-scaling/136745668",
-      "urls": [
-        "https://techgig.com/news/cloud-infrastructure/opensearch-executive-director-bianca-lewis-discusses-agentic-ai-and-security-scaling/136745668"
-      ],
-      "title": "OpenSearch executive director Bianca Lewis discusses agentic AI and security scaling",
-      "source": "IndiaAI Updates (TechGig)",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://inc42.com/?p=585246",
-      "canonical_ids": [
-        "https://inc42.com/?p=585246"
-      ],
-      "url": "https://inc42.com/buzz/kotak-mahindra-bank-plans-bigger-cybersecurity-allocation-amid-ai-threats",
-      "urls": [
-        "https://inc42.com/buzz/kotak-mahindra-bank-plans-bigger-cybersecurity-allocation-amid-ai-threats"
-      ],
-      "title": "Kotak Mahindra Bank Plans Bigger Cybersecurity Allocation Amid AI Threats",
-      "source": "Inc42",
-      "category": "INDIA_AI",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://techcrunch.com/?p=3198726",
-      "canonical_ids": [
-        "https://techcrunch.com/?p=3198726"
-      ],
-      "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct",
-      "urls": [
-        "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct"
-      ],
-      "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
-      "source": "TechCrunch AI",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "CBMivgFBVV95cUxPbFdkMDNBU3FKNjBDdWpOWXNCdFNQTXRCbUk4RkVpaF8tQ1Y4TDM4dEtLaW5sSkVGNnUwaEJvd1BfOE1nU01Xd0czSFBBZEJJMVdsSDR0TGhxZFVKYTdaR2FTcWl0eFFWZHdyd0JCYVJlSHlCaXNKbGZDeWdJNDFSUWRFcHZ3c21TLTBINVpKaU5KUmVrZWdZZC1tbzRPM0s2aW1ibVBxaTREU2JBT3psektDYkNBb1MwOElfVVNn",
-      "canonical_ids": [
-        "CBMivgFBVV95cUxPbFdkMDNBU3FKNjBDdWpOWXNCdFNQTXRCbUk4RkVpaF8tQ1Y4TDM4dEtLaW5sSkVGNnUwaEJvd1BfOE1nU01Xd0czSFBBZEJJMVdsSDR0TGhxZFVKYTdaR2FTcWl0eFFWZHdyd0JCYVJlSHlCaXNKbGZDeWdJNDFSUWRFcHZ3c21TLTBINVpKaU5KUmVrZWdZZC1tbzRPM0s2aW1ibVBxaTREU2JBT3psektDYkNBb1MwOElfVVNn"
-      ],
-      "url": "https://paloaltonetworks.com/blog/2026/12/announcing-prisma-airs-in-australia-ai-security-for-the-agentic-enterprise",
-      "urls": [
-        "https://paloaltonetworks.com/blog/2026/12/announcing-prisma-airs-in-australia-ai-security-for-the-agentic-enterprise"
-      ],
-      "title": "Announcing Prisma AIRS in Australia – AI Security for the Agentic Enterprise",
-      "source": "AI Security & Policy Advisories (Palo Alto Networks)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.21728",
-      "canonical_ids": [
-        "arxiv:2612.21728",
-        "hf:2612.21728"
-      ],
-      "url": "https://huggingface.co/papers/2612.21728",
-      "urls": [
-        "https://arxiv.org/abs/2612.21728",
-        "https://huggingface.co/papers/2612.21728"
-      ],
-      "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "tag:alphasignal.ai,2026:story/e2f30cae-dc3a-4968-a28f-6b6d3fbb4bef",
-      "canonical_ids": [
-        "tag:alphasignal.ai,2026:story/e2f30cae-dc3a-4968-a28f-6b6d3fbb4bef"
-      ],
-      "url": "https://alphasignal.ai/repo/popost-turns-any-tiktok-link-into-an-editable-ai-video-project",
-      "urls": [
-        "https://alphasignal.ai/repo/popost-turns-any-tiktok-link-into-an-editable-ai-video-project"
-      ],
-      "title": "Popost Turns Any TikTok Link Into an Editable AI Video Project",
-      "source": "AlphaSignal",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "CBMizwFBVV95cUxQdTV0VF9IdzhtNDI1YmpLS2RJRS1Zb3U1RS1PY0REYXQ1YVNBN3VGVmk4WWJtLU5oM3JmZXk3bjRta1p3SnBNRjJROU5uYTZGY05heFp3MERXRzFSMHJFUi1JQjdtSEN1bF9kTlRucFZEdGtuRk4wYU11YnlDQmxETnBCbWxhTmVWLU9XMDRkM3dMN0gzeFgxODI2TTJySkxUNjFEX0Z0Q0VkN3lYZmpuZDJQWVF3SURqMVh1RUtaT2pzVm90b0xnTUIxa1ZIYWc",
-      "canonical_ids": [
-        "CBMizwFBVV95cUxQdTV0VF9IdzhtNDI1YmpLS2RJRS1Zb3U1RS1PY0REYXQ1YVNBN3VGVmk4WWJtLU5oM3JmZXk3bjRta1p3SnBNRjJROU5uYTZGY05heFp3MERXRzFSMHJFUi1JQjdtSEN1bF9kTlRucFZEdGtuRk4wYU11YnlDQmxETnBCbWxhTmVWLU9XMDRkM3dMN0gzeFgxODI2TTJySkxUNjFEX0Z0Q0VkN3lYZmpuZDJQWVF3SURqMVh1RUtaT2pzVm90b0xnTUIxa1ZIYWc"
-      ],
-      "url": "https://industrialcyber.co/ai/ist-launches-ai-security-center-to-test-safeguards-and-address-loss-of-control-risks-in-frontier-models",
-      "urls": [
-        "https://industrialcyber.co/ai/ist-launches-ai-security-center-to-test-safeguards-and-address-loss-of-control-risks-in-frontier-models"
-      ],
-      "title": "IST launches AI security center to test safeguards and address loss-of-control risks in frontier models",
-      "source": "AI Security & Policy Advisories (Industrial Cyber)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19049",
-      "canonical_ids": [
-        "arxiv:2612.19049",
-        "oai:arXiv.org:2612.19049v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19049",
-      "urls": [
-        "https://arxiv.org/abs/2612.19049"
-      ],
-      "title": "HOJO-ASR Technical Report",
-      "source": "arXiv cs.CL",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "CBMi5gFBVV95cUxQa01na3R1YUZjNzlZODF4VXVBcC1Ucm9mRG5BUmZfUFZ6U0FQYi1fbTF3WnhIal82eE5RMjUwUS1RNFhJOHdmMzJXdU02VjFmdHJRX29NblVLa3h0V0M1c0I2U2Z2WXV6LVBBWXM4QU9IX1lHT2RVV1JOTDdfTUVYcDRaOWxMZEJDalhXa1hQNFhycUpkR0Q0bU5VdlB1RDBsUHM3bmxCdXZ4X0dNcm1WSjdISXdhNVRoaldGNHl6UU9iUjY2WV9SSVUtVnd4T09LUDRMMnhabEtvUzBZcjE0bWFBV0VnZ9IBtgFBVV95cUxOWTlsNXhNU0p4ZjBldElSUnc0UkVUUmFfY2dtbTVzWTVyQ3QzRGRGQTltZlhtRjlPVHloaU04TVZUazVzb2VJcW9URDcwMG44dHY2RmUwcmJfNHM3MFJFcXRLbEJlNktUb3lWeE96MW1JbmI5Tk5IbUpQMDFVS25SblB0TFJPQi0tZmxlQU9XaDRTa3djUTc0TXdRMGR4alhsZjdEdlBQajVYXzFGLW1XZWJpdzFzQQ",
-      "canonical_ids": [
-        "CBMi5gFBVV95cUxQa01na3R1YUZjNzlZODF4VXVBcC1Ucm9mRG5BUmZfUFZ6U0FQYi1fbTF3WnhIal82eE5RMjUwUS1RNFhJOHdmMzJXdU02VjFmdHJRX29NblVLa3h0V0M1c0I2U2Z2WXV6LVBBWXM4QU9IX1lHT2RVV1JOTDdfTUVYcDRaOWxMZEJDalhXa1hQNFhycUpkR0Q0bU5VdlB1RDBsUHM3bmxCdXZ4X0dNcm1WSjdISXdhNVRoaldGNHl6UU9iUjY2WV9SSVUtVnd4T09LUDRMMnhabEtvUzBZcjE0bWFBV0VnZ9IBtgFBVV95cUxOWTlsNXhNU0p4ZjBldElSUnc0UkVUUmFfY2dtbTVzWTVyQ3QzRGRGQTltZlhtRjlPVHloaU04TVZUazVzb2VJcW9URDcwMG44dHY2RmUwcmJfNHM3MFJFcXRLbEJlNktUb3lWeE96MW1JbmI5Tk5IbUpQMDFVS25SblB0TFJPQi0tZmxlQU9XaDRTa3djUTc0TXdRMGR4alhsZjdEdlBQajVYXzFGLW1XZWJpdzFzQQ"
-      ],
-      "url": "https://techgig.com/news/upskilling/blue-machines-ai-karnavati-university-launch-indias-first-fde-lab/136755128",
-      "urls": [
-        "https://techgig.com/news/upskilling/blue-machines-ai-karnavati-university-launch-indias-first-fde-lab/136755128"
-      ],
-      "title": "Blue Machines AI, Karnavati University launch India's first FDE lab",
-      "source": "IndiaAI Updates (TechGig)",
-      "category": "INDIA_AI",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.20776",
-      "canonical_ids": [
-        "arxiv:2612.20776",
-        "hf:2612.20776"
-      ],
-      "url": "https://huggingface.co/papers/2612.20776",
-      "urls": [
-        "https://arxiv.org/abs/2612.20776",
-        "https://huggingface.co/papers/2612.20776"
-      ],
-      "title": "EraseAnything: A Unified Video Eraser for Objects and Overlays",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.22942",
-      "canonical_ids": [
-        "arxiv:2612.22942",
-        "hf:2612.22942"
-      ],
-      "url": "https://huggingface.co/papers/2612.22942",
-      "urls": [
-        "https://arxiv.org/abs/2612.22942",
-        "https://huggingface.co/papers/2612.22942"
-      ],
-      "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://www.techmeme.com/261215/p20#a261215p20",
-      "canonical_ids": [
-        "https://www.techmeme.com/261215/p20#a261215p20",
-        "url:https://anthropic.com/institute/scaling-agents"
-      ],
-      "url": "https://techmeme.com/261215/p20",
-      "urls": [
-        "https://anthropic.com/institute/scaling-agents",
-        "https://techmeme.com/261215/p20"
-      ],
-      "title": "Anthropic details its internal agents: ~43K in October, compared to ~5,300 staff, with 72% collaborating in teams of 10+; many are focused on open-ended tasks (Anthropic)",
-      "source": "Techmeme",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19199",
-      "canonical_ids": [
-        "arxiv:2612.19199",
-        "oai:arXiv.org:2612.19199v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19199",
-      "urls": [
-        "https://arxiv.org/abs/2612.19199"
-      ],
-      "title": "GAMBIT: Co-evolutionary Multi-turn Red Teaming of Large Language Models against a Utility-Gated Adaptive Defender",
-      "source": "arXiv cs.CR",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19047",
-      "canonical_ids": [
-        "arxiv:2612.19047",
-        "oai:arXiv.org:2612.19047v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19047",
-      "urls": [
-        "https://arxiv.org/abs/2612.19047"
-      ],
-      "title": "The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs",
-      "source": "arXiv cs.CL",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.20721",
-      "canonical_ids": [
-        "arxiv:2612.20721",
-        "hf:2612.20721"
-      ],
-      "url": "https://huggingface.co/papers/2612.20721",
-      "urls": [
-        "https://arxiv.org/abs/2612.20721",
-        "https://huggingface.co/papers/2612.20721"
-      ],
-      "title": "BiSeek: Repurposing Generative Video--Language Models for Fine-Grained Perception",
-      "source": "Hugging Face Daily Papers",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19057",
-      "canonical_ids": [
-        "arxiv:2612.19057",
-        "oai:arXiv.org:2612.19057v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19057",
-      "urls": [
-        "https://arxiv.org/abs/2612.19057"
-      ],
-      "title": "The Last Mile of Model Safety: Targeted Model Repair",
-      "source": "arXiv cs.AI",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "gh-repo:interconnects-ai/tracked-models",
-      "canonical_ids": [
-        "gh-repo:interconnects-ai/tracked-models",
-        "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads"
-      ],
-      "url": "https://interconnects.ai/p/can-you-trust-hugging-face-downloads",
-      "urls": [
-        "https://github.com/Interconnects-AI/tracked-models",
-        "https://interconnects.ai/p/can-you-trust-hugging-face-downloads"
-      ],
-      "title": "Can you trust Hugging Face downloads as a metric of success?",
-      "source": "Interconnects.ai",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19048",
-      "canonical_ids": [
-        "arxiv:2612.19048",
-        "oai:arXiv.org:2612.19048v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19048",
-      "urls": [
-        "https://arxiv.org/abs/2612.19048"
-      ],
-      "title": "Is It Culture or Numbers? Disentangling Cultural Bias from Numerical Fragility in LLM Mathematical Reasoning",
-      "source": "arXiv cs.AI",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19121",
-      "canonical_ids": [
-        "arxiv:2612.19121",
-        "oai:arXiv.org:2612.19121v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19121",
-      "urls": [
-        "https://arxiv.org/abs/2612.19121"
-      ],
-      "title": "Applications of Number Theory in Cryptography",
-      "source": "arXiv cs.CR",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19361",
-      "canonical_ids": [
-        "arxiv:2612.19361",
-        "oai:arXiv.org:2612.19361v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19361",
-      "urls": [
-        "https://arxiv.org/abs/2612.19361"
-      ],
-      "title": "Taming Uncertainty in Critical Scenario Generation for Testing Automated Driving Systems",
-      "source": "arXiv cs.SE",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19197",
-      "canonical_ids": [
-        "arxiv:2612.19197",
-        "oai:arXiv.org:2612.19197v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19197",
-      "urls": [
-        "https://arxiv.org/abs/2612.19197"
-      ],
-      "title": "Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models",
-      "source": "arXiv cs.RO",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://www.schneier.com/?p=73153",
-      "canonical_ids": [
-        "https://www.schneier.com/?p=73153"
-      ],
-      "url": "https://schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html",
-      "urls": [
-        "https://schneier.com/blog/archives/2026/12/ai-recovers-typing-from-audio.html"
-      ],
-      "title": "AI Recovers Typing from Audio",
-      "source": "Schneier on Security",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
-      "canonical_ids": [
-        "https://simonwillison.net/2026/Dec/14/sarah-drasner/"
-      ],
-      "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner",
-      "urls": [
-        "https://simonwillison.net/2026/Dec/14/sarah-drasner"
-      ],
-      "title": "Quoting Sarah Drasner",
-      "source": "Simon Willison",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19084",
-      "canonical_ids": [
-        "arxiv:2612.19084",
-        "oai:arXiv.org:2612.19084v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19084",
-      "urls": [
-        "https://arxiv.org/abs/2612.19084"
-      ],
-      "title": "Implementing Equivariant Neural Networks: A Survey of Representations, Operators, and Readouts",
-      "source": "arXiv cs.LG",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "arxiv:2612.19124",
-      "canonical_ids": [
-        "arxiv:2612.19124",
-        "oai:arXiv.org:2612.19124v1"
-      ],
-      "url": "https://arxiv.org/abs/2612.19124",
-      "urls": [
-        "https://arxiv.org/abs/2612.19124"
-      ],
-      "title": "AgenticST: Rethinking Style Transfer with Multi-Agent Collaboration",
-      "source": "arXiv cs.CV",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "tag:www.producthunt.com,2005:Post/1362474",
-      "canonical_ids": [
-        "tag:www.producthunt.com,2005:Post/1362474"
-      ],
-      "url": "https://producthunt.com/products/sakana-fugu",
-      "urls": [
-        "https://producthunt.com/products/sakana-fugu"
-      ],
-      "title": "Sakana Code",
-      "source": "Product Hunt",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "tag:www.producthunt.com,2005:Post/1362421",
-      "canonical_ids": [
-        "tag:www.producthunt.com,2005:Post/1362421"
-      ],
-      "url": "https://producthunt.com/products/stoic-browser",
-      "urls": [
-        "https://producthunt.com/products/stoic-browser"
-      ],
-      "title": "Stoic Browser",
-      "source": "Product Hunt",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://www.techmeme.com/261215/p22#a261215p22",
-      "canonical_ids": [
-        "https://www.techmeme.com/261215/p22#a261215p22",
-        "url:https://theguardian.com/politics/2026/dec/15/google-deepmind-chief-no-10-expand-use-ai-uk-defence"
-      ],
-      "url": "https://techmeme.com/261215/p22",
-      "urls": [
-        "https://techmeme.com/261215/p22",
-        "https://theguardian.com/politics/2026/dec/15/google-deepmind-chief-no-10-expand-use-ai-uk-defence"
-      ],
-      "title": "Source: Demis Hassabis privately urged the UK to expand its AI use in defense, arguing it will likely be more resilient in future wars than military hardware (The Guardian)",
-      "source": "Techmeme",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "tag:www.producthunt.com,2005:Post/1362444",
-      "canonical_ids": [
-        "tag:www.producthunt.com,2005:Post/1362444"
-      ],
-      "url": "https://producthunt.com/products/stack-overflow",
-      "urls": [
-        "https://producthunt.com/products/stack-overflow"
-      ],
-      "title": "Stack Overflow for Agents",
-      "source": "Product Hunt",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "CBMipwFBVV95cUxOM3FQMXZZT1R0bEhCemhiWUk1YUdPX3Fib0NTbk8tM0JhT1dlMVZmYWdTRWNQZlhSSllkUGlyZTRiZmE4Q1BYc3JxN0U5MzBtdzRYak02SVRwejBpRDJENGpla2t0RWVSMENfbE50d25VWVBCQjIxSEhCcXJjM3hRMTV3NHBNSEpOY0lpallvQXh4NVVUSlpFUTJBVnIzNThFS3pNTHE2VQ",
-      "canonical_ids": [
-        "CBMipwFBVV95cUxOM3FQMXZZT1R0bEhCemhiWUk1YUdPX3Fib0NTbk8tM0JhT1dlMVZmYWdTRWNQZlhSSllkUGlyZTRiZmE4Q1BYc3JxN0U5MzBtdzRYak02SVRwejBpRDJENGpla2t0RWVSMENfbE50d25VWVBCQjIxSEhCcXJjM3hRMTV3NHBNSEpOY0lpallvQXh4NVVUSlpFUTJBVnIzNThFS3pNTHE2VQ"
-      ],
-      "url": "https://telecompaper.com/news/naver-and-theori-agree-longer-term-cooperation-on-ai-security--1591884",
-      "urls": [
-        "https://telecompaper.com/news/naver-and-theori-agree-longer-term-cooperation-on-ai-security--1591884"
-      ],
-      "title": "Naver and Theori agree longer-term cooperation on AI security",
-      "source": "AI Security & Policy Advisories (Telecompaper)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://www.techmeme.com/261215/p19#a261215p19",
-      "canonical_ids": [
-        "https://www.techmeme.com/261215/p19#a261215p19",
-        "url:https://axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies"
-      ],
-      "url": "https://techmeme.com/261215/p19",
-      "urls": [
-        "https://axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies",
-        "https://techmeme.com/261215/p19"
-      ],
-      "title": "OpenAI says Sam Altman and Greg Brockman are pitching Congress and the Trump administration on a federal agency alongside an international body for AI safety (Axios)",
-      "source": "Techmeme",
-      "category": "GLOBAL_LABS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "CBMixwFBVV95cUxNUVd5QWFyRVpnRjFMTzdVWFdtN0NfXzY0cXY4bTJxMWx0eW1QSUZ2cjFmc1pXUjVPNWhEMEpxcEJmRjJRY3JMUXlLMjd2ZkhVTVB3NGo5c1l3QzJmVGU4cnVxajY0cE5zNFNJR0NHSElqSFRlV19sVTE4YmtUOTlxdTRUOEdjbGdwTGVuSXc4VUttX0FMSDh1OUtzbGZZVF83Vk1mdWR2bjd0RGVTYXlQWE5Hd2RVQmxZajNxVkFuQ0hzY3JJdkh30gHMAUFVX3lxTE5uTVdkRGRFaTNCcTNCdkhITFJ0c25aS29DS1dxelJLck9MTWpoVXp4UXhxY0JnUzZKZjBLUGxwLUdYM3RpSTE1MUVNLW5sUFNkOU5GY0xEb05wSWljZENxbjYtalZNQzBadzBXSWhNZGczQzhBTk5OZFJmTUhBcngxdDhzcmtRVUkzZk1YenVNNmtOZWF2cHBrQmYzYWhnSk1mMmJJRllGTEdFUEFucDhTVmkwX3NyX1FoRDJUdEtnNmk2dVlKYmFSYmRaVg",
-      "canonical_ids": [
-        "CBMixwFBVV95cUxNUVd5QWFyRVpnRjFMTzdVWFdtN0NfXzY0cXY4bTJxMWx0eW1QSUZ2cjFmc1pXUjVPNWhEMEpxcEJmRjJRY3JMUXlLMjd2ZkhVTVB3NGo5c1l3QzJmVGU4cnVxajY0cE5zNFNJR0NHSElqSFRlV19sVTE4YmtUOTlxdTRUOEdjbGdwTGVuSXc4VUttX0FMSDh1OUtzbGZZVF83Vk1mdWR2bjd0RGVTYXlQWE5Hd2RVQmxZajNxVkFuQ0hzY3JJdkh30gHMAUFVX3lxTE5uTVdkRGRFaTNCcTNCdkhITFJ0c25aS29DS1dxelJLck9MTWpoVXp4UXhxY0JnUzZKZjBLUGxwLUdYM3RpSTE1MUVNLW5sUFNkOU5GY0xEb05wSWljZENxbjYtalZNQzBadzBXSWhNZGczQzhBTk5OZFJmTUhBcngxdDhzcmtRVUkzZk1YenVNNmtOZWF2cHBrQmYzYWhnSk1mMmJJRllGTEdFUEFucDhTVmkwX3NyX1FoRDJUdEtnNmk2dVlKYmFSYmRaVg"
-      ],
-      "url": "https://techgig.com/news/governance-policy/cryptographers-criticise-anthropic-and-openai-over-ai-research-restrictions/136712640",
-      "urls": [
-        "https://techgig.com/news/governance-policy/cryptographers-criticise-anthropic-and-openai-over-ai-research-restrictions/136712640"
-      ],
-      "title": "Cryptographers criticise Anthropic and OpenAI over AI research restrictions",
-      "source": "IndiaAI Updates (TechGig)",
-      "category": "SECURITY_POLICY",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "tag:www.producthunt.com,2005:Post/1362597",
-      "canonical_ids": [
-        "tag:www.producthunt.com,2005:Post/1362597"
-      ],
-      "url": "https://producthunt.com/products/nuv1",
-      "urls": [
-        "https://producthunt.com/products/nuv1"
-      ],
-      "title": "Nuv1",
-      "source": "Product Hunt",
-      "category": "TOOLS_WORKFLOWS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026/",
-      "canonical_ids": [
-        "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026/"
-      ],
-      "url": "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026",
-      "urls": [
-        "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026"
-      ],
-      "title": "BAIR at CDC 2026",
-      "source": "BAIR Blog",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
-    {
-      "canonical_id": "yt:pcAHBLaR3jY",
-      "canonical_ids": [
-        "yt:pcAHBLaR3jY"
-      ],
-      "url": "https://youtube.com/watch?v=pcAHBLaR3jY",
-      "urls": [
-        "https://youtube.com/watch?v=pcAHBLaR3jY"
-      ],
-      "title": "DeepMind's AI Is Doing What I Always Hoped AI Would Do (Two Minute Papers)",
-      "source": "YouTube (Two Minute Papers)",
-      "category": "RESEARCH_PAPERS",
-      "seen_at": "2026-12-15T13:17:14.285534+00:00"
-    },
     {
       "canonical_id": "openrouter:qwen/qwen3.8-flash-next",
       "canonical_ids": [
@@ -12582,6 +11976,533 @@
       "source": "Product Hunt",
       "category": "TOOLS_WORKFLOWS",
       "seen_at": "2026-12-29T13:17:08.564266+00:00"
+    },
+    {
+      "canonical_id": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+      "canonical_ids": [
+        "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+      ],
+      "url": "https://bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach",
+      "urls": [
+        "https://bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach"
+      ],
+      "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+      "source": "BleepingComputer",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:fastapi/fastapi",
+      "canonical_ids": [
+        "gh-rel:fastapi/fastapi:0.170.0"
+      ],
+      "url": "https://github.com/fastapi/fastapi/releases/tag/0.170.0",
+      "urls": [
+        "https://github.com/fastapi/fastapi/releases/tag/0.170.0"
+      ],
+      "title": "fastapi/fastapi 0.170.0",
+      "source": "GitHub Release (fastapi/fastapi)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMizgFBVV95cUxORTNfYXV4bG1CQ29KNFYzTlVudjZzZzFNZlV3a2ZZRkR2eHB1ckg2MGo2YkNlSmZsZjBna2JLR2pJVzFubGE5SC1kV3JvRnIzRDEwUTcycURiYjRXSFZwdV9fbExHQVEyNDc1dEFacHhnZFF1blFLN2oyeC1zc3FndE1qQjV5aGJsSGY5MFJzcFdYMWw5MXoxdmdXYUUxeXJZZWpUZDVxUkU2S055WHlJbGlQMW1zbHliV2dRSnhuYUt6cU1UN1l2YlZHNktMQQ",
+      "canonical_ids": [
+        "CBMizgFBVV95cUxORTNfYXV4bG1CQ29KNFYzTlVudjZzZzFNZlV3a2ZZRkR2eHB1ckg2MGo2YkNlSmZsZjBna2JLR2pJVzFubGE5SC1kV3JvRnIzRDEwUTcycURiYjRXSFZwdV9fbExHQVEyNDc1dEFacHhnZFF1blFLN2oyeC1zc3FndE1qQjV5aGJsSGY5MFJzcFdYMWw5MXoxdmdXYUUxeXJZZWpUZDVxUkU2S055WHlJbGlQMW1zbHliV2dRSnhuYUt6cU1UN1l2YlZHNktMQQ"
+      ],
+      "url": "https://windowsforum.com/news/amazon-fixes-health-ai-prompt-injection-that-let-user-memories-influence-tool-permissions.459035?amp=1",
+      "urls": [
+        "https://windowsforum.com/news/amazon-fixes-health-ai-prompt-injection-that-let-user-memories-influence-tool-permissions.459035?amp=1"
+      ],
+      "title": "Amazon Fixes Health AI Prompt Injection That Let User Memories Influence Tool Permissions",
+      "source": "AI Security & Policy Advisories (Windows Forum)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://inc42.com/?p=587118",
+      "canonical_ids": [
+        "https://inc42.com/?p=587118"
+      ],
+      "url": "https://inc42.com/buzz/lt-sets-sights-on-gigawatt-scale-ai-facility-with-nvidia-backing",
+      "urls": [
+        "https://inc42.com/buzz/lt-sets-sights-on-gigawatt-scale-ai-facility-with-nvidia-backing"
+      ],
+      "title": "L&T Sets Sights On Gigawatt-Scale AI Facility With NVIDIA Backing",
+      "source": "Inc42",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/6972e643-6178-4246-94b1-dcf005096d32",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/6972e643-6178-4246-94b1-dcf005096d32"
+      ],
+      "url": "https://alphasignal.ai/model/h3-vanish-anything-removes-video-objects-with-just-a-text-prompt",
+      "urls": [
+        "https://alphasignal.ai/model/h3-vanish-anything-removes-video-objects-with-just-a-text-prompt"
+      ],
+      "title": "H3 Vanish Anything Removes Video Objects With Just a Text Prompt",
+      "source": "AlphaSignal",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://cyberscoop.com/?p=92165",
+      "canonical_ids": [
+        "https://cyberscoop.com/?p=92165"
+      ],
+      "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach",
+      "urls": [
+        "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach"
+      ],
+      "title": "Hackers made off with Google’s AI code, company says in SEC disclosure",
+      "source": "CyberScoop",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/13d9febc-dbac-4226-9324-1c410f293e3c",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/13d9febc-dbac-4226-9324-1c410f293e3c"
+      ],
+      "url": "https://alphasignal.ai/repo/open-source-bua-dive-lets-voice-commands-control-windows-in-12ms",
+      "urls": [
+        "https://alphasignal.ai/repo/open-source-bua-dive-lets-voice-commands-control-windows-in-12ms"
+      ],
+      "title": "Open-Source BUA Dive Lets Voice Commands Control Windows in 12ms",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMi4wFBVV95cUxQS2l4TnFIQkRmalVxdVJwV01SLUhhQVpsa1R2WW9HREtQdGlrdzd5SzVfSzJrX0lIbkV6TTBvMUp1RldNSTlfU1BlYlNfNlhVVFhYazBoZDBHVUR2bUFYaFBtS0xWNExmdTYwNExkRXRYT0ZLUUp0bkZLX1l0Tl9DNzhoaWJxbHpEVzVrMEJCVC1ydkpEQlg4WURkUGhLT2FXcGdiRkw1R2tidGowSkFUZnR1VVNjTjkwY21yRWZfVDFkWnpxLTY1VUdfZFVpY2ZKVlJmdjV6bHBVMjNCQktQOHpyY9IBrAFBVV95cUxONWNRVE91WUdJcVRIZUttVzhFczBudmNUZGxILWlSSHAyNnN6eE5FeW9jY2k4aGNCRnBKTlA2RnpiWG9MTXVidVFzU20zUUIyVGxrYlIzS1RQdEpEd0s0ekJxOFctaUphcXhva25BOTYxd1lEdTJXaWVWa0VhUDB2eEQwTHlkWm1RTTg0Z0VxRE1NckQtekFZSzI2RXRQX0F5UHZ4eTVIUnZUU0Z5",
+      "canonical_ids": [
+        "CBMi4wFBVV95cUxQS2l4TnFIQkRmalVxdVJwV01SLUhhQVpsa1R2WW9HREtQdGlrdzd5SzVfSzJrX0lIbkV6TTBvMUp1RldNSTlfU1BlYlNfNlhVVFhYazBoZDBHVUR2bUFYaFBtS0xWNExmdTYwNExkRXRYT0ZLUUp0bkZLX1l0Tl9DNzhoaWJxbHpEVzVrMEJCVC1ydkpEQlg4WURkUGhLT2FXcGdiRkw1R2tidGowSkFUZnR1VVNjTjkwY21yRWZfVDFkWnpxLTY1VUdfZFVpY2ZKVlJmdjV6bHBVMjNCQktQOHpyY9IBrAFBVV95cUxONWNRVE91WUdJcVRIZUttVzhFczBudmNUZGxILWlSSHAyNnN6eE5FeW9jY2k4aGNCRnBKTlA2RnpiWG9MTXVidVFzU20zUUIyVGxrYlIzS1RQdEpEd0s0ekJxOFctaUphcXhva25BOTYxd1lEdTJXaWVWa0VhUDB2eEQwTHlkWm1RTTg0Z0VxRE1NckQtekFZSzI2RXRQX0F5UHZ4eTVIUnZUU0Z5"
+      ],
+      "url": "https://techgig.com/news/ai/microsoft-deploys-mxc-on-windows-11-to-govern-autonomous-ai-agents/137107879",
+      "urls": [
+        "https://techgig.com/news/ai/microsoft-deploys-mxc-on-windows-11-to-govern-autonomous-ai-agents/137107879"
+      ],
+      "title": "Microsoft deploys MXC on Windows 11 to govern autonomous AI agents",
+      "source": "IndiaAI Updates (TechGig)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/d4e0a25d-a856-4086-a220-12545145fa16",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/d4e0a25d-a856-4086-a220-12545145fa16"
+      ],
+      "url": "https://alphasignal.ai/paper/stanford-s-lcwm-uses-text-as-memory-to-fix-video-ai-amnesia",
+      "urls": [
+        "https://alphasignal.ai/paper/stanford-s-lcwm-uses-text-as-memory-to-fix-video-ai-amnesia"
+      ],
+      "title": "Stanford's LCWM Uses Text as Memory to Fix Video AI Amnesia",
+      "source": "AlphaSignal",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMizwFBVV95cUxOZUlZejZkcDItSFVrNXoyakJlenJveDhFZG0wMXZBUlNWalhqRkY0YVk3RlVvOFo1UktaV29VZ0RMOWV2d0RfT2YtSzVYSG9sc2hVaktlbER0TGlxYkRUb3ZDOTlJQXpnUU5RaE9hbUhjLXI0djh2UzdhNEEwVEtkZVRFRGxWY3RkSVp6dDR3ak4wSy1OWm1pUDRjWlBlRW9uWmRVOWptRGU4TmVLcThma1BwWlJoUzJrRlJDVURGMG1EU0MtN3A3NTNNNjFqLVk",
+      "canonical_ids": [
+        "CBMizwFBVV95cUxOZUlZejZkcDItSFVrNXoyakJlenJveDhFZG0wMXZBUlNWalhqRkY0YVk3RlVvOFo1UktaV29VZ0RMOWV2d0RfT2YtSzVYSG9sc2hVaktlbER0TGlxYkRUb3ZDOTlJQXpnUU5RaE9hbUhjLXI0djh2UzdhNEEwVEtkZVRFRGxWY3RkSVp6dDR3ak4wSy1OWm1pUDRjWlBlRW9uWmRVOWptRGU4TmVLcThma1BwWlJoUzJrRlJDVURGMG1EU0MtN3A3NTNNNjFqLVk"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZUlZejZkcDItSFVrNXoyakJlenJveDhFZG0wMXZBUlNWalhqRkY0YVk3RlVvOFo1UktaV29VZ0RMOWV2d0RfT2YtSzVYSG9sc2hVaktlbER0TGlxYkRUb3ZDOTlJQXpnUU5RaE9hbUhjLXI0djh2UzdhNEEwVEtkZVRFRGxWY3RkSVp6dDR3ak4wSy1OWm1pUDRjWlBlRW9uWmRVOWptRGU4TmVLcThma1BwWlJoUzJrRlJDVURGMG1EU0MtN3A3NTNNNjFqLVk?oc=5",
+      "urls": [
+        "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZUlZejZkcDItSFVrNXoyakJlenJveDhFZG0wMXZBUlNWalhqRkY0YVk3RlVvOFo1UktaV29VZ0RMOWV2d0RfT2YtSzVYSG9sc2hVaktlbER0TGlxYkRUb3ZDOTlJQXpnUU5RaE9hbUhjLXI0djh2UzdhNEEwVEtkZVRFRGxWY3RkSVp6dDR3ak4wSy1OWm1pUDRjWlBlRW9uWmRVOWptRGU4TmVLcThma1BwWlJoUzJrRlJDVURGMG1EU0MtN3A3NTNNNjFqLVk?oc=5"
+      ],
+      "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+      "source": "AI Security & Policy Advisories (TradingView)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "tag:alphasignal.ai,2026:story/86ebca9b-d4ea-4d7e-9f02-b4024c1014a6",
+      "canonical_ids": [
+        "tag:alphasignal.ai,2026:story/86ebca9b-d4ea-4d7e-9f02-b4024c1014a6"
+      ],
+      "url": "https://alphasignal.ai/news/google-ships-four-antigravity-updates-bridging-browser-and-desktop-agents",
+      "urls": [
+        "https://alphasignal.ai/news/google-ships-four-antigravity-updates-bridging-browser-and-desktop-agents"
+      ],
+      "title": "Google Ships Four Antigravity Updates Bridging Browser and Desktop Agents",
+      "source": "AlphaSignal",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "gh-repo:kwindla/aiewf-eval",
+      "canonical_ids": [
+        "gh-repo:kwindla/aiewf-eval",
+        "urn:latent-space:post:pod_ep_01a2c1c0-c9e7-7c18-9c91-2cc637efba91"
+      ],
+      "url": "https://latent.space/p/dailygram",
+      "urls": [
+        "https://github.com/kwindla/aiewf-eval",
+        "https://latent.space/p/dailygram"
+      ],
+      "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+      "source": "Latent Space",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMiowFBVV95cUxNY0k1SUFYZ1VfYmFJaTB2bW5oWVYzcUZIRzVFcjdxaTZmYU8tLUluckJpQTl2Z0wzUzZib1RJdFprYWI4bms1UEFQak5UQjk0TEVQa3ZqNnFaM0hVZUUzS1BNMkNDSW84eXFWeEZuODdHbjZLaHM2UExrTVVMZW5ZUXhyV2ROeTFiSndsT2RhdUVpY2paS2Y3NkVPRVN0VDJPcmJr",
+      "canonical_ids": [
+        "CBMiowFBVV95cUxNY0k1SUFYZ1VfYmFJaTB2bW5oWVYzcUZIRzVFcjdxaTZmYU8tLUluckJpQTl2Z0wzUzZib1RJdFprYWI4bms1UEFQak5UQjk0TEVQa3ZqNnFaM0hVZUUzS1BNMkNDSW84eXFWeEZuODdHbjZLaHM2UExrTVVMZW5ZUXhyV2ROeTFiSndsT2RhdUVpY2paS2Y3NkVPRVN0VDJPcmJr"
+      ],
+      "url": "https://theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+      "urls": [
+        "https://theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan"
+      ],
+      "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+      "source": "Frontier Labs Radar (Google News) (The Guardian)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p23#a261229p23",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p23#a261229p23",
+        "url:https://objective-see.org/blog/blog_0x8B.html"
+      ],
+      "url": "https://techmeme.com/261229/p23",
+      "urls": [
+        "https://objective-see.org/blog/blog_0x8B.html",
+        "https://techmeme.com/261229/p23"
+      ],
+      "title": "An analysis of Claude Desktop's Umber Finch test finds it could collect 37 device fields and tie Macs to a Secure Enclave key, but doesn't resemble spyware (Patrick Wardle/Objective-See's Blog)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMitwFBVV95cUxPdTh4VnZwTlZJcGhFMEl6ZlhUSDByY1lFQ2x5NEhlOV93YW5MWnh3ZXpEZV9TUUV6UjFmXzhNb0xOdEVuWFBRSU01UGVRTGEzQk53Z3BrQ1JwTzMzUmZNOTZTZXZkYW5NR3pQZldiWGJadmVOVHp5LVkxXzFSb19TU3BHNDhKV0hUYXp0N3RIa3RWLUhtdUhpbzd5U0VzU3ZVVldqUFJWTDVNcERqa2dILUtBbEJDSUE",
+      "canonical_ids": [
+        "CBMitwFBVV95cUxPdTh4VnZwTlZJcGhFMEl6ZlhUSDByY1lFQ2x5NEhlOV93YW5MWnh3ZXpEZV9TUUV6UjFmXzhNb0xOdEVuWFBRSU01UGVRTGEzQk53Z3BrQ1JwTzMzUmZNOTZTZXZkYW5NR3pQZldiWGJadmVOVHp5LVkxXzFSb19TU3BHNDhKV0hUYXp0N3RIa3RWLUhtdUhpbzd5U0VzU3ZVVldqUFJWTDVNcERqa2dILUtBbEJDSUE"
+      ],
+      "url": "https://ddnews.gov.in/en/government-launches-catch-2-0-offers-grants-up-to-%E2%82%B950-lakh-for-ai-cancer-solutions",
+      "urls": [
+        "https://ddnews.gov.in/en/government-launches-catch-2-0-offers-grants-up-to-%E2%82%B950-lakh-for-ai-cancer-solutions"
+      ],
+      "title": "Government launches CATCH 2.0, offers grants up to ₹50 lakh for AI cancer solutions",
+      "source": "IndiaAI Updates (DD News)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMirwFBVV95cUxNYnQ1Smw2alFuU0t3VFJjVTZWYkM5bXR1UWpZcm4wdmlxMGd1a285b2ZSbDZmT2t0MUxlM0pnOHV2MmhBUHBKaVhtX3RsdjRRV1JnWU1XbGE2SGdRUjYzX2t3M2luM0I4b21PcHhFaW5WcHZDM0J3MXd2WWxyel9uaG90Mk4wamRwb0VkRk9HdUZER3d0OUI4OGxqMnkwSVhqeU1QbGwzeEJ2dHRtempR",
+      "canonical_ids": [
+        "CBMirwFBVV95cUxNYnQ1Smw2alFuU0t3VFJjVTZWYkM5bXR1UWpZcm4wdmlxMGd1a285b2ZSbDZmT2t0MUxlM0pnOHV2MmhBUHBKaVhtX3RsdjRRV1JnWU1XbGE2SGdRUjYzX2t3M2luM0I4b21PcHhFaW5WcHZDM0J3MXd2WWxyel9uaG90Mk4wamRwb0VkRk9HdUZER3d0OUI4OGxqMnkwSVhqeU1QbGwzeEJ2dHRtempR"
+      ],
+      "url": "https://pymnts.com/news/artificial-intelligence/2026/anthropic-pulls-anti-fraud-test-over-privacy-worries",
+      "urls": [
+        "https://pymnts.com/news/artificial-intelligence/2026/anthropic-pulls-anti-fraud-test-over-privacy-worries"
+      ],
+      "title": "Anthropic Pulls Anti-Fraud Test Over Privacy Worries",
+      "source": "Frontier Labs Radar (Google News) (PYMNTS.com)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+      "canonical_ids": [
+        "https://www.interconnects.ai/p/2026-interconnects-year-in-review"
+      ],
+      "url": "https://interconnects.ai/p/2026-interconnects-year-in-review",
+      "urls": [
+        "https://interconnects.ai/p/2026-interconnects-year-in-review"
+      ],
+      "title": "2026 Interconnects year in review",
+      "source": "Interconnects.ai",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://techcrunch.com/?p=3202350",
+      "canonical_ids": [
+        "https://techcrunch.com/?p=3202350"
+      ],
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars",
+      "urls": [
+        "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars"
+      ],
+      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "source": "TechCrunch AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p22#a261229p22",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p22#a261229p22",
+        "url:https://ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54?accessToken=zwAAAaLD8BTtkdOFqPTa6D9LYNOJA-Q435MNVA.MEQCIDGz_py6K4vp077gc_AtYN7HYwsVPRcSdqBht7z-cj7hAiAqSVwiMTSdLiWAg6RAdA7Z290rZ1lbTNs_TyjUFGEAEQ&sharetype=gift&syn-25a6b1a6=1&token=6c48ca16-d288-4da6-8f1e-f45aea1fa435"
+      ],
+      "url": "https://techmeme.com/261229/p22",
+      "urls": [
+        "https://ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54?accessToken=zwAAAaLD8BTtkdOFqPTa6D9LYNOJA-Q435MNVA.MEQCIDGz_py6K4vp077gc_AtYN7HYwsVPRcSdqBht7z-cj7hAiAqSVwiMTSdLiWAg6RAdA7Z290rZ1lbTNs_TyjUFGEAEQ&sharetype=gift&syn-25a6b1a6=1&token=6c48ca16-d288-4da6-8f1e-f45aea1fa435",
+        "https://techmeme.com/261229/p22"
+      ],
+      "title": "Google is working with the FBI on the theft of Gemini 4 Carbon and Hydrogen code; a source says the models would be \"hard\" to recreate from the stolen copies (Financial Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p21#a261229p21",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p21#a261229p21",
+        "url:https://tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+      ],
+      "url": "https://techmeme.com/261229/p21",
+      "urls": [
+        "https://techmeme.com/261229/p21",
+        "https://tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+      ],
+      "title": "China's Moore Threads unveils the S180, a GPU for gaming and local AI with 96GB of VRAM, touting RTX 5080-class performance; no details on price or availability (Jeffrey Kampman/Tom's Hardware)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "arxiv:2612.45136",
+      "canonical_ids": [
+        "arxiv:2612.45136",
+        "hf:2612.45136"
+      ],
+      "url": "https://huggingface.co/papers/2612.45136",
+      "urls": [
+        "https://arxiv.org/abs/2612.45136",
+        "https://huggingface.co/papers/2612.45136"
+      ],
+      "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+      "source": "Hugging Face Daily Papers",
+      "category": "RESEARCH_PAPERS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p24#a261229p24",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p24#a261229p24",
+        "url:https://theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash"
+      ],
+      "url": "https://techmeme.com/261229/p24",
+      "urls": [
+        "https://techmeme.com/261229/p24",
+        "https://theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash"
+      ],
+      "title": "Anthropic now keeps Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus, sparking backlash from some companies (Laura Bratton/The Information)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now",
+      "canonical_ids": [
+        "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now"
+      ],
+      "url": "https://darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now",
+      "urls": [
+        "https://darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now"
+      ],
+      "title": "3 AI Adoption Risks That Can Be Corrected — If You Act Now",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "canonical_ids": [
+        "https://simonwillison.net/2026/Dec/30/jarvis/"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/30/jarvis",
+      "urls": [
+        "https://simonwillison.net/2026/Dec/30/jarvis"
+      ],
+      "title": "Jarvis",
+      "source": "Simon Willison",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMirAFBVV95cUxORm9HTnRKcVNXYnJmU05IcmhCSy1EaV9XQXdBc2cyaVI5YjBndEE5SUpkRUlPLUxEM2xuTGxGTThqRTRUbnhuRm45R1JKLVdNNS1yeHRpVW1IVDdWaVJ4MXZuZUJrbWhhb3ZVdjg0a1dQMlZqWFA5WEFLM29LaFZZVzJVQ3dkU3B1Y3A5d3BJUzhwNUZZUXJJSmpmUU52U3hXTjQ3NEFzMVliR0NF",
+      "canonical_ids": [
+        "CBMirAFBVV95cUxORm9HTnRKcVNXYnJmU05IcmhCSy1EaV9XQXdBc2cyaVI5YjBndEE5SUpkRUlPLUxEM2xuTGxGTThqRTRUbnhuRm45R1JKLVdNNS1yeHRpVW1IVDdWaVJ4MXZuZUJrbWhhb3ZVdjg0a1dQMlZqWFA5WEFLM29LaFZZVzJVQ3dkU3B1Y3A5d3BJUzhwNUZZUXJJSmpmUU52U3hXTjQ3NEFzMVliR0NF"
+      ],
+      "url": "https://pbs.org/newshour/nation/top-ai-leaders-are-set-to-testify-before-congress-as-security-fears-grow",
+      "urls": [
+        "https://pbs.org/newshour/nation/top-ai-leaders-are-set-to-testify-before-congress-as-security-fears-grow"
+      ],
+      "title": "Top AI leaders are set to testify before Congress as security fears grow",
+      "source": "AI Leaders Radar (Google News) (PBS)",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p17#a261229p17",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p17#a261229p17",
+        "url:https://nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html?smid=url-share&unlocked_article_code=1.blE.nSDZ.bYePCs_Y8Uah"
+      ],
+      "url": "https://techmeme.com/261229/p17",
+      "urls": [
+        "https://nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html?smid=url-share&unlocked_article_code=1.blE.nSDZ.bYePCs_Y8Uah",
+        "https://techmeme.com/261229/p17"
+      ],
+      "title": "Sources and documents detail how Alice Huang turned Megaspeed into a conduit for AI chips to China and Nvidia's biggest customer in SEA, aided by Jensen Huang (New York Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p25#a261229p25",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p25#a261229p25",
+        "url:https://theinformation.com/articles/smugglers-found-new-ways-get-nvidia-chips-china"
+      ],
+      "url": "https://techmeme.com/261229/p25",
+      "urls": [
+        "https://techmeme.com/261229/p25",
+        "https://theinformation.com/articles/smugglers-found-new-ways-get-nvidia-chips-china"
+      ],
+      "title": "Smugglers detail schemes to get Nvidia chips into China, including a seller's pitch to set fire to a South Korean data center and report the chips destroyed (The Information)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.theverge.com/?p=1063402",
+      "canonical_ids": [
+        "https://www.theverge.com/?p=1063402"
+      ],
+      "url": "https://theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "urls": [
+        "https://theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+      ],
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "source": "The Verge AI",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMi6AFBVV95cUxPSHlUMkVLQXgybXdyNHVlR0dtdzRsSVRlQ3l3ejI1d2llMlJ0MU80ZWVsYmZtU0pHNmk0Mzg2RDNPYkJxaFJ6Nk15ZG1CbFV6RlFlR2U3anZnNXotVjVFVnoxSEUyU3JIdlhKY3ZnaldYNmZqU3U5V0dvWFJkX1ZKYllDaUZvNWhwcmpVbTB0NGlUZl9zbTBUR2ZFOXZYUE1TNDVDZG1TekhjLW9PTXpxeVM5RVd2QjY4c1VneGl6enBmWmNMOEdYRmxJbjIxVWVva003Zi1aVk51dV9ERl8zamJuVDJTQXNj",
+      "canonical_ids": [
+        "CBMi6AFBVV95cUxPSHlUMkVLQXgybXdyNHVlR0dtdzRsSVRlQ3l3ejI1d2llMlJ0MU80ZWVsYmZtU0pHNmk0Mzg2RDNPYkJxaFJ6Nk15ZG1CbFV6RlFlR2U3anZnNXotVjVFVnoxSEUyU3JIdlhKY3ZnaldYNmZqU3U5V0dvWFJkX1ZKYllDaUZvNWhwcmpVbTB0NGlUZl9zbTBUR2ZFOXZYUE1TNDVDZG1TekhjLW9PTXpxeVM5RVd2QjY4c1VneGl6enBmWmNMOEdYRmxJbjIxVWVva003Zi1aVk51dV9ERl8zamJuVDJTQXNj"
+      ],
+      "url": "https://cbs19.tv/video/news/local/tech-ceos-including-elon-musk-agree-to-testify-at-congressional-ai-hearing/501-a37f34a9-4365-49d7-b8a1-348c039a2a64",
+      "urls": [
+        "https://cbs19.tv/video/news/local/tech-ceos-including-elon-musk-agree-to-testify-at-congressional-ai-hearing/501-a37f34a9-4365-49d7-b8a1-348c039a2a64"
+      ],
+      "title": "Tech CEOs, including Elon Musk, agree to testify at congressional AI hearing",
+      "source": "AI Leaders Radar (Google News) (cbs19.tv)",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
+      "canonical_ids": [
+        "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
+      ],
+      "url": "https://darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
+      "urls": [
+        "https://darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
+      ],
+      "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
+      "source": "Dark Reading",
+      "category": "SECURITY_POLICY",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "canonical_ids": [
+        "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+      ],
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
+      "urls": [
+        "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027"
+      ],
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "source": "Google AI Blog",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "CBMimAFBVV95cUxQUWp4ZnRJM0MxczRXZFNxa3I3T1Y1MHVNWEFZbDJieHRHX2NfX3dJTjJ5T0pwUU9ZVFkzMlljMFU5T2lnZ3pPY2U5QVNvOGgtZ2Z6WlE1NG1sdjFadmRzbnlBdVN3bkpZWEFHOXc5NU43aHA2VlFxelY5T0NOa1Nid1MzMHdwcDV2X3YyUWswYkdCaFUyY3Z0Wg",
+      "canonical_ids": [
+        "CBMimAFBVV95cUxQUWp4ZnRJM0MxczRXZFNxa3I3T1Y1MHVNWEFZbDJieHRHX2NfX3dJTjJ5T0pwUU9ZVFkzMlljMFU5T2lnZ3pPY2U5QVNvOGgtZ2Z6WlE1NG1sdjFadmRzbnlBdVN3bkpZWEFHOXc5NU43aHA2VlFxelY5T0NOa1Nid1MzMHdwcDV2X3YyUWswYkdCaFUyY3Z0Wg"
+      ],
+      "url": "https://ddnews.gov.in/en/india-emerges-as-ai-export-hub-for-global-south-says-new-repository",
+      "urls": [
+        "https://ddnews.gov.in/en/india-emerges-as-ai-export-hub-for-global-south-says-new-repository"
+      ],
+      "title": "India emerges as AI export hub for Global South, says new repository",
+      "source": "IndiaAI Updates (DD News)",
+      "category": "INDIA_AI",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "hn:51109718",
+      "canonical_ids": [
+        "hn:51109718",
+        "url:https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding"
+      ],
+      "url": "https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding",
+      "urls": [
+        "https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding"
+      ],
+      "title": "Trust in Claude Is Eroding",
+      "source": "Hacker News (story)",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p18#a261229p18",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p18#a261229p18",
+        "url:https://nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html?smid=url-share&unlocked_article_code=1.blE.BjzB._eFMBRVCrqY2"
+      ],
+      "url": "https://techmeme.com/261229/p18",
+      "urls": [
+        "https://nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html?smid=url-share&unlocked_article_code=1.blE.BjzB._eFMBRVCrqY2",
+        "https://techmeme.com/261229/p18"
+      ],
+      "title": "At an event this summer, Alexandr Wang said AI will create \"incredible abundance\", build better businesses than humans, show \"capitalism is a false aim\", more (Cade Metz/New York Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "https://www.techmeme.com/261229/p26#a261229p26",
+      "canonical_ids": [
+        "https://www.techmeme.com/261229/p26#a261229p26",
+        "url:https://nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html?smid=url-share&unlocked_article_code=1.blE.7Y4s.F1YCmEZcKRb4"
+      ],
+      "url": "https://techmeme.com/261229/p26",
+      "urls": [
+        "https://nytimes.com/2026/12/28/arts/design/death-of-photograph-ai-images.html?smid=url-share&unlocked_article_code=1.blE.7Y4s.F1YCmEZcKRb4",
+        "https://techmeme.com/261229/p26"
+      ],
+      "title": "How advances in computational imagery and AI diffusion models have triggered a foundational collapse of photography's credibility as a 200-year-old institution (Jason Farago/New York Times)",
+      "source": "Techmeme",
+      "category": "GLOBAL_LABS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
+    },
+    {
+      "canonical_id": "lobsters:edkzvc",
+      "canonical_ids": [
+        "lobsters:edkzvc",
+        "url:https://lobste.rs/s/edkzvc/small_quirky_needy_building_language"
+      ],
+      "url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+      "urls": [
+        "https://lobste.rs/s/edkzvc/small_quirky_needy_building_language",
+        "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"
+      ],
+      "title": "Small, quirky, needy: building language models from scratch (CCC talk)",
+      "source": "Lobsters AI",
+      "category": "TOOLS_WORKFLOWS",
+      "seen_at": "2026-12-30T02:14:38.557425+00:00"
     }
   ]
 }
